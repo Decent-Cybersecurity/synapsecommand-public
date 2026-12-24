@@ -585,7 +585,7 @@ diffs and chain hashes compare.
 ## 7. CI layout
 
 **What exists today — rewritten 2026-09-16, because the paragraph it replaces said "exactly one
-workflow" and five exist (six since 2026-10-11, with gateway-bridge.yml).** `.github/workflows/` holds `publish.yml`, the release pipeline, on
+workflow" and five exist (six since 2026-10-11, with gateway-bridge.yml; seven since 2026-12-24, with tak-bridge.yml).** `.github/workflows/` holds `publish.yml`, the release pipeline, on
 `push:` of a tag matching `v*` and on `workflow_dispatch` (the dispatch trigger exists so the
 gate-and-build half is runnable against any branch without publishing anything; the irreversible
 jobs are guarded on the ref being a tag); `ci.yml`, the workflow that can fail on a branch, on
@@ -593,7 +593,9 @@ jobs are guarded on the ref being a tag); `ci.yml`, the workflow that can fail o
 same pushes, on pull requests against `main` and `soif/**` only, and on a weekly schedule;
 `dependency-review.yml`, on pull requests against `main` and `soif/**` only; `gateway-bridge.yml`
 (added 2026-10-11), the `synapse-link16-bridge` package's offline tests on each Python version it
-supports, on `push` to `main` and to `soif/**` only; and `rc-build.yml`, a `workflow_dispatch`
+supports, on `push` to `main` and to `soif/**` only; `tak-bridge.yml` (added 2026-12-24), the
+`synapse-tak-bridge` package's loopback tests on each Python version it supports, on `push` to
+`main` and to `soif/**` only; and `rc-build.yml`, a `workflow_dispatch`
 release-candidate build that publishes nothing.
 
 **Why `ci.yml` exists, and it was a design constraint rather than a complaint.** Before it, a push

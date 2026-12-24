@@ -45,6 +45,7 @@ consumer        ──▶ Adapter.from_cdm() ─▶ external format          (eg
 ## Layout
 
 ```
+packages/tak_bridge/  standalone TAK Server and mesh client, CoT XML and TAK Protocol v1
 packages/cdm/       the synapse-cdm distribution — models, adapter SDK, harness, fixtures
 schemas/            published JSON Schema, GENERATED from the models — never hand-edited
 spec/               SC-OES and its governance — normative prose, human-readable, DRAFT
@@ -326,6 +327,14 @@ build and the Cloudflare Pages settings. Its JSON Schema reference is generated 
 | [`examples/README.md`](examples/README.md) | the synthetic examples, one per governed event type, and the linked decision chain |
 | [`spec/governance/`](spec/governance) | how a governed type or term is proposed, reviewed, versioned and deprecated |
 | [`SECURITY.md`](SECURITY.md) | **Security:** how to report a vulnerability privately, which versions are supported, what is in and out of scope, and every control with the reading behind it — and, from round P6, the supply chain: Dependabot, `pip-audit` over both the environment and the wheel's frozen closure, CodeQL with a gate that blocks HIGH and CRITICAL, SBOMs in SPDX and CycloneDX, OIDC build attestation, `security/exceptions/` as the one documented, time-bounded way past a blocking finding, and — on every push since round PB, in the table since 2026-09-16 — `npm audit` over `docs/` (the `docs-audit` job) with the floors `docs/package.json`'s `overrides` pin |
+
+## ATAK and TAK Server
+
+The [TAK bridge](packages/tak_bridge/README.md) runs as a separate Python process.
+It supports TCP, mutual TLS, UDP, TAK Protocol v1, GeoChat, deletion, expiry and mission packages.
+Optional features include certificate enrollment, renewal and a persistent outbound queue.
+The [offline adapter](packages/cdm/synapse_cdm/adapters/tak.py) translates contact reports,
+drawings and routes. Install the two packages together from this checkout.
 
 ## Dependencies, and what is deliberately absent
 

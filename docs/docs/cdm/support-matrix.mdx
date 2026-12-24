@@ -56,7 +56,7 @@ Every row below is read off one adapter's `metadata` — the same declaration `m
 | `stanag4609` | STANAG 4609 / MISP-2019.1 — the UAS Datalink Local Set | MISP-2019.1 (STANAG 4609 Edition 5 wrapper) | `standard-encoding` | `bidirectional` (ingest, egress) | `.klv`, `.parsed.json` | `L3` | `PUBLIC_GOVERNMENT` |
 | `stanag4676` | STANAG 4676 / AEDP-12 — NATO ISR Tracking Standard (NITS) | AEDP-12 Edition B Version 2 | `provisional-internal-profile` | `bidirectional` (ingest, egress) | `.nits.xml`, `.parsed.json` | `L3` | `PUBLIC_GOVERNMENT` |
 | `tacticalapi` | TacticalAPI | rheinmetall.tactical_api.v0, commit 58661c9 (2026-09-01); no tag or release exists | `standard-encoding` | `ingest` (ingest) | `.binpb`, `.parsed.json` | `L3` | `OPEN` |
-| `tak` | Cursor-on-Target (TAK) | not stated — see the limitations | `standard-encoding` | `bidirectional` (ingest, egress) | `.parsed.json`, `.xml` | `L3` | `PUBLIC_GOVERNMENT` |
+| `tak` | Cursor-on-Target (TAK) | 2.0 | `standard-encoding` | `bidirectional` (ingest, egress) | `.parsed.json`, `.xml` | `L4` | `PUBLIC_GOVERNMENT` |
 
 `direction` is the declared value with the directions the capability block says are exercised in brackets; the model refuses a disagreement between the two. `replayed forms` are the file suffixes in the adapter's packaged fixture directory — the wire form and, for binary and XML adapters, the parsed twin beside it. `maturity` is the declared rung, which the conformance suite computes independently and the manifests test holds to the evidence.
 
@@ -845,21 +845,21 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 
 ### `tak` — Cursor-on-Target
 
-**Format.** Cursor-on-Target (TAK), not stated — see the limitations. **Binding** `standard-encoding`. No profile declared.
+**Format.** Cursor-on-Target (TAK), 2.0. **Binding** `standard-encoding`. No profile declared.
 
 **Message families implemented.**
 
 - CoT atoms (`a-.-...`) — contact reports
-- CoT drawing shapes, on egress
+- CoT free-form drawings and rectangles (u-d-f, u-d-r)
+- CoT routes (b-m-r)
+- Spot Map and waypoint markers (b-m-p-s-m, b-m-p-w, b-m-p-c, b-m-p-i)
 
 **Exclusions and limitations, as declared.**
 
-- the CoT schema edition this adapter is written against is NOT STATED by any document in this repository — `fixtures/tak/spec/tak_terms.json` records the Base-Event Schema's own version as its publisher states it, which is a reading of that page and not a statement that this implementation targets it, so `format.version` is null rather than guessed
-- contact atoms only on ingest; CoT types outside `a-.-...` are out of scope
-- leftovers are parked in `Entity.attributes` / `Event.payload` under `source_extras` (`lossless.residual()`), not in the origin-identifying container ARCHITECTURE.md §5 gives to P3 — the Part 1 stance that section rules for the adapters already shipped
-- the evidence RECORD for this adapter is not IN the distribution: `evidence/` is untracked and unpackaged, CI generates the set on every run and the release pipeline attaches it to the GitHub Release. `evidence.available` is true because the records for 2.1.2 are attached to the `v2.1.2` Release and retrievable by a third party, and it says nothing about what the wheel contains
-- of §3.5's five resource limits this adapter enforces TWO — `max_input_bytes`, declared in `capabilities.limits` with its basis beside it and refused before decode by the base class (round P5), and `max_depth`, declared the same way and refused by this module immediately after the XML parse and before anything recurses into the tree (2026-09-16). The other three are still absent, each with its own reason in `capabilities.limits.absent_because`; an object-count, decompression or wall-clock bound is not enforced here today
-- XML is parsed with the standard library's `xml.etree.ElementTree` and NOT with `defusedxml`, which is not a dependency of this package (M's F5.5 ruling, round P5). An EXTERNAL entity is not resolved and an external DTD is not fetched — the parser never reads the external subset — but an INTERNAL entity IS expanded, and what stops an entity bomb is libexpat's own input-amplification limit rather than anything in this package. That protection belongs to the RUNTIME's expat build (2.4.0 and later, on by default), so a deployment on an older expat loses it without this package changing; `max_input_bytes` bounds the document either way. tests/test_cdm_parser_safety.py reads the linked version and takes every one of these readings rather than asserting them
+- Targets the CoT 2.0 base event schema with the May 2023 access amendment. The offline from_cdm path can reproduce partial historical records. Use to_wire to require coordinates and an expiry before transmission.
+- Contact atom ledger coverage is limited to the parsed twins. Drawing source extensions ride in the companion PLAN_INJECT event. Only the exterior polygon ring is representable. A type outside contacts, drawings and routes translates to a generic Entity of unknown affiliation and type; the sibling bridge models chat, transfers and deletion.
+- `evidence.available` is true because prior releases publish conformance records for the tak adapter. The records are separate from the wheel and do not attest to this checkout or to interoperability with an external TAK system.
+- Elapsed time is checked cooperatively. The XML decoder refuses DTDs and limits nodes after the standard library xml.etree.ElementTree parse. The package does not depend on defusedxml.
 
 ## STANAG 4676: the provisional profile and the normative mode
 
