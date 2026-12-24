@@ -87,17 +87,19 @@ The npm reading is one: `npm ci` from the committed `docs/package-lock.json`, th
 critical advisory not derived from `security/exceptions/` — and, last in the same job, the
 site's own `npm run ci`, so a lock that clears an advisory and breaks the build is not green.
 Where an advisory sits in a package reachable only under `@docusaurus/*`, the repair is a floor
-in `docs/package.json`'s `overrides` (fifteen today — six until 2026-09-17, each for a high
+in `docs/package.json`'s `overrides` (twenty-four today — six until 2026-09-17, each for a high
 advisory, then a seventh for the one moderate advisory this job had reported on every
 push and by its own rule never blocked, `uuid`'s, since 2026-10-05 three more,
 `brace-expansion`, `http-cache-semantics` and `joi`, for four high advisories that had fixed
 versions, and since 2026-10-06 four more, `compression`, `proxy-addr`, `source-map-js` and
 `tinypool`, for five high or critical advisories the job named on the 3.2.0 release
 commit, each with a fixed version, and later that day a fifteenth, `shell-quote`, for the
-critical advisory the database published after that reading; ten until 2026-10-06 and fourteen
-until the `shell-quote` floor), never `npm audit fix`, which downgraded `qs`
+critical advisory the database published after that reading; ten until 2026-10-06, fourteen
+until the `shell-quote` floor and fifteen until 2026-12-24, when nine more joined for the high and
+critical advisories of that date's reading), never `npm audit fix`, which downgraded `qs`
 into its vulnerable range when it was tried; the dated reason for each pin is in
-`packages/cdm/synapse_cdm/MIGRATIONS.md`, and `tests/test_cdm_security_policy.py` holds this
+`packages/cdm/synapse_cdm/MIGRATIONS.md` and, for the floors of 2026-12-24, in `SECURITY.md`'s own
+row, and `tests/test_cdm_security_policy.py` holds this
 count and `SECURITY.md`'s row to the block itself.
 
 ## 3. What blocks, and the one way past it
@@ -158,7 +160,11 @@ read eight advisories, five of them high; after the three floors of that date it
 `braces`'s, excepted, a moderate one and a low one. On 2026-10-06, on the 3.2.0 release
 commit, it read nine, five of them high or critical and not excepted, in `compression`,
 `proxy-addr`, `source-map-js` and `tinypool`; after the four floors of that date it reads four:
-`braces`'s, excepted, two moderate ones and a low one. `pip-audit --strict`
+`braces`'s, excepted, two moderate ones and a low one. On 2026-12-24 it read thirty-seven, nineteen
+of them high or critical and none excepted; after the floors of that date it reads nineteen, and
+**two of those are high and stand**: `domutils`'s `GHSA-42h4-gpjh-8xhf` and `GHSA-67qx-9g9r-35qr`,
+whose fix exists only in a major version that the packages depending on it do not work with, so
+the `docs-audit` job is red until the maintainer rules on them. `pip-audit --strict`
 reported *No known vulnerabilities found* on 2026-09-08, and no Python finding and no CodeQL
 finding has ever been excepted. (Until 2026-09-16 this paragraph still read as it had on
 2026-09-08, and was false for the eight days the two files existed.)
