@@ -136,10 +136,14 @@ exception before its `expiry`. Two properties make it a mechanism rather than a 
    No flag, no grace period, no skip. The repair is to fix the finding or to write a new exception
    saying what changed — never to move the date.
 
-There is **one exception today**, `GHSA-vfj7-8cjw-p6xm`: `braces`'s stack-exhaustion denial of
-service, high, in a package the documentation toolchain pulls in under `@docusaurus/core` and the
-Python distribution does not carry, with no fixed release to move to — written on 2026-10-05 on
-the maintainer's ruling of that date, the maintainer its owner, `expiry` 2026-12-04, sixty days.
+There are **no exceptions today**. (Corrected 2026-12-24: from 2026-10-05 until that date this
+paragraph opened "There is **one exception today**, `GHSA-vfj7-8cjw-p6xm`".) That one was
+`braces`'s stack-exhaustion denial of service, high, in a package the documentation toolchain pulls
+in under `@docusaurus/core` and the Python distribution does not carry, with no fixed release to
+move to — written on 2026-10-05 on the maintainer's ruling of that date, the maintainer its owner,
+`expiry` 2026-12-04, sixty days. It was deleted on 2026-12-24 because GitHub had withdrawn the
+advisory on 2026-10-23 as not a practically exploitable vulnerability, an event the file's
+`upstream_status` had not foreseen, and `npm audit` no longer reports it.
 (Corrected 2026-10-05: until that date this paragraph opened "There are **no exceptions
 today**, and that is a reading rather than a first state"; the rest of it is kept as it stood.)
 Two were in force from 2026-09-08 to 2026-09-16 — `GHSA-w3rx-r6r6-pgpr` and `GHSA-5p2g-fcmc-qvqq`,

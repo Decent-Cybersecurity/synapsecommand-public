@@ -3,12 +3,21 @@
 A documented, time-bounded decision **not to fix a security finding immediately**. SOIF Part 1
 §45: "no permanent undocumented exemptions".
 
-**There is one today: `GHSA-vfj7-8cjw-p6xm.json`, written on 2026-10-05.** It covers `braces`'s
-high npm advisory, a stack-exhaustion denial of service in a package the `docs/` toolchain pulls in
-under `@docusaurus/core`, at build time and outside the Python distribution; no fixed release
-exists, so it was granted on the maintainer's ruling of 2026-10-05 with the maintainer as owner,
-bounded at sixty days (`expiry` 2026-12-04), and its `upstream_status` names the event that ends
-it sooner. The four other high advisories the `docs-audit` job named that day had fixed versions
+**There are none today.** *(Corrected 2026-12-24: from 2026-10-05 until that date this paragraph
+opened "There is one today: `GHSA-vfj7-8cjw-p6xm.json`, written on 2026-10-05".)* That file covered
+`braces`'s high npm advisory, a stack-exhaustion denial of service in a package the `docs/`
+toolchain pulls in under `@docusaurus/core`, at build time and outside the Python distribution; no
+fixed release existed, so it was granted on the maintainer's ruling of 2026-10-05 with the
+maintainer as owner, bounded at sixty days (`expiry` 2026-12-04). Its `upstream_status` named two
+events that would end it sooner, a `braces` release carrying a fix and a lock in which nothing
+depends on `braces`, and what ended it was neither: **GitHub withdrew the advisory**, on
+2026-10-23, as not a practically exploitable vulnerability. The withdrawal was read on 2026-12-24
+(`gh api /advisories/GHSA-vfj7-8cjw-p6xm`, `withdrawn_at` 2026-10-23T12:53:02Z), on the day the
+passed `expiry` was found holding the suite red; `npm audit` over the committed lock, which still
+holds `braces` 3.0.3, no longer reports it. So the file is DELETED and no new one replaces it: an
+exception to a finding that does not exist would record a risk that does not exist. A file
+written here from now on does well to name the advisory's withdrawal among the events in its
+`upstream_status`. The four other high advisories the `docs-audit` job named that day had fixed versions
 and were cleared by three `overrides` entries instead. *(Corrected 2026-10-05: until that date
 this paragraph opened "There are none today, and this is the second time this paragraph has said
 so", and what follows is its record of the first exceptions, kept as it stood.)* From
@@ -27,7 +36,7 @@ invalid-input fixture for each. So on 2026-09-16 both files were DELETED, as the
 required, and `docs/package.json` pins `image-size` at `^2.0.4` in `overrides`. `npm audit` over
 the committed `docs/package-lock.json` then read zero high or critical advisories, and the
 `docs-audit` job's own derivation printed `excepted and present: []` until 2026-10-05, when it
-printed `['GHSA-vfj7-8cjw-p6xm']`.
+printed `['GHSA-vfj7-8cjw-p6xm']`; since 2026-12-24 it prints `[]` again.
 
 Deleted rather than closed, because the schema has no field for a closed exception and the
 directory is read as the set of exceptions IN FORCE: a file that is present is honoured by every
@@ -118,5 +127,7 @@ An expired exception is repaired by fixing the finding or by writing a NEW excep
 - A false positive in a CodeQL query. That is a query problem: suppress it at the source with
   CodeQL's own mechanism, or narrow the query, and say so in the pull request. An exception here
   would record a risk that does not exist and would expire pointlessly.
+- An advisory its database has WITHDRAWN. The finding no longer exists, so the file that excepted
+  it is deleted, as `braces`'s was on 2026-12-24.
 - A secret in the history. `.gitleaks.toml` has its own allowlist, deliberately empty, and its
   own reasoning in its header. Nothing in this directory affects the secret scanner.

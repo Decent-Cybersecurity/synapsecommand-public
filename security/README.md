@@ -9,11 +9,14 @@ at rather than a second copy of it.
 - `README.md` — this file.
 - `exceptions/` — **present since round P6 (2026-09-08).** A documented, dated, owner-named
   exception for a dependency or static-analysis finding that will not be fixed immediately, one
-  file per exception. It holds `schema.json`, its own `README.md` and — today — **one exception
-  file**, `GHSA-vfj7-8cjw-p6xm.json`: `braces`'s high npm advisory in the `docs/` toolchain, which
-  has no fixed version, written on 2026-10-05 on the maintainer's ruling of that date, with an
-  `expiry` of 2026-12-04. *(Corrected 2026-10-05: until that date this bullet read "no exception
-  file", a reading rather than an omission, and the second such reading.)* The directory
+  file per exception. It holds `schema.json`, its own `README.md` and — today — **no exception
+  file**. *(Corrected 2026-12-24: from 2026-10-05 until that date this bullet read "one exception
+  file", `GHSA-vfj7-8cjw-p6xm.json`: `braces`'s high npm advisory in the `docs/` toolchain, which
+  had no fixed version, written on 2026-10-05 on the maintainer's ruling of that date, with an
+  `expiry` of 2026-12-04. GitHub withdrew the advisory on 2026-10-23, read on 2026-12-24 with
+  `gh api /advisories/GHSA-vfj7-8cjw-p6xm`, and the file was deleted because the finding it
+  excepted no longer exists.)* *(Corrected 2026-10-05: until that date this bullet read "no
+  exception file", a reading rather than an omission, and the second such reading.)* The directory
   was empty when P6 created it, held two files from later on 2026-09-08 (round PB: `image-size`'s
   two high npm advisories in the `docs/` toolchain, `GHSA-w3rx-r6r6-pgpr` and
   `GHSA-5p2g-fcmc-qvqq`, with no upstream fix then) until 2026-09-16, and was empty again from that date to
