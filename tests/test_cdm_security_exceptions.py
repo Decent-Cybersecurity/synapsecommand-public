@@ -15,7 +15,10 @@ the harshness is the point. The two softer arrangements both fail in the same di
 * a check in CI only — passed over by anyone running `pytest` locally, and CI is exactly where a
   red build gets an `|| true` added under time pressure.
 
-**There are no exception files today, and the directory has been through both states.**
+**There are two exception files today, `GHSA-42h4-gpjh-8xhf.json` and `GHSA-67qx-9g9r-35qr.json`,
+`domutils`'s, `expiry` 2027-02-22, and the directory has been through both states.**
+*(Corrected 2026-12-24, later the same day: for the hours before those two were written this
+sentence read "There are no exception files today".)*
 *(Corrected 2026-12-24: from 2026-10-05 until that date this sentence read "There is one exception
 file today, `GHSA-vfj7-8cjw-p6xm.json`", `braces`'s, `expiry` 2026-12-04. GitHub withdrew that
 advisory on 2026-10-23, and the file was deleted on 2026-12-24, when the expiry test below had been

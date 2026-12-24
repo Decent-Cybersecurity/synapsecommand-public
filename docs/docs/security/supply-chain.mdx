@@ -138,8 +138,13 @@ exception before its `expiry`. Two properties make it a mechanism rather than a 
    No flag, no grace period, no skip. The repair is to fix the finding or to write a new exception
    saying what changed — never to move the date.
 
-There are **no exceptions today**. (Corrected 2026-12-24: from 2026-10-05 until that date this
-paragraph opened "There is **one exception today**, `GHSA-vfj7-8cjw-p6xm`".) That one was
+There are **two exceptions today**, `GHSA-42h4-gpjh-8xhf` and `GHSA-67qx-9g9r-35qr`: `domutils`'s two
+denial-of-service advisories, both high, in a package the documentation toolchain pulls in at
+build time. The fixed version, 4.1.0, is one the packages depending on it do not work with, so
+both are excepted until 2027-02-22 on the maintainer's ruling of 2026-12-24. (Corrected
+2026-12-24, twice: earlier that day this paragraph opened "There are **no exceptions today**",
+and from 2026-10-05 until that date "There is **one exception today**, `GHSA-vfj7-8cjw-p6xm`".)
+The one of 2026-10-05 was
 `braces`'s stack-exhaustion denial of service, high, in a package the documentation toolchain pulls
 in under `@docusaurus/core` and the Python distribution does not carry, with no fixed release to
 move to — written on 2026-10-05 on the maintainer's ruling of that date, the maintainer its owner,
@@ -163,8 +168,9 @@ commit, it read nine, five of them high or critical and not excepted, in `compre
 `braces`'s, excepted, two moderate ones and a low one. On 2026-12-24 it read thirty-seven, nineteen
 of them high or critical and none excepted; after the floors of that date it reads nineteen, and
 **two of those are high and stand**: `domutils`'s `GHSA-42h4-gpjh-8xhf` and `GHSA-67qx-9g9r-35qr`,
-whose fix exists only in a major version that the packages depending on it do not work with, so
-the `docs-audit` job is red until the maintainer rules on them. `pip-audit --strict`
+whose fix exists only in a major version that the packages depending on it do not work with. The
+maintainer ruled on them the same day: both are excepted, time-bounded, and the `docs-audit` job
+passes on the two files rather than on an edited workflow. `pip-audit --strict`
 reported *No known vulnerabilities found* on 2026-09-08, and no Python finding and no CodeQL
 finding has ever been excepted. (Until 2026-09-16 this paragraph still read as it had on
 2026-09-08, and was false for the eight days the two files existed.)

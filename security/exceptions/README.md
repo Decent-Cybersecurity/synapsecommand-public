@@ -3,8 +3,17 @@
 A documented, time-bounded decision **not to fix a security finding immediately**. SOIF Part 1
 §45: "no permanent undocumented exemptions".
 
-**There are none today.** *(Corrected 2026-12-24: from 2026-10-05 until that date this paragraph
-opened "There is one today: `GHSA-vfj7-8cjw-p6xm.json`, written on 2026-10-05".)* That file covered
+**There are two today: `GHSA-42h4-gpjh-8xhf.json` and `GHSA-67qx-9g9r-35qr.json`, written on 2026-12-24.** Both
+cover `domutils`, a package the `docs/` toolchain pulls in at build time and outside the Python
+distribution: a quadratic `removeSubsets()` and a `getFeed()` that multiplies media objects, both
+high, both denial of service, both published on 2026-12-22. A fixed release exists, 4.1.0, and
+the packages that depend on `domutils` here do not work with it (`cheerio` and `pretty-error`
+both throw under a 4.1.0 floor, which was run and not assumed), so they were granted on the
+maintainer's ruling of 2026-12-24 with the maintainer as owner, bounded at sixty days (`expiry`
+2027-02-22), and each names in its `upstream_status` the four events that end it sooner.
+*(Corrected 2026-12-24, twice. Earlier that day, for the hours between the deletion recorded next
+and these two files, this paragraph opened "There are none today"; and from 2026-10-05 until that
+date it opened "There is one today: `GHSA-vfj7-8cjw-p6xm.json`, written on 2026-10-05".)* That file covered
 `braces`'s high npm advisory, a stack-exhaustion denial of service in a package the `docs/`
 toolchain pulls in under `@docusaurus/core`, at build time and outside the Python distribution; no
 fixed release existed, so it was granted on the maintainer's ruling of 2026-10-05 with the
@@ -36,7 +45,8 @@ invalid-input fixture for each. So on 2026-09-16 both files were DELETED, as the
 required, and `docs/package.json` pins `image-size` at `^2.0.4` in `overrides`. `npm audit` over
 the committed `docs/package-lock.json` then read zero high or critical advisories, and the
 `docs-audit` job's own derivation printed `excepted and present: []` until 2026-10-05, when it
-printed `['GHSA-vfj7-8cjw-p6xm']`; since 2026-12-24 it prints `[]` again.
+printed `['GHSA-vfj7-8cjw-p6xm']`; on 2026-12-24 it printed `[]` again, and with the two
+`domutils` files of that date it prints `['GHSA-42h4-gpjh-8xhf', 'GHSA-67qx-9g9r-35qr']`.
 
 Deleted rather than closed, because the schema has no field for a closed exception and the
 directory is read as the set of exceptions IN FORCE: a file that is present is honoured by every

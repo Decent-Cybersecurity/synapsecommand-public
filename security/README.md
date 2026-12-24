@@ -9,8 +9,12 @@ at rather than a second copy of it.
 - `README.md` — this file.
 - `exceptions/` — **present since round P6 (2026-09-08).** A documented, dated, owner-named
   exception for a dependency or static-analysis finding that will not be fixed immediately, one
-  file per exception. It holds `schema.json`, its own `README.md` and — today — **no exception
-  file**. *(Corrected 2026-12-24: from 2026-10-05 until that date this bullet read "one exception
+  file per exception. It holds `schema.json`, its own `README.md` and — today — **two exception
+  files**, `GHSA-42h4-gpjh-8xhf.json` and `GHSA-67qx-9g9r-35qr.json`: `domutils`'s two high npm
+  advisories in the `docs/` toolchain, whose fixed version the packages depending on it do not
+  work with, written on 2026-12-24 on the maintainer's ruling of that date, with an `expiry` of
+  2027-02-22. *(Corrected 2026-12-24, later the same day: for the hours before those two were
+  written this bullet read "no exception file".)* *(Corrected 2026-12-24: from 2026-10-05 until that date this bullet read "one exception
   file", `GHSA-vfj7-8cjw-p6xm.json`: `braces`'s high npm advisory in the `docs/` toolchain, which
   had no fixed version, written on 2026-10-05 on the maintainer's ruling of that date, with an
   `expiry` of 2026-12-04. GitHub withdrew the advisory on 2026-10-23, read on 2026-12-24 with
