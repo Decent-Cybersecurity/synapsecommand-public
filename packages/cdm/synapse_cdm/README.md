@@ -1,29 +1,26 @@
 # `synapse_cdm` — the Canonical Data Model and adapter framework
 
-Thirty-nine integration adapters are shipped: PNTMAP GNSS alerts, TAK / Cursor-on-Target, AIS /
-NMEA 0183 AIVDM, ADS-B 1090ES extended squitter, Picogrid Legion, ASTERIX category 021,
-STANAG 4676 / AEDP-12 Edition B NITS tracks, STANAG 4607 / AEDP-4607 Edition A GMTI,
-STANAG 4609 / MISP-2019.1 UAS Datalink Local Set KLV metadata,
-ASTERIX category 048 monoradar target reports, ASTERIX category 034 monoradar service
-messages, ASTERIX category 062 SDPS system track messages, ASTERIX category 023 CNS/ATM
-ground station and service status reports,
-ASTERIX category 019 multilateration system status messages,
-ASTERIX category 020 multilateration target reports, ASTERIX category 010 monosensor surface
-movement data, STANAG 4586 Edition 3 DLI air-vehicle telemetry,
-GeoJSON (RFC 7946), OGC GeoPackage 1.4.0, C2SIM (SISO-STD-019/020-2020), AIXM 5.1.1 with the
-Digital NOTAM Event Schema 2.0, AIXM 5.2, the DIS 7 Entity State PDU subset (IEEE 1278.1-2012),
-the TacticalAPI blue-force read side (`rheinmetall.tactical_api.v0`),
-the SC Link16 Gateway report, readsb trace JSON (one `globe_history` trace file), NEXRAD
-Level II (one Archive II weather radar volume), NDBC standard meteorological text, NOAA CO-OPS
-data API responses, EPA AirNow hourly observation files, GRIB2 (one WMO FM 92 GRIB edition 2
-message), Cloud Optimized GeoTIFF (one GeoTIFF's header and first block, or a VRT index), IEM
-NEXRAD N0Q composites (one 12200 x 5400 PNG), BarentsWatch Historic AIS track JSON (one vessel's
-track response), MET Norway Frost observation responses, SC CESMO Internal Exchanges (the
-internal contract of the CESMO and EOB engineering kit, not STANAG 4658), and the SC ISR gateway
-record of the STANAG 4559 translation layer in its catalogue, stream and workflow families (this
-project's internal record contract, not a NATO wire message). Without a canonical model in the
-middle, thirty-nine adapters means seven hundred and forty-one translations and thirty-nine private
-notions of "a contact".
+Forty integration adapters are shipped: PNTMAP GNSS alerts, TAK / Cursor-on-Target, AIS / NMEA 0183
+AIVDM, ADS-B 1090ES extended squitter, Picogrid Legion, ASTERIX category 021, STANAG 4676 / AEDP-12
+Edition B NITS tracks, STANAG 4607 / AEDP-4607 Edition A GMTI, STANAG 4609 / MISP-2019.1 UAS
+Datalink Local Set KLV metadata, ASTERIX category 048 monoradar target reports, ASTERIX category 034
+monoradar service messages, ASTERIX category 062 SDPS system track messages, ASTERIX category 023
+CNS/ATM ground station and service status reports, ASTERIX category 019 multilateration system
+status messages, ASTERIX category 020 multilateration target reports, ASTERIX category 010
+monosensor surface movement data, STANAG 4586 Edition 3 DLI air-vehicle telemetry, GeoJSON (RFC
+7946), OGC GeoPackage 1.4.0, C2SIM (SISO-STD-019/020-2020), AIXM 5.1.1 with the Digital NOTAM Event
+Schema 2.0, AIXM 5.2, the DIS 7 Entity State PDU subset (IEEE 1278.1-2012), the TacticalAPI
+blue-force read side (`rheinmetall.tactical_api.v0`), the SC Link16 Gateway report, readsb trace
+JSON (one `globe_history` trace file), NEXRAD Level II (one Archive II weather radar volume), NDBC
+standard meteorological text, NOAA CO-OPS data API responses, EPA AirNow hourly observation files,
+GRIB2 (one WMO FM 92 GRIB edition 2 message), Cloud Optimized GeoTIFF (one GeoTIFF's header and
+first block, or a VRT index), IEM NEXRAD N0Q composites (one 12200 x 5400 PNG), BarentsWatch
+Historic AIS track JSON (one vessel's track response), MET Norway Frost observation responses, SC
+CESMO Internal Exchanges (the internal contract of the CESMO and EOB engineering kit, not STANAG
+4658), the SC ISR gateway record of the STANAG 4559 translation layer in its catalogue, stream and
+workflow families (this project's internal record contract, not a NATO wire message), and IWXXM
+2025-2 METAR, SPECI and TAF. Without a canonical model in the middle, forty adapters means seven
+hundred and eighty translations and forty private notions of "a contact".
 With one, an adapter is a thin translator and nothing else.
 
 **Shipped so far:**
@@ -70,6 +67,7 @@ With one, an adapter is a thin translator and nothing else.
 | [`stanag4559_catalog`](adapters/stanag4559_catalog.py) 1.0.0 | ingest | SC ISR gateway record `urn:synapsecommand:isr:record:1`, catalogue family (this project's internal record contract of the STANAG 4559 translation layer, SC ISR 4559 001 rev 1.0; not a NATO wire message, binding `provisional-internal-profile`) — one record (16 MiB at most), as its octets or its parsed dict → exactly one `STATUS_CHANGE` `Event` carrying the record verbatim under `payload.record` beside `kind`, `record_id`, `revision_key` and `time_basis`; `observed_at` the source time, or the gateway's receipt time with `time_basis` GATEWAY_RECEIPT; the coverage polygon as `geometry`, no Entity; identity `ISR-ID-001` (`isr_record`): base64url keys over RFC 8785 arrays and `ids.derive`; transport rules on octets, the packaged contract and section 28's second pass refuse before any output |
 | [`stanag4559_stream`](adapters/stanag4559_stream.py) 1.0.0 | ingest | the same record contract, stream family — one stream record → one `STATUS_CHANGE` `Event` under the same rule; stream metadata only, `replay_capabilities` carried verbatim, no replay started |
 | [`stanag4559_workflow`](adapters/stanag4559_workflow.py) 1.0.0 | ingest | the same record contract, workflow family — one workflow record → one `STATUS_CHANGE` `Event` under the same rule; `geometry` only for a `gaoi` record, `native_state` and the typed artifact carried verbatim, no workflow mutation |
+| [`iwxxm`](adapters/iwxxm.py) 1.0.0 | ingest | IWXXM 2025-2 METAR, SPECI and TAF (packages METAR/SPECI 3.2.0 and TAF 3.0.2, the ICAO Meteorological Information Exchange Model as WMO publishes its schema, pinned by digest and not carried) — one report or one WMO Collect bulletin of them (16 MiB at most), as its octets or its parsed twin → `ENVIRONMENTAL_OBSERVATION` Events carrying the `point-observation/1` contract, one for the observation or the base forecast and one per trend or change group with its own stated period, and one `FACILITY` `Entity` per aerodrome, positioned only by the reference point the report states; `payload.iwxxm` carries the permissible usage, status, translation, codes and nilled properties, a report that does not state its permissible usage is refused, and nil, absent and zero stay apart; SIGMET, AIRMET, the advisories, every other release and the text forms are refused |
     external format ──▶ Adapter.to_cdm() ──▶ Entity | Event | Track | PlanObject ──▶ platform
     platform        ──▶ Adapter.from_cdm() ─▶ external format          (egress, e.g. TAK)
 
@@ -372,7 +370,7 @@ structurally, and the SKIP text read "the adapter must ship its own round-trip t
 an instruction that was correct and unreachable from a wheel, because `tests/` is not packaged, so
 a consumer who installed from PyPI read a pointer to a directory they did not have. The floor a
 wheel-only consumer got was **ingress** conformance, and egress byte-exactness was proved only in a
-clone. Every adapter that declares an egress direction was affected — eighteen of the thirty-nine
+clone. Every adapter that declares an egress direction was affected — eighteen of the forty
 shipped adapters, every one of which now declares its tolerance: the eleven that existed on
 2026-09-16 each emitted something the check could not parse as JSON, and the seven that shipped since
 (`geojson`, `c2sim`, `dis7`, `link16_gateway`, `cat010`, `cat020` and `cat019`) declared theirs from the start. The second
@@ -417,9 +415,9 @@ cannot find a site nobody has added to it. The sweep is:
 2. **Check the pair arithmetic at every site that states a number**, not just the count. Two
    documents disagreed on whether it is `N×(N−1)` or `N(N−1)/2`, which for the nine adapters of
    the day was 72 against 36; neither was wrong on its own page and together they were a
-   contradiction. At today's thirty-nine adapters it is 1482 against 741.
+   contradiction. At today's forty adapters it is 1560 against 780.
 3. **Read every sentence that states the count TWICE.** `symbology.py` and
-   `docs/docs/cdm/entity.mdx` both carry "so that thirty-nine adapters cannot grow thirty-nine
+   `docs/docs/cdm/entity.mdx` both carry "so that forty adapters cannot grow forty
    slightly different opinions", and commit 94c000a had to repair that sentence half-updated —
    "seven adapters cannot grow six" — which reads as prose either way.
 4. **Read the gap list's own tallies.** `FORMAT_COVERAGE.md` gap 1 counts how many adapters park

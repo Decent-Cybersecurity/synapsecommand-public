@@ -37,6 +37,13 @@ one shape and four classes cannot share one. The station, buoy, monitor or radar
 was made at is an `Entity` that the Event names in `related_entities`. The interval the
 observation covers is `Event.validity.effective`; an instant sets `end` equal to `start`.
 
+One adapter adds a second block beside the contract: `iwxxm` (since 2026-12-24) carries
+`payload["iwxxm"]`, its `iwxxm-report/1`, on every Event, because a METAR or TAF states codes, a
+permissible usage and a translation status that are not readings. A forecast group that states
+codes and no number has that block alone and no `payload["observation"]`: the contract requires a
+reading, and none is invented. A consumer of its Events checks `permissible_usage` before anything
+else.
+
 ## The rules every contract holds
 
 - **Units.** A measured value is `Measurement`: `value`, `unit` — the source's own unit string,

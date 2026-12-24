@@ -1,7 +1,7 @@
 # Contributing
 
 This repository holds the SynapseCommand **Canonical Data Model** — the contract layer that
-thirty-nine integration adapters translate into. A contract is the wrong place for a surprise, so the
+forty integration adapters translate into. A contract is the wrong place for a surprise, so the
 rules below are short and they are enforced by something that fails a build rather than by
 review alone.
 
@@ -219,6 +219,12 @@ copied wrongly the first time it is inconvenient.
   four-letter location indicator. A synthetic radar takes `ZZZZ`, and a fixture that needs a
   second site takes `XZZA`, `XZZB` and so on, so every synthetic site is spelled from one visibly
   artificial pattern.
+- **Aerodromes in a weather report: `XZZA` to `XZZZ`, or `EX001` to `EX099`.** An IWXXM report
+  names its aerodrome by a four-letter location indicator, so a synthetic one is spelled from the
+  same pattern as a radar site, and never `ZZZZ`, which in a report means that the aerodrome has no
+  indicator; an aerodrome that states only a designator uses the `EX` block. Two adapters use one
+  spelling and no identity is shared: each derives its ids under its own system name (added
+  2026-12-24).
 - **Places: the Baltic rectangle, 56.0° N to 58.5° N and 20.0° E to 24.5° E.** Every position, grid
   corner, footprint vertex and tile a new fixture states lies inside it. It is the smallest
   half-degree rectangle around the positions the existing fixture READMEs name — the Gulf of

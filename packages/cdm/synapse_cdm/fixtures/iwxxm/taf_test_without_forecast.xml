@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: a TEST TAF that states its times and aerodrome and no forecast. -->
+<iwxxm:TAF
+    xmlns:iwxxm="http://icao.int/iwxxm/2025-2"
+    xmlns:aixm="http://www.aixm.aero/schema/5.1.1"
+    xmlns:gml="http://www.opengis.net/gml/3.2"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd"
+    gml:id="t3"
+    reportStatus="NORMAL"
+    permissibleUsage="NON-OPERATIONAL"
+    permissibleUsageReason="TEST">
+  <iwxxm:issueTime>
+    <gml:TimeInstant gml:id="t3.issue">
+      <gml:timePosition>2026-06-02T11:00:00Z</gml:timePosition>
+    </gml:TimeInstant>
+  </iwxxm:issueTime>
+  <iwxxm:aerodrome>
+    <aixm:AirportHeliport gml:id="t3.ad">
+      <aixm:timeSlice>
+        <aixm:AirportHeliportTimeSlice gml:id="t3.ad.slice">
+          <gml:validTime/>
+          <aixm:interpretation>SNAPSHOT</aixm:interpretation>
+          <aixm:designator>XZZB</aixm:designator>
+          <aixm:name>SYNTHETIC BRAVO</aixm:name>
+          <aixm:locationIndicatorICAO>XZZB</aixm:locationIndicatorICAO>
+        </aixm:AirportHeliportTimeSlice>
+      </aixm:timeSlice>
+    </aixm:AirportHeliport>
+  </iwxxm:aerodrome>
+  <iwxxm:validPeriod>
+    <gml:TimePeriod gml:id="t3.valid">
+      <gml:beginPosition>2026-06-02T12:00:00Z</gml:beginPosition>
+      <gml:endPosition>2026-06-03T12:00:00Z</gml:endPosition>
+    </gml:TimePeriod>
+  </iwxxm:validPeriod>
+</iwxxm:TAF>

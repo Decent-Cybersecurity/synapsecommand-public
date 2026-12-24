@@ -1,0 +1,79 @@
+{
+  "iwxxm:SPECI": {
+    "@xsi:schemaLocation": "http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd",
+    "@gml:id": "s1",
+    "@reportStatus": "NORMAL",
+    "@permissibleUsage": "NON-OPERATIONAL",
+    "@permissibleUsageReason": "EXERCISE",
+    "@automatedStation": "true",
+    "iwxxm:issueTime": {
+      "$": "gml:TimeInstant",
+      "@gml:id": "s1.issue",
+      "gml:timePosition": "2026-09-15T03:07:00Z"
+    },
+    "iwxxm:aerodrome": {
+      "$": "aixm:AirportHeliport",
+      "@gml:id": "s1.ad",
+      "aixm:timeSlice": [
+        {
+          "$": "aixm:AirportHeliportTimeSlice",
+          "@gml:id": "s1.ad.slice",
+          "gml:validTime": "",
+          "aixm:interpretation": "SNAPSHOT",
+          "aixm:designator": "EX001",
+          "aixm:name": "SYNTHETIC STRIP"
+        }
+      ]
+    },
+    "iwxxm:observationTime": {
+      "$": "gml:TimeInstant",
+      "@gml:id": "s1.obs-time",
+      "gml:timePosition": "2026-09-15T03:05:30Z"
+    },
+    "iwxxm:observation": {
+      "$": "iwxxm:MeteorologicalAerodromeObservation",
+      "@gml:id": "s1.obs",
+      "@cloudAndVisibilityOK": "false",
+      "iwxxm:airTemperature": {
+        "@uom": "N/A",
+        "@nilReason": "http://codes.wmo.int/common/nil/notObservable",
+        "@xsi:nil": "true"
+      },
+      "iwxxm:dewpointTemperature": {
+        "@uom": "N/A",
+        "@xsi:nil": "true"
+      },
+      "iwxxm:qnh": {
+        "@uom": "hPa",
+        "#text": "998"
+      },
+      "iwxxm:surfaceWind": {
+        "$": "iwxxm:AerodromeSurfaceWind",
+        "@variableWindDirection": "true",
+        "iwxxm:meanWindSpeed": {
+          "@uom": "m/s",
+          "#text": "1.5"
+        },
+        "iwxxm:windGustSpeed": {
+          "@uom": "N/A",
+          "@nilReason": "http://codes.wmo.int/common/nil/notObservable",
+          "@xsi:nil": "true"
+        }
+      },
+      "iwxxm:visibility": {
+        "@nilReason": "http://codes.wmo.int/common/nil/notObservable",
+        "@xsi:nil": "true"
+      },
+      "iwxxm:presentWeather": [
+        {
+          "@nilReason": "http://codes.wmo.int/common/nil/notObservable",
+          "@xsi:nil": "true"
+        }
+      ],
+      "iwxxm:cloud": {
+        "@nilReason": "http://codes.wmo.int/common/nil/notDetectedByAutoSystem",
+        "@xsi:nil": "true"
+      }
+    }
+  }
+}

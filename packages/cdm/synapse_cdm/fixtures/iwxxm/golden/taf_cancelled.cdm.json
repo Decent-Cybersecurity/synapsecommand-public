@@ -1,0 +1,243 @@
+[
+  {
+    "event_id": "371ef5c8-d4bd-564d-9125-d366bedb5965",
+    "event_type": "ENVIRONMENTAL_OBSERVATION",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-03-10T16:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "iwxxm": {
+        "cancelled_report_valid_period": {
+          "begin": "2026-03-10T12:00:00.000Z",
+          "end": "2026-03-11T12:00:00.000Z",
+          "form": "period"
+        },
+        "cloud_layers": [],
+        "contract": "iwxxm-report/1",
+        "group": "baseForecast",
+        "has_extension": false,
+        "is_cancel_report": true,
+        "issue_time": "2026-03-10T16:00:00.000Z",
+        "nil_properties": [],
+        "permissible_usage": "OPERATIONAL",
+        "recent_weather": [],
+        "release": "2025-2",
+        "report": "TAF",
+        "report_gml_id": "t2",
+        "report_status": "AMENDMENT",
+        "runway_visual_ranges": [],
+        "temperatures": [],
+        "weather": []
+      },
+      "observation": {
+        "contract": "point-observation/1",
+        "locator": {
+          "frame_sha256": null,
+          "granule_id": null,
+          "header_lines": 0,
+          "kind": "table",
+          "row": 0
+        },
+        "product_class": "forecast",
+        "product_version": null,
+        "quality_flags": [
+          {
+            "applies_to": "record",
+            "name": "permissibleUsage",
+            "namespace": "IWXXM 2025-2 attribute or element, verbatim (http://icao.int/iwxxm/2025-2)",
+            "value": "OPERATIONAL"
+          },
+          {
+            "applies_to": "record",
+            "name": "reportStatus",
+            "namespace": "IWXXM 2025-2 attribute or element, verbatim (http://icao.int/iwxxm/2025-2)",
+            "value": "AMENDMENT"
+          },
+          {
+            "applies_to": "record",
+            "name": "isCancelReport",
+            "namespace": "IWXXM 2025-2 attribute or element, verbatim (http://icao.int/iwxxm/2025-2)",
+            "value": "true"
+          }
+        ],
+        "quality_flags_basis": null,
+        "readings": [
+          {
+            "absence": {
+              "cause": "sentinel",
+              "mechanism": "isCancelReport: this TAF cancels an earlier one and states no forecast",
+              "sentinel": "isCancelReport=\"true\""
+            },
+            "datum": null,
+            "level": null,
+            "measurement": null,
+            "name": "baseForecast",
+            "namespace": "IWXXM 2025-2 element path below the forecast or observation (http://icao.int/iwxxm/2025-2)"
+          }
+        ],
+        "station_id": "XZZA",
+        "station_namespace": "aixm:locationIndicatorICAO of iwxxm:aerodrome (the ICAO location indicator)",
+        "time": {
+          "forecast_offset": null,
+          "reference_time": "2026-03-10T16:00:00.000Z",
+          "reference_time_significance": null,
+          "source_time_system": {
+            "basis": "every gml:timePosition, beginPosition and endPosition states its own zone designator; one without a zone is refused",
+            "name": "UTC",
+            "stated_by": "source"
+          },
+          "statistical_process": null
+        }
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "31e45103-ed61-5ea2-9271-6e6b6edfc4d0"
+    ],
+    "residual": {
+      "data": {
+        "report": {
+          "@gml:id": "t2",
+          "@isCancelReport": "true",
+          "@permissibleUsage": "OPERATIONAL",
+          "@reportStatus": "AMENDMENT",
+          "@xsi:schemaLocation": "http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd",
+          "iwxxm:aerodrome": {
+            "$": "aixm:AirportHeliport",
+            "@gml:id": "t2.ad",
+            "aixm:timeSlice": [
+              {
+                "$": "aixm:AirportHeliportTimeSlice",
+                "@gml:id": "t2.ad.slice",
+                "aixm:designator": "XZZA",
+                "aixm:interpretation": "SNAPSHOT",
+                "aixm:locationIndicatorICAO": "XZZA",
+                "aixm:name": "SYNTHETIC ALPHA",
+                "gml:validTime": ""
+              }
+            ]
+          },
+          "iwxxm:cancelledReportValidPeriod": {
+            "$": "gml:TimePeriod",
+            "@gml:id": "t2.cancelled",
+            "gml:beginPosition": "2026-03-10T12:00:00Z",
+            "gml:endPosition": "2026-03-11T12:00:00Z"
+          },
+          "iwxxm:issueTime": {
+            "$": "gml:TimeInstant",
+            "@gml:id": "t2.issue",
+            "gml:timePosition": "2026-03-10T16:00:00Z"
+          }
+        }
+      },
+      "namespace": "IWXXM (ICAO Meteorological Information Exchange Model)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "iwxxm",
+      "adapter_version": "1.0.0",
+      "format_name": "IWXXM (ICAO Meteorological Information Exchange Model)",
+      "format_version": "2025-2 (packages METAR/SPECI 3.2.0 and TAF 3.0.2; ICAO Annex 3 Amendment 82)",
+      "observed_at": "2026-03-10T16:00:00.000Z",
+      "original_id": "t2",
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "IWXXM",
+      "transformations": [
+        "a forecast: observed_at and time.reference_time are the report's issueTime, and validity.effective is the group's own phenomenonTime (null where the source states none)",
+        "the aerodrome is one Entity keyed on aixm:locationIndicatorICAO (aixm:designator where the indicator is not stated); its position is the document's own aixm:ARP or null, never looked up"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "TAF/XZZA/2026-03-10T16:00:00.000Z/t2/baseForecast",
+        "system": "IWXXM"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "designator": "XZZA",
+      "location_indicator_icao": "XZZA",
+      "name": "SYNTHETIC ALPHA",
+      "position_basis": "no position: the aerodrome states no aixm:ARP",
+      "reports": [
+        {
+          "permissible_usage": "OPERATIONAL",
+          "report": "TAF",
+          "report_gml_id": "t2"
+        }
+      ],
+      "site_class": "aerodrome",
+      "valid_from_basis": "the earliest observationTime (a TAF's issueTime) the document states for the aerodrome"
+    },
+    "confidence": null,
+    "entity_id": "31e45103-ed61-5ea2-9271-6e6b6edfc4d0",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "aerodromes": [
+          {
+            "aerodrome": {
+              "$": "aixm:AirportHeliport",
+              "@gml:id": "t2.ad",
+              "aixm:timeSlice": [
+                {
+                  "$": "aixm:AirportHeliportTimeSlice",
+                  "@gml:id": "t2.ad.slice",
+                  "aixm:designator": "XZZA",
+                  "aixm:interpretation": "SNAPSHOT",
+                  "aixm:locationIndicatorICAO": "XZZA",
+                  "aixm:name": "SYNTHETIC ALPHA",
+                  "gml:validTime": ""
+                }
+              ]
+            },
+            "report_gml_id": "t2"
+          }
+        ]
+      },
+      "namespace": "IWXXM (ICAO Meteorological Information Exchange Model)"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "iwxxm",
+      "adapter_version": "1.0.0",
+      "format_name": "IWXXM (ICAO Meteorological Information Exchange Model)",
+      "format_version": "2025-2 (packages METAR/SPECI 3.2.0 and TAF 3.0.2; ICAO Annex 3 Amendment 82)",
+      "observed_at": "2026-03-10T16:00:00.000Z",
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "IWXXM",
+      "transformations": [
+        "the aerodrome is one Entity keyed on aixm:locationIndicatorICAO (aixm:designator where the indicator is not stated); its position is the document's own aixm:ARP or null, never looked up"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZA",
+        "system": "IWXXM"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-10T16:00:00.000Z",
+    "valid_to": null
+  }
+]

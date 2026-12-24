@@ -1,0 +1,42 @@
+{
+  "schema_id": "synapse.fixture-provenance/v1",
+  "directory": "iwxxm/refusals",
+  "fixtures": [
+    {
+      "file": "bulletin_with_sigmet.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "metar_release_3_0.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "metar_text_form.tac",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "sigmet_report.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    }
+  ]
+}

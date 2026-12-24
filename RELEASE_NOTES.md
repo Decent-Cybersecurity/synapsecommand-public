@@ -131,6 +131,7 @@ adapters registered`.
 | `stanag4559_stream` | ingest | 3 | L3 | PROVISIONAL |
 | `stanag4559_workflow` | ingest | 3 | L3 | PROVISIONAL |
 | `cat010` | bidirectional | 46 | L4 | VERIFIED (**post-3.9.1**, in no release) |
+| `iwxxm` | ingest | 16 | L3 | VERIFIED (**post-3.9.1**, in no release) |
 
 **765 fixture verdicts, 0 failed** across the thirty-six, against the published 3.2.0
 schemas, every golden byte for byte as 3.9.0 shipped it. The wheel gate's `resources` and

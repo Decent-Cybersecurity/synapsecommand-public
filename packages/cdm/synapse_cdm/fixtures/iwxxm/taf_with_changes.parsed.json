@@ -1,0 +1,209 @@
+{
+  "iwxxm:TAF": {
+    "@xsi:schemaLocation": "http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd",
+    "@gml:id": "t1",
+    "@reportStatus": "NORMAL",
+    "@permissibleUsage": "OPERATIONAL",
+    "iwxxm:issueTime": {
+      "$": "gml:TimeInstant",
+      "@gml:id": "t1.issue",
+      "gml:timePosition": "2026-03-10T11:00:00Z"
+    },
+    "iwxxm:aerodrome": {
+      "$": "aixm:AirportHeliport",
+      "@gml:id": "t1.ad",
+      "aixm:timeSlice": [
+        {
+          "$": "aixm:AirportHeliportTimeSlice",
+          "@gml:id": "t1.ad.slice",
+          "gml:validTime": "",
+          "aixm:interpretation": "SNAPSHOT",
+          "aixm:designator": "XZZA",
+          "aixm:name": "SYNTHETIC ALPHA",
+          "aixm:locationIndicatorICAO": "XZZA",
+          "aixm:ARP": {
+            "$": "aixm:ElevatedPoint",
+            "@gml:id": "t1.ad.arp",
+            "@srsDimension": "2",
+            "@axisLabels": "Lat Long",
+            "@srsName": "http://www.opengis.net/def/crs/EPSG/0/4326",
+            "gml:pos": "57.10 21.40",
+            "aixm:elevation": {
+              "@uom": "M",
+              "#text": "12"
+            },
+            "aixm:verticalDatum": "EGM_96"
+          }
+        }
+      ]
+    },
+    "iwxxm:validPeriod": {
+      "$": "gml:TimePeriod",
+      "@gml:id": "t1.valid",
+      "gml:beginPosition": "2026-03-10T12:00:00Z",
+      "gml:endPosition": "2026-03-11T12:00:00Z"
+    },
+    "iwxxm:baseForecast": {
+      "$": "iwxxm:MeteorologicalAerodromeForecast",
+      "@gml:id": "t1.base",
+      "@cloudAndVisibilityOK": "false",
+      "iwxxm:phenomenonTime": {
+        "$": "gml:TimePeriod",
+        "@gml:id": "t1.base.time",
+        "gml:beginPosition": "2026-03-10T12:00:00Z",
+        "gml:endPosition": "2026-03-11T12:00:00Z"
+      },
+      "iwxxm:prevailingVisibility": {
+        "@uom": "m",
+        "#text": "10000"
+      },
+      "iwxxm:prevailingVisibilityOperator": "ABOVE",
+      "iwxxm:surfaceWind": {
+        "$": "iwxxm:AerodromeSurfaceWindForecast",
+        "@variableWindDirection": "false",
+        "iwxxm:meanWindDirection": {
+          "@uom": "deg",
+          "#text": "230"
+        },
+        "iwxxm:meanWindSpeed": {
+          "@uom": "[kn_i]",
+          "#text": "12"
+        }
+      },
+      "iwxxm:cloud": {
+        "$": "iwxxm:AerodromeCloudForecast",
+        "iwxxm:layer": [
+          {
+            "$": "iwxxm:CloudLayer",
+            "iwxxm:amount": {
+              "@xlink:href": "http://codes.wmo.int/49-2/CloudAmountReportedAtAerodrome/SCT"
+            },
+            "iwxxm:base": {
+              "@uom": "[ft_i]",
+              "#text": "2500"
+            }
+          }
+        ]
+      },
+      "iwxxm:temperature": [
+        {
+          "$": "iwxxm:AerodromeAirTemperatureForecast",
+          "iwxxm:maximumAirTemperature": {
+            "@uom": "Cel",
+            "#text": "3"
+          },
+          "iwxxm:maximumAirTemperatureTime": {
+            "$": "gml:TimeInstant",
+            "@gml:id": "t1.max",
+            "gml:timePosition": "2026-03-10T13:00:00Z"
+          },
+          "iwxxm:minimumAirTemperature": {
+            "@uom": "Cel",
+            "#text": "0"
+          },
+          "iwxxm:minimumAirTemperatureTime": {
+            "$": "gml:TimeInstant",
+            "@gml:id": "t1.min",
+            "gml:timePosition": "2026-03-11T04:00:00Z"
+          }
+        }
+      ]
+    },
+    "iwxxm:changeForecast": [
+      {
+        "$": "iwxxm:MeteorologicalAerodromeForecast",
+        "@gml:id": "t1.c0",
+        "@changeIndicator": "BECOMING",
+        "iwxxm:phenomenonTime": {
+          "$": "gml:TimePeriod",
+          "@gml:id": "t1.c0.time",
+          "gml:beginPosition": "2026-03-10T15:00:00Z",
+          "gml:endPosition": "2026-03-10T17:00:00Z"
+        },
+        "iwxxm:surfaceWind": {
+          "$": "iwxxm:AerodromeSurfaceWindForecast",
+          "@variableWindDirection": "false",
+          "iwxxm:meanWindDirection": {
+            "@uom": "deg",
+            "#text": "270"
+          },
+          "iwxxm:meanWindSpeed": {
+            "@uom": "[kn_i]",
+            "#text": "20"
+          },
+          "iwxxm:windGustSpeed": {
+            "@uom": "[kn_i]",
+            "#text": "35"
+          }
+        }
+      },
+      {
+        "$": "iwxxm:MeteorologicalAerodromeForecast",
+        "@gml:id": "t1.c1",
+        "@changeIndicator": "TEMPORARY_FLUCTUATIONS",
+        "iwxxm:phenomenonTime": {
+          "$": "gml:TimePeriod",
+          "@gml:id": "t1.c1.time",
+          "gml:beginPosition": "2026-03-10T18:00:00Z",
+          "gml:endPosition": "2026-03-10T22:00:00Z"
+        },
+        "iwxxm:prevailingVisibility": {
+          "@uom": "m",
+          "#text": "1500"
+        },
+        "iwxxm:weather": [
+          {
+            "@xlink:href": "http://codes.wmo.int/306/4678/-SN"
+          }
+        ],
+        "iwxxm:cloud": {
+          "$": "iwxxm:AerodromeCloudForecast",
+          "iwxxm:verticalVisibility": {
+            "@uom": "[ft_i]",
+            "#text": "300"
+          }
+        }
+      },
+      {
+        "$": "iwxxm:MeteorologicalAerodromeForecast",
+        "@gml:id": "t1.c2",
+        "@changeIndicator": "PROBABILITY_30",
+        "iwxxm:phenomenonTime": {
+          "$": "gml:TimePeriod",
+          "@gml:id": "t1.c2.time",
+          "gml:beginPosition": "2026-03-11T00:00:00Z",
+          "gml:endPosition": "2026-03-11T04:00:00Z"
+        },
+        "iwxxm:weather": [
+          {
+            "@xlink:href": "http://codes.wmo.int/306/4678/FG"
+          }
+        ]
+      },
+      {
+        "$": "iwxxm:MeteorologicalAerodromeForecast",
+        "@gml:id": "t1.c3",
+        "@changeIndicator": "FROM",
+        "@cloudAndVisibilityOK": "true",
+        "iwxxm:phenomenonTime": {
+          "$": "gml:TimePeriod",
+          "@gml:id": "t1.c3.time",
+          "gml:beginPosition": "2026-03-11T06:00:00Z",
+          "gml:endPosition": "2026-03-11T12:00:00Z"
+        },
+        "iwxxm:surfaceWind": {
+          "$": "iwxxm:AerodromeSurfaceWindForecast",
+          "@variableWindDirection": "false",
+          "iwxxm:meanWindDirection": {
+            "@uom": "deg",
+            "#text": "230"
+          },
+          "iwxxm:meanWindSpeed": {
+            "@uom": "[kn_i]",
+            "#text": "12"
+          }
+        }
+      }
+    ]
+  }
+}

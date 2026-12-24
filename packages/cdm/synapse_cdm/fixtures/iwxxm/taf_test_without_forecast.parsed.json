@@ -1,0 +1,35 @@
+{
+  "iwxxm:TAF": {
+    "@xsi:schemaLocation": "http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd",
+    "@gml:id": "t3",
+    "@reportStatus": "NORMAL",
+    "@permissibleUsage": "NON-OPERATIONAL",
+    "@permissibleUsageReason": "TEST",
+    "iwxxm:issueTime": {
+      "$": "gml:TimeInstant",
+      "@gml:id": "t3.issue",
+      "gml:timePosition": "2026-06-02T11:00:00Z"
+    },
+    "iwxxm:aerodrome": {
+      "$": "aixm:AirportHeliport",
+      "@gml:id": "t3.ad",
+      "aixm:timeSlice": [
+        {
+          "$": "aixm:AirportHeliportTimeSlice",
+          "@gml:id": "t3.ad.slice",
+          "gml:validTime": "",
+          "aixm:interpretation": "SNAPSHOT",
+          "aixm:designator": "XZZB",
+          "aixm:name": "SYNTHETIC BRAVO",
+          "aixm:locationIndicatorICAO": "XZZB"
+        }
+      ]
+    },
+    "iwxxm:validPeriod": {
+      "$": "gml:TimePeriod",
+      "@gml:id": "t3.valid",
+      "gml:beginPosition": "2026-06-02T12:00:00Z",
+      "gml:endPosition": "2026-06-03T12:00:00Z"
+    }
+  }
+}

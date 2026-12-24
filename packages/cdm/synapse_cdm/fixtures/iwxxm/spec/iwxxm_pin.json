@@ -1,0 +1,751 @@
+{
+  "what_this_is": "The pin record of the iwxxm adapter: the release its reading rests on, the digest of every schema file of that release's closure, where the closure is held, the terms, the places where the published documents leave a reading open and what this adapter does there, and the digest of every fixture. No schema file, published example or other third-party document is in this repository. `schema_files` names files of the external directory and `files` names files of this fixture set.",
+  "adapter": {
+    "name": "iwxxm",
+    "ordinal": 41,
+    "direction": "ingest",
+    "fixture_directory": "iwxxm"
+  },
+  "format": "IWXXM 2025-2, the ICAO Meteorological Information Exchange Model: METAR, SPECI and TAF",
+  "release": {
+    "version": "2025-2",
+    "status": "final",
+    "date": "2025-11-19 (the release notes' own date; the schema files carry 2025-11-20 on the server)",
+    "publisher": "World Meteorological Organization (WMO), with the International Civil Aviation Organization (ICAO)",
+    "namespace": "http://icao.int/iwxxm/2025-2",
+    "directory": "https://schemas.wmo.int/iwxxm/2025-2/",
+    "packages": {
+      "METAR/SPECI": "3.2.0",
+      "TAF": "3.0.2",
+      "Common": "3.2.0",
+      "WMO Collect": "1.2",
+      "METCE": "1.2",
+      "OPM": "1.2",
+      "OGC Observations and Measurements": "2.0",
+      "AIXM (as imported)": "5.1.1"
+    },
+    "regulation": "ICAO Annex 3 up to Amendment 82, as the release states it; the Annex itself is not free of charge and was not read",
+    "latest_checked": "2026-12-24: the directory https://schemas.wmo.int/iwxxm/ lists no release after 2025-2, and the latest release of https://github.com/wmo-im/iwxxm is v2025-2"
+  },
+  "retrieved_at": "2026-12-24T19:20:00Z",
+  "schema_binding": {
+    "environment_variable": "SYNAPSE_CDM_IWXXM_XSD_DIR",
+    "entry": "wmo/iwxxm/2025-2/iwxxm-collect.xsd (IWXXM and WMO Collect in one closure)",
+    "held": "outside this repository, in the directory the variable names, with its own xsd_pin.json and an OASIS catalog (catalog.xml) that answers every remote schemaLocation offline; `normative_validation` reads both",
+    "proof": "2026-12-24: the closure compiled with the network off and no location refused; the eight published METAR, SPECI and TAF examples of the release named under `reference_files` were VALID; one of them with its mandatory qnh removed was INVALID",
+    "without_it": "the schema tests report BLOCKED_EXTERNAL_EVIDENCE and never a pass. Procedure: download the files of `schema_files` from their publishers to the paths given, write catalog.xml and xsd_pin.json in the layout `normative_binding.py` describes, export the variable, install `synapse-cdm[validate]` and run `pytest -q tests/test_cdm_iwxxm_adapter.py`"
+  },
+  "terms": "spec/iwxxm_terms.json",
+  "candidate_profiles": [
+    {
+      "release": "IWXXM 3.0",
+      "namespace": "http://icao.int/iwxxm/3.0",
+      "why": "deployed air traffic products state support for IWXXM 3.0, so a second profile of this adapter would read it",
+      "state": "recorded, not built and not pinned: a document in that namespace is refused (`unsupported-version`)"
+    }
+  ],
+  "ambiguity_register": {
+    "A1_coordinate_reference_system": {
+      "question": "IWXXM writes srsName as an http://www.opengis.net/def/crs/ URL and the AIXM adapters pin URN spellings.",
+      "reading": "the EPSG 4326 URL is read as urn:ogc:def:crs:EPSG::4326 (latitude first) and the CRS84 URL as urn:ogc:def:crs:OGC:1.3:CRS84 (longitude first), decision D4's two systems; any other srsName leaves the position null with the reason"
+    },
+    "A2_nil_forms": {
+      "question": "A property may be nil by xsi:nil, by a nilReason with or without xsi:nil, or by being empty, and the schema does not require a reason beside xsi:nil.",
+      "reading": "all are nil; the reason is carried verbatim and a missing reason is said to be missing. A nilReason beside a value is contradictory and is refused"
+    },
+    "A3_forecast_time": {
+      "question": "A trend or change group states its own period, and only the report states when it was issued.",
+      "reading": "observed_at and time.reference_time are the issueTime; the group's own phenomenonTime is validity.effective"
+    },
+    "A4_cavok": {
+      "question": "cloudAndVisibilityOK replaces visibility, runway visual range, weather and cloud with no numbers.",
+      "reading": "visibility and cloud become Absences whose marker is the attribute; no 10 km is written. CAVOK beside a stated visibility or cloud is refused"
+    },
+    "A5_failed_translation": {
+      "question": "The schema reserves translationFailedTAC for a report with no translated content, and no XML Schema rule enforces it.",
+      "reading": "content beside it is refused; without content the Event holds one Absence whose marker is the untranslated text"
+    },
+    "A6_report_with_no_content": {
+      "question": "The Schematron lets a non-operational report state its frame and no observation or forecast.",
+      "reading": "accepted when permissibleUsage is NON-OPERATIONAL, as an Event with no payload.observation; an operational report with no content and no reason is refused"
+    },
+    "A7_rules_that_name_undeclared_items": {
+      "question": "Three published Schematron rules test names the 2025-2 schema does not declare, so they never fire: METAR_SPECI.AerodromeSurfaceWind-2 (@variableDirection; the attribute is variableWindDirection), TAF.TAF-1 (@isNilReport) and TAF.AerodromeAirTemperatureForecast-1 and -2 (maximumTemperature, minimumTemperature; the elements are maximumAirTemperature and minimumAirTemperature).",
+      "reading": "nothing is inferred from them: a mean wind direction beside variableWindDirection=\"true\" is carried as stated, both facts visible"
+    },
+    "A8_elevation_datum": {
+      "question": "The aerodrome's elevation names a vertical datum (EGM_96 in the published examples) and the CDM's vertical reference has no geoid model.",
+      "reading": "the reference is MSL by AIXM's definition of elevation; the datum stays in the residual"
+    },
+    "A9_unit_not_applicable": {
+      "question": "The schema requires uom on a nilled measure, and the published reports write N/A.",
+      "reading": "N/A, like an empty uom, is not a unit; a number beside it is an Absence of cause unit_unknown and stays in the residual"
+    }
+  },
+  "documents_consulted": {
+    "IWXXM 2025-2 XML Schema (iwxxm-collect.xsd and its closure)": {
+      "digests": "schema_files",
+      "used": "the content models of METAR, SPECI, TAF, their constituents and MeteorologicalBulletin"
+    },
+    "Release notes (ReleaseNotes-IWXXM.txt)": {
+      "url": "https://schemas.wmo.int/iwxxm/2025-2/",
+      "used": "the release date and the package versions"
+    },
+    "Schematron rules (iwxxm.sch)": {
+      "url": "https://schemas.wmo.int/iwxxm/2025-2/rule/iwxxm.sch",
+      "used": "read, not executed: the rules this adapter enforces itself are A4, A5 and A6 above"
+    },
+    "Published examples": {
+      "url": "https://schemas.wmo.int/iwxxm/2025-2/examples/",
+      "used": "validated outside the repository to prove the closure and read once through the adapter; none is a fixture"
+    }
+  },
+  "reference_files": {
+    "examples/metar-A3-1.xml": {
+      "sha256": "2fb2e17d26cebc238addaf1f9a3b6dec5159b8703669728cb19654a512a9ac27",
+      "bytes": 6854
+    },
+    "examples/metar-NIL-collect.xml": {
+      "sha256": "8c8557f87b8f152ba45b88089dadb68d240f3d4d0e267986826f2337f78d7fac",
+      "bytes": 2608
+    },
+    "examples/metar-translation-failed.xml": {
+      "sha256": "7491c7aca5a26025dc300a49ddc7b8a1b69acdab4d364294ab80a76b74466ab2",
+      "bytes": 1983
+    },
+    "examples/speci-A3-2.xml": {
+      "sha256": "fb31b69a64c3f322367f7a86aaa1a70d81697cf7dbed1736a6aa3108a3df970e",
+      "bytes": 5858
+    },
+    "examples/taf-A5-1.xml": {
+      "sha256": "71cb0b5d92b62b4f7eb5eb58f18770bf6238e4c6dea51d0d427432cb59a990c4",
+      "bytes": 9048
+    },
+    "examples/taf-A5-2.xml": {
+      "sha256": "86a3c2b14362d9abd73b5c0c8f6fe5e1d53360581a3f2996f274c3ddf4b62544",
+      "bytes": 1790
+    },
+    "examples/taf-NIL-collect.xml": {
+      "sha256": "2808154ac9dce63cc045fa0a82094f69a6c78b5eb0e3527d8d8b94f22164957d",
+      "bytes": 2226
+    },
+    "examples/taf-translation-failed.xml": {
+      "sha256": "c8ea7e883068d8228bbcd4b457d0052c230f0faf59ae0bdbe52c3b74d04a04c1",
+      "bytes": 1987
+    },
+    "reference/ReleaseNotes-IWXXM.txt": {
+      "sha256": "d373c1dbe20d7b5038775b9e1d1e8a0410ff6e7d87d4a534eaecd4580b5aa990",
+      "bytes": 31476
+    },
+    "reference/iwxxm.sch": {
+      "sha256": "e13f5c48fb07b5a45a0d751a944c6b735f04acbb38affdb696c537611f817179",
+      "bytes": 95486
+    }
+  },
+  "schema_file_count": 113,
+  "schema_files": {
+    "aixm-5.1.1/AIXM_AbstractGML_ObjectTypes.xsd": {
+      "sha256": "2c595cefddfeb142c469310659b1ceef61e3abc63e16ec9dc4c505daddc4e5c5",
+      "bytes": 16080
+    },
+    "aixm-5.1.1/AIXM_DataTypes.xsd": {
+      "sha256": "c52f855f2fc7553abb90dc97ea9a879930ab1f67e343199880b63f4e2e21b39f",
+      "bytes": 434757
+    },
+    "aixm-5.1.1/AIXM_Features.xsd": {
+      "sha256": "04e1637a70d545b2694a118580780e130100711e7dadcc9ab37ca094d9a9f321",
+      "bytes": 796835
+    },
+    "aixm-5.1.1/extensions/ADR-23.5.0/ADR_DataTypes.xsd": {
+      "sha256": "204d5936bc74803257c0cd8b1e1246de26241cc10877951a57c964b23929003b",
+      "bytes": 21438
+    },
+    "aixm-5.1.1/extensions/ADR-23.5.0/ADR_Features.xsd": {
+      "sha256": "1a0f71dec7d47423df06c97e9d9dc0d0c64eb21b55af9d323fd4b9bf69faca54",
+      "bytes": 52962
+    },
+    "aixm-5.1.1/gml/3.2.1/basicTypes.xsd": {
+      "sha256": "2e37d858bd5be1307892add40826632e4e16d5c44b032ba668c510f09588da5c",
+      "bytes": 14905
+    },
+    "aixm-5.1.1/gml/3.2.1/coordinateOperations.xsd": {
+      "sha256": "f12f0568e23fff515f4f2526eac16f920742db07fd5b2cc9f5a2c31d25f65992",
+      "bytes": 41748
+    },
+    "aixm-5.1.1/gml/3.2.1/coordinateReferenceSystems.xsd": {
+      "sha256": "0b38a6d9a82b698307215be446cfbec18682f1edcdbdf531d0e9fadb88e3017e",
+      "bytes": 18420
+    },
+    "aixm-5.1.1/gml/3.2.1/coordinateSystems.xsd": {
+      "sha256": "50658a9b0cd0e8887dab3a54d0e66ea9d74e7737ac15b87fb3a88f6d578c884b",
+      "bytes": 18701
+    },
+    "aixm-5.1.1/gml/3.2.1/coverage.xsd": {
+      "sha256": "8861ca287202f3da462b3d78c71065dc78b3d24ac37304297601bd6599e8362f",
+      "bytes": 20827
+    },
+    "aixm-5.1.1/gml/3.2.1/datums.xsd": {
+      "sha256": "a5ac13d8015f8d9c0947e5ad614c482a0f2c632d168f87c631d953273bdeb30d",
+      "bytes": 15923
+    },
+    "aixm-5.1.1/gml/3.2.1/defaultStyle.xsd": {
+      "sha256": "88ddc067143b88010887564883c8fad51bea16e46bd1892480dd93a30367cdc0",
+      "bytes": 19385
+    },
+    "aixm-5.1.1/gml/3.2.1/deprecatedTypes.xsd": {
+      "sha256": "cd02f14a1f83be529cb5d7ba8ce6a4089ebf26dcb3e287e4b81488cb6bf6dd5b",
+      "bytes": 34674
+    },
+    "aixm-5.1.1/gml/3.2.1/dictionary.xsd": {
+      "sha256": "fb5f633e6b441ed19bd17433e28efedfb7a335bdbde04b4e5383582a763beae5",
+      "bytes": 7137
+    },
+    "aixm-5.1.1/gml/3.2.1/direction.xsd": {
+      "sha256": "fed7bb5e0fcc13b78add0bdb4b603a278452b70617a207ee084d2427daa17011",
+      "bytes": 4161
+    },
+    "aixm-5.1.1/gml/3.2.1/dynamicFeature.xsd": {
+      "sha256": "457e07361d175c8c344d20fbed203f051b07dc13f7c637576247872fcf294c43",
+      "bytes": 6807
+    },
+    "aixm-5.1.1/gml/3.2.1/feature.xsd": {
+      "sha256": "aa8434aa6b38fe00ab9dd1a1e84c9288b4828484c783c04c8caf4ea5650ecb07",
+      "bytes": 5584
+    },
+    "aixm-5.1.1/gml/3.2.1/geometryAggregates.xsd": {
+      "sha256": "d1cb25b4e923d06c44d6930ced39848ea0e938e197f95a8794e73692d0ff425b",
+      "bytes": 11523
+    },
+    "aixm-5.1.1/gml/3.2.1/geometryBasic0d1d.xsd": {
+      "sha256": "b1f9e4c1714546cd1df6f03f459926c3714f6b4346bba58de7950eddedcc7d6c",
+      "bytes": 18929
+    },
+    "aixm-5.1.1/gml/3.2.1/geometryBasic2d.xsd": {
+      "sha256": "2fc0914ecd7ca02d41ec090d8202e754d67e40890d8846382e7e25446bf4b181",
+      "bytes": 6625
+    },
+    "aixm-5.1.1/gml/3.2.1/geometryComplexes.xsd": {
+      "sha256": "26e936aa53efe6e56bbcadd5528967c2b9ac2b08b869252703c757e7ffb9711c",
+      "bytes": 5824
+    },
+    "aixm-5.1.1/gml/3.2.1/geometryPrimitives.xsd": {
+      "sha256": "ddde612ddaa13fe8313ac5e0d70090d52459c83777e394b3d3917a205469b2af",
+      "bytes": 42649
+    },
+    "aixm-5.1.1/gml/3.2.1/gml.xsd": {
+      "sha256": "eb1e652fdc10fa70352c3fc554cd3bfacc5a863e964a4e64c76f25c762b80a3f",
+      "bytes": 1076
+    },
+    "aixm-5.1.1/gml/3.2.1/gmlBase.xsd": {
+      "sha256": "a37f0c9382c238d385e4e9bea694ddf5f9f0e96c120c01c203dd5600d95b3f0d",
+      "bytes": 14858
+    },
+    "aixm-5.1.1/gml/3.2.1/grids.xsd": {
+      "sha256": "c317678414da9a28e0be87bb1544b875875746bc219aa0b7f6c31f32efd0c5f0",
+      "bytes": 4132
+    },
+    "aixm-5.1.1/gml/3.2.1/measures.xsd": {
+      "sha256": "3faae40533a200b6999278678ef43c90a508fd7f8ded474f50475b4c3f19f152",
+      "bytes": 3104
+    },
+    "aixm-5.1.1/gml/3.2.1/observation.xsd": {
+      "sha256": "514b7489b2aeaf58303e24c0180cba92654f2201e87a6aa7c2fe8e1c73ceff99",
+      "bytes": 5530
+    },
+    "aixm-5.1.1/gml/3.2.1/referenceSystems.xsd": {
+      "sha256": "2f7f1c0032c20ac8a1528a0ff25957c7745440345174905148a2b3a957d01854",
+      "bytes": 4798
+    },
+    "aixm-5.1.1/gml/3.2.1/temporal.xsd": {
+      "sha256": "e6336faf79732dd8cc79b4f18595a4ccf93ab9d7c55e9f6517b79f4f44572fdd",
+      "bytes": 15598
+    },
+    "aixm-5.1.1/gml/3.2.1/temporalReferenceSystems.xsd": {
+      "sha256": "f7671997af4fbd098ff53db1f025df3d1a678f707560a9bca83ca54d4ef61e7c",
+      "bytes": 12679
+    },
+    "aixm-5.1.1/gml/3.2.1/temporalTopology.xsd": {
+      "sha256": "ee8fd1e816cb41746c16443e47a0206f71ab77a621d49778dc565a9d6eff4352",
+      "bytes": 7795
+    },
+    "aixm-5.1.1/gml/3.2.1/topology.xsd": {
+      "sha256": "aa4e2db656a1dfad2fe50c23cccf5ab0f3bba5894087dca75e7bd25faf31ba12",
+      "bytes": 22790
+    },
+    "aixm-5.1.1/gml/3.2.1/units.xsd": {
+      "sha256": "b3e2b8f364b9b844dccc0d8314f9c6c952db5155bccfe7316a1742a63dcc29fe",
+      "bytes": 12283
+    },
+    "aixm-5.1.1/gml/3.2.1/valueObjects.xsd": {
+      "sha256": "ddf0c234b66363f596492f59b92e307d2d7d864a122c28abc32bcdf87ce7485e",
+      "bytes": 11438
+    },
+    "aixm-5.1.1/iso/19139/20070417/ReadMe.txt": {
+      "sha256": "115fa0f332bb85be932c5b9aea80f3660053d094ca6f6af9e090b3509dd5abfa",
+      "bytes": 1253
+    },
+    "aixm-5.1.1/iso/19139/20070417/gco/ReadMe.txt": {
+      "sha256": "7f71059a833e4c1e8c280fa7443216ed913001d0b15dff6a7ea3ca8d8fa1f0df",
+      "bytes": 2293
+    },
+    "aixm-5.1.1/iso/19139/20070417/gco/basicTypes.xsd": {
+      "sha256": "7c6204e7678efde10a96c5fbdd38f3164640040fb792f96564abb1bf1ff6b2b5",
+      "bytes": 27098
+    },
+    "aixm-5.1.1/iso/19139/20070417/gco/gco.xsd": {
+      "sha256": "bc3ea300204f6b99e696976aeb32207d604295f8e4c1d397cf5bb7b9e59bdabf",
+      "bytes": 1159
+    },
+    "aixm-5.1.1/iso/19139/20070417/gco/gcoBase.xsd": {
+      "sha256": "3e20342b8dc59533d83d40f96ee748a00f724f932a56bccdd57842c293776649",
+      "bytes": 4926
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/ReadMe.txt": {
+      "sha256": "b7d7c0532b64dd7a80f2fcf3498914dee8563c54d2a465d0dd8339b2939595ee",
+      "bytes": 2138
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/applicationSchema.xsd": {
+      "sha256": "d7a584bc404cb097869b617837b06239ea2e361316719340c5566ab5fbd8a934",
+      "bytes": 3934
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/citation.xsd": {
+      "sha256": "8c8e85542243e0a8ac86e2e8561346b9c3a3801f478de2ff43021504fc2e7703",
+      "bytes": 20075
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/constraints.xsd": {
+      "sha256": "8ba17e7d89c27a21acab6ef88ec2ba429df0ddeed4f78fb1b35a666b2f1517b4",
+      "bytes": 8155
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/content.xsd": {
+      "sha256": "10375b98833b647f674b5b1c725a2828fa658bbe04f0547a6eb4b4df340e2648",
+      "bytes": 14448
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/dataQuality.xsd": {
+      "sha256": "095ef415143d6c83700e7381287adce94abc19cc8e652288428e86589bab298e",
+      "bytes": 38350
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/distribution.xsd": {
+      "sha256": "1acb983e55c50c557564a927e9c508bf2c7ff7f6f64e6ee931c339f6b77ca8d4",
+      "bytes": 14887
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/extent.xsd": {
+      "sha256": "af501fe8323b5ec9c19fa130f4a972a6afd626867fe9805020b407a14dffec90",
+      "bytes": 11764
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/freeText.xsd": {
+      "sha256": "a6ea8645fecdd4a0522373220bcbd70b65fdbf907ff0cd3a9acb1fb97db28984",
+      "bytes": 8792
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/gmd.xsd": {
+      "sha256": "62c01b7ac3a6d283a2ea4ac72891bc1b912ff43016367b8df30ec7a8dfa583b1",
+      "bytes": 1170
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/identification.xsd": {
+      "sha256": "f5d7ea9db264851bb0edc4a18452e60141cd378b63a9709a6b44f60631719cc5",
+      "bytes": 25002
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/maintenance.xsd": {
+      "sha256": "69e7ae4b8b6ac492ab1c490206ce8fc7ff91b347dfc7f941852ffd31045662e6",
+      "bytes": 7120
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/metadataApplication.xsd": {
+      "sha256": "1666ebdf369705115c33e222b66f9d2f78d9c51cfa82cb3e485d92006373ed89",
+      "bytes": 11625
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/metadataEntity.xsd": {
+      "sha256": "f8670b4281b761f5685f5e2f2f05326a905472ba40ae41260bb85cad31c658d9",
+      "bytes": 7257
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/metadataExtension.xsd": {
+      "sha256": "3def964f25a0fd877b5b41f18cd6b750560032d24ab36f40c4c5990a24d7de32",
+      "bytes": 7928
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/portrayalCatalogue.xsd": {
+      "sha256": "9bb826ce97de4a060e3e79b05611abc7d9bc841fe1428239f18a0f63c7f19748",
+      "bytes": 3050
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/referenceSystem.xsd": {
+      "sha256": "c364f095a22ba953f18b79890416638c48874faf8bc4500a81f8c6fcf47d3a9a",
+      "bytes": 7103
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmd/spatialRepresentation.xsd": {
+      "sha256": "5a7c013f6c1109696ff424904ca9d2617875a071ae9689524cb107ddaa9dbbfc",
+      "bytes": 17644
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmx/ReadMe.txt": {
+      "sha256": "cdca86834c3d280c8f63798cf56a06d8a0b369eae2cdf71b081e0fb7b272b498",
+      "bytes": 2279
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmx/catalogues.xsd": {
+      "sha256": "1859c8bc477b776589c524b97ef6fdf4d063c6ad3bf56dfedde3dd12b3684e49",
+      "bytes": 9003
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmx/codelistItem.xsd": {
+      "sha256": "dad76135956b36473d54e2acf15f49c169059f62f18be9fefb0b1e84ce2a3aa4",
+      "bytes": 11462
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmx/crsItem.xsd": {
+      "sha256": "60eae2f966ffec2bcc4078a2af56d013e9ac215e6e42b9f3359c5a28e2fd2471",
+      "bytes": 64655
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmx/extendedTypes.xsd": {
+      "sha256": "22f27084feda044a112cabcc092c472eb21b10a186d101a6093c9451862bbc46",
+      "bytes": 5379
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmx/gmx.xsd": {
+      "sha256": "fbcacc647e177d02acb3efb98ec5684c1ea85d909a9bbff6175bc27a681d7ba8",
+      "bytes": 1143
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmx/gmxUsage.xsd": {
+      "sha256": "e9a22e3f9d1f24616c3f7f2bd4f50e1e0b7defd1460d1b21e9d3a26de8273b56",
+      "bytes": 9007
+    },
+    "aixm-5.1.1/iso/19139/20070417/gmx/uomItem.xsd": {
+      "sha256": "f1a7d72c44aeb79166d332031b2499e7616c88daf2356f3ede269560758d28fc",
+      "bytes": 11023
+    },
+    "aixm-5.1.1/iso/19139/20070417/gsr/ReadMe.txt": {
+      "sha256": "c996e5f4aaffa4343020c14f4538ca746aaf1b56809908b85f15d0d83eb8e908",
+      "bytes": 2149
+    },
+    "aixm-5.1.1/iso/19139/20070417/gsr/gsr.xsd": {
+      "sha256": "5066cfe4d0488b89cf7a15a990cd2e05f3dcdbb11c95df1ec73a1e714101161d",
+      "bytes": 1180
+    },
+    "aixm-5.1.1/iso/19139/20070417/gsr/spatialReferencing.xsd": {
+      "sha256": "ce82514443861e2b2a9d617a37d274d1127fd5d26d913f1632289ca27e624c6b",
+      "bytes": 2585
+    },
+    "aixm-5.1.1/iso/19139/20070417/gss/ReadMe.txt": {
+      "sha256": "64e13d0624800a9595ffde07434d47554ea3d67645a72a28508c5859a0e80ce4",
+      "bytes": 2146
+    },
+    "aixm-5.1.1/iso/19139/20070417/gss/geometry.xsd": {
+      "sha256": "93b5b65012e888464fefd24fa0ce725feffb2fd1b54608eb5a10c9b67ce911d5",
+      "bytes": 2968
+    },
+    "aixm-5.1.1/iso/19139/20070417/gss/gss.xsd": {
+      "sha256": "1cb5492d7cb110ced0d46e8bc858dc3b340e1350b0b16f99772318c7df4d3906",
+      "bytes": 1166
+    },
+    "aixm-5.1.1/iso/19139/20070417/gts/ReadMe.txt": {
+      "sha256": "095c8e505f07842ac8a4bf0b6c19a2686919a13a6d63f0410431a360635dc0af",
+      "bytes": 2143
+    },
+    "aixm-5.1.1/iso/19139/20070417/gts/gts.xsd": {
+      "sha256": "bef7c0ed6e63cd2be4b54defe994125783491a4a750c675cd28ca01382c9b273",
+      "bytes": 1173
+    },
+    "aixm-5.1.1/iso/19139/20070417/gts/temporalObjects.xsd": {
+      "sha256": "3828dc26e0f19224011cdb1cd31dc7c5eff6e20993a5aa2a7afe721d28c418a4",
+      "bytes": 3326
+    },
+    "aixm-5.1.1/iso/19139/20070417/resources/ReadMe.txt": {
+      "sha256": "965ba566a8f00a1450511f230f028b914998320fd68dc3dd79d4d7b552ea666c",
+      "bytes": 719
+    },
+    "aixm-5.1.1/iso/19139/20070417/resources/codelist/ML_gmxCodelists.xml": {
+      "sha256": "b951ab1dd33cf2af2f913d9c761224644c088766b7cebba4c5f5d0441f50dcf7",
+      "bytes": 43856
+    },
+    "aixm-5.1.1/iso/19139/20070417/resources/codelist/gmxCodelists.xml": {
+      "sha256": "40b2bf5744027a86a8fb5e949064457f3fa8bd2485b33799be2adfa6c2918675",
+      "bytes": 95237
+    },
+    "aixm-5.1.1/iso/19139/20070417/resources/codelist/tcCodelists.xml": {
+      "sha256": "7f2364d2a7b205f4d324f52cbae9b5a18d7ba25f126b33ddabe0f7ca8f249190",
+      "bytes": 3574
+    },
+    "aixm-5.1.1/iso/19139/20070417/resources/crs/ML_gmxCrs.xml": {
+      "sha256": "73e4eff354b5c69a3f884771ca2fb9f4ca70fc4c63846e97b5cd43d95452827f",
+      "bytes": 8362
+    },
+    "aixm-5.1.1/iso/19139/20070417/resources/crs/gmxCrs.xml": {
+      "sha256": "6f8d6893046dff3407279daa5f863bea8f82915bb80fda023cc940ab56980b92",
+      "bytes": 14953
+    },
+    "aixm-5.1.1/iso/19139/20070417/resources/example/fr-fr.xml": {
+      "sha256": "fc411c34429b31e2e74139a99ce6c22e89285eacb51d5d6554bbe4ed26e7415f",
+      "bytes": 3651
+    },
+    "aixm-5.1.1/iso/19139/20070417/resources/uom/ML_gmxUom.xml": {
+      "sha256": "8dfccdad9502ed9854a4c10fb66ebe4a2a57e4f5e82af8971319d3d07bb4a208",
+      "bytes": 6911
+    },
+    "aixm-5.1.1/iso/19139/20070417/resources/uom/gmxUom.xml": {
+      "sha256": "55bb6bf0cde17d5f8a5ed23345191c24c947e749e632970fc6094385d7e51d4e",
+      "bytes": 3580
+    },
+    "aixm-5.1.1/iso/19139/20070417/srv/1.0/serviceMetadata.xsd": {
+      "sha256": "0169392247698317419ac17a327ed56b17e972ba1810d5ceb5543d4f5e356185",
+      "bytes": 17631
+    },
+    "aixm-5.1.1/iso/19139/20070417/srv/1.0/serviceModel.xsd": {
+      "sha256": "664d02c4e0b7b4533e5d472105ebd9fa971e479172f138d282b2a69eb9898a18",
+      "bytes": 16535
+    },
+    "aixm-5.1.1/iso/19139/20070417/srv/1.0/srv.xsd": {
+      "sha256": "ddda752cbd7ddf2dbac0c17b523ed154d3723bc822d36c6bebccf334678ed92a",
+      "bytes": 1941
+    },
+    "aixm-5.1.1/iso/19139/20070417/srv/ReadMe.txt": {
+      "sha256": "ebf109acde473ef6c32093c26d47ad6505ea4ee34d57b0bd6f1261e214d671cb",
+      "bytes": 1616
+    },
+    "aixm-5.1.1/message/ADR_Message.xsd": {
+      "sha256": "6196ca775f3c9326dd47f64707ee6fe66cc829447795839eb97117d1735c033b",
+      "bytes": 2159
+    },
+    "aixm-5.1.1/message/AIXM_BasicMessage.xsd": {
+      "sha256": "d7e9ca12328209fcb85b7563b4be63931d4fd400224c1663486495ff0306610e",
+      "bytes": 4641
+    },
+    "catalog.xml": {
+      "sha256": "b26e11ca099be6347db5f6e66ab536cfd7c0481fd587ae64a3170c4c6742c97b",
+      "bytes": 1798
+    },
+    "ogc/om/2.0/observation.xsd": {
+      "sha256": "be173401ea3f21bb2904c5d9ca8c2b349e0d12997f1f3bd667439255407a09bf",
+      "bytes": 18328
+    },
+    "wmo/collect/1.2/collect.xsd": {
+      "sha256": "1614dbe1519dfca4f36473e0a0f09e3b97cc75f15725a9a0c74bd2d0388285e5",
+      "bytes": 4052
+    },
+    "wmo/iwxxm/2025-2/WAFSSigWxFC.xsd": {
+      "sha256": "0fdc4d418064156677da150dc17d7a5afa7b374f77b10b98de2c99120e213196",
+      "bytes": 9912
+    },
+    "wmo/iwxxm/2025-2/airmet.xsd": {
+      "sha256": "15e34c18e7ccdb92ff5235f79ef0b1bca852c1101a73535e45d914d6bf05c339",
+      "bytes": 17535
+    },
+    "wmo/iwxxm/2025-2/common.xsd": {
+      "sha256": "178e598ad83eb5abced058196cf60a81a1046b0ea813a806de266c58d04c0a84",
+      "bytes": 26412
+    },
+    "wmo/iwxxm/2025-2/iwxxm-collect.xsd": {
+      "sha256": "6c225d5b6538d00e709fbc1a0771e435f57958dc4529cb71549db26eeccc4818",
+      "bytes": 607
+    },
+    "wmo/iwxxm/2025-2/iwxxm.xsd": {
+      "sha256": "8acbe1ecb2728052c36819784aa465bbf0ccadeed15aa06aabaa0d597177db58",
+      "bytes": 2579
+    },
+    "wmo/iwxxm/2025-2/metFeature.xsd": {
+      "sha256": "379e6bafc3ef63010de55e6e98479917f5b5cf20def0cacb5e3df4ceff0367f8",
+      "bytes": 29272
+    },
+    "wmo/iwxxm/2025-2/metarSpeci.xsd": {
+      "sha256": "f11335a6a524191a86e05b610b2990563b68779f08af627a3b39b7a84c67bd33",
+      "bytes": 48915
+    },
+    "wmo/iwxxm/2025-2/qvaci.xsd": {
+      "sha256": "df4094db5ae2bbf62022d71be1048fd0834b1dc5caa59e0e7f06fcaeda3c6629",
+      "bytes": 5119
+    },
+    "wmo/iwxxm/2025-2/sigmet.xsd": {
+      "sha256": "341aedb28bc2361563f706165a4bc0024bb4e77f0eb68c246d1e329e40294f2f",
+      "bytes": 24616
+    },
+    "wmo/iwxxm/2025-2/spaceWxAdvisory.xsd": {
+      "sha256": "e853178eae841f766dc0114f865248cac0b667a3d12b59858ca25b8fd2fbdad0",
+      "bytes": 11884
+    },
+    "wmo/iwxxm/2025-2/taf.xsd": {
+      "sha256": "38621d7ea9c7615cacd1847bd8fcb08500cfebc055e26867516a7566e6fa4b53",
+      "bytes": 16907
+    },
+    "wmo/iwxxm/2025-2/tropicalCycloneAdvisory.xsd": {
+      "sha256": "10f340d36be119572fbd23f807a5e8e8d86f9a0e280c5702f87251deab700872",
+      "bytes": 11890
+    },
+    "wmo/iwxxm/2025-2/volcanicAshAdvisory.xsd": {
+      "sha256": "d57f04c10329373d740c59aa96bce9d2aa5fece3b706a58c6b0a5627c67a3145",
+      "bytes": 19103
+    },
+    "wmo/iwxxm/2025-2/vona.xsd": {
+      "sha256": "38d011483134dab32fc44deb5eb15ab0640a00cde1d91c0161337730242052ec",
+      "bytes": 9492
+    },
+    "wmo/metce/1.2/metce.xsd": {
+      "sha256": "a950b552e241066eed90da4aedd1ef7386784d33b39a21d10d27f3a27129aa1b",
+      "bytes": 1992
+    },
+    "wmo/metce/1.2/phenomena.xsd": {
+      "sha256": "67522fc2b0dccd102a30d436481b6934fb11f6c250f1dc4967ae324341da6bab",
+      "bytes": 5758
+    },
+    "wmo/metce/1.2/procedure.xsd": {
+      "sha256": "090ab3e1d2acca05d90e7bdfe8725d2ecca87f38b18ccc1808faf99e5ec3876a",
+      "bytes": 12714
+    },
+    "wmo/opm/1.2/observable-property.xsd": {
+      "sha256": "574207f01006e756312f1a59536a67fd74627ef3f629baeaa12a523b1cb76994",
+      "bytes": 24435
+    },
+    "wmo/opm/1.2/opm.xsd": {
+      "sha256": "733ecfef7b7ef134a1b06c3f986bdec614a999be72185c86b76e759770f1f540",
+      "bytes": 4288
+    },
+    "xlink/xlink.xsd": {
+      "sha256": "0431b25cb7aa902b89acbc87a11676b519f3d50fc80b9ef00144ed9fdc23b100",
+      "bytes": 8301
+    },
+    "xlink/xml.xsd": {
+      "sha256": "61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c",
+      "bytes": 8836
+    }
+  },
+  "file_count": 37,
+  "files": {
+    "PROVENANCE.json": {
+      "sha256": "673225415806d35dfe1f155a0538e14974478c207744c43dfb79e2801117fb16",
+      "bytes": 6851
+    },
+    "malformed/PROVENANCE.json": {
+      "sha256": "ba343397a7a7519ca32a47f8e838ab17dbe05ddd71574720e1aaba6e73a77a7c",
+      "bytes": 5990
+    },
+    "malformed/cavok_beside_visibility.xml": {
+      "sha256": "7d0a6ebba827435cc52b638a328f700a03a826ec93102fb16a6b7137e525412b",
+      "bytes": 2709
+    },
+    "malformed/content_beside_failed_translation.xml": {
+      "sha256": "19e14a1e1471873cc6b2901ae76aa2f12eba225f4cd2b4147873235f658e9b13",
+      "bytes": 2816
+    },
+    "malformed/entity_declaration.xml": {
+      "sha256": "9d3d3b9b6ca35dded2a81f52a07789ae9f2cd1c66ecfdb699ee1c8d0a7548495",
+      "bytes": 2651
+    },
+    "malformed/forecast_beside_cancellation.xml": {
+      "sha256": "209193af9c363463a2ee922ca93d3d72c9d0c4e30c1ce1b0b99a4a7a0f2a4442",
+      "bytes": 2036
+    },
+    "malformed/latitude_out_of_range.xml": {
+      "sha256": "fd89028b0bc0b90e7729291e513fe88ea5886e84cc5f8b1ed1c53b354f21d3f0",
+      "bytes": 7812
+    },
+    "malformed/no_permissible_usage.xml": {
+      "sha256": "a3bba64eb7877ea8d3bce4031e9ce57bc47bebc86e0a1c10daf33d32b657bb17",
+      "bytes": 7777
+    },
+    "malformed/operational_with_test_reason.xml": {
+      "sha256": "1ae6ce7f3086b12569352dadcd40a203d5be3faca09c1c5119e7117f8e8d28b1",
+      "bytes": 2606
+    },
+    "malformed/operator_without_value.xml": {
+      "sha256": "07f152ba06551219206b3fe0c922db8444798f43f51fdf0675152ad15d40c8c1",
+      "bytes": 7788
+    },
+    "malformed/period_reversed.xml": {
+      "sha256": "34a800a21c98e5218e3ff3ab429fbd8682df6f62fe60ce18874960bd50c2a784",
+      "bytes": 6937
+    },
+    "malformed/repeated_gml_id.xml": {
+      "sha256": "d05dd3dac8c54f65f34919261e3b8a76b420f70c1170b1f06955d55a77611e04",
+      "bytes": 6937
+    },
+    "malformed/time_without_zone.xml": {
+      "sha256": "2219f120154168858bbec8dd25613fb9c6db0ec149a5d0be5cc24120bbb08a7b",
+      "bytes": 7811
+    },
+    "malformed/trend_without_indicator.xml": {
+      "sha256": "719cc8cc7ada32b269a10f1d00f781714ac2d1ac8c90d4057ce25a4acb506c45",
+      "bytes": 7785
+    },
+    "malformed/truncated.xml": {
+      "sha256": "d3ffe6de91bfa3907e54006661bc7f3b03b6de7309a26d09b9c9c7d63b315e2a",
+      "bytes": 4745
+    },
+    "malformed/value_and_nil.xml": {
+      "sha256": "991ae1d1d2cda40857cd026a7b3446ef18a3c03bafd6888e8310eadcfd637e21",
+      "bytes": 7864
+    },
+    "metar_bulletin.parsed.json": {
+      "sha256": "925bcd0b15ee8b9dcb3c43fa9e5d4c01451092de55587266ab24235dc51285be",
+      "bytes": 5317
+    },
+    "metar_bulletin.xml": {
+      "sha256": "6cc470ed16d35173b6adf6e180cb7c4c7aca2952eb3ea1d21d0f9cc041f7add9",
+      "bytes": 5864
+    },
+    "metar_test_message.parsed.json": {
+      "sha256": "606e4d0814d5cb7cddee58ce7e9aecd918e7c9175e5756d3049ccf35e05e322c",
+      "bytes": 2249
+    },
+    "metar_test_message.xml": {
+      "sha256": "3008ca64b1295c4d30b9fed9e33ee9ac97722a863f962064841c0a3bdf1c4be2",
+      "bytes": 2610
+    },
+    "metar_translation_failed.parsed.json": {
+      "sha256": "3c26397e853f42711a1dc6610e70f40d85708372a8a3dfd1a48224f1305f4896",
+      "bytes": 1739
+    },
+    "metar_translation_failed.xml": {
+      "sha256": "158966a8ddab13a0a45ac4baf24d000e6b42a0f84aa240c30d4c48b098f0d9de",
+      "bytes": 2151
+    },
+    "metar_with_trends.parsed.json": {
+      "sha256": "8020d4c780b0da4c011ccafc880fcc08c7294d50f4c357522acc6229675e173c",
+      "bytes": 7398
+    },
+    "metar_with_trends.xml": {
+      "sha256": "12a52e5db87ff7e8acff15d9a5756ab8b1c167581afd11e32957a5cfd6fa70cb",
+      "bytes": 7812
+    },
+    "refusals/PROVENANCE.json": {
+      "sha256": "41c8efd9aa5a2b5fc1047df88ae514d902b3ad178ce9e2fd3189c9d0843ac1c4",
+      "bytes": 1769
+    },
+    "refusals/bulletin_with_sigmet.xml": {
+      "sha256": "51426d2c44810ba57fd7547257012fee49b0cb818ed366b97fd8f6b44741a494",
+      "bytes": 4267
+    },
+    "refusals/metar_release_3_0.xml": {
+      "sha256": "cea2d4d023f9c2c5a6e60e1b9b3542460a8ab1807f947a4b2c5c554275e6dcc4",
+      "bytes": 2687
+    },
+    "refusals/metar_text_form.tac": {
+      "sha256": "c74a9396eec8692efd3ce8b9a48244fac7d24633614ca953d0a802ff96f25ce0",
+      "bytes": 72
+    },
+    "refusals/sigmet_report.xml": {
+      "sha256": "d53c94f7902bba5830716fb7fefbcd0a96400ff8df76fc57f181cede1e46de89",
+      "bytes": 1402
+    },
+    "speci_exercise_nils.parsed.json": {
+      "sha256": "c040299592e0785431562cdd575d1c1499dee2ef23f166a63ad602c98f82569b",
+      "bytes": 2292
+    },
+    "speci_exercise_nils.xml": {
+      "sha256": "6cc77c6a124522a567fa21f023cb884992f6bb4e32132edb4eb3c0f469f8eb58",
+      "bytes": 2562
+    },
+    "taf_cancelled.parsed.json": {
+      "sha256": "c70d6a5ffe9a21aec96101066b86c02fd8538463d5a1fe7215401b321cb05095",
+      "bytes": 1038
+    },
+    "taf_cancelled.xml": {
+      "sha256": "0a96f21f76ab6cf1388b2ed7a3883273c950b36b0b4bc8b2088881f91221bba2",
+      "bytes": 1539
+    },
+    "taf_test_without_forecast.parsed.json": {
+      "sha256": "a2d69a0c3e1a206a85e3684726a714717281595650804bb7c331e8c512c82d21",
+      "bytes": 1028
+    },
+    "taf_test_without_forecast.xml": {
+      "sha256": "884d4a537e834e1f916d89635eb76a0611a41dbe734c67c4c4f14ff22929f009",
+      "bytes": 1535
+    },
+    "taf_with_changes.parsed.json": {
+      "sha256": "de3a535ede8582ce170b9a5bac1ae37f2dbaa512128c37d9e23c22fd94ad40b4",
+      "bytes": 6237
+    },
+    "taf_with_changes.xml": {
+      "sha256": "577e637cd3367110b7e3a217b8e3403a729cc9dcfc7cf3d37537dbb2c26166e0",
+      "bytes": 6937
+    }
+  }
+}

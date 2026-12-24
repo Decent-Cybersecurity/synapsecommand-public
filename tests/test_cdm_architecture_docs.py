@@ -61,6 +61,7 @@ NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, 
                 # Added 2026-10-24 (the `cesmo_internal` landing, adapter #34): thirty-three.
                 # Added 2026-10-24 (the STANAG 4559 translators, `stanag4559_catalog`,
                 # `stanag4559_stream` and `stanag4559_workflow`): thirty-four to thirty-six.
+                # Added 2026-12-24 (the `iwxxm` landing, adapter #41): forty.
                 "twenty-one": 21, "twenty-two": 22, "twenty-three": 23, "twenty-four": 24,
                 "twenty-five": 25, "twenty-six": 26, "twenty-seven": 27, "twenty-eight": 28,
                 "twenty-nine": 29, "thirty": 30, "thirty-one": 31, "thirty-two": 32,
@@ -70,7 +71,8 @@ NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, 
                 # Added 2026-12-24 (the ASTERIX categories of that day): thirty-eight.
                 "thirty-eight": 38,
                 # Added 2026-12-24 (the ASTERIX categories of that day): thirty-nine.
-                "thirty-nine": 39}
+                "thirty-nine": 39,
+                "forty": 40}
 _NUMBER_WORD = "|".join(sorted(NUMBER_WORDS, key=len, reverse=True))
 
 

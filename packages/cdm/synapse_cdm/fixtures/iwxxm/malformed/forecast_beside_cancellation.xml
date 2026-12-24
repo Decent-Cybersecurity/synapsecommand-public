@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: an amendment that cancels the TAF of XZZA. -->
+<iwxxm:TAF
+    xmlns:iwxxm="http://icao.int/iwxxm/2025-2"
+    xmlns:aixm="http://www.aixm.aero/schema/5.1.1"
+    xmlns:gml="http://www.opengis.net/gml/3.2"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd"
+    gml:id="t2"
+    reportStatus="AMENDMENT"
+    permissibleUsage="OPERATIONAL"
+    isCancelReport="true">
+  <iwxxm:issueTime>
+    <gml:TimeInstant gml:id="t2.issue">
+      <gml:timePosition>2026-03-10T16:00:00Z</gml:timePosition>
+    </gml:TimeInstant>
+  </iwxxm:issueTime>
+  <iwxxm:aerodrome>
+    <aixm:AirportHeliport gml:id="t2.ad">
+      <aixm:timeSlice>
+        <aixm:AirportHeliportTimeSlice gml:id="t2.ad.slice">
+          <gml:validTime/>
+          <aixm:interpretation>SNAPSHOT</aixm:interpretation>
+          <aixm:designator>XZZA</aixm:designator>
+          <aixm:name>SYNTHETIC ALPHA</aixm:name>
+          <aixm:locationIndicatorICAO>XZZA</aixm:locationIndicatorICAO>
+        </aixm:AirportHeliportTimeSlice>
+      </aixm:timeSlice>
+    </aixm:AirportHeliport>
+  </iwxxm:aerodrome>
+  <iwxxm:cancelledReportValidPeriod>
+    <gml:TimePeriod gml:id="t2.cancelled">
+      <gml:beginPosition>2026-03-10T12:00:00Z</gml:beginPosition>
+      <gml:endPosition>2026-03-11T12:00:00Z</gml:endPosition>
+    </gml:TimePeriod>
+  </iwxxm:cancelledReportValidPeriod>
+  <iwxxm:baseForecast>
+    <iwxxm:MeteorologicalAerodromeForecast gml:id="t2.base">
+      <iwxxm:phenomenonTime>
+        <gml:TimePeriod gml:id="t2.base.time">
+          <gml:beginPosition>2026-03-10T12:00:00Z</gml:beginPosition>
+          <gml:endPosition>2026-03-11T12:00:00Z</gml:endPosition>
+        </gml:TimePeriod>
+      </iwxxm:phenomenonTime>
+      <iwxxm:prevailingVisibility uom="m">8000</iwxxm:prevailingVisibility>
+    </iwxxm:MeteorologicalAerodromeForecast>
+  </iwxxm:baseForecast>
+</iwxxm:TAF>

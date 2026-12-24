@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: a bulletin holding a METAR and a SIGMET: refused whole. -->
+<collect:MeteorologicalBulletin
+    xmlns:collect="http://def.wmo.int/collect/2014"
+    xmlns:iwxxm="http://icao.int/iwxxm/2025-2"
+    xmlns:aixm="http://www.aixm.aero/schema/5.1.1"
+    xmlns:gml="http://www.opengis.net/gml/3.2"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://def.wmo.int/collect/2014 http://schemas.wmo.int/collect/1.2/collect.xsd http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd"
+    gml:id="b2">
+  <collect:meteorologicalInformation>
+    <iwxxm:METAR
+        gml:id="b2.r0"
+        reportStatus="NORMAL"
+        permissibleUsage="OPERATIONAL"
+        automatedStation="false">
+      <iwxxm:issueTime>
+        <gml:TimeInstant gml:id="b2.r0.issue">
+          <gml:timePosition>2026-06-02T13:20:00Z</gml:timePosition>
+        </gml:TimeInstant>
+      </iwxxm:issueTime>
+      <iwxxm:aerodrome>
+        <aixm:AirportHeliport gml:id="b2.r0.ad">
+          <aixm:timeSlice>
+            <aixm:AirportHeliportTimeSlice gml:id="b2.r0.ad.slice">
+              <gml:validTime/>
+              <aixm:interpretation>SNAPSHOT</aixm:interpretation>
+              <aixm:designator>XZZA</aixm:designator>
+              <aixm:name>SYNTHETIC ALPHA</aixm:name>
+              <aixm:locationIndicatorICAO>XZZA</aixm:locationIndicatorICAO>
+              <aixm:ARP>
+                <aixm:ElevatedPoint gml:id="b2.r0.ad.arp" srsDimension="2" axisLabels="Lat Long" srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
+                  <gml:pos>57.10 21.40</gml:pos>
+                  <aixm:elevation uom="M">12</aixm:elevation>
+                  <aixm:verticalDatum>EGM_96</aixm:verticalDatum>
+                </aixm:ElevatedPoint>
+              </aixm:ARP>
+            </aixm:AirportHeliportTimeSlice>
+          </aixm:timeSlice>
+        </aixm:AirportHeliport>
+      </iwxxm:aerodrome>
+      <iwxxm:observationTime>
+        <gml:TimeInstant gml:id="b2.r0.obs-time">
+          <gml:timePosition>2026-06-02T13:20:00Z</gml:timePosition>
+        </gml:TimeInstant>
+      </iwxxm:observationTime>
+      <iwxxm:observation>
+        <iwxxm:MeteorologicalAerodromeObservation gml:id="b2.r0.obs" cloudAndVisibilityOK="true">
+          <iwxxm:airTemperature uom="Cel">17</iwxxm:airTemperature>
+          <iwxxm:dewpointTemperature uom="Cel">9</iwxxm:dewpointTemperature>
+          <iwxxm:qnh uom="hPa">1015</iwxxm:qnh>
+          <iwxxm:surfaceWind>
+            <iwxxm:AerodromeSurfaceWind variableWindDirection="false">
+              <iwxxm:meanWindDirection uom="deg">90</iwxxm:meanWindDirection>
+              <iwxxm:meanWindSpeed uom="[kn_i]">6</iwxxm:meanWindSpeed>
+            </iwxxm:AerodromeSurfaceWind>
+          </iwxxm:surfaceWind>
+        </iwxxm:MeteorologicalAerodromeObservation>
+      </iwxxm:observation>
+    </iwxxm:METAR>
+  </collect:meteorologicalInformation>
+  <collect:meteorologicalInformation>
+    <iwxxm:SIGMET
+        gml:id="g1"
+        reportStatus="NORMAL"
+        permissibleUsage="NON-OPERATIONAL"
+        permissibleUsageReason="TEST">
+      <iwxxm:issueTime>
+        <gml:TimeInstant gml:id="g1.issue">
+          <gml:timePosition>2026-03-10T10:00:00Z</gml:timePosition>
+        </gml:TimeInstant>
+      </iwxxm:issueTime>
+      <iwxxm:issuingAirTrafficServicesUnit>
+        <aixm:Unit gml:id="g1.unit">
+          <aixm:timeSlice>
+            <aixm:UnitTimeSlice gml:id="g1.unit.slice">
+              <gml:validTime/>
+              <aixm:interpretation>SNAPSHOT</aixm:interpretation>
+              <aixm:name>SYNTHETIC FIR</aixm:name>
+            </aixm:UnitTimeSlice>
+          </aixm:timeSlice>
+        </aixm:Unit>
+      </iwxxm:issuingAirTrafficServicesUnit>
+      <iwxxm:validPeriod>
+        <gml:TimePeriod gml:id="g1.valid">
+          <gml:beginPosition>2026-03-10T10:00:00Z</gml:beginPosition>
+          <gml:endPosition>2026-03-10T14:00:00Z</gml:endPosition>
+        </gml:TimePeriod>
+      </iwxxm:validPeriod>
+    </iwxxm:SIGMET>
+  </collect:meteorologicalInformation>
+  <collect:bulletinIdentifier>A_LAXX32XZZA021320_C_XZZA_20260602132000.xml</collect:bulletinIdentifier>
+</collect:MeteorologicalBulletin>

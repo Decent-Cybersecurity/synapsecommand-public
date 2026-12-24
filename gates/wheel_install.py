@@ -329,6 +329,12 @@ PACKAGE_ONLY_TESTS = (
     # reads the adapter, its codec, its packaged fixtures, twins and goldens under `fixtures/cat020/`
     # and loads the packaged builder in memory, all through `synapse_cdm.__file__`, writing nothing.
     "test_cdm_asterix_cat020_adapter.py",
+    # `test_cdm_iwxxm_adapter.py` is package-only (2026-12-24, the `iwxxm` landing): it reads the
+    # adapter, its packaged fixtures, twins, goldens and refused documents under `fixtures/iwxxm/`
+    # and runs the packaged builder's `--check`, all through `synapse_cdm.__file__`, writing only
+    # under `tmp_path`. Its `normative` tests need the pinned schema closure, which no wheel
+    # carries, and report BLOCKED here.
+    "test_cdm_iwxxm_adapter.py",
 )
 
 #: The other half, each with the repository fact it is about. Not "the rest" — naming the reason

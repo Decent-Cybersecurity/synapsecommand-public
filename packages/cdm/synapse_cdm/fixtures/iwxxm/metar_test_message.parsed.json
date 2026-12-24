@@ -1,0 +1,78 @@
+{
+  "iwxxm:METAR": {
+    "@xsi:schemaLocation": "http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd",
+    "@gml:id": "m2",
+    "@reportStatus": "NORMAL",
+    "@permissibleUsage": "NON-OPERATIONAL",
+    "@permissibleUsageReason": "TEST",
+    "@permissibleUsageSupplementary": "Synthetic test message, not a weather report",
+    "@automatedStation": "false",
+    "iwxxm:issueTime": {
+      "$": "gml:TimeInstant",
+      "@gml:id": "m2.issue",
+      "gml:timePosition": "2026-06-02T12:20:00Z"
+    },
+    "iwxxm:aerodrome": {
+      "$": "aixm:AirportHeliport",
+      "@gml:id": "m2.ad",
+      "aixm:timeSlice": [
+        {
+          "$": "aixm:AirportHeliportTimeSlice",
+          "@gml:id": "m2.ad.slice",
+          "gml:validTime": "",
+          "aixm:interpretation": "SNAPSHOT",
+          "aixm:designator": "XZZB",
+          "aixm:name": "SYNTHETIC BRAVO",
+          "aixm:locationIndicatorICAO": "XZZB",
+          "aixm:ARP": {
+            "$": "aixm:ElevatedPoint",
+            "@gml:id": "m2.ad.arp",
+            "@srsDimension": "2",
+            "@axisLabels": "Lat Long",
+            "@srsName": "http://www.opengis.net/def/crs/EPSG/0/4326",
+            "gml:pos": "58.20 22.35"
+          }
+        }
+      ]
+    },
+    "iwxxm:observationTime": {
+      "$": "gml:TimeInstant",
+      "@gml:id": "m2.obs-time",
+      "gml:timePosition": "2026-06-02T12:20:00Z"
+    },
+    "iwxxm:observation": {
+      "$": "iwxxm:MeteorologicalAerodromeObservation",
+      "@gml:id": "m2.obs",
+      "@cloudAndVisibilityOK": "true",
+      "iwxxm:airTemperature": {
+        "@uom": "Cel",
+        "#text": "14"
+      },
+      "iwxxm:dewpointTemperature": {
+        "@uom": "Cel",
+        "#text": "6"
+      },
+      "iwxxm:qnh": {
+        "@uom": "hPa",
+        "#text": "1021"
+      },
+      "iwxxm:surfaceWind": {
+        "$": "iwxxm:AerodromeSurfaceWind",
+        "@variableWindDirection": "false",
+        "iwxxm:meanWindDirection": {
+          "@uom": "deg",
+          "#text": "0"
+        },
+        "iwxxm:meanWindSpeed": {
+          "@uom": "[kn_i]",
+          "#text": "0"
+        }
+      }
+    },
+    "iwxxm:trendForecast": [
+      {
+        "@nilReason": "http://codes.wmo.int/common/nil/noSignificantChange"
+      }
+    ]
+  }
+}

@@ -419,6 +419,10 @@ def _expected_refusal(doc: dict) -> tuple[str, str] | None:
     name = _POPULATED_3_2_0.get(doc["object_kind"])
     if name is not None and doc.get(name) is not None:
         return name, "3.2.0"
+    # ADDED 2026-12-24 (`iwxxm`): the first golden Event of 3.2.0's event type that states no
+    # `validity`, so the type itself is the first thing the 3.0.0 contract cannot state.
+    if doc["object_kind"] == "event" and doc["event_type"] == "ENVIRONMENTAL_OBSERVATION":
+        return "event_type", "3.2.0"
     source = _first_3_1_0_source(doc)
     return (source, "3.1.0") if source is not None else None
 
@@ -534,6 +538,19 @@ _FROST_OBSERVATIONS_EVENTS = {
     "two_stations_hourly": 4,
 }
 
+#: The `iwxxm` fixtures (2026-12-24): the Events of each golden that state `validity.effective`. The
+#: cancelling TAF's one Event covers no period and states none.
+_IWXXM_EVENTS = {
+    "metar_bulletin": 3,
+    "metar_test_message": 1,
+    "metar_translation_failed": 1,
+    "metar_with_trends": 3,
+    "speci_exercise_nils": 1,
+    "taf_cancelled": 0,
+    "taf_test_without_forecast": 1,
+    "taf_with_changes": 5,
+}
+
 _IEM_N0Q_EVENTS = (
     "all_missing_no_gentime",
     "corner_cells_paeth_average",
@@ -557,7 +574,7 @@ _CAT010_SENSOR_POSITIONS = {
 
 
 def test_the_golden_census_is_what_the_tree_holds():
-    """935 golden files (631 at R0, the 26 `readsb_trace` wrote on 2026-10-15, the 10 `nexrad2`
+    """951 golden files (631 at R0, the 26 `readsb_trace` wrote on 2026-10-15, the 10 `nexrad2`
     wrote the same day, the 23 of the three station-text adapters the same day: 8 `ndbc_stdmet`,
     7 `coops_csv`, 8 `airnow_hourly`, the 26 `grib2` wrote on 2026-10-17, the 20 `cog` wrote the
     same day, the 8 `iem_n0q` wrote the same day, the 10 `barentswatch_hais` and the 10
@@ -565,7 +582,8 @@ def test_the_golden_census_is_what_the_tree_holds():
     Events carry `"validity": null` and so reach no refusal, and the 9 of the three STANAG 4559
     translators, 3 each, wrote on 2026-10-24, whose Events state no 3.2.0 member and so reach no
     refusal, and the 46 `cat010` wrote on
-    2026-12-24, which state no 3.2.0 member; the 58 `cat020` wrote on 2026-12-24; the 46 `cat019` wrote on 2026-12-24, whose positions are all `MANUAL` and so reach no refusal); the refusal branch
+    2026-12-24, which state no 3.2.0 member; the 58 `cat020` wrote on 2026-12-24; the 46 `cat019` wrote on 2026-12-24, whose positions are all `MANUAL` and so reach no refusal,
+    and the 16 `iwxxm` wrote on 2026-12-24); the refusal branch
     below is reached by six objects at a 3.1.0
     position source, an Entity and its Track in each of three `link16_gateway` goldens (counted
     with grep when this was written), by the 26 `readsb_trace` Tracks at their populated 3.2.0
@@ -578,8 +596,10 @@ def test_the_golden_census_is_what_the_tree_holds():
     Events at their 3.2.0 `validity`, one to five in each of its goldens, and by the 20 `cat010`
     Entities whose position is the 3.1.0 source `SENSOR`, one or two in each of sixteen goldens;
     and by the 52 `cat020` Entities at a 3.1.0 position source, one for each record with a
-    WGS-84 position it does not call smoothed or coasted."""
-    assert len(GOLDENS) == 935
+    WGS-84 position it does not call smoothed or coasted, and by the 30 `iwxxm`
+    Events at their 3.2.0 `validity`, and by the one Event of its cancelling TAF, which states no
+    `validity`, at its `event_type`, in both of that TAF's goldens."""
+    assert len(GOLDENS) == 951
     refused = []
     for path in GOLDENS:
         doc = json.loads(path.read_text(encoding="utf-8"))
@@ -653,6 +673,17 @@ def test_the_golden_census_is_what_the_tree_holds():
         for _ in range(entities)
     ]
     assert len(cat020) == 52
+    iwxxm = [
+        (f"iwxxm/golden/{name}{suffix}", "event", ("validity", "3.2.0"))
+        for name, events in _IWXXM_EVENTS.items()
+        for suffix in (".cdm.json", ".parsed.cdm.json")
+        for _ in range(events)
+    ]
+    assert len(iwxxm) == 30
+    iwxxm += [
+        (f"iwxxm/golden/taf_cancelled{suffix}", "event", ("event_type", "3.2.0"))
+        for suffix in (".cdm.json", ".parsed.cdm.json")
+    ]
     assert sorted(refused) == sorted(
         [
             (
@@ -694,6 +725,7 @@ def test_the_golden_census_is_what_the_tree_holds():
         + iem_n0q
         + barentswatch_hais
         + frost_observations
+        + iwxxm
         + cat010
         + cat020
     )

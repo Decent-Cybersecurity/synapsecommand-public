@@ -1,0 +1,167 @@
+{
+  "collect:MeteorologicalBulletin": {
+    "@xsi:schemaLocation": "http://def.wmo.int/collect/2014 http://schemas.wmo.int/collect/1.2/collect.xsd http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd",
+    "@gml:id": "b1",
+    "collect:meteorologicalInformation": [
+      {
+        "$": "iwxxm:METAR",
+        "@gml:id": "b1.r0",
+        "@reportStatus": "NORMAL",
+        "@permissibleUsage": "OPERATIONAL",
+        "@automatedStation": "false",
+        "iwxxm:issueTime": {
+          "$": "gml:TimeInstant",
+          "@gml:id": "b1.r0.issue",
+          "gml:timePosition": "2026-06-02T13:20:00Z"
+        },
+        "iwxxm:aerodrome": {
+          "$": "aixm:AirportHeliport",
+          "@gml:id": "b1.r0.ad",
+          "aixm:timeSlice": [
+            {
+              "$": "aixm:AirportHeliportTimeSlice",
+              "@gml:id": "b1.r0.ad.slice",
+              "gml:validTime": "",
+              "aixm:interpretation": "SNAPSHOT",
+              "aixm:designator": "XZZA",
+              "aixm:name": "SYNTHETIC ALPHA",
+              "aixm:locationIndicatorICAO": "XZZA",
+              "aixm:ARP": {
+                "$": "aixm:ElevatedPoint",
+                "@gml:id": "b1.r0.ad.arp",
+                "@srsDimension": "2",
+                "@axisLabels": "Lat Long",
+                "@srsName": "http://www.opengis.net/def/crs/EPSG/0/4326",
+                "gml:pos": "57.10 21.40",
+                "aixm:elevation": {
+                  "@uom": "M",
+                  "#text": "12"
+                },
+                "aixm:verticalDatum": "EGM_96"
+              }
+            }
+          ]
+        },
+        "iwxxm:observationTime": {
+          "$": "gml:TimeInstant",
+          "@gml:id": "b1.r0.obs-time",
+          "gml:timePosition": "2026-06-02T13:20:00Z"
+        },
+        "iwxxm:observation": {
+          "$": "iwxxm:MeteorologicalAerodromeObservation",
+          "@gml:id": "b1.r0.obs",
+          "@cloudAndVisibilityOK": "true",
+          "iwxxm:airTemperature": {
+            "@uom": "Cel",
+            "#text": "17"
+          },
+          "iwxxm:dewpointTemperature": {
+            "@uom": "Cel",
+            "#text": "9"
+          },
+          "iwxxm:qnh": {
+            "@uom": "hPa",
+            "#text": "1015"
+          },
+          "iwxxm:surfaceWind": {
+            "$": "iwxxm:AerodromeSurfaceWind",
+            "@variableWindDirection": "false",
+            "iwxxm:meanWindDirection": {
+              "@uom": "deg",
+              "#text": "90"
+            },
+            "iwxxm:meanWindSpeed": {
+              "@uom": "[kn_i]",
+              "#text": "6"
+            }
+          }
+        }
+      },
+      {
+        "$": "iwxxm:METAR",
+        "@gml:id": "b1.r1",
+        "@reportStatus": "NORMAL",
+        "@permissibleUsage": "OPERATIONAL",
+        "@automatedStation": "false",
+        "iwxxm:issueTime": {
+          "$": "gml:TimeInstant",
+          "@gml:id": "b1.r1.issue",
+          "gml:timePosition": "2026-06-02T13:20:00Z"
+        },
+        "iwxxm:aerodrome": {
+          "$": "aixm:AirportHeliport",
+          "@gml:id": "b1.r1.ad",
+          "aixm:timeSlice": [
+            {
+              "$": "aixm:AirportHeliportTimeSlice",
+              "@gml:id": "b1.r1.ad.slice",
+              "gml:validTime": "",
+              "aixm:interpretation": "SNAPSHOT",
+              "aixm:designator": "XZZC",
+              "aixm:name": "SYNTHETIC CHARLIE",
+              "aixm:locationIndicatorICAO": "XZZC"
+            }
+          ]
+        },
+        "iwxxm:observationTime": {
+          "$": "gml:TimeInstant",
+          "@gml:id": "b1.r1.obs-time",
+          "gml:timePosition": "2026-06-02T13:20:00Z"
+        },
+        "iwxxm:observation": {
+          "@nilReason": "http://codes.wmo.int/common/nil/missing"
+        }
+      },
+      {
+        "$": "iwxxm:METAR",
+        "@gml:id": "b1.r2",
+        "@reportStatus": "CORRECTION",
+        "@permissibleUsage": "OPERATIONAL",
+        "@automatedStation": "false",
+        "iwxxm:issueTime": {
+          "$": "gml:TimeInstant",
+          "@gml:id": "b1.r2.issue",
+          "gml:timePosition": "2026-06-02T13:20:00Z"
+        },
+        "iwxxm:aerodrome": {
+          "@xlink:href": "#b1.r0.ad"
+        },
+        "iwxxm:observationTime": {
+          "$": "gml:TimeInstant",
+          "@gml:id": "b1.r2.obs-time",
+          "gml:timePosition": "2026-06-02T13:20:00Z"
+        },
+        "iwxxm:observation": {
+          "$": "iwxxm:MeteorologicalAerodromeObservation",
+          "@gml:id": "b1.r2.obs",
+          "@cloudAndVisibilityOK": "true",
+          "iwxxm:airTemperature": {
+            "@uom": "Cel",
+            "#text": "16"
+          },
+          "iwxxm:dewpointTemperature": {
+            "@uom": "Cel",
+            "#text": "9"
+          },
+          "iwxxm:qnh": {
+            "@uom": "hPa",
+            "#text": "1015"
+          },
+          "iwxxm:surfaceWind": {
+            "$": "iwxxm:AerodromeSurfaceWind",
+            "@variableWindDirection": "false",
+            "iwxxm:meanWindDirection": {
+              "@uom": "deg",
+              "#text": "90"
+            },
+            "iwxxm:meanWindSpeed": {
+              "@uom": "[kn_i]",
+              "#text": "6"
+            }
+          }
+        }
+      }
+    ],
+    "collect:bulletinIdentifier": "A_LAXX31XZZA021320_C_XZZA_20260602132000.xml"
+  }
+}

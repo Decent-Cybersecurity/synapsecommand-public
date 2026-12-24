@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: a TAF with a base forecast and four change groups. -->
+<iwxxm:TAF
+    xmlns:iwxxm="http://icao.int/iwxxm/2025-2"
+    xmlns:aixm="http://www.aixm.aero/schema/5.1.1"
+    xmlns:gml="http://www.opengis.net/gml/3.2"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd"
+    gml:id="t1"
+    reportStatus="NORMAL"
+    permissibleUsage="OPERATIONAL">
+  <iwxxm:issueTime>
+    <gml:TimeInstant gml:id="t1.issue">
+      <gml:timePosition>2026-03-10T11:00:00Z</gml:timePosition>
+    </gml:TimeInstant>
+  </iwxxm:issueTime>
+  <iwxxm:aerodrome>
+    <aixm:AirportHeliport gml:id="t1.ad">
+      <aixm:timeSlice>
+        <aixm:AirportHeliportTimeSlice gml:id="t1.ad.slice">
+          <gml:validTime/>
+          <aixm:interpretation>SNAPSHOT</aixm:interpretation>
+          <aixm:designator>XZZA</aixm:designator>
+          <aixm:name>SYNTHETIC ALPHA</aixm:name>
+          <aixm:locationIndicatorICAO>XZZA</aixm:locationIndicatorICAO>
+          <aixm:ARP>
+            <aixm:ElevatedPoint gml:id="t1.ad.arp" srsDimension="2" axisLabels="Lat Long" srsName="http://www.opengis.net/def/crs/EPSG/0/4326">
+              <gml:pos>57.10 21.40</gml:pos>
+              <aixm:elevation uom="M">12</aixm:elevation>
+              <aixm:verticalDatum>EGM_96</aixm:verticalDatum>
+            </aixm:ElevatedPoint>
+          </aixm:ARP>
+        </aixm:AirportHeliportTimeSlice>
+      </aixm:timeSlice>
+    </aixm:AirportHeliport>
+  </iwxxm:aerodrome>
+  <iwxxm:validPeriod>
+    <gml:TimePeriod gml:id="t1.valid">
+      <gml:beginPosition>2026-03-10T12:00:00Z</gml:beginPosition>
+      <gml:endPosition>2026-03-11T12:00:00Z</gml:endPosition>
+    </gml:TimePeriod>
+  </iwxxm:validPeriod>
+  <iwxxm:baseForecast>
+    <iwxxm:MeteorologicalAerodromeForecast gml:id="t1.base" cloudAndVisibilityOK="false">
+      <iwxxm:phenomenonTime>
+        <gml:TimePeriod gml:id="t1.base.time">
+          <gml:beginPosition>2026-03-10T12:00:00Z</gml:beginPosition>
+          <gml:endPosition>2026-03-11T12:00:00Z</gml:endPosition>
+        </gml:TimePeriod>
+      </iwxxm:phenomenonTime>
+      <iwxxm:prevailingVisibility uom="m">10000</iwxxm:prevailingVisibility>
+      <iwxxm:prevailingVisibilityOperator>ABOVE</iwxxm:prevailingVisibilityOperator>
+      <iwxxm:surfaceWind>
+        <iwxxm:AerodromeSurfaceWindForecast variableWindDirection="false">
+          <iwxxm:meanWindDirection uom="deg">230</iwxxm:meanWindDirection>
+          <iwxxm:meanWindSpeed uom="[kn_i]">12</iwxxm:meanWindSpeed>
+        </iwxxm:AerodromeSurfaceWindForecast>
+      </iwxxm:surfaceWind>
+      <iwxxm:cloud>
+        <iwxxm:AerodromeCloudForecast>
+          <iwxxm:layer>
+            <iwxxm:CloudLayer>
+              <iwxxm:amount xlink:href="http://codes.wmo.int/49-2/CloudAmountReportedAtAerodrome/SCT"/>
+              <iwxxm:base uom="[ft_i]">2500</iwxxm:base>
+            </iwxxm:CloudLayer>
+          </iwxxm:layer>
+        </iwxxm:AerodromeCloudForecast>
+      </iwxxm:cloud>
+      <iwxxm:temperature>
+        <iwxxm:AerodromeAirTemperatureForecast>
+          <iwxxm:maximumAirTemperature uom="Cel">3</iwxxm:maximumAirTemperature>
+          <iwxxm:maximumAirTemperatureTime>
+            <gml:TimeInstant gml:id="t1.max">
+              <gml:timePosition>2026-03-10T13:00:00Z</gml:timePosition>
+            </gml:TimeInstant>
+          </iwxxm:maximumAirTemperatureTime>
+          <iwxxm:minimumAirTemperature uom="Cel">0</iwxxm:minimumAirTemperature>
+          <iwxxm:minimumAirTemperatureTime>
+            <gml:TimeInstant gml:id="t1.min">
+              <gml:timePosition>2026-03-11T04:00:00Z</gml:timePosition>
+            </gml:TimeInstant>
+          </iwxxm:minimumAirTemperatureTime>
+        </iwxxm:AerodromeAirTemperatureForecast>
+      </iwxxm:temperature>
+    </iwxxm:MeteorologicalAerodromeForecast>
+  </iwxxm:baseForecast>
+  <iwxxm:changeForecast>
+    <iwxxm:MeteorologicalAerodromeForecast gml:id="t1.c0" changeIndicator="BECOMING">
+      <iwxxm:phenomenonTime>
+        <gml:TimePeriod gml:id="t1.c0.time">
+          <gml:beginPosition>2026-03-10T15:00:00Z</gml:beginPosition>
+          <gml:endPosition>2026-03-10T17:00:00Z</gml:endPosition>
+        </gml:TimePeriod>
+      </iwxxm:phenomenonTime>
+      <iwxxm:surfaceWind>
+        <iwxxm:AerodromeSurfaceWindForecast variableWindDirection="false">
+          <iwxxm:meanWindDirection uom="deg">270</iwxxm:meanWindDirection>
+          <iwxxm:meanWindSpeed uom="[kn_i]">20</iwxxm:meanWindSpeed>
+          <iwxxm:windGustSpeed uom="[kn_i]">35</iwxxm:windGustSpeed>
+        </iwxxm:AerodromeSurfaceWindForecast>
+      </iwxxm:surfaceWind>
+    </iwxxm:MeteorologicalAerodromeForecast>
+  </iwxxm:changeForecast>
+  <iwxxm:changeForecast>
+    <iwxxm:MeteorologicalAerodromeForecast gml:id="t1.c1" changeIndicator="TEMPORARY_FLUCTUATIONS">
+      <iwxxm:phenomenonTime>
+        <gml:TimePeriod gml:id="t1.c1.time">
+          <gml:beginPosition>2026-03-10T18:00:00Z</gml:beginPosition>
+          <gml:endPosition>2026-03-10T22:00:00Z</gml:endPosition>
+        </gml:TimePeriod>
+      </iwxxm:phenomenonTime>
+      <iwxxm:prevailingVisibility uom="m">1500</iwxxm:prevailingVisibility>
+      <iwxxm:weather xlink:href="http://codes.wmo.int/306/4678/-SN"/>
+      <iwxxm:cloud>
+        <iwxxm:AerodromeCloudForecast>
+          <iwxxm:verticalVisibility uom="[ft_i]">300</iwxxm:verticalVisibility>
+        </iwxxm:AerodromeCloudForecast>
+      </iwxxm:cloud>
+    </iwxxm:MeteorologicalAerodromeForecast>
+  </iwxxm:changeForecast>
+  <iwxxm:changeForecast>
+    <iwxxm:MeteorologicalAerodromeForecast gml:id="t1.c2" changeIndicator="PROBABILITY_30">
+      <iwxxm:phenomenonTime>
+        <gml:TimePeriod gml:id="t1.c2.time">
+          <gml:beginPosition>2026-03-11T00:00:00Z</gml:beginPosition>
+          <gml:endPosition>2026-03-11T04:00:00Z</gml:endPosition>
+        </gml:TimePeriod>
+      </iwxxm:phenomenonTime>
+      <iwxxm:weather xlink:href="http://codes.wmo.int/306/4678/FG"/>
+    </iwxxm:MeteorologicalAerodromeForecast>
+  </iwxxm:changeForecast>
+  <iwxxm:changeForecast>
+    <iwxxm:MeteorologicalAerodromeForecast gml:id="t1.c3" changeIndicator="FROM" cloudAndVisibilityOK="true">
+      <iwxxm:phenomenonTime>
+        <gml:TimePeriod gml:id="t1.c3.time">
+          <gml:beginPosition>2026-03-11T06:00:00Z</gml:beginPosition>
+          <gml:endPosition>2026-03-11T12:00:00Z</gml:endPosition>
+        </gml:TimePeriod>
+      </iwxxm:phenomenonTime>
+      <iwxxm:surfaceWind>
+        <iwxxm:AerodromeSurfaceWindForecast variableWindDirection="false">
+          <iwxxm:meanWindDirection uom="deg">230</iwxxm:meanWindDirection>
+          <iwxxm:meanWindSpeed uom="[kn_i]">12</iwxxm:meanWindSpeed>
+        </iwxxm:AerodromeSurfaceWindForecast>
+      </iwxxm:surfaceWind>
+    </iwxxm:MeteorologicalAerodromeForecast>
+  </iwxxm:changeForecast>
+</iwxxm:TAF>

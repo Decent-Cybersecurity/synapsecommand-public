@@ -1,0 +1,303 @@
+[
+  {
+    "event_id": "3a48a30c-04e0-5042-b74a-0f28804dad21",
+    "event_type": "ENVIRONMENTAL_OBSERVATION",
+    "geometry": {
+      "coordinates": [
+        21.4,
+        57.1
+      ],
+      "type": "Point"
+    },
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-03-10T09:50:00.000Z",
+    "oes": null,
+    "payload": {
+      "iwxxm": {
+        "cloud_layers": [],
+        "contract": "iwxxm-report/1",
+        "group": "observation",
+        "has_extension": false,
+        "issue_time": "2026-03-10T09:52:00.000Z",
+        "nil_properties": [],
+        "observation_time": "2026-03-10T09:50:00.000Z",
+        "permissible_usage": "OPERATIONAL",
+        "recent_weather": [],
+        "release": "2025-2",
+        "report": "METAR",
+        "report_gml_id": "m3",
+        "report_status": "NORMAL",
+        "runway_visual_ranges": [],
+        "temperatures": [],
+        "translation": {
+          "bulletin_id": "SAXX31XZZA100950",
+          "bulletin_reception_time": "2026-03-10T09:53:00Z",
+          "centre_designator": "XZZZ",
+          "centre_name": "Synthetic translation centre",
+          "failed_tac": "METAR XZZA 100950Z 24018G31KT SYNTHETIC UNREADABLE GROUP",
+          "time": "2026-03-10T09:54:00Z"
+        },
+        "weather": []
+      },
+      "observation": {
+        "contract": "point-observation/1",
+        "locator": {
+          "frame_sha256": null,
+          "granule_id": null,
+          "header_lines": 0,
+          "kind": "table",
+          "row": 0
+        },
+        "product_class": "observation",
+        "product_version": null,
+        "quality_flags": [
+          {
+            "applies_to": "record",
+            "name": "permissibleUsage",
+            "namespace": "IWXXM 2025-2 attribute or element, verbatim (http://icao.int/iwxxm/2025-2)",
+            "value": "OPERATIONAL"
+          },
+          {
+            "applies_to": "record",
+            "name": "reportStatus",
+            "namespace": "IWXXM 2025-2 attribute or element, verbatim (http://icao.int/iwxxm/2025-2)",
+            "value": "NORMAL"
+          },
+          {
+            "applies_to": "record",
+            "name": "translationFailedTAC",
+            "namespace": "IWXXM 2025-2 attribute or element, verbatim (http://icao.int/iwxxm/2025-2)",
+            "value": "METAR XZZA 100950Z 24018G31KT SYNTHETIC UNREADABLE GROUP"
+          }
+        ],
+        "quality_flags_basis": null,
+        "readings": [
+          {
+            "absence": {
+              "cause": "sentinel",
+              "mechanism": "translationFailedTAC: the text report could not be translated, so no content is stated; the marker is the untranslated text",
+              "sentinel": "METAR XZZA 100950Z 24018G31KT SYNTHETIC UNREADABLE GROUP"
+            },
+            "datum": null,
+            "level": null,
+            "measurement": null,
+            "name": "observation",
+            "namespace": "IWXXM 2025-2 element path below the forecast or observation (http://icao.int/iwxxm/2025-2)"
+          }
+        ],
+        "station_id": "XZZA",
+        "station_namespace": "aixm:locationIndicatorICAO of iwxxm:aerodrome (the ICAO location indicator)",
+        "time": {
+          "forecast_offset": null,
+          "reference_time": null,
+          "reference_time_significance": null,
+          "source_time_system": {
+            "basis": "every gml:timePosition, beginPosition and endPosition states its own zone designator; one without a zone is refused",
+            "name": "UTC",
+            "stated_by": "source"
+          },
+          "statistical_process": null
+        }
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "31e45103-ed61-5ea2-9271-6e6b6edfc4d0"
+    ],
+    "residual": {
+      "data": {
+        "report": {
+          "@gml:id": "m3",
+          "@permissibleUsage": "OPERATIONAL",
+          "@reportStatus": "NORMAL",
+          "@translatedBulletinID": "SAXX31XZZA100950",
+          "@translatedBulletinReceptionTime": "2026-03-10T09:53:00Z",
+          "@translationCentreDesignator": "XZZZ",
+          "@translationCentreName": "Synthetic translation centre",
+          "@translationFailedTAC": "METAR XZZA 100950Z 24018G31KT SYNTHETIC UNREADABLE GROUP",
+          "@translationTime": "2026-03-10T09:54:00Z",
+          "@xsi:schemaLocation": "http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd",
+          "iwxxm:aerodrome": {
+            "$": "aixm:AirportHeliport",
+            "@gml:id": "m3.ad",
+            "aixm:timeSlice": [
+              {
+                "$": "aixm:AirportHeliportTimeSlice",
+                "@gml:id": "m3.ad.slice",
+                "aixm:ARP": {
+                  "$": "aixm:ElevatedPoint",
+                  "@axisLabels": "Lat Long",
+                  "@gml:id": "m3.ad.arp",
+                  "@srsDimension": "2",
+                  "@srsName": "http://www.opengis.net/def/crs/EPSG/0/4326",
+                  "aixm:elevation": {
+                    "#text": "12",
+                    "@uom": "M"
+                  },
+                  "aixm:verticalDatum": "EGM_96",
+                  "gml:pos": "57.10 21.40"
+                },
+                "aixm:designator": "XZZA",
+                "aixm:interpretation": "SNAPSHOT",
+                "aixm:locationIndicatorICAO": "XZZA",
+                "aixm:name": "SYNTHETIC ALPHA",
+                "gml:validTime": ""
+              }
+            ]
+          },
+          "iwxxm:issueTime": {
+            "$": "gml:TimeInstant",
+            "@gml:id": "m3.issue",
+            "gml:timePosition": "2026-03-10T09:52:00Z"
+          },
+          "iwxxm:observationTime": {
+            "$": "gml:TimeInstant",
+            "@gml:id": "m3.obs-time",
+            "gml:timePosition": "2026-03-10T09:50:00Z"
+          }
+        }
+      },
+      "namespace": "IWXXM (ICAO Meteorological Information Exchange Model)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "iwxxm",
+      "adapter_version": "1.0.0",
+      "format_name": "IWXXM (ICAO Meteorological Information Exchange Model)",
+      "format_version": "2025-2 (packages METAR/SPECI 3.2.0 and TAF 3.0.2; ICAO Annex 3 Amendment 82)",
+      "observed_at": "2026-03-10T09:50:00.000Z",
+      "original_id": "m3",
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "IWXXM",
+      "transformations": [
+        "observed_at and validity.effective are the stated observationTime as an instant: the averaging periods of wind and visibility are not in the document and no interval is made from them",
+        "the aerodrome is one Entity keyed on aixm:locationIndicatorICAO (aixm:designator where the indicator is not stated); its position is the document's own aixm:ARP or null, never looked up"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "METAR/XZZA/2026-03-10T09:50:00.000Z/m3/observation",
+        "system": "IWXXM"
+      }
+    ],
+    "status": null,
+    "validity": {
+      "effective": {
+        "end": "2026-03-10T09:50:00.000Z",
+        "start": "2026-03-10T09:50:00.000Z"
+      },
+      "observed_at": null,
+      "valid_from": null,
+      "valid_to": null
+    }
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "designator": "XZZA",
+      "location_indicator_icao": "XZZA",
+      "name": "SYNTHETIC ALPHA",
+      "position_basis": "the aerodrome reference point (aixm:ARP) the report states, latitude first by its srsName",
+      "reports": [
+        {
+          "permissible_usage": "OPERATIONAL",
+          "report": "METAR",
+          "report_gml_id": "m3"
+        }
+      ],
+      "site_class": "aerodrome",
+      "valid_from_basis": "the earliest observationTime (a TAF's issueTime) the document states for the aerodrome",
+      "vertical_basis": "aixm:elevation in its stated uom; mean sea level by AIXM's definition of elevation"
+    },
+    "confidence": null,
+    "entity_id": "31e45103-ed61-5ea2-9271-6e6b6edfc4d0",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 57.1,
+      "lon": 21.4,
+      "position_source": "MANUAL",
+      "vertical": {
+        "reference": "MSL",
+        "uncertainty": null,
+        "unit": "m",
+        "value": 12.0
+      }
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "aerodromes": [
+          {
+            "aerodrome": {
+              "$": "aixm:AirportHeliport",
+              "@gml:id": "m3.ad",
+              "aixm:timeSlice": [
+                {
+                  "$": "aixm:AirportHeliportTimeSlice",
+                  "@gml:id": "m3.ad.slice",
+                  "aixm:ARP": {
+                    "$": "aixm:ElevatedPoint",
+                    "@axisLabels": "Lat Long",
+                    "@gml:id": "m3.ad.arp",
+                    "@srsDimension": "2",
+                    "@srsName": "http://www.opengis.net/def/crs/EPSG/0/4326",
+                    "aixm:elevation": {
+                      "#text": "12",
+                      "@uom": "M"
+                    },
+                    "aixm:verticalDatum": "EGM_96",
+                    "gml:pos": "57.10 21.40"
+                  },
+                  "aixm:designator": "XZZA",
+                  "aixm:interpretation": "SNAPSHOT",
+                  "aixm:locationIndicatorICAO": "XZZA",
+                  "aixm:name": "SYNTHETIC ALPHA",
+                  "gml:validTime": ""
+                }
+              ]
+            },
+            "report_gml_id": "m3"
+          }
+        ]
+      },
+      "namespace": "IWXXM (ICAO Meteorological Information Exchange Model)"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "iwxxm",
+      "adapter_version": "1.0.0",
+      "format_name": "IWXXM (ICAO Meteorological Information Exchange Model)",
+      "format_version": "2025-2 (packages METAR/SPECI 3.2.0 and TAF 3.0.2; ICAO Annex 3 Amendment 82)",
+      "observed_at": "2026-03-10T09:50:00.000Z",
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "IWXXM",
+      "transformations": [
+        "the aerodrome is one Entity keyed on aixm:locationIndicatorICAO (aixm:designator where the indicator is not stated); its position is the document's own aixm:ARP or null, never looked up"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZA",
+        "system": "IWXXM"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-10T09:50:00.000Z",
+    "valid_to": null
+  }
+]

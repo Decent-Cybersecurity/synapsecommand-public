@@ -1,0 +1,168 @@
+{
+  "adapter": {
+    "adapter_version": "1.0.0",
+    "binding": "standard-encoding",
+    "capabilities": {
+      "directions_exercised": [
+        "ingest"
+      ],
+      "limits": {
+        "absent_because": {
+          "max_decompressed_bytes": "this adapter inflates nothing: a compressed bulletin is unwrapped by the host under its own bounds before it is handed over",
+          "max_parse_seconds": "no wall-clock bound is enforced by this adapter; the conformance suite's parser worker kills a decode that overruns its deadline, and the byte, depth, element and object bounds make every walk in this module linear in a bounded input"
+        },
+        "declared_because": {
+          "max_depth": {
+            "enforced_at": "`secure_xml.parse` counts the depth in expat's StartElementHandler and refuses on the element that crosses the bound; a parsed twin (a dict) is held to it by the base class's `enforce_depth_bound` before `to_cdm` runs",
+            "kind": "implementation_cap",
+            "source": "IWXXM states no maximum nesting. A runway's designator inside a runway visual range of a METAR in a bulletin sits 12 elements deep; 128 (`MAX_DEPTH`) is more than ten times that. This is an IMPLEMENTATION CAP chosen on 2026-12-24 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_iwxxm_adapter.py::test_a_document_past_the_depth_bound_is_refused"
+          },
+          "max_input_bytes": {
+            "enforced_at": "`Adapter.__init_subclass__` wraps this class's own `to_cdm` with `enforce_input_bound` at class-definition time, and `secure_xml.parse` reads the same bound off the octets before it creates a parser",
+            "kind": "implementation_cap",
+            "source": "IWXXM states no maximum document size. A published METAR example is about 7 KB and a TAF with three change groups about 9 KB, so 16 MiB (`MAX_INPUT_BYTES`, `adapters/iwxxm.py`) holds a bulletin of more than a thousand reports. This is an IMPLEMENTATION CAP chosen on 2026-12-24 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_input_bounds.py::test_every_adapter_refuses_one_octet_over_its_declared_bound"
+          },
+          "max_objects": {
+            "enforced_at": "`IwxxmAdapter.to_cdm` counts the groups and the reports on the twin and refuses `too-many-objects` before any object is built",
+            "kind": "implementation_cap",
+            "source": "One Event per group plus one Entity per aerodrome. A TAF should not exceed five change groups and a METAR three trend groups, so 20 000 (`MAX_OBJECTS`) holds a bulletin of about three thousand reports. A second cap the manifest has no field for stands beside it: `MAX_ELEMENTS` (500 000), refused by `secure_xml.parse`. This is an IMPLEMENTATION CAP chosen on 2026-12-24 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_iwxxm_adapter.py::test_a_document_past_the_object_bound_is_refused"
+          }
+        },
+        "max_decompressed_bytes": null,
+        "max_depth": 128,
+        "max_input_bytes": 16777216,
+        "max_objects": 20000,
+        "max_parse_seconds": null
+      },
+      "message_types": [
+        "iwxxm:METAR and iwxxm:SPECI (package METAR/SPECI 3.2.0): one observation Event, one forecast Event per trend forecast group",
+        "iwxxm:TAF (package TAF 3.0.2): one forecast Event for the base forecast, one per change group",
+        "collect:MeteorologicalBulletin (WMO Collect 1.2) holding only the reports above"
+      ],
+      "unknown_fields": "preserved",
+      "unknown_fields_basis": "the first Event of every report holds the whole report verbatim in its structured residual (`residual.data.report`), and the bulletin's own properties and any key a parsed twin holds beside its root element with it, so an extension, an attribute or an element this module does not type is carried",
+      "wire": true
+    },
+    "claim_external_system": null,
+    "claim_status": "VERIFIED",
+    "constituents": [],
+    "direction": "ingest",
+    "evidence": {
+      "available": false
+    },
+    "format": {
+      "name": "IWXXM (ICAO Meteorological Information Exchange Model)",
+      "version": "2025-2 (packages METAR/SPECI 3.2.0 and TAF 3.0.2; ICAO Annex 3 Amendment 82)"
+    },
+    "id": "iwxxm",
+    "license_class": "PUBLIC_GOVERNMENT",
+    "limitations": [
+      {
+        "id": "reports-in-scope",
+        "notes": null,
+        "severity": null,
+        "summary": "METAR, SPECI and TAF only: SIGMET (volcanic ash and tropical cyclone included), AIRMET, the volcanic ash, tropical cyclone and space weather advisories, WAFS significant weather, volcanic ash concentration and volcano observatory notices are refused by name, and a bulletin holding one is refused whole",
+        "unsupported_paths": []
+      },
+      {
+        "id": "text-forms-not-read",
+        "notes": null,
+        "severity": null,
+        "summary": "the alphanumeric (TAC) forms of METAR, SPECI and TAF are not read; they are a separate later adapter, and a text payload is refused as not being XML",
+        "unsupported_paths": []
+      },
+      {
+        "id": "one-release",
+        "notes": null,
+        "severity": null,
+        "summary": "release 2025-2 only: a document in the namespace of another IWXXM release is refused at the root. IWXXM 3.0, which some deployed systems cite, is recorded in `fixtures/iwxxm/spec/iwxxm_pin.json` as a candidate second profile and is not built",
+        "unsupported_paths": []
+      },
+      {
+        "id": "coded-only-group",
+        "notes": null,
+        "severity": null,
+        "summary": "a forecast group that states only codes (weather with no number and nothing nilled) has no `payload.observation`, because `point-observation/1` requires a reading and a code is not one; `payload.iwxxm` carries it whole",
+        "unsupported_paths": []
+      },
+      {
+        "id": "change-group-semantics",
+        "notes": null,
+        "severity": null,
+        "summary": "a change or trend group is its own Event with its own period and its indicator (BECOMING, TEMPORARY_FLUCTUATIONS, PROBABILITY_30 ...) as a typed value and a quality flag; the groups are never merged into a resolved forecast, and a probability is not turned into a confidence",
+        "unsupported_paths": []
+      },
+      {
+        "id": "observation-is-an-instant",
+        "notes": null,
+        "severity": null,
+        "summary": "the averaging periods of wind, visibility and runway visual range are not in the document, so an observation's validity is the stated observationTime as an instant",
+        "unsupported_paths": []
+      },
+      {
+        "id": "position-as-stated",
+        "notes": null,
+        "severity": null,
+        "summary": "the position is the document's own aerodrome reference point in EPSG 4326 or CRS84; an aerodrome stated without one, or in another coordinate reference system, has a null position with the reason, and no aerodrome is ever looked up",
+        "unsupported_paths": []
+      },
+      {
+        "id": "codes-not-resolved",
+        "notes": null,
+        "severity": null,
+        "summary": "weather, cloud, sea-state and nil-reason codes are carried as the codes.wmo.int URL the source wrote; the registers are not fetched and no code is expanded into words",
+        "unsupported_paths": []
+      },
+      {
+        "id": "schematron-not-run",
+        "notes": null,
+        "severity": null,
+        "summary": "the release's Schematron rules are not executed. The rules whose breach would make a report misread are refused in this module (content beside a failed translation or a cancellation, CAVOK beside visibility or cloud, a report with no content and no stated reason); the others are not checked",
+        "unsupported_paths": []
+      },
+      {
+        "id": "synthetic-stays-the-callers",
+        "notes": null,
+        "severity": null,
+        "summary": "`permissibleUsage` does not set `SourceRef.synthetic`: a test or exercise report from a live feed is marked by its permissible usage, in the payload, the quality flags and the Entity, and the layer it is filed in is the caller's",
+        "unsupported_paths": []
+      },
+      {
+        "id": "synthetic-fixtures-only",
+        "notes": null,
+        "severity": null,
+        "summary": "every fixture is synthetic, written from the pinned schema; WMO's published examples are used outside the repository to prove the schema closure and are not part of it",
+        "unsupported_paths": []
+      },
+      {
+        "id": "evidence-availability",
+        "notes": null,
+        "severity": null,
+        "summary": "`evidence.available` is false: no published release carries this adapter yet, so no evidence record of it is retrievable by a third party",
+        "unsupported_paths": []
+      }
+    ],
+    "limitations_empty_reason": null,
+    "maturity": {
+      "basis": "L3 PROVENANCE VERIFIED, from evidence that runs today: `python -m synapse_cdm.harness --adapter iwxxm` reports translate, schema, provenance, lossless (basis: ledger, MAPPINGS declared, no LOST leaf) and golden PASS on every fixture, and every fixture validates against the pinned IWXXM 2025-2 schema closure where the environment holds it (BLOCKED, never passed, where it does not). Every fixture is synthetic. L4 is NOT declared: the adapter is ingest-only, so the roundtrip check is inapplicable rather than passed, and a rung passed vacuously is not a rung declared.",
+      "external_exercise": null,
+      "level": "L3"
+    },
+    "name": "IWXXM METAR, SPECI and TAF translator",
+    "payload_adapter": null,
+    "profiles": [],
+    "residual": "structured"
+  },
+  "api": {
+    "version": "3"
+  },
+  "cdm": {
+    "schema_version": "3.2.0",
+    "supported": "3.x"
+  },
+  "manifest_schema_version": "2.1.0",
+  "schema_id": "synapse.adapter-manifest/v1"
+}

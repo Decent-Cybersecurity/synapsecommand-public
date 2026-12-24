@@ -155,7 +155,7 @@ behind it.
    stays a PRE-CHECK and does not become a sixth condition: the workflow checks condition 1
    already, and what a clone changes is only whether the finding arrives before the tag or after
    it.
-2. **All thirty-nine harnesses are green**, and at least one of them run against the INSTALLED
+2. **All forty harnesses are green**, and at least one of them run against the INSTALLED
    wheel rather than the source tree — `gates/wheel_install.py` does both halves and is the gate
    this condition means. The workflow runs it with `--mutation-check`, so the release build also
    proves the gate can still fail. Neither the count nor the roster is written down anywhere that a
@@ -896,13 +896,39 @@ now true of it.
 release tag is `v3.9.1`, and `3.9.1` is what the index serves — `PUBLICATION.md` entry 32 is the
 measurement.
 
-**What moved inside the distribution: 389 files** — `MIGRATIONS.md`, this section, the
-dated witness paragraphs in the release procedure and the pipeline section, the release's dated
-account in the pipeline section, and the index note in the 3.9.1 section being what moved in it;
-and `adapters/geopackage.py`, the correction the GeoPackage paragraph below describes.
+**What moved inside the distribution: 448 files** — `MIGRATIONS.md`, this section, the dated witness
+paragraphs in the release procedure and the pipeline section, the release's dated account in the
+pipeline section, and the index note in the 3.9.1 section being what moved in it; and
+`adapters/geopackage.py`, the correction the GeoPackage paragraph below describes; and, for the
+`iwxxm` landing of 2026-12-24: the adapter module `iwxxm.py` under `adapters/`;
+`normative_validation.py`, whose `BINDINGS` gains `iwxxm`; the roster counts in `__init__.py`,
+`adapter.py`, `lossless.py`, `symbology.py`, `version.py`, `pyproject.toml` (comments only) and
+`README.md` (with its roster row); `FORMAT_COVERAGE.md`, with the two status rows, the ordinal row
+and the standard's section; and the fixture set under `fixtures/iwxxm/` — at the top level
+`PROVENANCE.json`, `README.md`, `metar_bulletin.parsed.json`, `metar_bulletin.xml`,
+`metar_test_message.parsed.json`, `metar_test_message.xml`, `metar_translation_failed.parsed.json`,
+`metar_translation_failed.xml`, `metar_with_trends.parsed.json`, `metar_with_trends.xml`,
+`speci_exercise_nils.parsed.json`, `speci_exercise_nils.xml`, `taf_cancelled.parsed.json`,
+`taf_cancelled.xml`, `taf_test_without_forecast.parsed.json`, `taf_test_without_forecast.xml`,
+`taf_with_changes.parsed.json`, `taf_with_changes.xml`; under `golden/` `metar_bulletin.cdm.json`,
+`metar_bulletin.parsed.cdm.json`, `metar_test_message.cdm.json`,
+`metar_test_message.parsed.cdm.json`, `metar_translation_failed.cdm.json`,
+`metar_translation_failed.parsed.cdm.json`, `metar_with_trends.cdm.json`,
+`metar_with_trends.parsed.cdm.json`, `speci_exercise_nils.cdm.json`,
+`speci_exercise_nils.parsed.cdm.json`, `taf_cancelled.cdm.json`, `taf_cancelled.parsed.cdm.json`,
+`taf_test_without_forecast.cdm.json`, `taf_test_without_forecast.parsed.cdm.json`,
+`taf_with_changes.cdm.json`, `taf_with_changes.parsed.cdm.json`; under `malformed/`
+`PROVENANCE.json`, `cavok_beside_visibility.xml`, `content_beside_failed_translation.xml`,
+`entity_declaration.xml`, `forecast_beside_cancellation.xml`, `latitude_out_of_range.xml`,
+`no_permissible_usage.xml`, `operational_with_test_reason.xml`, `operator_without_value.xml`,
+`period_reversed.xml`, `repeated_gml_id.xml`, `time_without_zone.xml`,
+`trend_without_indicator.xml`, `truncated.xml`, `value_and_nil.xml`; under `refusals/`
+`PROVENANCE.json`, `bulletin_with_sigmet.xml`, `metar_release_3_0.xml`, `metar_text_form.tac`,
+`sigmet_report.xml`; and under `spec/` `build_fixtures.py`, `iwxxm_pin.json`, `iwxxm_terms.json`.
 Everything else the witness round touched ships in nothing: the ledger, the witness record and its
 README, the release-pipeline and changelog pages, and two test modules; and the GeoPackage
-correction's tests, in `tests/test_cdm_geopackage_adapter.py`, ship in nothing either.
+correction's tests, in `tests/test_cdm_geopackage_adapter.py`, ship in nothing either; what else the
+`iwxxm` landing touched outside the distribution is listed in its paragraph below.
 
 **THE ASTERIX CATEGORY 010 ADAPTER LANDS, 2026-12-24: `cat010` as #38, on the codec `cat010_codec`,
 the roster moves to thirty-seven, and no wire contract moves.** It reads and writes EUROCONTROL
@@ -1122,6 +1148,37 @@ For the `cat019` landing of 2026-12-24: the modules `asterix_cat019.py`, `cat019
 `reserved_field_of_length_zero.cat019`, `spare_frn_11.cat019`, `spare_frn_12.cat019`,
 `time_of_day_of_a_whole_day.cat019`, `transponder_chain_past_the_block.cat019`,
 `wrong_category.cat019`; under `spec/` `build_fixtures.py`, `cat019_pin.json`.
+
+**THE IWXXM ADAPTER LANDS, 2026-12-24: `iwxxm` as #41, the roster moves thirty-nine to forty, and no
+wire contract moves.** `iwxxm` 1.0.0 reads one IWXXM 2025-2 METAR, SPECI or TAF, or a WMO Collect
+1.2 bulletin of them, as its octets or its parsed twin, and writes `ENVIRONMENTAL_OBSERVATION`
+Events — one for the observation or the base forecast, one per trend or change group with the
+group's own stated period — then one `FACILITY` `Entity` per aerodrome. The numbers go to the
+`point-observation/1` contract with their units as stated, and what is not a number to
+`payload.iwxxm`, the `iwxxm-report/1` block, a typed model in the adapter's module on the terms of
+decision D32 (a named, versioned payload contract, no schema change). A report that does not state
+its `permissibleUsage` is refused, and a test, an exercise, a failed translation and a cancellation
+each say so in the typed block, the quality flags, the aerodrome's Entity or the reading itself.
+Nil, absent and zero stay three things. The position is the reference point the document states and
+nothing else. SIGMET, AIRMET, the advisories, every other release (3.0 is recorded in the pin as a
+candidate second profile) and the text forms are refused by name, and each is a limitation in the
+manifest. The binding is `standard-encoding` with claim `VERIFIED` and licence `PUBLIC_GOVERNMENT`
+on the readings `fixtures/iwxxm/spec/iwxxm_terms.json` records; maturity L3, ingest only,
+`evidence.available` false until a release attaches its records. `normative_validation.py` gains the
+binding name `iwxxm` (`SYNAPSE_CDM_IWXXM_XSD_DIR`): the schema closure stays outside this
+repository, `fixtures/iwxxm/spec/iwxxm_pin.json` records it by digest, and every translated fixture
+was validated against it. Outside the distribution: `manifests/iwxxm.json`, the support matrix, the
+parser-safety, observation-contracts and roster-count pages, CONTRIBUTING.md's rule for a synthetic
+aerodrome, `.gitattributes`, `gates/wheel_install.py`'s classification of
+`test_cdm_iwxxm_adapter.py` (package-only), the roster-pin and normative-validation tests, and the
+release notes' post-3.9.1 row. `SCHEMA_VERSION` stays at 3.2.0: no model, enum, published CDM schema
+or golden of the thirty-nine moved, and `PACKAGE_VERSION` still reads `3.9.1`. **The version need is
+a MINOR**: an `Adapter` subclass, a fixture set and a binding name appear and nothing is removed, so
+the next release is at least 3.10.0. No number is typed here.
+
+**Bump ruling.** `synapse_cdm/normative_validation.py:BINDINGS` — MINOR: the external validator
+bindings gain the name `iwxxm`, with its own environment variable, on 2026-12-24; no entry is
+removed, none changes, and a name that is not in the table is still refused.
 
 **THE GEOPACKAGE READER UNDER SQLITE 3.54, 2026-12-24 — a correction to the reader's authorizer;
 no wire contract moves and no version is ruled here.** Measured on SQLite 3.54.1 (Python 3.14.7):

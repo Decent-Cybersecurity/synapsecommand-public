@@ -1,0 +1,256 @@
+{
+  "iwxxm:METAR": {
+    "@xsi:schemaLocation": "http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd",
+    "@gml:id": "m1",
+    "@reportStatus": "NORMAL",
+    "@permissibleUsage": "OPERATIONAL",
+    "@automatedStation": "false",
+    "iwxxm:issueTime": {
+      "$": "gml:TimeInstant",
+      "@gml:id": "m1.issue",
+      "gml:timePosition": "2026-03-10T09:52:00Z"
+    },
+    "iwxxm:aerodrome": {
+      "$": "aixm:AirportHeliport",
+      "@gml:id": "m1.ad",
+      "aixm:timeSlice": [
+        {
+          "$": "aixm:AirportHeliportTimeSlice",
+          "@gml:id": "m1.ad.slice",
+          "gml:validTime": "",
+          "aixm:interpretation": "SNAPSHOT",
+          "aixm:designator": "XZZA",
+          "aixm:name": "SYNTHETIC ALPHA",
+          "aixm:locationIndicatorICAO": "XZZA",
+          "aixm:ARP": {
+            "$": "aixm:ElevatedPoint",
+            "@gml:id": "m1.ad.arp",
+            "@srsDimension": "2",
+            "@axisLabels": "Lat Long",
+            "@srsName": "http://www.opengis.net/def/crs/EPSG/0/4326",
+            "gml:pos": "57.10 21.40",
+            "aixm:elevation": {
+              "@uom": "M",
+              "#text": "12"
+            },
+            "aixm:verticalDatum": "EGM_96"
+          }
+        }
+      ]
+    },
+    "iwxxm:observationTime": {
+      "$": "gml:TimeInstant",
+      "@gml:id": "m1.obs-time",
+      "gml:timePosition": "2026-03-10T09:50:00Z"
+    },
+    "iwxxm:observation": {
+      "$": "iwxxm:MeteorologicalAerodromeObservation",
+      "@gml:id": "m1.obs",
+      "@cloudAndVisibilityOK": "false",
+      "iwxxm:airTemperature": {
+        "@uom": "Cel",
+        "#text": "0"
+      },
+      "iwxxm:dewpointTemperature": {
+        "@uom": "Cel",
+        "#text": "-1.0"
+      },
+      "iwxxm:qnh": {
+        "@uom": "hPa",
+        "#text": "1009"
+      },
+      "iwxxm:surfaceWind": {
+        "$": "iwxxm:AerodromeSurfaceWind",
+        "@variableWindDirection": "false",
+        "iwxxm:meanWindDirection": {
+          "@uom": "deg",
+          "#text": "240"
+        },
+        "iwxxm:meanWindSpeed": {
+          "@uom": "[kn_i]",
+          "#text": "18"
+        },
+        "iwxxm:windGustSpeed": {
+          "@uom": "[kn_i]",
+          "#text": "31"
+        },
+        "iwxxm:extremeClockwiseWindDirection": {
+          "@uom": "deg",
+          "#text": "290"
+        },
+        "iwxxm:extremeCounterClockwiseWindDirection": {
+          "@uom": "deg",
+          "#text": "200"
+        }
+      },
+      "iwxxm:visibility": {
+        "$": "iwxxm:AerodromeHorizontalVisibility",
+        "iwxxm:prevailingVisibility": {
+          "@uom": "m",
+          "#text": "1200"
+        },
+        "iwxxm:minimumVisibility": {
+          "@uom": "m",
+          "#text": "600"
+        },
+        "iwxxm:minimumVisibilityDirection": {
+          "@uom": "deg",
+          "#text": "180"
+        }
+      },
+      "iwxxm:rvr": [
+        {
+          "$": "iwxxm:AerodromeRunwayVisualRange",
+          "@pastTendency": "UPWARD",
+          "iwxxm:runway": {
+            "$": "aixm:RunwayDirection",
+            "@gml:id": "m1.rvr0.rwy",
+            "aixm:timeSlice": [
+              {
+                "$": "aixm:RunwayDirectionTimeSlice",
+                "@gml:id": "m1.rvr0.rwy.slice",
+                "gml:validTime": "",
+                "aixm:interpretation": "SNAPSHOT",
+                "aixm:designator": "08"
+              }
+            ]
+          },
+          "iwxxm:meanRVR": {
+            "@uom": "m",
+            "#text": "550"
+          }
+        },
+        {
+          "$": "iwxxm:AerodromeRunwayVisualRange",
+          "@pastTendency": "NO_CHANGE",
+          "iwxxm:runway": {
+            "$": "aixm:RunwayDirection",
+            "@gml:id": "m1.rvr1.rwy",
+            "aixm:timeSlice": [
+              {
+                "$": "aixm:RunwayDirectionTimeSlice",
+                "@gml:id": "m1.rvr1.rwy.slice",
+                "gml:validTime": "",
+                "aixm:interpretation": "SNAPSHOT",
+                "aixm:designator": "26"
+              }
+            ]
+          },
+          "iwxxm:meanRVR": {
+            "@uom": "m",
+            "#text": "2000"
+          },
+          "iwxxm:meanRVROperator": "ABOVE"
+        }
+      ],
+      "iwxxm:presentWeather": [
+        {
+          "@xlink:href": "http://codes.wmo.int/306/4678/-SN"
+        },
+        {
+          "@xlink:href": "http://codes.wmo.int/306/4678/BR"
+        }
+      ],
+      "iwxxm:cloud": {
+        "$": "iwxxm:AerodromeCloud",
+        "iwxxm:layer": [
+          {
+            "$": "iwxxm:CloudLayer",
+            "iwxxm:amount": {
+              "@xlink:href": "http://codes.wmo.int/49-2/CloudAmountReportedAtAerodrome/SCT"
+            },
+            "iwxxm:base": {
+              "@uom": "[ft_i]",
+              "#text": "400"
+            }
+          },
+          {
+            "$": "iwxxm:CloudLayer",
+            "iwxxm:amount": {
+              "@xlink:href": "http://codes.wmo.int/49-2/CloudAmountReportedAtAerodrome/BKN"
+            },
+            "iwxxm:base": {
+              "@uom": "[ft_i]",
+              "#text": "1000"
+            },
+            "iwxxm:cloudType": {
+              "@xlink:href": "http://codes.wmo.int/49-2/SigConvectiveCloudType/CB"
+            }
+          }
+        ]
+      },
+      "iwxxm:recentWeather": [
+        {
+          "@xlink:href": "http://codes.wmo.int/49-2/AerodromeRecentWeather/SN"
+        }
+      ],
+      "iwxxm:windShear": {
+        "$": "iwxxm:AerodromeWindShear",
+        "iwxxm:runway": [
+          {
+            "$": "aixm:RunwayDirection",
+            "@gml:id": "m1.shear.rwy",
+            "aixm:timeSlice": [
+              {
+                "$": "aixm:RunwayDirectionTimeSlice",
+                "@gml:id": "m1.shear.rwy.slice",
+                "gml:validTime": "",
+                "aixm:interpretation": "SNAPSHOT",
+                "aixm:designator": "08"
+              }
+            ]
+          }
+        ]
+      },
+      "iwxxm:seaCondition": {
+        "$": "iwxxm:AerodromeSeaCondition",
+        "iwxxm:seaSurfaceTemperature": {
+          "@uom": "Cel",
+          "#text": "4"
+        },
+        "iwxxm:seaState": {
+          "@xlink:href": "http://codes.wmo.int/bufr4/codeflag/0-22-061/4"
+        }
+      }
+    },
+    "iwxxm:trendForecast": [
+      {
+        "$": "iwxxm:MeteorologicalAerodromeTrendForecast",
+        "@gml:id": "m1.t0",
+        "@changeIndicator": "BECOMING",
+        "iwxxm:phenomenonTime": {
+          "$": "gml:TimePeriod",
+          "@gml:id": "m1.t0.time",
+          "gml:beginPosition": "2026-03-10T10:30:00Z",
+          "gml:endPosition": "2026-03-10T11:30:00Z"
+        },
+        "iwxxm:timeIndicator": "FROM_UNTIL",
+        "iwxxm:prevailingVisibility": {
+          "@uom": "m",
+          "#text": "3000"
+        },
+        "iwxxm:weather": [
+          {
+            "@nilReason": "http://codes.wmo.int/common/nil/nothingOfOperationalSignificance"
+          }
+        ]
+      },
+      {
+        "$": "iwxxm:MeteorologicalAerodromeTrendForecast",
+        "@gml:id": "m1.t1",
+        "@changeIndicator": "TEMPORARY_FLUCTUATIONS",
+        "iwxxm:phenomenonTime": {
+          "$": "gml:TimePeriod",
+          "@gml:id": "m1.t1.time",
+          "gml:beginPosition": "2026-03-10T09:50:00Z",
+          "gml:endPosition": "2026-03-10T11:50:00Z"
+        },
+        "iwxxm:weather": [
+          {
+            "@xlink:href": "http://codes.wmo.int/306/4678/SHSN"
+          }
+        ]
+      }
+    ]
+  }
+}

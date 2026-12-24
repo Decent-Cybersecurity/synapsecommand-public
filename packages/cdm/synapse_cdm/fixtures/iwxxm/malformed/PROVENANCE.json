@@ -1,0 +1,132 @@
+{
+  "schema_id": "synapse.fixture-provenance/v1",
+  "directory": "iwxxm/malformed",
+  "fixtures": [
+    {
+      "file": "cavok_beside_visibility.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "content_beside_failed_translation.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "entity_declaration.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "forecast_beside_cancellation.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "latitude_out_of_range.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "no_permissible_usage.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "operational_with_test_reason.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "operator_without_value.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "period_reversed.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "repeated_gml_id.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "time_without_zone.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "trend_without_indicator.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "truncated.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    },
+    {
+      "file": "value_and_nil.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the templates in that script, to the pinned IWXXM 2025-2 schema. No published example, no real aerodrome and no real report is copied.",
+      "standard_ref": "iwxxm/spec/iwxxm_pin.json"
+    }
+  ]
+}

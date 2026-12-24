@@ -1,0 +1,64 @@
+{
+  "adapter": "iwxxm",
+  "license_class_supported_by_these_readings": "PUBLIC_GOVERNMENT",
+  "mapping_rule_applied": "The mapping rule the ais terms record quotes (fixtures/ais/spec/ais_terms.json): a standard or data service that a public body offers the public free of charge -> PUBLIC_GOVERNMENT; an open licence released by its author -> OPEN. Applied: IWXXM is published by the World Meteorological Organization, a specialised agency of the United Nations, for ICAO, at no charge and with no sign-in, on WMO's schema server. OPEN is not claimed: no IWXXM file states an open licence. The class describes the format's availability and grants nothing.",
+  "not_committed": "This record is a reading of the publisher's pages, not a pin and not legal advice. It states no permission: where a page or a file is silent it says so. Because WMO reserves reproduction beyond short excerpts, no schema file, release note or published example is redistributed with this package; the schema is held outside the repository and named by digest in iwxxm_pin.json. The adapter's code and the fixtures were written from the schema's content model and copy no part of it.",
+  "read_at": "2026-12-24",
+  "standards": [
+    {
+      "availability": "free_public_page",
+      "fetched_at": "2026-12-24",
+      "http_status": 200,
+      "identifier": "WMO copyright page",
+      "name": "The World Meteorological Organization's site copyright statement",
+      "page_url": "https://wmo.int/copyright",
+      "publisher": "World Meteorological Organization (WMO)",
+      "summary": "Short excerpts may be reproduced free of charge with acknowledgement of the source; any other reproduction, publication or adaptation needs WMO's permission.",
+      "notes": "The page speaks of WMO's publications and site in general and does not name the schema server or IWXXM."
+    },
+    {
+      "availability": "free_public_page",
+      "fetched_at": "2026-12-24",
+      "http_status": 200,
+      "identifier": "WMO disclaimers page",
+      "name": "The World Meteorological Organization's site disclaimers",
+      "page_url": "https://wmo.int/disclaimers",
+      "publisher": "World Meteorological Organization (WMO)",
+      "summary": "WMO gives no warranty for the material on its site.",
+      "notes": "States no licence for the schemas."
+    },
+    {
+      "availability": "free_public_download",
+      "fetched_at": "2026-12-24",
+      "http_status": 200,
+      "identifier": "IWXXM 2025-2",
+      "name": "ICAO Meteorological Information Exchange Model, release 2025-2 (XML Schema, Schematron, release notes, examples)",
+      "page_url": "https://schemas.wmo.int/iwxxm/2025-2/",
+      "publisher": "World Meteorological Organization (WMO), with ICAO",
+      "summary": "Public directory, no sign-in and no click-through. No schema file, rule file or release note states a licence.",
+      "notes": "The development repository https://github.com/wmo-im/iwxxm holds no licence file and states none in its metadata."
+    },
+    {
+      "availability": "free_public_download",
+      "fetched_at": "2026-12-24",
+      "http_status": 200,
+      "identifier": "OGC Observations and Measurements 2.0 (XML Schema)",
+      "name": "The schema IWXXM's OPM package imports",
+      "page_url": "http://schemas.opengis.net/om/2.0/",
+      "publisher": "Open Geospatial Consortium (OGC)",
+      "summary": "Published under the OGC's software and document notices, referred to by the files themselves.",
+      "notes": "Held outside the repository with the IWXXM closure."
+    },
+    {
+      "availability": "see_the_aixm511_records",
+      "fetched_at": "2026-09-20",
+      "http_status": 200,
+      "identifier": "AIXM 5.1.1, GML 3.2.1, ISO 19139 and XLink schemas",
+      "name": "The schemas IWXXM imports for aerodromes, geometry and time",
+      "page_url": "https://aixm.aero/",
+      "publisher": "EUROCONTROL and FAA; OGC; ISO; W3C",
+      "summary": "The same files the aixm511 binding holds, under the terms that adapter's records state.",
+      "notes": "Copied into the external directory, not fetched again."
+    }
+  ]
+}

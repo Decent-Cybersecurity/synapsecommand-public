@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: an EXERCISE SPECI of an automated station whose sensors are nil, at an aerodrome that has a designator and no location indicator. -->
+<iwxxm:SPECI
+    xmlns:iwxxm="http://icao.int/iwxxm/2025-2"
+    xmlns:aixm="http://www.aixm.aero/schema/5.1.1"
+    xmlns:gml="http://www.opengis.net/gml/3.2"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd"
+    gml:id="s1"
+    reportStatus="NORMAL"
+    permissibleUsage="NON-OPERATIONAL"
+    permissibleUsageReason="EXERCISE"
+    automatedStation="true">
+  <iwxxm:issueTime>
+    <gml:TimeInstant gml:id="s1.issue">
+      <gml:timePosition>2026-09-15T03:07:00Z</gml:timePosition>
+    </gml:TimeInstant>
+  </iwxxm:issueTime>
+  <iwxxm:aerodrome>
+    <aixm:AirportHeliport gml:id="s1.ad">
+      <aixm:timeSlice>
+        <aixm:AirportHeliportTimeSlice gml:id="s1.ad.slice">
+          <gml:validTime/>
+          <aixm:interpretation>SNAPSHOT</aixm:interpretation>
+          <aixm:designator>EX001</aixm:designator>
+          <aixm:name>SYNTHETIC STRIP</aixm:name>
+        </aixm:AirportHeliportTimeSlice>
+      </aixm:timeSlice>
+    </aixm:AirportHeliport>
+  </iwxxm:aerodrome>
+  <iwxxm:observationTime>
+    <gml:TimeInstant gml:id="s1.obs-time">
+      <gml:timePosition>2026-09-15T03:05:30Z</gml:timePosition>
+    </gml:TimeInstant>
+  </iwxxm:observationTime>
+  <iwxxm:observation>
+    <iwxxm:MeteorologicalAerodromeObservation gml:id="s1.obs" cloudAndVisibilityOK="false">
+      <iwxxm:airTemperature uom="N/A" nilReason="http://codes.wmo.int/common/nil/notObservable" xsi:nil="true"/>
+      <iwxxm:dewpointTemperature uom="N/A" xsi:nil="true"/>
+      <iwxxm:qnh uom="hPa">998</iwxxm:qnh>
+      <iwxxm:surfaceWind>
+        <iwxxm:AerodromeSurfaceWind variableWindDirection="true">
+          <iwxxm:meanWindSpeed uom="m/s">1.5</iwxxm:meanWindSpeed>
+          <iwxxm:windGustSpeed uom="N/A" nilReason="http://codes.wmo.int/common/nil/notObservable" xsi:nil="true"/>
+        </iwxxm:AerodromeSurfaceWind>
+      </iwxxm:surfaceWind>
+      <iwxxm:visibility nilReason="http://codes.wmo.int/common/nil/notObservable" xsi:nil="true"/>
+      <iwxxm:presentWeather nilReason="http://codes.wmo.int/common/nil/notObservable" xsi:nil="true"/>
+      <iwxxm:cloud nilReason="http://codes.wmo.int/common/nil/notDetectedByAutoSystem" xsi:nil="true"/>
+    </iwxxm:MeteorologicalAerodromeObservation>
+  </iwxxm:observation>
+</iwxxm:SPECI>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: a SIGMET: a report outside this adapter's scope. -->
+<iwxxm:SIGMET
+    xmlns:iwxxm="http://icao.int/iwxxm/2025-2"
+    xmlns:aixm="http://www.aixm.aero/schema/5.1.1"
+    xmlns:gml="http://www.opengis.net/gml/3.2"
+    xmlns:xlink="http://www.w3.org/1999/xlink"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd"
+    gml:id="g1"
+    reportStatus="NORMAL"
+    permissibleUsage="NON-OPERATIONAL"
+    permissibleUsageReason="TEST">
+  <iwxxm:issueTime>
+    <gml:TimeInstant gml:id="g1.issue">
+      <gml:timePosition>2026-03-10T10:00:00Z</gml:timePosition>
+    </gml:TimeInstant>
+  </iwxxm:issueTime>
+  <iwxxm:issuingAirTrafficServicesUnit>
+    <aixm:Unit gml:id="g1.unit">
+      <aixm:timeSlice>
+        <aixm:UnitTimeSlice gml:id="g1.unit.slice">
+          <gml:validTime/>
+          <aixm:interpretation>SNAPSHOT</aixm:interpretation>
+          <aixm:name>SYNTHETIC FIR</aixm:name>
+        </aixm:UnitTimeSlice>
+      </aixm:timeSlice>
+    </aixm:Unit>
+  </iwxxm:issuingAirTrafficServicesUnit>
+  <iwxxm:validPeriod>
+    <gml:TimePeriod gml:id="g1.valid">
+      <gml:beginPosition>2026-03-10T10:00:00Z</gml:beginPosition>
+      <gml:endPosition>2026-03-10T14:00:00Z</gml:endPosition>
+    </gml:TimePeriod>
+  </iwxxm:validPeriod>
+</iwxxm:SIGMET>

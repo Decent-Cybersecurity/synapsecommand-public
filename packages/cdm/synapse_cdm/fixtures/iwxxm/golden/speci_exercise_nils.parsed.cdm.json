@@ -1,0 +1,411 @@
+[
+  {
+    "event_id": "c8e28a3d-21f9-5cd3-922b-0d78c7f3345a",
+    "event_type": "ENVIRONMENTAL_OBSERVATION",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-09-15T03:05:30.000Z",
+    "oes": null,
+    "payload": {
+      "iwxxm": {
+        "automated_station": true,
+        "cloud_and_visibility_ok": false,
+        "cloud_layers": [],
+        "contract": "iwxxm-report/1",
+        "group": "observation",
+        "has_extension": false,
+        "issue_time": "2026-09-15T03:07:00.000Z",
+        "nil_properties": [
+          {
+            "nil_reason": "http://codes.wmo.int/common/nil/notObservable",
+            "path": "airTemperature"
+          },
+          {
+            "path": "dewpointTemperature"
+          },
+          {
+            "nil_reason": "http://codes.wmo.int/common/nil/notObservable",
+            "path": "surfaceWind/windGustSpeed"
+          },
+          {
+            "nil_reason": "http://codes.wmo.int/common/nil/notObservable",
+            "path": "visibility"
+          },
+          {
+            "nil_reason": "http://codes.wmo.int/common/nil/notObservable",
+            "path": "presentWeather[0]"
+          },
+          {
+            "nil_reason": "http://codes.wmo.int/common/nil/notDetectedByAutoSystem",
+            "path": "cloud"
+          }
+        ],
+        "observation_time": "2026-09-15T03:05:30.000Z",
+        "permissible_usage": "NON-OPERATIONAL",
+        "permissible_usage_reason": "EXERCISE",
+        "recent_weather": [],
+        "release": "2025-2",
+        "report": "SPECI",
+        "report_gml_id": "s1",
+        "report_status": "NORMAL",
+        "runway_visual_ranges": [],
+        "temperatures": [],
+        "variable_wind_direction": true,
+        "weather": [
+          {
+            "nil_reason": "http://codes.wmo.int/common/nil/notObservable"
+          }
+        ]
+      },
+      "observation": {
+        "contract": "point-observation/1",
+        "locator": {
+          "frame_sha256": null,
+          "granule_id": null,
+          "header_lines": 0,
+          "kind": "table",
+          "row": 0
+        },
+        "product_class": "observation",
+        "product_version": null,
+        "quality_flags": [
+          {
+            "applies_to": "record",
+            "name": "permissibleUsage",
+            "namespace": "IWXXM 2025-2 attribute or element, verbatim (http://icao.int/iwxxm/2025-2)",
+            "value": "NON-OPERATIONAL"
+          },
+          {
+            "applies_to": "record",
+            "name": "permissibleUsageReason",
+            "namespace": "IWXXM 2025-2 attribute or element, verbatim (http://icao.int/iwxxm/2025-2)",
+            "value": "EXERCISE"
+          },
+          {
+            "applies_to": "record",
+            "name": "reportStatus",
+            "namespace": "IWXXM 2025-2 attribute or element, verbatim (http://icao.int/iwxxm/2025-2)",
+            "value": "NORMAL"
+          },
+          {
+            "applies_to": "record",
+            "name": "automatedStation",
+            "namespace": "IWXXM 2025-2 attribute or element, verbatim (http://icao.int/iwxxm/2025-2)",
+            "value": "true"
+          },
+          {
+            "applies_to": "record",
+            "name": "surfaceWind/variableWindDirection",
+            "namespace": "IWXXM 2025-2 attribute or element, verbatim (http://icao.int/iwxxm/2025-2)",
+            "value": "true"
+          },
+          {
+            "applies_to": "record",
+            "name": "cloudAndVisibilityOK",
+            "namespace": "IWXXM 2025-2 attribute or element, verbatim (http://icao.int/iwxxm/2025-2)",
+            "value": "false"
+          }
+        ],
+        "quality_flags_basis": null,
+        "readings": [
+          {
+            "absence": {
+              "cause": "sentinel",
+              "mechanism": "nilReason (or xsi:nil, or an empty property) on the element: the source nils it",
+              "sentinel": "http://codes.wmo.int/common/nil/notObservable"
+            },
+            "datum": null,
+            "level": null,
+            "measurement": null,
+            "name": "airTemperature",
+            "namespace": "IWXXM 2025-2 element path below the forecast or observation (http://icao.int/iwxxm/2025-2)"
+          },
+          {
+            "absence": {
+              "cause": "sentinel",
+              "mechanism": "nilReason (or xsi:nil, or an empty property) on the element: the source nils it",
+              "sentinel": "nil, with no nilReason stated"
+            },
+            "datum": null,
+            "level": null,
+            "measurement": null,
+            "name": "dewpointTemperature",
+            "namespace": "IWXXM 2025-2 element path below the forecast or observation (http://icao.int/iwxxm/2025-2)"
+          },
+          {
+            "absence": null,
+            "datum": null,
+            "level": null,
+            "measurement": {
+              "unit": "hPa",
+              "unit_namespace": "the element's uom attribute, verbatim (IWXXM 2025-2)",
+              "value": 998.0
+            },
+            "name": "qnh",
+            "namespace": "IWXXM 2025-2 element path below the forecast or observation (http://icao.int/iwxxm/2025-2)"
+          },
+          {
+            "absence": null,
+            "datum": null,
+            "level": null,
+            "measurement": {
+              "unit": "m/s",
+              "unit_namespace": "the element's uom attribute, verbatim (IWXXM 2025-2)",
+              "value": 1.5
+            },
+            "name": "surfaceWind/meanWindSpeed",
+            "namespace": "IWXXM 2025-2 element path below the forecast or observation (http://icao.int/iwxxm/2025-2)"
+          },
+          {
+            "absence": {
+              "cause": "sentinel",
+              "mechanism": "nilReason (or xsi:nil, or an empty property) on the element: the source nils it",
+              "sentinel": "http://codes.wmo.int/common/nil/notObservable"
+            },
+            "datum": null,
+            "level": null,
+            "measurement": null,
+            "name": "surfaceWind/windGustSpeed",
+            "namespace": "IWXXM 2025-2 element path below the forecast or observation (http://icao.int/iwxxm/2025-2)"
+          },
+          {
+            "absence": {
+              "cause": "sentinel",
+              "mechanism": "nilReason (or xsi:nil, or an empty property) on the element: the source nils it",
+              "sentinel": "http://codes.wmo.int/common/nil/notObservable"
+            },
+            "datum": null,
+            "level": null,
+            "measurement": null,
+            "name": "visibility",
+            "namespace": "IWXXM 2025-2 element path below the forecast or observation (http://icao.int/iwxxm/2025-2)"
+          },
+          {
+            "absence": {
+              "cause": "sentinel",
+              "mechanism": "nilReason (or xsi:nil, or an empty property) on the element: the source nils it",
+              "sentinel": "http://codes.wmo.int/common/nil/notDetectedByAutoSystem"
+            },
+            "datum": null,
+            "level": null,
+            "measurement": null,
+            "name": "cloud",
+            "namespace": "IWXXM 2025-2 element path below the forecast or observation (http://icao.int/iwxxm/2025-2)"
+          }
+        ],
+        "station_id": "EX001",
+        "station_namespace": "aixm:designator of iwxxm:aerodrome (no locationIndicatorICAO is stated)",
+        "time": {
+          "forecast_offset": null,
+          "reference_time": null,
+          "reference_time_significance": null,
+          "source_time_system": {
+            "basis": "every gml:timePosition, beginPosition and endPosition states its own zone designator; one without a zone is refused",
+            "name": "UTC",
+            "stated_by": "source"
+          },
+          "statistical_process": null
+        }
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "ada1e251-9eb1-5251-aa3b-abcbd129e3d3"
+    ],
+    "residual": {
+      "data": {
+        "report": {
+          "@automatedStation": "true",
+          "@gml:id": "s1",
+          "@permissibleUsage": "NON-OPERATIONAL",
+          "@permissibleUsageReason": "EXERCISE",
+          "@reportStatus": "NORMAL",
+          "@xsi:schemaLocation": "http://icao.int/iwxxm/2025-2 http://schemas.wmo.int/iwxxm/2025-2/iwxxm.xsd",
+          "iwxxm:aerodrome": {
+            "$": "aixm:AirportHeliport",
+            "@gml:id": "s1.ad",
+            "aixm:timeSlice": [
+              {
+                "$": "aixm:AirportHeliportTimeSlice",
+                "@gml:id": "s1.ad.slice",
+                "aixm:designator": "EX001",
+                "aixm:interpretation": "SNAPSHOT",
+                "aixm:name": "SYNTHETIC STRIP",
+                "gml:validTime": ""
+              }
+            ]
+          },
+          "iwxxm:issueTime": {
+            "$": "gml:TimeInstant",
+            "@gml:id": "s1.issue",
+            "gml:timePosition": "2026-09-15T03:07:00Z"
+          },
+          "iwxxm:observation": {
+            "$": "iwxxm:MeteorologicalAerodromeObservation",
+            "@cloudAndVisibilityOK": "false",
+            "@gml:id": "s1.obs",
+            "iwxxm:airTemperature": {
+              "@nilReason": "http://codes.wmo.int/common/nil/notObservable",
+              "@uom": "N/A",
+              "@xsi:nil": "true"
+            },
+            "iwxxm:cloud": {
+              "@nilReason": "http://codes.wmo.int/common/nil/notDetectedByAutoSystem",
+              "@xsi:nil": "true"
+            },
+            "iwxxm:dewpointTemperature": {
+              "@uom": "N/A",
+              "@xsi:nil": "true"
+            },
+            "iwxxm:presentWeather": [
+              {
+                "@nilReason": "http://codes.wmo.int/common/nil/notObservable",
+                "@xsi:nil": "true"
+              }
+            ],
+            "iwxxm:qnh": {
+              "#text": "998",
+              "@uom": "hPa"
+            },
+            "iwxxm:surfaceWind": {
+              "$": "iwxxm:AerodromeSurfaceWind",
+              "@variableWindDirection": "true",
+              "iwxxm:meanWindSpeed": {
+                "#text": "1.5",
+                "@uom": "m/s"
+              },
+              "iwxxm:windGustSpeed": {
+                "@nilReason": "http://codes.wmo.int/common/nil/notObservable",
+                "@uom": "N/A",
+                "@xsi:nil": "true"
+              }
+            },
+            "iwxxm:visibility": {
+              "@nilReason": "http://codes.wmo.int/common/nil/notObservable",
+              "@xsi:nil": "true"
+            }
+          },
+          "iwxxm:observationTime": {
+            "$": "gml:TimeInstant",
+            "@gml:id": "s1.obs-time",
+            "gml:timePosition": "2026-09-15T03:05:30Z"
+          }
+        }
+      },
+      "namespace": "IWXXM (ICAO Meteorological Information Exchange Model)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "iwxxm",
+      "adapter_version": "1.0.0",
+      "format_name": "IWXXM (ICAO Meteorological Information Exchange Model)",
+      "format_version": "2025-2 (packages METAR/SPECI 3.2.0 and TAF 3.0.2; ICAO Annex 3 Amendment 82)",
+      "observed_at": "2026-09-15T03:05:30.000Z",
+      "original_id": "s1",
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "IWXXM",
+      "transformations": [
+        "observed_at and validity.effective are the stated observationTime as an instant: the averaging periods of wind and visibility are not in the document and no interval is made from them",
+        "the aerodrome is one Entity keyed on aixm:locationIndicatorICAO (aixm:designator where the indicator is not stated); its position is the document's own aixm:ARP or null, never looked up"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "SPECI/designator:EX001/2026-09-15T03:05:30.000Z/s1/observation",
+        "system": "IWXXM"
+      }
+    ],
+    "status": null,
+    "validity": {
+      "effective": {
+        "end": "2026-09-15T03:05:30.000Z",
+        "start": "2026-09-15T03:05:30.000Z"
+      },
+      "observed_at": null,
+      "valid_from": null,
+      "valid_to": null
+    }
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "designator": "EX001",
+      "name": "SYNTHETIC STRIP",
+      "position_basis": "no position: the aerodrome states no aixm:ARP",
+      "reports": [
+        {
+          "permissible_usage": "NON-OPERATIONAL",
+          "permissible_usage_reason": "EXERCISE",
+          "report": "SPECI",
+          "report_gml_id": "s1"
+        }
+      ],
+      "site_class": "aerodrome",
+      "valid_from_basis": "the earliest observationTime (a TAF's issueTime) the document states for the aerodrome"
+    },
+    "confidence": null,
+    "entity_id": "ada1e251-9eb1-5251-aa3b-abcbd129e3d3",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "aerodromes": [
+          {
+            "aerodrome": {
+              "$": "aixm:AirportHeliport",
+              "@gml:id": "s1.ad",
+              "aixm:timeSlice": [
+                {
+                  "$": "aixm:AirportHeliportTimeSlice",
+                  "@gml:id": "s1.ad.slice",
+                  "aixm:designator": "EX001",
+                  "aixm:interpretation": "SNAPSHOT",
+                  "aixm:name": "SYNTHETIC STRIP",
+                  "gml:validTime": ""
+                }
+              ]
+            },
+            "report_gml_id": "s1"
+          }
+        ]
+      },
+      "namespace": "IWXXM (ICAO Meteorological Information Exchange Model)"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "iwxxm",
+      "adapter_version": "1.0.0",
+      "format_name": "IWXXM (ICAO Meteorological Information Exchange Model)",
+      "format_version": "2025-2 (packages METAR/SPECI 3.2.0 and TAF 3.0.2; ICAO Annex 3 Amendment 82)",
+      "observed_at": "2026-09-15T03:05:30.000Z",
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "IWXXM",
+      "transformations": [
+        "the aerodrome is one Entity keyed on aixm:locationIndicatorICAO (aixm:designator where the indicator is not stated); its position is the document's own aixm:ARP or null, never looked up"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "designator:EX001",
+        "system": "IWXXM"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-09-15T03:05:30.000Z",
+    "valid_to": null
+  }
+]

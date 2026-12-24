@@ -104,6 +104,8 @@ run is a guess with a table around it.
 | `cat019 1.0.0` | implemented by `adapters/asterix_cat019.py` on the item catalogue in `adapters/cat019_codec.py` and the shared `adapters/asterix_frame.py`, with a binary fixture, its parsed twin and a golden file each (landed 2026-12-24) |
 | `cat019 1.0.0 · parked` | implemented, but the value lands in `attributes`/`payload` because the CDM has no field that means it |
 | `cat019 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: each Entity holds its record as parsed, every spare bit and octet included (`residual.data.record`), with the block's envelope (`residual.data.block`); each Event holds the envelope and which record it is |
+| `iwxxm 1.0.0` | implemented by `adapters/iwxxm.py`, with an IWXXM 2025-2 document fixture as its octets, its parsed twin and a golden file each (landed 2026-12-24) |
+| `iwxxm 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the first Event of a report holds the whole report verbatim (`residual.data.report`, with the bulletin's own properties at `residual.data.bulletin`), every other Event of it holds its own forecast group (`residual.data.group`), and the Entity holds the aerodrome as each report states it (`residual.data.aerodromes`) (landed 2026-12-24) |
 
 **What `· provisional` qualifies, precisely.** It is a statement about the **XML element name**,
 not about the mapping. The normative XSD is distributed through NATO national representatives
@@ -329,6 +331,7 @@ friendly-force-tracking document to arrive. The next park gets the same treatmen
 | 38 | `cat010` | shipped | `adapters/asterix_cat010.py`, "Adapter #38", this document's CAT010 section, `fixtures/cat010/spec/cat010_pin.json` and `fixtures/cat010/README.md`. EUROCONTROL ASTERIX Part 7, Edition 1.1: one data block becomes, per record, the `Entity` of a surface target or of the sensor, and one `Event`; bidirectional, octet for octet. The class, the fixture set, its goldens and its tests landed together on 2026-12-24, so the row had no Phase 1 in this table |
 | 39 | `cat020` | shipped | this document's CAT020 section and `fixtures/cat020/spec/cat020_pin.json`, which records it beside the adapter's name. ASTERIX Part 14 Category 020 multilateration target reports |
 | 40 | `cat019` | shipped | this document's CAT019 section and `fixtures/cat019/spec/cat019_pin.json`, which records it beside the adapter's name. ASTERIX Part 18 Category 019 multilateration system status messages |
+| 41 | `iwxxm` | shipped | `adapters/iwxxm.py`, whose docstring claims the ordinal, `fixtures/iwxxm/README.md` and `fixtures/iwxxm/spec/iwxxm_pin.json`, which records it beside the adapter's name. One IWXXM 2025-2 METAR, SPECI or TAF, or a bulletin of them, becomes `ENVIRONMENTAL_OBSERVATION` Events carrying the `point-observation/1` contract and the `iwxxm-report/1` block, one for the observation or base forecast and one per trend or change group, and one `FACILITY` Entity per aerodrome; ingest only, the twenty-third `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-24, so the row had no Phase 1 in this table |
 
 `tests/test_cdm_ordinals.py` treats this table as the authority and checks every other site against
 it: one adapter per ordinal, one ordinal per adapter, and a Phase 1 ordinal permitted to have no
@@ -372,6 +375,8 @@ one change and never at Phase 1 here, so the count still stays at one.
 `cat020` at #39 landed on 2026-12-24 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 `cat019` at #40 landed on 2026-12-24 the same way, with its class, fixtures, goldens and tests in
+one change and never at Phase 1 here, so the count still stays at one.
+`iwxxm` at #41 landed on 2026-12-24 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 
 ## Cursor-on-Target (TAK) — ingest and egress
@@ -15841,6 +15846,83 @@ of them can supply.
 **Out of scope, each with its reason.** Categories 020 and 025 (each is another category's adapter).
 Projecting category 020 positions from I019/600 (ruling 2). An Entity per remote sensor (ruling 1).
 The Reserved Expansion Field's contents (defined in a document this repository does not pin).
+
+## IWXXM 2025-2 METAR, SPECI and TAF (`http://icao.int/iwxxm/2025-2`) — ingest only
+
+`iwxxm` is #41 in the ordinal table: `adapters/iwxxm.py`, ingest only, the twenty-third adapter to
+declare `residual: structured`, landed 2026-12-24. It reads one XML document of the ICAO
+Meteorological Information Exchange Model, release 2025-2 (packages METAR/SPECI 3.2.0 and TAF
+3.0.2), as WMO publishes the schema: a METAR, a SPECI or a TAF, or a WMO Collect 1.2 bulletin of
+them, as its octets or as the parsed twin `twin_of` builds. It writes `ENVIRONMENTAL_OBSERVATION`
+Events — one for the observation or the base forecast, one per trend or change group — then one
+`FACILITY` Entity per aerodrome. `payload.observation` is the `point-observation/1` contract and
+holds every number with its unit as stated; `payload.iwxxm` is `iwxxm-report/1`, a typed block in
+the adapter's module, and holds what is not a number: the report's permissible usage and status, its
+times, its translation, its codes and its nilled properties. No CDM field was added for either.
+
+**A test report never reads as operational.** `permissibleUsage`, its reason and its supplementary
+text are carried in four places on every report — the typed block, the contract's quality flags,
+the aerodrome's `attributes.reports` and the residual — and a report that does not state it is
+refused, never defaulted. The same holds for a failed translation: its Event states no value, and
+says why.
+
+The schemas are not in this repository. `fixtures/iwxxm/spec/iwxxm_pin.json` records each file of
+the closure by digest and `fixtures/iwxxm/spec/iwxxm_terms.json` WMO's terms; the external
+validator binding is `iwxxm` in `normative_validation.py` (`SYNAPSE_CDM_IWXXM_XSD_DIR`), and
+without the closure it reports `BLOCKED_EXTERNAL_EVIDENCE`. Fixtures: `fixtures/iwxxm/`, written
+by its `spec/build_fixtures.py`. The rows below name every element and attribute the 2025-2 schema
+declares for the three reports.
+
+| IWXXM 2025-2 | CDM field | Status | Notes |
+|---|---|---|---|
+| `METAR`, `SPECI` with `observation` | `Event.event_type`, `Event.observed_at`, `Event.validity`, `Event.payload` | `iwxxm 1.0.0` | One `ENVIRONMENTAL_OBSERVATION` Event of `product_class` `observation`; `observed_at` and both ends of `validity.effective` are the stated `observationTime`, because the averaging periods of wind, visibility and runway visual range are not in the document |
+| `trendForecast` of a METAR or SPECI; `baseForecast` and `changeForecast` of a TAF | `Event.event_type`, `Event.observed_at`, `Event.validity`, `Event.payload` | `iwxxm 1.0.0` | One Event each, of `product_class` `forecast`: `observed_at` and the contract's reference time are the `issueTime`, and `validity.effective` is the group's own stated period, so a forecast never reads as something measured. The groups are never merged into a resolved forecast |
+| `collect:MeteorologicalBulletin`, `collect:meteorologicalInformation`, `collect:bulletinIdentifier` | `Event.payload`, `SourceRef.record_index`, `Event.residual` | `iwxxm 1.0.0` | The reports in bulletin order, each knowing its index; the identifier in every report's typed block; the bulletin's own properties verbatim in the residual of each report's first Event. A bulletin holding any other report is refused whole |
+| `@gml:id` of the report | `SourceRef.original_id`, `Event.source_ids`, `Event.event_id` | `iwxxm 1.0.0` | Part of the Event's source identifier with the report's kind, aerodrome, time and group, so two groups of one report never share an Event |
+| `@permissibleUsage`, `@permissibleUsageReason`, `@permissibleUsageSupplementary` | `Event.payload`, `Entity.attributes`, `Event.residual` | `iwxxm 1.0.0` | Carried four times (above). A report without `permissibleUsage` is refused `no-permissible-usage`; `OPERATIONAL` beside a TEST or EXERCISE reason is refused `usage-contradicted`. `SourceRef.synthetic` stays the caller's statement about the feed |
+| `@reportStatus` | `Event.payload` | `iwxxm 1.0.0` | `NORMAL`, `AMENDMENT` or `CORRECTION`, typed and as a quality flag. No earlier report is looked up or withdrawn: that is the consumer's |
+| `@translationFailedTAC` | `Event.payload`, `Event.residual` | `iwxxm 1.0.0` | The Event's one reading is an `Absence` whose marker is the untranslated text, and the attribute is a quality flag and a typed value. Content beside it is refused `partial-translation`, the schema's own rule |
+| `@translatedBulletinID`, `@translatedBulletinReceptionTime`, `@translationCentreDesignator`, `@translationCentreName`, `@translationTime` | `Event.payload`, `Event.residual` | `iwxxm 1.0.0` | Verbatim in the typed block's `translation`; none of them is read as the time of the report |
+| `@automatedStation` | `Event.payload` | `iwxxm 1.0.0` | A typed boolean and a quality flag; absent stays absent |
+| `issueTime` | `Event.payload`, `Event.observed_at`, `SourceRef.observed_at` | `iwxxm 1.0.0` | In every typed block; it is `observed_at` of a forecast only. Refused `no-issue-time` when absent |
+| `observationTime` | `Event.observed_at`, `SourceRef.observed_at`, `Entity.valid_from` | `iwxxm 1.0.0` | Rendered to the millisecond in UTC; a time without a zone designator is refused `bad-time`; absent is refused `no-observation-time` |
+| `aerodrome` with `aixm:locationIndicatorICAO`, `aixm:designator` | `Entity.entity_id`, `Entity.source_ids`, `Event.related_entities`, `Entity.entity_type` | `iwxxm 1.0.0` | A `FACILITY`, the type `aixm511` gives an `aixm:AirportHeliport`; identified by the location indicator, or by `designator:<value>` when only a designator is stated, and refused `no-aerodrome-identity` with neither. An `xlink:href` that names an aerodrome of the same document is resolved inside it; any other is refused `unresolved-reference` and never fetched |
+| `aixm:name`, `aixm:designatorIATA` | `Entity.attributes` | `iwxxm 1.0.0` | As stated |
+| `aixm:ARP` | `Entity.position`, `Event.geometry` | `iwxxm 1.0.0` | Read by `aixm_codec.read_point` under decision D4: EPSG 4326 is latitude first and CRS84 longitude first, IWXXM's two URL spellings read as the two URNs. No ARP, a nil one or another reference system leaves both null with the reason in `attributes.position_basis`. **No aerodrome is ever looked up**; two positions for one aerodrome in one document are refused `aerodrome-contradicted` |
+| `aixm:elevation` | `Position.vertical` | `iwxxm 1.0.0` | The stated value and unit, reference MSL by AIXM's definition of elevation; `alt_m` stays null, because mean sea level is not the ellipsoid |
+| `airTemperature`, `dewpointTemperature`, `qnh` | `Event.payload` | `iwxxm 1.0.0` | Readings, value and `uom` verbatim; 0 Cel is a measured zero |
+| `surfaceWind`: `meanWindDirection`, `meanWindSpeed`, `windGustSpeed`, `extremeClockwiseWindDirection`, `extremeCounterClockwiseWindDirection` | `Event.payload` | `iwxxm 1.0.0` | Readings; calm (0 deg at 0) is two measured zeros |
+| `@variableWindDirection` | `Event.payload` | `iwxxm 1.0.0` | A typed boolean and a quality flag; no direction is invented for a variable wind |
+| `visibility`: `prevailingVisibility`, `minimumVisibility`, `minimumVisibilityDirection`; `prevailingVisibility` of a forecast | `Event.payload` | `iwxxm 1.0.0` | Readings |
+| `meanWindSpeedOperator`, `windGustSpeedOperator`, `prevailingVisibilityOperator`, `meanRVROperator` | `Event.payload` | `iwxxm 1.0.0` | `ABOVE` or `BELOW` as a quality flag on the reading it bounds, so a bound never reads as a value; an operator with no number is refused |
+| `rvr`: `runway`, `meanRVR`, `@pastTendency` | `Event.payload` | `iwxxm 1.0.0` | One reading per runway visual range; the runway's stated designator and the tendency in the typed block |
+| `presentWeather`, `recentWeather`, `weather` | `Event.payload` | `iwxxm 1.0.0` | The register URL verbatim, with its last path segment beside it when the URL is a codes.wmo.int one; no register is fetched and no code is expanded into words |
+| `cloud`: `verticalVisibility`, `layer` with `amount`, `base`, `cloudType` | `Event.payload` | `iwxxm 1.0.0` | `verticalVisibility` and each `base` are readings in the unit stated, heights above the aerodrome that never become an altitude; `amount` and `cloudType` are codes in the typed block, each layer naming its reading |
+| `windShear`: `runway`, `@allRunways` | `Event.payload` | `iwxxm 1.0.0` | Typed block: the designators, or that every runway is affected |
+| `seaCondition`: `seaSurfaceTemperature`, `significantWaveHeight`, `seaState` | `Event.payload` | `iwxxm 1.0.0` | The two numbers are readings; `seaState` is a code in the typed block |
+| `@cloudAndVisibilityOK` | `Event.payload` | `iwxxm 1.0.0` | CAVOK: visibility and cloud each become an `Absence` naming the attribute; no 10 km is written, because nobody stated one. Visibility or cloud beside it is refused `cavok-contradicted` |
+| `phenomenonTime`, `timeIndicator` | `Event.validity`, `Event.payload` | `iwxxm 1.0.0` | The period (or instant) as `validity.effective` and in the typed block; nil leaves `validity` null and is listed; absent is refused `no-phenomenon-time` |
+| `@changeIndicator` | `Event.payload` | `iwxxm 1.0.0` | Typed and a quality flag. A trend or change group without it is refused `no-change-indicator`: it would read as the prevailing condition. `PROBABILITY_30` is not turned into a confidence |
+| `validPeriod`, `cancelledReportValidPeriod`, `@isCancelReport` | `Event.payload`, `Event.validity` | `iwxxm 1.0.0` | Typed block. A cancelling TAF is one Event whose reading is an `Absence` naming the cancellation; a forecast beside it is refused `cancellation-with-forecast`. `validPeriod` is `validity.effective` only of a non-operational TAF that states its frame and no forecast |
+| `temperature`: `maximumAirTemperature`, `maximumAirTemperatureTime`, `minimumAirTemperature`, `minimumAirTemperatureTime` | `Event.payload` | `iwxxm 1.0.0` | Two readings, and the time of each in the typed block beside its reading's name |
+| `@nilReason`, `xsi:nil`, an empty property | `Event.payload` | `iwxxm 1.0.0` | An `Absence` with the reason verbatim as its marker, and an entry in `nil_properties`; a property that is not in the document has neither. So nil, absent and zero stay three things. A reason beside a value is refused `value-and-nil`. A nilled trend (no significant change) makes no Event and is listed on the observation's |
+| `@uom` | `Event.payload` | `iwxxm 1.0.0` | Verbatim in every reading. `N/A` or an empty one beside a number is an `Absence` of cause `unit_unknown`, the number staying in the residual; nothing is converted and no unit is assumed |
+| `extension`, of a report or of any constituent | `Event.payload`, `Event.residual` | `iwxxm 1.0.0 · residual` | Carried verbatim; the typed block says that the group has one |
+| every other leaf: the rest of the embedded AIXM features, `gml:identifier`, `@srsDimension`, the vertical datum, the titles of the codes | `Event.residual` | `iwxxm 1.0.0 · residual` | `residual.data.report` on each report's first Event is the whole report; every other Event of it holds its own group in `residual.data.group`. A key without a namespace beside the root of a parsed twin, which no XML document gives, is kept on the first Event at `residual.data.beside_root` and never read |
+| `aerodrome`, as each report states it | `Entity.residual` | `iwxxm 1.0.0 · residual` | `residual.data.aerodromes`: one entry per report, the property verbatim beside the report's `gml:id`, so an `xlink:href` stays an `xlink:href` |
+| the caller's digest of the document | `SourceRef.source_hash` | `iwxxm 1.0.0` | Carried onto every object when the constructor is given it, never computed here |
+| `SIGMET`, `VolcanicAshSIGMET`, `TropicalCycloneSIGMET`, `AIRMET`, the volcanic ash, tropical cyclone and space weather advisories, WAFS significant weather, volcanic ash concentration, volcano observatory notices | — | refused | `out-of-scope-report`, naming the report. They state areas, movement and phenomena rather than conditions at an aerodrome, and need a mapping of their own |
+| any other IWXXM release, 3.0 included | — | refused | `unsupported-version`. IWXXM 3.0, which some deployed systems cite, is recorded in the pin as a candidate second profile and is not built |
+| the text forms of METAR, SPECI and TAF | — | refused | They are not XML; a separate later adapter |
+| a document that is none of these; a bulletin with no report; a report with no `@gml:id`, `@reportStatus` or `aerodrome`; an operational report with no content and no reason | — | refused | `not-a-report`, `unsupported-input`, `no-report`, `no-report-id`, `no-report-status`, `no-aerodrome`, `no-content` |
+| a value outside an enumeration the schema lists, a boolean, number, time or period that is not one, a latitude of 97, a repeated `@gml:id`, a structure the schema does not have, a twin that no document could give | — | refused | `bad-enumeration`, `bad-boolean`, `bad-value`, `bad-time`, `bad-position`, `bad-aerodrome`, `bad-runway`, `repeated-id`, `bad-structure`, `bad-twin` |
+| a DOCTYPE, an entity, an external reference; more than 16 MiB, 128 levels, 500 000 elements or 20 000 objects | — | refused | `secure_xml.XmlRefused` before a tree is built, and `too-many-objects` before an object is |
+| egress | — | refused | Ingest only: `from_cdm` is the base class's refusal and the manifest advertises no egress |
+
+**The Schematron rules of the release are read and not executed.** The ones whose breach would make
+a report misread are refused by the rows above; `fixtures/iwxxm/spec/iwxxm_pin.json` records the
+open readings (`ambiguity_register`), including three published rules that test names the 2025-2
+schema does not declare and so never fire.
 
 ## Gaps, and what each one costs
 
