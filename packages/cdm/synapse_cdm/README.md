@@ -1,12 +1,13 @@
 # `synapse_cdm` — the Canonical Data Model and adapter framework
 
-Thirty-seven integration adapters are shipped: PNTMAP GNSS alerts, TAK / Cursor-on-Target, AIS /
+Thirty-eight integration adapters are shipped: PNTMAP GNSS alerts, TAK / Cursor-on-Target, AIS /
 NMEA 0183 AIVDM, ADS-B 1090ES extended squitter, Picogrid Legion, ASTERIX category 021,
 STANAG 4676 / AEDP-12 Edition B NITS tracks, STANAG 4607 / AEDP-4607 Edition A GMTI,
 STANAG 4609 / MISP-2019.1 UAS Datalink Local Set KLV metadata,
 ASTERIX category 048 monoradar target reports, ASTERIX category 034 monoradar service
 messages, ASTERIX category 062 SDPS system track messages, ASTERIX category 023 CNS/ATM
-ground station and service status reports, ASTERIX category 010 monosensor surface
+ground station and service status reports,
+ASTERIX category 020 multilateration target reports, ASTERIX category 010 monosensor surface
 movement data, STANAG 4586 Edition 3 DLI air-vehicle telemetry,
 GeoJSON (RFC 7946), OGC GeoPackage 1.4.0, C2SIM (SISO-STD-019/020-2020), AIXM 5.1.1 with the
 Digital NOTAM Event Schema 2.0, AIXM 5.2, the DIS 7 Entity State PDU subset (IEEE 1278.1-2012),
@@ -20,7 +21,7 @@ track response), MET Norway Frost observation responses, SC CESMO Internal Excha
 internal contract of the CESMO and EOB engineering kit, not STANAG 4658), and the SC ISR gateway
 record of the STANAG 4559 translation layer in its catalogue, stream and workflow families (this
 project's internal record contract, not a NATO wire message). Without a canonical model in the
-middle, thirty-seven adapters means six hundred and sixty-six translations and thirty-seven private
+middle, thirty-eight adapters means seven hundred and three translations and thirty-eight private
 notions of "a contact".
 With one, an adapter is a thin translator and nothing else.
 
@@ -40,6 +41,7 @@ With one, an adapter is a thin translator and nothing else.
 | [`cat034`](adapters/asterix_cat034.py) 1.0.0 | bidirectional | ASTERIX category 034 monoradar service messages, EUROCONTROL SPEC-0149-2b **Edition 1.29** (all 14 UAP FRNs, all 12 data items, RE and SP) → `Entity` + `Event` **per record**; Entities → one data block, **byte for byte**, on its own tested codec layer ([`cat034_codec`](adapters/cat034_codec.py)). **The first adapter whose primary object is the sensor itself** — every record describes the radar station, so `entity_type` is `SENSOR`, the SAC/SIC that `cat048` parks as a sensor identifier is a `SourceId` here, and no object carries `Kinematics` because the one bearing the category states is the antenna's. Table 2's M/O/X matrix is the encoding rule for eleven of the twelve items, and it is what rules out ever deriving a `Geometry` from the Generic Polar Window: the window and the station's own position are mutually exclusive across all seven message types |
 | [`cat062`](adapters/asterix_cat062.py) 1.0.0 | bidirectional | ASTERIX category 062 SDPS track messages, EUROCONTROL SPEC-0149-9 **Edition 1.21** with the Reserved Expansion Field **Edition 1.3** (all 35 UAP slots, all 27 data items, all five REF items, SP) → `Entity` + `Event` **per record**; Entities → one data block, **byte for byte**, on its own tested codec layer ([`cat062_codec`](adapters/cat062_codec.py)). **The first adapter whose input is already the output of a fusion process** — an SDPS system track, correlated from radars, Mode S interrogators, multilateration, ADS-B and ADS-C and then correlated with a flight plan. The per-technology update ages, the thirty-one per-parameter ages, the amalgamation and coasting flags, the contributing-sensor lists and the tracker's own estimated standard deviations are the **upstream system's statements about its own processing**, collected under `attributes.fusion_provenance` with the SAC/SIC of the system that made them, and acted on nowhere. Identity is the Mode S address where the record states one; the system track number is **never** the basis, because sixteen bits allocated by the emitting system and recycled would merge two airframes into one entity |
 | [`cat023`](adapters/asterix_cat023.py) 1.0.0 | bidirectional | ASTERIX category 023 CNS/ATM ground station and service status reports, EUROCONTROL SPEC-0149-16 **Edition 1.3** (all 14 UAP FRNs, all 9 data items, RE and SP) → `Entity` + `Event` **per record**, and a **second `Entity` for the SERVICE** on the two report types that are about one; Entities → one data block, **byte for byte**, on its own tested codec layer ([`cat023_codec`](adapters/cat023_codec.py)). **The first adapter here that emits two Entities from one record** — §4.5.1.2 requires each of a station's services to be reported independently, so a service is an object keyed on the pair `(SAC/SIC, Service Identification)` and both ids ride on one `Event`, which records the relationship without joining anything. Nine items and **not one coordinate**: `Entity.position` is `None` on every object and `Event.geometry` is `None` permanently, because `I023/200` is a radius with no centre. Three of its nine items have an `FX` bit that names an extension the document never defines, and all three refuse |
+| [`cat020`](adapters/asterix_cat020.py) 1.0.0 | bidirectional | ASTERIX category 020 multilateration target reports, EUROCONTROL SPEC-0149-14 **Edition 1.11** (all 28 UAP FRNs, all 26 data items, RE and SP) → `Entity` + `Event` **per record**, every Entity first; Entities → one data block, **byte for byte**, on [`cat020_codec`](adapters/cat020_codec.py) and the shared [`asterix_frame`](adapters/asterix_frame.py). The position is the WGS-84 item or absent: the Cartesian one is measured from a point another category states, so it is parked in metres. The velocity gives a speed and no course |
 | [`cat010`](adapters/asterix_cat010.py) 1.0.0 | bidirectional | ASTERIX category 010 monosensor surface movement data, EUROCONTROL SUR.ET1.ST05.2000-STD-07-01 **Edition 1.1** (all 25 data items, SP and RE) → `Entity` + `Event` **per record**, the target of a target report or the sensor of a service message; Entities → one data block, **byte for byte**, on its own tested codec layer ([`cat010_codec`](adapters/cat010_codec.py)). Airport surveillance: a ground vehicle is not an aircraft, a stated WGS-84 position is used as stated, and a polar or Cartesian one becomes a position only with an injected sensor position |
 | [`stanag4586`](adapters/stanag4586.py) 1.0.0 | ingest | STANAG 4586 **Edition 3** DLI air-vehicle telemetry (§3.3.1 wrapped messages, big-endian, presence-vector bodies) → one `Entity` per air vehicle plus a `Track` of that datagram's positioned observations, on its own tested decode layer ([`stanag4586_codec`](adapters/stanag4586_codec.py)). **Four messages are decoded** — #4000 Inertial States, #3002 Vehicle Operating States, #3009 Air and Ground Relative States and #3010 Body-Relative Sensed States — and every other message type, command messages included, is parked whole with its wrapper read. **Ingest by ruling, not by omission**: the DLI command uplink is out of scope because the CDM has no command kind and emitting DLI edges toward being a UCS component. **The edition is not the current one** — Edition 4 is paywalled and DRM-wrapped, and nothing here claims to read it. The first adapter whose `Position` is `INERTIAL` rather than `GNSS`, read off the message's own name, and the first to carry an ellipsoid/geoid datum ambiguity on the object |
 
@@ -368,13 +370,12 @@ structurally, and the SKIP text read "the adapter must ship its own round-trip t
 an instruction that was correct and unreachable from a wheel, because `tests/` is not packaged, so
 a consumer who installed from PyPI read a pointer to a directory they did not have. The floor a
 wheel-only consumer got was **ingress** conformance, and egress byte-exactness was proved only in a
-clone. Every adapter that declares an egress direction was affected — sixteen of the thirty-seven
+clone. Every adapter that declares an egress direction was affected — seventeen of the thirty-eight
 shipped adapters, every one of which now declares its tolerance: the eleven that existed on
-2026-09-16 each emitted something the check could not parse as JSON, and the five that shipped since
-(`geojson`, `c2sim`, `dis7`, on 2026-10-10 `link16_gateway` and, on
-2026-12-24, `cat010`) declared theirs from the start. The second
+2026-09-16 each emitted something the check could not parse as JSON, and the six that shipped since
+(`geojson`, `c2sim`, `dis7`, `link16_gateway`, `cat010` and `cat020`) declared theirs from the start. The second
 of the two repairs that paragraph named was taken: the harness compares the emitted bytes itself,
-under the tolerance each class declares in `ROUNDTRIP_TOLERANCE` — octet for octet for the eleven
+under the tolerance each class declares in `ROUNDTRIP_TOLERANCE` — octet for octet for the twelve
 binary and line-oriented codecs, and by re-ingest (`values`) for the XML emitters, whose format
 cannot promise octet order, and for the one JSON emitter the harness compares by value anyway —
 and prints the declaration with every report. The tests in `tests/` still
@@ -414,9 +415,9 @@ cannot find a site nobody has added to it. The sweep is:
 2. **Check the pair arithmetic at every site that states a number**, not just the count. Two
    documents disagreed on whether it is `N×(N−1)` or `N(N−1)/2`, which for the nine adapters of
    the day was 72 against 36; neither was wrong on its own page and together they were a
-   contradiction. At today's thirty-seven adapters it is 1332 against 666.
+   contradiction. At today's thirty-eight adapters it is 1406 against 703.
 3. **Read every sentence that states the count TWICE.** `symbology.py` and
-   `docs/docs/cdm/entity.mdx` both carry "so that thirty-seven adapters cannot grow thirty-seven
+   `docs/docs/cdm/entity.mdx` both carry "so that thirty-eight adapters cannot grow thirty-eight
    slightly different opinions", and commit 94c000a had to repair that sentence half-updated —
    "seven adapters cannot grow six" — which reads as prose either way.
 4. **Read the gap list's own tallies.** `FORMAT_COVERAGE.md` gap 1 counts how many adapters park

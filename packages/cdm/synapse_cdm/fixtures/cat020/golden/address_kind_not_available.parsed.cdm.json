@@ -1,0 +1,233 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "address_kind": {
+        "cf": 3,
+        "text": "Information not available"
+      },
+      "affiliation_basis": "UNKNOWN, always. No item states an identity, and an address, a callsign or a Mode code is not one",
+      "data_source": {
+        "basis": "I020/010, 'Identification of the system from which the data are received'. It names the SENSOR and not the target, so it is not a SourceId",
+        "sac": 37,
+        "sic": 37
+      },
+      "detection_technologies": [
+        "Mode-S 1090 MHz multilateration"
+      ],
+      "entity_type_basis": "PLATFORM: I020/020 states at least one multilateration technology, so a transmitter was located, and a transmitter is carried by something. A field monitor (RAB) and a surface vehicle (I020/300) read PLATFORM too, and their own items say which they are",
+      "identity_basis": {
+        "note": "I020/220, the 24-bit target address, filed under ICAO24 as every other adapter here files it, so one airframe derives one entity_id from each of them. I020/020 CF = 3 is 'information \u2026 not available, set for targets not providing DF-18 messages', which is what a Mode S reply is"
+      },
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "position_basis": {
+        "accuracy": "None: the record carries no I020/500",
+        "altitude": "None: the record carries no I020/105, and the pressure altitude in I020/090 and the local height in I020/110 are not heights above the ellipsoid",
+        "item": "I020/041",
+        "lsb_degrees": 5.364418029785156e-06,
+        "position_source_basis": "SENSOR: a multilateration solution is a position the sensor computed from the arrival times of the target's own signals, which is none of GNSS, INERTIAL and MANUAL, and I020/170 does not state it smoothed or coasted"
+      },
+      "report_flags": {
+        "basis": "I020/020 first extension. SIM and TST are the sensor's statements about one report and never change source.synthetic, which is a declaration about the feed",
+        "chain": 1,
+        "corrupted_replies": false,
+        "field_monitor": false,
+        "simulated_target": false,
+        "special_position_identification": false,
+        "test_target": false,
+        "transponder_ground_bit": false
+      },
+      "transponder_status": {
+        "basis": "I020/230. COM = 0 is also what is sent when 'the datalink capability has not been extracted yet', and CASEVN has a meaning only when the two low bits of B1B are 11",
+        "cas_extended_version": "Non-extended version",
+        "communications": "Comm. A and Comm. B capability",
+        "flight_status": "No alert, no SPI, aircraft airborne"
+      },
+      "unavailable_fields": [
+        "I020/020 CF ('Information not available')"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "ad697527-c90b-59c5-bb5b-a2a01297b8b2",
+    "entity_type": "PLATFORM",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 57.50000059604645,
+      "lon": 22.5,
+      "position_source": "SENSOR",
+      "vertical": null
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 20,
+          "length": 28,
+          "record_count": 1
+        },
+        "record": {
+          "fspec": "f1090180",
+          "index": 0,
+          "item_octets": {
+            "I020/010": "2525",
+            "I020/020": "4101c0",
+            "I020/041": "00a38e3900400000",
+            "I020/140": "2a3000",
+            "I020/220": "0029ab",
+            "I020/230": "20e0"
+          },
+          "items": {
+            "I020/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I020/020": {
+              "dme": 0,
+              "first_extension": {
+                "chn": 0,
+                "crt": 0,
+                "gbs": 0,
+                "rab": 0,
+                "sim": 0,
+                "spi": 0,
+                "tst": 0
+              },
+              "hf": 0,
+              "ms": 1,
+              "ot": 0,
+              "second_extension": {
+                "cf": 3,
+                "cf_text": "Information not available",
+                "spare_bits_6_2": 0
+              },
+              "ssr": 0,
+              "uat": 0,
+              "vdl4": 0
+            },
+            "I020/041": {
+              "latitude_raw": 10718777,
+              "longitude_raw": 4194304
+            },
+            "I020/140": {
+              "time_of_day_raw": 2764800
+            },
+            "I020/220": {
+              "address": "0029AB",
+              "address_raw": 10667
+            },
+            "I020/230": {
+              "aic": 1,
+              "arc": 1,
+              "b1a": 0,
+              "b1b": 0,
+              "casevn": 0,
+              "casevn_text": "Non-extended version",
+              "com": 1,
+              "com_text": "Comm. A and Comm. B capability",
+              "mssc": 1,
+              "stat": 0,
+              "stat_text": "No alert, no SPI, aircraft airborne"
+            }
+          },
+          "record_count": 1
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 020 \u2014 Multilateration Target Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat020",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 020 \u2014 Multilateration Target Reports",
+      "format_version": "Edition 1.11",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT020",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0029AB",
+        "system": "ICAO24"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "event_id": "52b02e6b-5983-575d-8c29-ed7742ce54ee",
+    "event_type": "DETECTION",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "event_type_basis": "a multilateration target report is a sensor's detection of a transmitter",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I020/140",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2764800,
+        "time_of_day_s": 21600.0
+      },
+      "record_count": 1,
+      "record_index": 0,
+      "severity_basis": {
+        "declined": [],
+        "severity": "INFO: this category defines no emergency declaration"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "ad697527-c90b-59c5-bb5b-a2a01297b8b2"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 20,
+          "length": 28,
+          "record_count": 1
+        },
+        "fspec": "f1090180",
+        "record_index": 0
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 020 \u2014 Multilateration Target Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat020",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 020 \u2014 Multilateration Target Reports",
+      "format_version": "Edition 1.11",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT020",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0029AB",
+        "system": "ICAO24"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

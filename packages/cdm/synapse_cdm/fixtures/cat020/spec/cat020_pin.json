@@ -1,0 +1,147 @@
+{
+  "what_this_is": "The pinned identity of the document the CAT020 row set in FORMAT_COVERAGE.md was read from, and every value taken from it that a ruling cites, each with its locus. A quotation with no pin behind it is a recollection.",
+  "adapter": {
+    "name": "cat020",
+    "ordinal": 39,
+    "phase": "shipped: adapters/asterix_cat020.py on the item catalogue in adapters/cat020_codec.py and the shared block and FSPEC rules in adapters/asterix_frame.py, bidirectional, octet-exact.",
+    "fixture_directory": "cat020",
+    "name_ruling": "The category number and nothing else, for the adapter and its fixture directory, as cat021, cat023, cat034, cat048 and cat062 are named. The module carries the family prefix, asterix_cat020, as theirs do."
+  },
+  "source": {
+    "document": "EUROCONTROL Specification for Surveillance Data Exchange - ASTERIX Part 14 Category 020: Multilateration Target Reports",
+    "document_identifier": "EUROCONTROL-SPEC-0149-14",
+    "isbn": "978-2-87497-028-3",
+    "edition": "1.11",
+    "edition_date_as_the_document_states_it": "02/07/2025",
+    "edition_date_where": "The cover's identification block and the Document Characteristics table on page ii both state 02/07/2025. The change record's row for this edition says July 2025.",
+    "edition_date_on_the_publication_page": "3 July 2025, one day later than the cover. The status list gives 02 July 2025. The cover is what is recorded as the date.",
+    "status_on_the_cover": "Released Issue",
+    "status_in_the_running_headers": "Released Edition",
+    "intended_for": "General Public",
+    "retrieved_at": "2026-12-24",
+    "retrieved_from": "https://www.eurocontrol.int/sites/default/files/2025-07/cat020-asterix-mlt-messages-part-14-ed111.pdf, linked from https://www.eurocontrol.int/publication/cat020-eurocontrol-specification-surveillance-data-exchange-asterix-part-14-category-20",
+    "bytes": 652991,
+    "sha256": "8362528278c548a09261bdf0e80ebc4f21f7bb5fa62ea361052635c98e05983a",
+    "pages": 55,
+    "pdf_version": "1.7",
+    "local_path": "fixtures/cat020/spec/eurocontrol-asterix-cat020-pt14-ed111.pdf",
+    "verification_performed": [
+      "SHA-256 and byte count computed from the file on disk at the path above.",
+      "Pages: the page objects reachable from the catalog's /Pages tree, walked in /Kids order, are 55. The declared /Count is 55 and a scan of raw page objects finds 55.",
+      "Identity read from the document and not from the filename: the cover and the page-ii table both state Edition 1.11 and EUROCONTROL-SPEC-0149-14.",
+      "Every item of section 5.2 and Table 3 of section 5.3.1 read from this copy."
+    ]
+  },
+  "licence": {
+    "class": "PUBLIC_GOVERNMENT",
+    "where": "PDF page 55, the last page",
+    "terms_in_substance": "Published for information purposes. It may be copied in whole or in part if EUROCONTROL is mentioned as the source and the copy is not used for commercial purposes, and it may not be modified without prior written permission from EUROCONTROL.",
+    "consequence": "The document is not redistributed here: the PDF is untracked and this record reproduces its identity. No EUROCONTROL text is carried beyond the short quotations a ruling needs."
+  },
+  "the_pin_IS_the_current_edition": {
+    "availability_check": {
+      "edition": "1.11",
+      "offered": true,
+      "checked_on": "2026-12-24",
+      "what_was_checked": "EUROCONTROL's publication page for ASTERIX Part 14 Category 20, named in source.retrieved_from.",
+      "result": "Edition 1.11 is the newest file on the page, above Edition 1.10 of 19 February 2021. The publisher's list of categories and statuses, of 22 October 2025, names the same edition.",
+      "what_is_NOT_claimed": "That no later edition exists unpublished."
+    }
+  },
+  "what_the_document_defines": {
+    "data_items": [
+      "I020/010",
+      "I020/020",
+      "I020/030",
+      "I020/041",
+      "I020/042",
+      "I020/050",
+      "I020/055",
+      "I020/070",
+      "I020/090",
+      "I020/100",
+      "I020/105",
+      "I020/110",
+      "I020/140",
+      "I020/161",
+      "I020/170",
+      "I020/202",
+      "I020/210",
+      "I020/220",
+      "I020/230",
+      "I020/245",
+      "I020/250",
+      "I020/260",
+      "I020/300",
+      "I020/310",
+      "I020/400",
+      "I020/500"
+    ],
+    "count": 26,
+    "locus": "sections 5.2.1 to 5.2.26",
+    "mandatory": "I020/010 (section 5.2.1) and I020/020 (section 5.2.2), each present in each ASTERIX record. I020/140 (section 5.2.13) is present in every record except in case of failure of all sources of time-stamping, so its absence is a stated state and not a defect."
+  },
+  "the_uap": {
+    "locus": "section 5.3.1, Table 3",
+    "single": true,
+    "order_by_frn": [
+      "I020/010",
+      "I020/020",
+      "I020/140",
+      "I020/041",
+      "I020/042",
+      "I020/161",
+      "I020/170",
+      "I020/070",
+      "I020/202",
+      "I020/090",
+      "I020/100",
+      "I020/220",
+      "I020/245",
+      "I020/110",
+      "I020/105",
+      "I020/210",
+      "I020/300",
+      "I020/310",
+      "I020/500",
+      "I020/400",
+      "I020/250",
+      "I020/230",
+      "I020/260",
+      "I020/030",
+      "I020/055",
+      "I020/050",
+      "RE",
+      "SP"
+    ],
+    "frn_count": 28,
+    "spare_frns": [],
+    "fspec_octets_maximum": 4,
+    "how_the_maximum_is_derived": "Table 3 prints an FX row after FRN 7, 14, 21 and 28. No FRN 29 exists, so an FX bit set in the fourth octet leads nowhere and the block is refused."
+  },
+  "the_two_positions": {
+    "wgs84": "I020/041, section 5.2.4: two 32-bit two's-complement fields, LSB 180/2^25 degrees, latitude -90 to 90 inclusive and longitude from -180 inclusive to 180 exclusive. 32 bits reach far past both ranges, so a value outside them is representable and is refused.",
+    "cartesian": "I020/042, section 5.2.5: two 24-bit two's-complement fields, LSB 0.5 m, from the MLT System Reference Point. Section 4.3.1 defines that point in items of category 019 and category 025, so no category 020 record states it.",
+    "ruling": "The WGS-84 item is Entity.position and the Cartesian one is parked in metres with the reason beside it. Holding the reference point from one payload for use on another would be cross-payload state."
+  },
+  "the_time_of_day": "I020/140, section 5.2.13: 24 bits, LSB 1/128 s, elapsed time since last midnight, UTC, reset to zero each day at midnight. No date and no printed range. The date comes from the injected clock by the nearest-midnight rule; a value of 86400 s or more is refused.",
+  "not_committed": {
+    "the_pdf_is_not_in_git": true,
+    "why": "No PDF is tracked in this repository. An edition, a byte count and a SHA-256 let any reader fetch the same file and check it."
+  },
+  "ambiguity_register": {
+    "convention": "Numbered from 1 within this row set.",
+    "entries": {
+      "1": "Two status words: 'Released Issue' on the cover and 'Released Edition' in the running headers. Both recorded, neither picked.",
+      "2": "Section 4.7.1 says the single UAP 'shall be used for both target reports and service messages', and section 4.1 says service messages are defined as category 019 or category 025. This adapter reads target reports of category 020 only.",
+      "3": "Section 5.2.4 makes one of the two positions mandatory for airport use and I020/041 present if available for wide area use. No item states which use a record belongs to, so a record with neither position is accepted and yields no Position.",
+      "4": "Section 5.2.10's note says quality bits 'set to one (high)' while the item's own table makes a set bit low quality. The twelve bits are carried raw.",
+      "5": "Section 5.2.13 prints no range for the time of day. The range refused above is derived from the note that the value resets at midnight.",
+      "6": "Section 5.2.22's Definition speaks of a 'Currently active' Resolution Advisory and its Encoding Rule of one generated in the last update period. The 56 bits are carried undecoded and the item raises no severity.",
+      "7": "Section 5.2.26 states an LSB of 0.25 for a correlation coefficient, whose magnitude cannot exceed 1, and does not say whether DOP-xy is signed. Both are carried raw.",
+      "8": "Section 5.2.26 labels five spare presence bits as subfields. A subfield with no definition has no length, so a record that sets one of them is refused.",
+      "9": "Section 5.2.26's note recommends an accuracy item of the Reserved Expansion Field, which this document does not define. The field is carried verbatim.",
+      "10": "Section 5.2.2 lets a Mode S multilateration bit stand beside other technology bits and section 5.2.19 requires I020/230 for data related to a Mode S target. No item states that the target is one, so the item's absence is recorded in unavailable_fields and not refused."
+    }
+  }
+}

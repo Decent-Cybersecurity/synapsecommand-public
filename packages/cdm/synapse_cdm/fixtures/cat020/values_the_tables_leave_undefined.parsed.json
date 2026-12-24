@@ -1,0 +1,124 @@
+{
+  "block": {
+    "category": 20,
+    "length": 54,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "ffedb180",
+      "index": 0,
+      "item_octets": {
+        "I020/010": "2525",
+        "I020/020": "40",
+        "I020/041": "00a38e3900400000",
+        "I020/042": "0061a8ffbe5f",
+        "I020/070": "0535",
+        "I020/090": "04d8",
+        "I020/105": "1388",
+        "I020/140": "2a3000",
+        "I020/161": "00c7",
+        "I020/170": "18",
+        "I020/202": "01e00280",
+        "I020/220": "0029ab",
+        "I020/230": "fbe0",
+        "I020/245": "c01586f0c60820",
+        "I020/300": "63",
+        "I020/310": "00"
+      },
+      "items": {
+        "I020/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I020/020": {
+          "dme": 0,
+          "hf": 0,
+          "ms": 1,
+          "ot": 0,
+          "ssr": 0,
+          "uat": 0,
+          "vdl4": 0
+        },
+        "I020/041": {
+          "latitude_raw": 10718777,
+          "longitude_raw": 4194304
+        },
+        "I020/042": {
+          "x_raw": 25000,
+          "y_raw": 16760415
+        },
+        "I020/070": {
+          "code": "2465",
+          "code_raw": 1333,
+          "g": 0,
+          "l": 0,
+          "spare_bit_13": 0,
+          "v": 0
+        },
+        "I020/090": {
+          "flight_level_raw": 1240,
+          "g": 0,
+          "v": 0
+        },
+        "I020/105": {
+          "geometric_height_raw": 5000
+        },
+        "I020/140": {
+          "time_of_day_raw": 2764800
+        },
+        "I020/161": {
+          "spare_bits_16_13": 0,
+          "track_number": 199
+        },
+        "I020/170": {
+          "cdm": 3,
+          "cdm_text": "Invalid",
+          "cnf": 0,
+          "cst": 0,
+          "mah": 0,
+          "sth": 0,
+          "tre": 0
+        },
+        "I020/202": {
+          "vx_raw": 480,
+          "vy_raw": 640
+        },
+        "I020/220": {
+          "address": "0029AB",
+          "address_raw": 10667
+        },
+        "I020/230": {
+          "aic": 1,
+          "arc": 1,
+          "b1a": 0,
+          "b1b": 0,
+          "casevn": 3,
+          "casevn_text": null,
+          "com": 7,
+          "com_text": null,
+          "mssc": 1,
+          "stat": 6,
+          "stat_text": null
+        },
+        "I020/245": {
+          "identification": "EX#01",
+          "identification_raw": 23669309311008,
+          "spare_bits_54_49": 0,
+          "sti": 3,
+          "sti_text": null
+        },
+        "I020/300": {
+          "vfi": 99,
+          "vfi_text": null
+        },
+        "I020/310": {
+          "msg": 0,
+          "msg_text": null,
+          "trb": 0
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

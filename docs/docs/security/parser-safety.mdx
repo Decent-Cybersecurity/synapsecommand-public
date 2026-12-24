@@ -2,7 +2,7 @@
 title: Parser safety
 sidebar_label: Parser safety
 sidebar_position: 2
-description: The five bounds and where they live, the rules an adapter MUST follow for XML, JSON, archives and SQLite, and the audit of every parser call in the thirty-seven shipped adapters.
+description: The five bounds and where they live, the rules an adapter MUST follow for XML, JSON, archives and SQLite, and the audit of every parser call in the thirty-eight shipped adapters.
 ---
 
 # Parser safety
@@ -10,7 +10,7 @@ description: The five bounds and where they live, the rules an adapter MUST foll
 Every adapter in this repository is handed bytes somebody else produced. This page is the policy
 those parsers are held to. It is written for the formats **Part 2** brings — AIXM and KML (XML),
 KMZ (a zip), GeoPackage (a zip and a SQLite database) — because those are the ones where a
-parser's default behaviour is dangerous, and it is enforced today on the thirty-seven adapters that
+parser's default behaviour is dangerous, and it is enforced today on the thirty-eight adapters that
 ship — since 2026-09-20/21 that roster includes the Part 2 formats it was written for: AIXM 5.1.1
 and 5.2 and C2SIM (XML), GeoPackage (a SQLite database) and GeoJSON.
 
@@ -39,8 +39,8 @@ hardened against a figure the report does not print.
 > `enforced_at` point, and the `test` that proves the refusal.
 
 > A bound **MUST NOT** be described as the format's normative maximum unless the specification
-> actually says so. Thirty-one of the thirty-seven adapters declare an implementation cap and say so in
-> the enum and in the prose; the six ASTERIX categories declare the normative `LEN` field.
+> actually says so. Thirty-one of the thirty-eight adapters declare an implementation cap and say so in
+> the enum and in the prose; the seven ASTERIX categories declare the normative `LEN` field.
 
 Which bound runs before which allocation — size before the depth scan, the depth scan before
 `json.loads`, the XML tree measured only after expat has built it — and what the conformance
@@ -51,7 +51,7 @@ worker and the hosting application each add on top is the subject of
 
 ### What is enforced today
 
-`max_input_bytes` is declared and enforced on **all thirty-seven**. `max_depth` is declared and
+`max_input_bytes` is declared and enforced on **all thirty-eight**. `max_depth` is declared and
 enforced on the **five XML readers** — `tak` and `stanag4676` since 2026-09-16, and `c2sim`,
 `aixm511` and `aixm52` since 2026-09-21, the last three inside expat's start-element handler
 through `secure_xml` — on the **five that decode JSON** — `adsb`, `ais`, `legion` and `pntmap`
@@ -90,7 +90,7 @@ and on `iem_n0q` (since 2026-10-17: one Event a PNG), and on `frost_observations
 50 000 Events and Entities a response, counted after every observation is classified and before any
 object is built), and on `cesmo_internal` (since 2026-10-24: 2,001, the kit's worst case of 1,000
 upserts and the snapshot Event, held by the schema's 1,000 records before any object is built), each before the objects it bounds are built, and declared absent with a reason on
-the other twenty-five.
+the other twenty-six.
 `max_decompressed_bytes` is declared and enforced on `readsb_trace` (since 2026-10-15: 64 MiB,
 held while zlib inflates the trace file's one gzip member, the first octet past it refused before
 it is kept) and on `nexrad2` (since 2026-10-15: 402,979,072 octets a volume, held while each LDM
@@ -103,8 +103,8 @@ decoded size compared with the bound before an octet is decompressed and LZW, De
 each held to exactly the block's size) and on `iem_n0q` (since 2026-10-17: 80 MiB, above the 65,885,400
 octets of rows the product's 12200 x 5400 grid inflates to; IHDR is held to that grid before an octet
 is inflated, and the image data is inflated into a buffer of exactly its rows, the first octet past
-them refused) and declared absent with a reason on the other thirty-two.
-`max_parse_seconds` is declared absent with a reason on all thirty-seven, and `max_depth` on the other ten; none of those absences is
+them refused) and declared absent with a reason on the other thirty-three.
+`max_parse_seconds` is declared absent with a reason on all thirty-eight, and `max_depth` on the other eleven; none of those absences is
 enforced, and no page here says otherwise.
 
 Enforcement of `max_input_bytes` is in the base class, at class-definition time:
@@ -158,7 +158,7 @@ nested one thousand deep, so check **H** records the refusal on every run.
 > same number — `stanag4676`'s included, although that reader never descends past what the class
 > model names.
 
-### The thirty-seven declarations
+### The thirty-eight declarations
 
 | adapter | `max_input_bytes` | kind | where the figure comes from |
 |---|---|---|---|
@@ -168,6 +168,7 @@ nested one thousand deep, so check **H** records the refusal on every run.
 | `cat048` | 65 535 | **normative** | as above |
 | `cat062` | 65 535 | **normative** | as above |
 | `cat010` | 65 535 | **normative** | as above |
+| `cat020` | 65 535 | **normative** | as above |
 | `adsb` | 64 | implementation cap | the longest AVR line carrying a 112-bit squitter is 42 characters |
 | `ais` | 1 024 | implementation cap | NMEA 0183 caps a sentence at 82 characters and a message at 9 fragments — 738 — plus TAG blocks |
 | `stanag4586` | 65 536 | implementation cap | one DLI message is bounded at 528 octets; the number of messages per datagram is not |
@@ -441,7 +442,7 @@ Linux-only and is refused where it cannot be enforced — `docs/docs/security/de
 no adapter declared a bound to check; it is now in the required set for every adapter in the
 sweep, which is what would notice a bound being quietly removed from a manifest.
 
-## 7. The audit: every parser call in the thirty-seven
+## 7. The audit: every parser call in the thirty-eight
 
 Taken with
 `grep -rn "ET.fromstring\|xml\.\|zipfile\|sqlite3\|gzip\|zlib\|json.loads" packages/cdm/synapse_cdm/adapters/`.

@@ -95,6 +95,7 @@ adapters registered`.
 | `adsb` | bidirectional | 32 | L3 | VERIFIED |
 | `ais` | bidirectional | 22 | L3 | VERIFIED |
 | `cat021` | bidirectional | 40 | L3 | VERIFIED |
+| `cat020` | bidirectional | 58 | L4 | VERIFIED (**post-3.9.1**, in no release) |
 | `cat023` | bidirectional | 34 | L3 | VERIFIED |
 | `cat034` | bidirectional | 34 | L3 | VERIFIED |
 | `cat048` | bidirectional | 82 | L3 | VERIFIED |

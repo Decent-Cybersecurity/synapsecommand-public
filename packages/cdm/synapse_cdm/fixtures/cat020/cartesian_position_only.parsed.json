@@ -1,0 +1,55 @@
+{
+  "block": {
+    "category": 20,
+    "length": 24,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "ed0380",
+      "index": 0,
+      "item_octets": {
+        "I020/010": "2525",
+        "I020/020": "80",
+        "I020/042": "ffec77000e10",
+        "I020/105": "00f0",
+        "I020/110": "00c8",
+        "I020/140": "2a3000",
+        "I020/161": "00c7"
+      },
+      "items": {
+        "I020/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I020/020": {
+          "dme": 0,
+          "hf": 0,
+          "ms": 0,
+          "ot": 0,
+          "ssr": 1,
+          "uat": 0,
+          "vdl4": 0
+        },
+        "I020/042": {
+          "x_raw": 16772215,
+          "y_raw": 3600
+        },
+        "I020/105": {
+          "geometric_height_raw": 240
+        },
+        "I020/110": {
+          "measured_height_raw": 200
+        },
+        "I020/140": {
+          "time_of_day_raw": 2764800
+        },
+        "I020/161": {
+          "spare_bits_16_13": 0,
+          "track_number": 199
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

@@ -27,8 +27,8 @@ pattern that stops matching is a FAILURE with the path and the pattern quoted, a
 re-anchor it deliberately rather than to delete the row.
 
 The double-count sites are the ones this exists for most. `symbology.py` and
-`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that thirty-seven adapters
-cannot grow thirty-seven slightly different opinions" — and that is exactly the shape that half-edited
+`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that thirty-eight adapters
+cannot grow thirty-eight slightly different opinions" — and that is exactly the shape that half-edited
 last time: commit 94c000a had to repair "seven adapters cannot grow six slightly different
 opinions", a sentence that had been half-updated and read as prose either way.
 """
@@ -1853,7 +1853,7 @@ TREE_EXEMPT: tuple[tuple[str, str, str], ...] = (
      "named subset — adapters with a pinned specification on disk. It moved six to seven when "
      "`stanag4609` shipped into `fixtures/klv/spec/`, which is how it reached this list"),
     ("packages/cdm/synapse_cdm/adapters/stanag4676.py",
-     "one airframe seen by six adapters derives one entity_id",
+     "one airframe seen by seven adapters derives one entity_id",
      "named subset, and pinned by ICAO24_SITES above — the adapters sharing that namespace"),
     ("tests/test_cdm_ordinals.py", "fewer than eight distinct adapters were bound anywhere",
      "a FLOOR on a sweep's own coverage, not a count of the roster"),

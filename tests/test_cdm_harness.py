@@ -537,7 +537,7 @@ def test_the_cli_exits_with_a_distinct_code_and_writes_the_message_to_stderr(
 #: make that assertion fail, and relaxing it to a subset check would give up the thing it pins.
 SHIPPED_FIXTURE_DIRS = {"adsb": "adsb", "aixm511": "aixm511", "aixm52": "aixm52", "ais": "ais", "c2sim": "c2sim", "cat010": "cat010",
                         "cat021": "cat021",
-                        "cat023": "cat023", "cat034": "cat034", "cat048": "cat048",
+                        "cat020": "cat020", "cat023": "cat023", "cat034": "cat034", "cat048": "cat048",
                         "cat062": "cat062", "dis7": "dis7", "geojson": "geojson", "geopackage": "geopackage",
                         "gmti": "gmti", "legion": "legion",
                         "pntmap": "pntmap", "stanag4586": "stanag4586",

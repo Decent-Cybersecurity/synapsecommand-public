@@ -1,0 +1,118 @@
+{
+  "block": {
+    "category": 20,
+    "length": 54,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "ffedc180",
+      "index": 0,
+      "item_octets": {
+        "I020/010": "2525",
+        "I020/020": "40",
+        "I020/041": "ff000000fe000000",
+        "I020/042": "8000007fffff",
+        "I020/070": "0535",
+        "I020/090": "3ff3",
+        "I020/105": "ffe6",
+        "I020/140": "2a3000",
+        "I020/161": "00c7",
+        "I020/170": "08",
+        "I020/202": "80000000",
+        "I020/210": "807f",
+        "I020/220": "0029ab",
+        "I020/230": "20e0",
+        "I020/245": "801584844b0c60"
+      },
+      "items": {
+        "I020/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I020/020": {
+          "dme": 0,
+          "hf": 0,
+          "ms": 1,
+          "ot": 0,
+          "ssr": 0,
+          "uat": 0,
+          "vdl4": 0
+        },
+        "I020/041": {
+          "latitude_raw": 4278190080,
+          "longitude_raw": 4261412864
+        },
+        "I020/042": {
+          "x_raw": 8388608,
+          "y_raw": 8388607
+        },
+        "I020/070": {
+          "code": "2465",
+          "code_raw": 1333,
+          "g": 0,
+          "l": 0,
+          "spare_bit_13": 0,
+          "v": 0
+        },
+        "I020/090": {
+          "flight_level_raw": 16371,
+          "g": 0,
+          "v": 0
+        },
+        "I020/105": {
+          "geometric_height_raw": 65510
+        },
+        "I020/140": {
+          "time_of_day_raw": 2764800
+        },
+        "I020/161": {
+          "spare_bits_16_13": 0,
+          "track_number": 199
+        },
+        "I020/170": {
+          "cdm": 1,
+          "cdm_text": "Climbing",
+          "cnf": 0,
+          "cst": 0,
+          "mah": 0,
+          "sth": 0,
+          "tre": 0
+        },
+        "I020/202": {
+          "vx_raw": 32768,
+          "vy_raw": 0
+        },
+        "I020/210": {
+          "ax_raw": 128,
+          "ay_raw": 127
+        },
+        "I020/220": {
+          "address": "0029AB",
+          "address_raw": 10667
+        },
+        "I020/230": {
+          "aic": 1,
+          "arc": 1,
+          "b1a": 0,
+          "b1b": 0,
+          "casevn": 0,
+          "casevn_text": "Non-extended version",
+          "com": 1,
+          "com_text": "Comm. A and Comm. B capability",
+          "mssc": 1,
+          "stat": 0,
+          "stat_text": "No alert, no SPI, aircraft airborne"
+        },
+        "I020/245": {
+          "identification": "EXRDR01",
+          "identification_raw": 23658899377248,
+          "spare_bits_54_49": 0,
+          "sti": 2,
+          "sti_text": "Callsign downlinked from transponder"
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

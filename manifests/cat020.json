@@ -1,0 +1,80 @@
+{
+  "adapter": {
+    "adapter_version": "1.0.0",
+    "binding": "standard-encoding",
+    "capabilities": {
+      "directions_exercised": [
+        "ingest",
+        "egress"
+      ],
+      "limits": {
+        "absent_because": {
+          "max_decompressed_bytes": "this adapter accepts no archived or compressed payload, so there is no expansion to bound",
+          "max_depth": "an ASTERIX data block nests only through compound items, to a depth the UAP fixes",
+          "max_objects": "one record is at least five octets and yields two objects, so the byte bound already limits the count; no separate bound is enforced",
+          "max_parse_seconds": "no wall-clock bound is enforced by this adapter; the decoder is one forward pass over an input the byte bound has already limited"
+        },
+        "declared_because": {
+          "max_input_bytes": {
+            "enforced_at": "`Adapter.__init_subclass__` wraps this class's own `to_cdm` with `enforce_input_bound` at class-definition time (`adapter.py`, `_bind_input_bound`), so the payload is measured and refused before any decoder in this module runs",
+            "kind": "normative",
+            "source": "NORMATIVE. \u00a74.7.2 makes LEN 'a two-octet field indicating the total length in octets of the Data Block, including the CAT and LEN fields', and two octets cannot express more than 65535. The number is the standard's and not this repository's.",
+            "test": "tests/test_cdm_input_bounds.py::test_every_adapter_refuses_one_octet_over_its_declared_bound"
+          }
+        },
+        "max_decompressed_bytes": null,
+        "max_depth": null,
+        "max_input_bytes": 65535,
+        "max_objects": null,
+        "max_parse_seconds": null
+      },
+      "message_types": [
+        "ASTERIX data blocks of category 020"
+      ],
+      "unknown_fields": "none",
+      "unknown_fields_basis": "ASTERIX is a closed catalogue of data items selected by an FSPEC bitmask: an item the catalogue does not define cannot be expressed on the wire at all, and a parsed twin handed in as a dict is re-encoded, re-read and refused if it differs from what its own octets say, so an added key is a refusal and never a silent drop",
+      "wire": true
+    },
+    "claim_external_system": null,
+    "claim_status": "VERIFIED",
+    "constituents": [],
+    "direction": "bidirectional",
+    "evidence": {
+      "available": false
+    },
+    "format": {
+      "name": "EUROCONTROL ASTERIX Category 020 \u2014 Multilateration Target Reports",
+      "version": "Edition 1.11"
+    },
+    "id": "cat020",
+    "license_class": "PUBLIC_GOVERNMENT",
+    "limitations": [
+      "the position is I020/041's WGS-84 position or it is absent: a record that states only the Cartesian position of I020/042 yields an Entity with no Position, because the reference point it is measured from is stated by another category's message",
+      "I020/202 yields a speed and no course: its axes are the local plane's and north is geographical north at the reference point, not at the target",
+      "the Reserved Expansion and Special Purpose fields are carried verbatim and never interpreted: the pinned document defines the contents of neither",
+      "the BDS registers of I020/250, the Resolution Advisory of I020/260 and the Gray-coded Mode-C reply of I020/100 are carried undecoded, because their layouts are in documents this repository does not pin",
+      "the time of day carries no date: the date comes from the injected clock by the nearest-midnight rule, so a record received more than twelve hours after it was stamped is dated wrongly",
+      "every packaged fixture is synthetic; no recorded traffic and no other implementation has been read or exercised",
+      "`evidence.available` is false because no published Release carries this adapter's records yet; it becomes true at the first release that attaches them"
+    ],
+    "limitations_empty_reason": null,
+    "maturity": {
+      "basis": "L4 ROUND-TRIP VERIFIED on this repository's own evidence. The harness's `translate`, `schema` and `provenance` checks are PASS on every packaged fixture (L1 to L3). The `lossless` column rests on the PATH-BOUND LEDGER: `MAPPINGS` binds the block envelope and every record of a parsed twin to `residual.data` as residual subtrees and the ledger reports no LOST leaf. `from_cdm(to_cdm(raw))` reproduces every octet fixture under the declared `bytes` tolerance (`ROUNDTRIP_TOLERANCE`), re-encoding every item from its decoded fields and comparing it with the octets as read, so `synapse conformance run --adapter cat020` computes E = PASS with D on the ledger basis. The adapter's own statement of the round-trip claim is tests/test_cdm_asterix_cat020_adapter.py::test_every_fixture_round_trips_byte_exactly. L5 is NOT declared: the rung above L4 rests on `M` (streaming) being inapplicable, and a rung passed vacuously is not a rung declared (ARCHITECTURE.md \u00a73.6, rule 4). Every fixture is synthetic and no independent implementation has been exercised.",
+      "external_exercise": null,
+      "level": "L4"
+    },
+    "name": "ASTERIX CAT020",
+    "payload_adapter": null,
+    "profiles": [],
+    "residual": "structured"
+  },
+  "api": {
+    "version": "3"
+  },
+  "cdm": {
+    "schema_version": "3.2.0",
+    "supported": "3.x"
+  },
+  "manifest_schema_version": "2.1.0",
+  "schema_id": "synapse.adapter-manifest/v1"
+}

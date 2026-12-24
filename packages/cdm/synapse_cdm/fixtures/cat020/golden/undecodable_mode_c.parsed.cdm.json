@@ -1,0 +1,192 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always. No item states an identity, and an address, a callsign or a Mode code is not one",
+      "data_source": {
+        "basis": "I020/010, 'Identification of the system from which the data are received'. It names the SENSOR and not the target, so it is not a SourceId",
+        "sac": 37,
+        "sic": 37
+      },
+      "detection_technologies": [
+        "Non-Mode S 1090MHz multilateration"
+      ],
+      "entity_type_basis": "PLATFORM: I020/020 states at least one multilateration technology, so a transmitter was located, and a transmitter is carried by something. A field monitor (RAB) and a surface vehicle (I020/300) read PLATFORM too, and their own items say which they are",
+      "identity_basis": {
+        "note": "the record states no target address, so the id is scoped to THIS REPORT: SAC/SIC, the raw time of day, the raw positions and the record index. Not I020/161, a 12-bit track number the sensor reuses: keyed on it, two targets hours apart would become one entity. The cost is that successive reports of one such target have different ids"
+      },
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "position_basis": {
+        "accuracy": "None: the record carries no I020/500",
+        "altitude": "None: the record carries no I020/105, and the pressure altitude in I020/090 and the local height in I020/110 are not heights above the ellipsoid",
+        "item": "I020/041",
+        "lsb_degrees": 5.364418029785156e-06,
+        "position_source_basis": "SENSOR: a multilateration solution is a position the sensor computed from the arrival times of the target's own signals, which is none of GNSS, INERTIAL and MANUAL, and I020/170 does not state it smoothed or coasted"
+      },
+      "unavailable_fields": [],
+      "unresolved_raw": {
+        "I020/100 Mode-C reply": {
+          "gray_raw": 2049,
+          "reason": "not decoded. \u00a75.2.10 sends the item only when 'a not validated or undecodable Mode C has been received', so a decoded altitude would be the value the item exists to say is not available"
+        }
+      }
+    },
+    "confidence": null,
+    "entity_id": "e0ff3417-f778-5959-9832-247a0725356f",
+    "entity_type": "PLATFORM",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 57.50000059604645,
+      "lon": 22.5,
+      "position_source": "SENSOR",
+      "vertical": null
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 20,
+          "length": 23,
+          "record_count": 1
+        },
+        "record": {
+          "fspec": "f110",
+          "index": 0,
+          "item_octets": {
+            "I020/010": "2525",
+            "I020/020": "80",
+            "I020/041": "00a38e3900400000",
+            "I020/100": "c8010801",
+            "I020/140": "2a3000"
+          },
+          "items": {
+            "I020/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I020/020": {
+              "dme": 0,
+              "hf": 0,
+              "ms": 0,
+              "ot": 0,
+              "ssr": 1,
+              "uat": 0,
+              "vdl4": 0
+            },
+            "I020/041": {
+              "latitude_raw": 10718777,
+              "longitude_raw": 4194304
+            },
+            "I020/100": {
+              "g": 1,
+              "low_quality_pulses_raw": 2049,
+              "mode_c_gray_raw": 2049,
+              "spare_bits_16_13": 0,
+              "spare_bits_30_29": 0,
+              "v": 1
+            },
+            "I020/140": {
+              "time_of_day_raw": 2764800
+            }
+          },
+          "record_count": 1
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 020 \u2014 Multilateration Target Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat020",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 020 \u2014 Multilateration Target Reports",
+      "format_version": "Edition 1.11",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT020",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525|2764800|10718777|4194304|no-x|no-y|0",
+        "system": "CAT020_REPORT"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "event_id": "f783dabd-7242-5d45-ba89-9f902910e681",
+    "event_type": "DETECTION",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "event_type_basis": "a multilateration target report is a sensor's detection of a transmitter",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I020/140",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2764800,
+        "time_of_day_s": 21600.0
+      },
+      "record_count": 1,
+      "record_index": 0,
+      "severity_basis": {
+        "declined": [],
+        "severity": "INFO: this category defines no emergency declaration"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "e0ff3417-f778-5959-9832-247a0725356f"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 20,
+          "length": 23,
+          "record_count": 1
+        },
+        "fspec": "f110",
+        "record_index": 0
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 020 \u2014 Multilateration Target Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat020",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 020 \u2014 Multilateration Target Reports",
+      "format_version": "Edition 1.11",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT020",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525|2764800|10718777|4194304|no-x|no-y|0",
+        "system": "CAT020_REPORT"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

@@ -1,0 +1,37 @@
+{
+  "block": {
+    "category": 20,
+    "length": 10,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "e0",
+      "index": 0,
+      "item_octets": {
+        "I020/010": "2525",
+        "I020/020": "00",
+        "I020/140": "2a3000"
+      },
+      "items": {
+        "I020/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I020/020": {
+          "dme": 0,
+          "hf": 0,
+          "ms": 0,
+          "ot": 0,
+          "ssr": 0,
+          "uat": 0,
+          "vdl4": 0
+        },
+        "I020/140": {
+          "time_of_day_raw": 2764800
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

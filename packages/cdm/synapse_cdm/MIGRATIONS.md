@@ -155,7 +155,7 @@ behind it.
    stays a PRE-CHECK and does not become a sixth condition: the workflow checks condition 1
    already, and what a clone changes is only whether the finding arrives before the tag or after
    it.
-2. **All thirty-seven harnesses are green**, and at least one of them run against the INSTALLED
+2. **All thirty-eight harnesses are green**, and at least one of them run against the INSTALLED
    wheel rather than the source tree — `gates/wheel_install.py` does both halves and is the gate
    this condition means. The workflow runs it with `--mutation-check`, so the release build also
    proves the gate can still fail. Neither the count nor the roster is written down anywhere that a
@@ -896,7 +896,7 @@ now true of it.
 release tag is `v3.9.1`, and `3.9.1` is what the index serves — `PUBLICATION.md` entry 32 is the
 measurement.
 
-**What moved inside the distribution: 126 files** — `MIGRATIONS.md`, this section, the
+**What moved inside the distribution: 269 files** — `MIGRATIONS.md`, this section, the
 dated witness paragraphs in the release procedure and the pipeline section, the release's dated
 account in the pipeline section, and the index note in the 3.9.1 section being what moved in it;
 and `adapters/geopackage.py`, the correction the GeoPackage paragraph below describes.
@@ -987,6 +987,81 @@ package `README.md`, `__init__.py`, `adapter.py`, `adapters/stanag4676.py` (two 
 module `tests/test_cdm_asterix_cat010_adapter.py`, `manifests/cat010.json`, the support matrix, and
 the documents and tests that state the roster.
 
+For the `cat020` landing of 2026-12-24: the modules `asterix_cat020.py`, `cat020_codec.py`,
+`asterix_frame.py` under `adapters/`; the roster counts and lists in `__init__.py`, `adapter.py`,
+`lossless.py`, `symbology.py`, `version.py`, `pyproject.toml` (comments only) and `README.md`;
+`stanag4676.py`, whose comment and docstring name and count the sharers of the `ICAO24` namespace;
+`FORMAT_COVERAGE.md`, with its status rows, ordinal row and section; and the fixture set under
+`fixtures/cat020/`: at the top level `PROVENANCE.json`, `README.md`,
+`address_kind_not_available.cat020`, `address_kind_not_available.parsed.json`,
+`airborne_mode_s_target.cat020`, `airborne_mode_s_target.parsed.json`,
+`alert_and_ident_are_not_severity.cat020`, `alert_and_ident_are_not_severity.parsed.json`,
+`cartesian_position_only.cat020`, `cartesian_position_only.parsed.json`, `coasted_track.cat020`,
+`coasted_track.parsed.json`, `contributing_devices_of_the_note.cat020`,
+`contributing_devices_of_the_note.parsed.json`, `every_item_in_one_record.cat020`,
+`every_item_in_one_record.parsed.json`, `every_report_flag_set.cat020`,
+`every_report_flag_set.parsed.json`, `flight_status_not_extracted.cat020`,
+`flight_status_not_extracted.parsed.json`, `fspec_longer_than_necessary.cat020`,
+`fspec_longer_than_necessary.parsed.json`, `last_report_of_a_track.cat020`,
+`last_report_of_a_track.parsed.json`, `mode_1_and_mode_2_codes.cat020`,
+`mode_1_and_mode_2_codes.parsed.json`, `mode_s_multilateration_without_item_230.cat020`,
+`mode_s_multilateration_without_item_230.parsed.json`, `no_target_address.cat020`,
+`no_target_address.parsed.json`, `no_technology_bit.cat020`, `no_technology_bit.parsed.json`,
+`no_time_of_day.cat020`, `no_time_of_day.parsed.json`, `non_ads_b_message_address.cat020`,
+`non_ads_b_message_address.parsed.json`, `registers_and_resolution_advisory.cat020`,
+`registers_and_resolution_advisory.parsed.json`, `reserved_and_special_fields_carried.cat020`,
+`reserved_and_special_fields_carried.parsed.json`, `smoothed_ghost_track.cat020`,
+`smoothed_ghost_track.parsed.json`, `southern_and_western_limits.cat020`,
+`southern_and_western_limits.parsed.json`, `spare_bits_nonzero.cat020`,
+`spare_bits_nonzero.parsed.json`, `stamped_before_midnight.cat020`,
+`stamped_before_midnight.parsed.json`, `standard_deviation_only.cat020`,
+`standard_deviation_only.parsed.json`, `surface_vehicle_in_trouble.cat020`,
+`surface_vehicle_in_trouble.parsed.json`, `two_targets_one_block.cat020`,
+`two_targets_one_block.parsed.json`, `undecodable_mode_c.cat020`, `undecodable_mode_c.parsed.json`,
+`values_the_tables_leave_undefined.cat020`, `values_the_tables_leave_undefined.parsed.json`,
+`warning_series_with_an_undefined_code.cat020`, `warning_series_with_an_undefined_code.parsed.json`;
+under `golden/` `address_kind_not_available.cdm.json`, `address_kind_not_available.parsed.cdm.json`,
+`airborne_mode_s_target.cdm.json`, `airborne_mode_s_target.parsed.cdm.json`,
+`alert_and_ident_are_not_severity.cdm.json`, `alert_and_ident_are_not_severity.parsed.cdm.json`,
+`cartesian_position_only.cdm.json`, `cartesian_position_only.parsed.cdm.json`,
+`coasted_track.cdm.json`, `coasted_track.parsed.cdm.json`,
+`contributing_devices_of_the_note.cdm.json`, `contributing_devices_of_the_note.parsed.cdm.json`,
+`every_item_in_one_record.cdm.json`, `every_item_in_one_record.parsed.cdm.json`,
+`every_report_flag_set.cdm.json`, `every_report_flag_set.parsed.cdm.json`,
+`flight_status_not_extracted.cdm.json`, `flight_status_not_extracted.parsed.cdm.json`,
+`fspec_longer_than_necessary.cdm.json`, `fspec_longer_than_necessary.parsed.cdm.json`,
+`last_report_of_a_track.cdm.json`, `last_report_of_a_track.parsed.cdm.json`,
+`mode_1_and_mode_2_codes.cdm.json`, `mode_1_and_mode_2_codes.parsed.cdm.json`,
+`mode_s_multilateration_without_item_230.cdm.json`,
+`mode_s_multilateration_without_item_230.parsed.cdm.json`, `no_target_address.cdm.json`,
+`no_target_address.parsed.cdm.json`, `no_technology_bit.cdm.json`,
+`no_technology_bit.parsed.cdm.json`, `no_time_of_day.cdm.json`, `no_time_of_day.parsed.cdm.json`,
+`non_ads_b_message_address.cdm.json`, `non_ads_b_message_address.parsed.cdm.json`,
+`registers_and_resolution_advisory.cdm.json`, `registers_and_resolution_advisory.parsed.cdm.json`,
+`reserved_and_special_fields_carried.cdm.json`,
+`reserved_and_special_fields_carried.parsed.cdm.json`, `smoothed_ghost_track.cdm.json`,
+`smoothed_ghost_track.parsed.cdm.json`, `southern_and_western_limits.cdm.json`,
+`southern_and_western_limits.parsed.cdm.json`, `spare_bits_nonzero.cdm.json`,
+`spare_bits_nonzero.parsed.cdm.json`, `stamped_before_midnight.cdm.json`,
+`stamped_before_midnight.parsed.cdm.json`, `standard_deviation_only.cdm.json`,
+`standard_deviation_only.parsed.cdm.json`, `surface_vehicle_in_trouble.cdm.json`,
+`surface_vehicle_in_trouble.parsed.cdm.json`, `two_targets_one_block.cdm.json`,
+`two_targets_one_block.parsed.cdm.json`, `undecodable_mode_c.cdm.json`,
+`undecodable_mode_c.parsed.cdm.json`, `values_the_tables_leave_undefined.cdm.json`,
+`values_the_tables_leave_undefined.parsed.cdm.json`,
+`warning_series_with_an_undefined_code.cdm.json`,
+`warning_series_with_an_undefined_code.parsed.cdm.json`; under `malformed/` `PROVENANCE.json`,
+`README.md`, `declared_length_longer_than_the_block.cat020`, `truncated_payload.cat020`; under
+`refusals/` `PROVENANCE.json`, `accuracy_with_a_spare_subfield.cat020`,
+`accuracy_with_no_subfield.cat020`, `contributing_devices_repeated_zero_times.cat020`,
+`descriptor_with_a_third_extension.cat020`, `fspec_of_a_fifth_octet.cat020`,
+`item_runs_past_the_block.cat020`, `latitude_beyond_the_pole.cat020`,
+`length_disagrees_with_buffer.cat020`, `longitude_of_exactly_180.cat020`,
+`missing_data_source_identifier.cat020`, `missing_target_report_descriptor.cat020`,
+`no_record_in_the_block.cat020`, `reserved_field_of_length_zero.cat020`,
+`time_of_day_of_a_whole_day.cat020`, `wrong_category.cat020`; under `spec/` `build_fixtures.py`,
+`cat020_pin.json`.
+
 **THE GEOPACKAGE READER UNDER SQLITE 3.54, 2026-12-24 — a correction to the reader's authorizer;
 no wire contract moves and no version is ruled here.** Measured on SQLite 3.54.1 (Python 3.14.7):
 the library resolves a column's DEFAULT clause when it prepares a statement that reads the column,
@@ -1006,6 +1081,28 @@ stored before its column existed reads NULL for it under a DEFAULT of `strftime(
 suite. This is the behaviour the 3.9.0 readiness report's point L-15 names as pinned around
 and not repaired; it is repaired here. The bump units this moves are left for the release
 round to rule.
+
+**THE ASTERIX CATEGORY 020 ADAPTER LANDS, 2026-12-24: `cat020` as #39, the roster moves thirty-seven to thirty-eight, and no wire contract moves.**
+`cat020` 1.0.0 reads one data block of EUROCONTROL ASTERIX Part 14 Category 020, multilateration
+target reports, Edition 1.11 of July 2025, as its octets or its parsed twin, and writes one `Entity`
+and one `Event` per record, every Entity first; `from_cdm` turns its own Entities back into the same
+octets. All 26 data items and the RE and SP fields are read. The position is the WGS-84 item I020/041
+or absent: the Cartesian I020/042 is measured from a reference point that category 019 or category 025
+states and no category 020 record does, so it is parked in metres. The velocity gives a speed and no
+course, the 24-bit address or the report itself is the identity and never the reused track number,
+affiliation is `UNKNOWN` and severity `INFO`. Position source is `SENSOR`, or `ESTIMATED` for a
+smoothed or coasted track. The item catalogue is `adapters/cat020_codec.py`; the block, FSPEC, time
+and round-trip rules are `adapters/asterix_frame.py`, new here and written to be read by a second
+category. Maturity L4 on the path-bound ledger and the octet round trip, `residual: structured`,
+`evidence.available` false until a release attaches its records. Every fixture is synthetic and no
+other implementation has been exercised. The document is pinned at
+`fixtures/cat020/spec/cat020_pin.json` and not carried. Outside the distribution:
+`manifests/cat020.json`, the support matrix, the parser-safety and roster-count pages,
+`.gitattributes`, `gates/wheel_install.py`'s package-only list, the new test module
+`test_cdm_asterix_cat020_adapter.py`, the roster-pin tests and the release notes' post-3.9.1 row.
+`SCHEMA_VERSION` stays at 3.2.0: no model, enum, published schema or golden of another adapter moved.
+The bump this derives is MINOR (an `Adapter` subclass, three modules' public names and a fixture set
+appear; nothing is removed), so the next release is at least 3.10.0.
 
 **THE 3.9.1 WITNESS ROUND's RECORD, 2026-10-26 — the record is the pipeline's own, for the ninth
 time.** Run 40338462124's `witness` job built `witness-3.9.1.json`, its verify step read `VERIFIED`

@@ -492,6 +492,21 @@ _GRIB2_FIELDS = {
     "zero_width_accumulation": 1,
 }
 
+#: The `cat020` fixtures (2026-12-24) whose golden holds an Entity at the 3.1.0 position source
+#: `SENSOR`, and how many. The others hold no position, or an `ESTIMATED` one.
+_CAT020_SENSOR_POSITIONS = {
+    "address_kind_not_available": 1, "airborne_mode_s_target": 1,
+    "alert_and_ident_are_not_severity": 1, "contributing_devices_of_the_note": 1,
+    "every_item_in_one_record": 1, "every_report_flag_set": 1, "flight_status_not_extracted": 1,
+    "fspec_longer_than_necessary": 1, "last_report_of_a_track": 1, "mode_1_and_mode_2_codes": 1,
+    "mode_s_multilateration_without_item_230": 1, "no_target_address": 1, "no_time_of_day": 1,
+    "non_ads_b_message_address": 1, "registers_and_resolution_advisory": 1,
+    "reserved_and_special_fields_carried": 1, "southern_and_western_limits": 1,
+    "spare_bits_nonzero": 1, "stamped_before_midnight": 1, "standard_deviation_only": 1,
+    "surface_vehicle_in_trouble": 1, "two_targets_one_block": 2, "undecodable_mode_c": 1,
+    "values_the_tables_leave_undefined": 1, "warning_series_with_an_undefined_code": 1,
+}
+
 #: The `cog` fixtures whose golden holds an Event (2026-10-17): the two band files that state a
 #: sensing time, each Event stating `validity.effective`; the other eight are PlanObjects, whose
 #: `validity` predates 3.0.0 and is null here.
@@ -542,7 +557,7 @@ _CAT010_SENSOR_POSITIONS = {
 
 
 def test_the_golden_census_is_what_the_tree_holds():
-    """831 golden files (631 at R0, the 26 `readsb_trace` wrote on 2026-10-15, the 10 `nexrad2`
+    """889 golden files (631 at R0, the 26 `readsb_trace` wrote on 2026-10-15, the 10 `nexrad2`
     wrote the same day, the 23 of the three station-text adapters the same day: 8 `ndbc_stdmet`,
     7 `coops_csv`, 8 `airnow_hourly`, the 26 `grib2` wrote on 2026-10-17, the 20 `cog` wrote the
     same day, the 8 `iem_n0q` wrote the same day, the 10 `barentswatch_hais` and the 10
@@ -550,7 +565,7 @@ def test_the_golden_census_is_what_the_tree_holds():
     Events carry `"validity": null` and so reach no refusal, and the 9 of the three STANAG 4559
     translators, 3 each, wrote on 2026-10-24, whose Events state no 3.2.0 member and so reach no
     refusal, and the 46 `cat010` wrote on
-    2026-12-24, which state no 3.2.0 member); the refusal branch
+    2026-12-24, which state no 3.2.0 member; the 58 `cat020` wrote on 2026-12-24); the refusal branch
     below is reached by six objects at a 3.1.0
     position source, an Entity and its Track in each of three `link16_gateway` goldens (counted
     with grep when this was written), by the 26 `readsb_trace` Tracks at their populated 3.2.0
@@ -561,8 +576,10 @@ def test_the_golden_census_is_what_the_tree_holds():
     `iem_n0q` Events at theirs, one in each of its goldens, by the 10 `barentswatch_hais` Tracks at
     their populated 3.2.0 `attributes`, one in each of its goldens, and by the 34 `frost_observations`
     Events at their 3.2.0 `validity`, one to five in each of its goldens, and by the 20 `cat010`
-    Entities whose position is the 3.1.0 source `SENSOR`, one or two in each of sixteen goldens."""
-    assert len(GOLDENS) == 831
+    Entities whose position is the 3.1.0 source `SENSOR`, one or two in each of sixteen goldens;
+    and by the 52 `cat020` Entities at a 3.1.0 position source, one for each record with a
+    WGS-84 position it does not call smoothed or coasted."""
+    assert len(GOLDENS) == 889
     refused = []
     for path in GOLDENS:
         doc = json.loads(path.read_text(encoding="utf-8"))
@@ -629,6 +646,13 @@ def test_the_golden_census_is_what_the_tree_holds():
         for _ in range(entities)
     ]
     assert len(cat010) == 20
+    cat020 = [
+        (f"cat020/golden/{name}{suffix}", "entity", ("position.position_source", "3.1.0"))
+        for name, entities in _CAT020_SENSOR_POSITIONS.items()
+        for suffix in (".cdm.json", ".parsed.cdm.json")
+        for _ in range(entities)
+    ]
+    assert len(cat020) == 52
     assert sorted(refused) == sorted(
         [
             (
@@ -671,6 +695,7 @@ def test_the_golden_census_is_what_the_tree_holds():
         + barentswatch_hais
         + frost_observations
         + cat010
+        + cat020
     )
 
 

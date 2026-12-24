@@ -1,0 +1,233 @@
+{
+  "block": {
+    "category": 20,
+    "length": 107,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "fffffffe",
+      "index": 0,
+      "item_octets": {
+        "I020/010": "2525",
+        "I020/020": "c11100",
+        "I020/030": "22",
+        "I020/041": "00a38e3900400000",
+        "I020/042": "0061a8ffbe5f",
+        "I020/050": "001f",
+        "I020/055": "0b",
+        "I020/070": "0535",
+        "I020/090": "04d8",
+        "I020/100": "82a50011",
+        "I020/105": "1388",
+        "I020/110": "1360",
+        "I020/140": "2a3000",
+        "I020/161": "00c7",
+        "I020/170": "08",
+        "I020/202": "01e00280",
+        "I020/210": "05fe",
+        "I020/220": "0029ab",
+        "I020/230": "20e0",
+        "I020/245": "801584844b0c60",
+        "I020/250": "011020304050607040",
+        "I020/260": "00000000000000",
+        "I020/300": "00",
+        "I020/310": "01",
+        "I020/400": "022041",
+        "I020/500": "e000060005fffe000c000effff0012",
+        "RE": "03a1b2",
+        "SP": "02c3"
+      },
+      "items": {
+        "I020/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I020/020": {
+          "dme": 0,
+          "first_extension": {
+            "chn": 0,
+            "crt": 0,
+            "gbs": 1,
+            "rab": 0,
+            "sim": 0,
+            "spi": 0,
+            "tst": 0
+          },
+          "hf": 0,
+          "ms": 1,
+          "ot": 0,
+          "second_extension": {
+            "cf": 0,
+            "cf_text": "Target with 24-bit ICAO address",
+            "spare_bits_6_2": 0
+          },
+          "ssr": 1,
+          "uat": 0,
+          "vdl4": 0
+        },
+        "I020/030": {
+          "codes": [
+            {
+              "code": 17,
+              "text": "Mode S error correction applied"
+            }
+          ]
+        },
+        "I020/041": {
+          "latitude_raw": 10718777,
+          "longitude_raw": 4194304
+        },
+        "I020/042": {
+          "x_raw": 25000,
+          "y_raw": 16760415
+        },
+        "I020/050": {
+          "code": "0037",
+          "code_raw": 31,
+          "g": 0,
+          "l": 0,
+          "spare_bit_13": 0,
+          "v": 0
+        },
+        "I020/055": {
+          "code": "23",
+          "code_raw": 11,
+          "g": 0,
+          "l": 0,
+          "v": 0
+        },
+        "I020/070": {
+          "code": "2465",
+          "code_raw": 1333,
+          "g": 0,
+          "l": 0,
+          "spare_bit_13": 0,
+          "v": 0
+        },
+        "I020/090": {
+          "flight_level_raw": 1240,
+          "g": 0,
+          "v": 0
+        },
+        "I020/100": {
+          "g": 0,
+          "low_quality_pulses_raw": 17,
+          "mode_c_gray_raw": 677,
+          "spare_bits_16_13": 0,
+          "spare_bits_30_29": 0,
+          "v": 1
+        },
+        "I020/105": {
+          "geometric_height_raw": 5000
+        },
+        "I020/110": {
+          "measured_height_raw": 4960
+        },
+        "I020/140": {
+          "time_of_day_raw": 2764800
+        },
+        "I020/161": {
+          "spare_bits_16_13": 0,
+          "track_number": 199
+        },
+        "I020/170": {
+          "cdm": 1,
+          "cdm_text": "Climbing",
+          "cnf": 0,
+          "cst": 0,
+          "mah": 0,
+          "sth": 0,
+          "tre": 0
+        },
+        "I020/202": {
+          "vx_raw": 480,
+          "vy_raw": 640
+        },
+        "I020/210": {
+          "ax_raw": 5,
+          "ay_raw": 254
+        },
+        "I020/220": {
+          "address": "0029AB",
+          "address_raw": 10667
+        },
+        "I020/230": {
+          "aic": 1,
+          "arc": 1,
+          "b1a": 0,
+          "b1b": 0,
+          "casevn": 0,
+          "casevn_text": "Non-extended version",
+          "com": 1,
+          "com_text": "Comm. A and Comm. B capability",
+          "mssc": 1,
+          "stat": 0,
+          "stat_text": "No alert, no SPI, aircraft airborne"
+        },
+        "I020/245": {
+          "identification": "EXRDR01",
+          "identification_raw": 23658899377248,
+          "spare_bits_54_49": 0,
+          "sti": 2,
+          "sti_text": "Callsign downlinked from transponder"
+        },
+        "I020/250": {
+          "registers": [
+            {
+              "bds1": 4,
+              "bds2": 0,
+              "data": "10203040506070"
+            }
+          ],
+          "rep": 1
+        },
+        "I020/260": {
+          "acas_ra": "00000000000000"
+        },
+        "I020/300": {
+          "vfi": 0,
+          "vfi_text": "Unknown"
+        },
+        "I020/310": {
+          "msg": 1,
+          "msg_text": "Towing aircraft",
+          "trb": 0
+        },
+        "I020/400": {
+          "contributing_devices": [
+            1,
+            7,
+            14
+          ],
+          "rep": 2,
+          "units": "2041"
+        },
+        "I020/500": {
+          "dop": {
+            "dop_x_raw": 6,
+            "dop_xy_raw": 65534,
+            "dop_y_raw": 5
+          },
+          "sdh": {
+            "sigma_height_raw": 18
+          },
+          "sdp": {
+            "correlation_raw": 65535,
+            "sigma_x_raw": 12,
+            "sigma_y_raw": 14
+          }
+        },
+        "RE": {
+          "contents": "a1b2",
+          "length": 3
+        },
+        "SP": {
+          "contents": "c3",
+          "length": 2
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

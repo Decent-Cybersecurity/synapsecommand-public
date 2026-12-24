@@ -1,0 +1,347 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "address_kind": {
+        "cf": 0,
+        "text": "Target with 24-bit ICAO address"
+      },
+      "affiliation_basis": "UNKNOWN, always. No item states an identity, and an address, a callsign or a Mode code is not one",
+      "cartesian_position": {
+        "cartesian_basis": "I020/042, never converted. It is measured from the MLT System Reference Point, which I019/600 or I025/600 states and no category 020 item does, and \u00a74.3.1 names the projection only by example ('e.g. a stereographical projection')",
+        "x_metres": 12500.0,
+        "y_metres": -8400.5
+      },
+      "data_source": {
+        "basis": "I020/010, 'Identification of the system from which the data are received'. It names the SENSOR and not the target, so it is not a SourceId",
+        "sac": 37,
+        "sic": 37
+      },
+      "detection_technologies": [
+        "Non-Mode S 1090MHz multilateration",
+        "Mode-S 1090 MHz multilateration",
+        "HF multilateration",
+        "VDL Mode 4 multilateration",
+        "UAT multilateration",
+        "DME/TACAN multilateration",
+        "Other Technology multilateration"
+      ],
+      "entity_type_basis": "PLATFORM: I020/020 states at least one multilateration technology, so a transmitter was located, and a transmitter is carried by something. A field monitor (RAB) and a surface vehicle (I020/300) read PLATFORM too, and their own items say which they are",
+      "flight_level": {
+        "basis": "I020/090, 1/4 FL per unit in two's complement: a pressure altitude and never Position.alt_m",
+        "flight_level": 310.0,
+        "garbled": false,
+        "not_validated": false
+      },
+      "geometric_height": {
+        "basis": "I020/105, above the WGS-84 ellipsoid, 6.25 ft per unit",
+        "feet": 31250.0
+      },
+      "identity_basis": {
+        "note": "I020/220, the 24-bit target address, filed under ICAO24 as every other adapter here files it, so one airframe derives one entity_id from each of them. I020/020 CF = 0 states a 24-bit ICAO address"
+      },
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "mode_3a_code": {
+        "basis": "I020/070, octal. An assigned and reused code, not an identity",
+        "code": "2465",
+        "garbled": false,
+        "l": 0,
+        "l_meaning": "when set, the code was not extracted during the last update period",
+        "not_validated": false
+      },
+      "position_basis": {
+        "accuracy": "None: the record carries no I020/500",
+        "altitude": "alt_m is I020/105, the 'Vertical distance between the target and the projection of its position on the earth\u2019s ellipsoid, as defined by WGS84', at 6.25 ft per unit and 0.3048 m per foot. \u00a74.3.2 says it is the item to combine with I020/041",
+        "item": "I020/041",
+        "lsb_degrees": 5.364418029785156e-06,
+        "position_source_basis": "SENSOR: a multilateration solution is a position the sensor computed from the arrival times of the target's own signals, which is none of GNSS, INERTIAL and MANUAL, and I020/170 does not state it smoothed or coasted"
+      },
+      "report_flags": {
+        "basis": "I020/020 first extension. SIM and TST are the sensor's statements about one report and never change source.synthetic, which is a declaration about the feed",
+        "chain": 2,
+        "corrupted_replies": true,
+        "field_monitor": true,
+        "simulated_target": true,
+        "special_position_identification": true,
+        "test_target": true,
+        "transponder_ground_bit": true
+      },
+      "target_identification": {
+        "basis": "I020/245, eight six-bit characters by the ICAO Annex 10 alphabet its NOTE cites. '#' marks a code that alphabet does not define",
+        "identification": "EXRDR01",
+        "sti": 2,
+        "sti_text": "Callsign downlinked from transponder"
+      },
+      "track_number": {
+        "basis": "I020/161, 'a unique reference to a track record within a particular track file': the sensor's own number, reused, and never an identity",
+        "track_number": 199
+      },
+      "track_status": {
+        "basis": "I020/170. A tracker's own states: none is a probability, so confidence stays None, and a ghost track is emitted in full with the sensor's verdict beside it",
+        "coasted": false,
+        "ghost_track": null,
+        "horizontal_manoeuvre": false,
+        "in_initiation": false,
+        "last_report": false,
+        "smoothed_position": false,
+        "vertical_mode": "Climbing"
+      },
+      "transponder_status": {
+        "basis": "I020/230. COM = 0 is also what is sent when 'the datalink capability has not been extracted yet', and CASEVN has a meaning only when the two low bits of B1B are 11",
+        "cas_extended_version": "Non-extended version",
+        "communications": "Comm. A and Comm. B capability",
+        "flight_status": "No alert, no SPI, aircraft airborne"
+      },
+      "unavailable_fields": [],
+      "unresolved_raw": {},
+      "velocity_basis": {
+        "climb_declined": "None: no item states a vertical rate. I020/170's CDM is a four-value category and not a figure",
+        "course_declined": "\u00a74.3.1: 'The Y-axis points to the geographical north at that position', the MLT System Reference Point, which no category 020 record states. The angle is therefore from grid north and differs from true north at the target by the meridian convergence, so it is parked here and course_deg, which is degrees true, is None",
+        "grid_bearing_deg": 36.86989764584402,
+        "item": "I020/202",
+        "speed_arithmetic": "hypot(Vx, Vy)",
+        "vx_mps": 120.0,
+        "vy_mps": 160.0
+      }
+    },
+    "confidence": null,
+    "entity_id": "ad697527-c90b-59c5-bb5b-a2a01297b8b2",
+    "entity_type": "PLATFORM",
+    "integrity": null,
+    "kinematics": {
+      "climb_mps": null,
+      "course_deg": null,
+      "speed_mps": 200.0
+    },
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": 9525.0,
+      "lat": 57.50000059604645,
+      "lon": 22.5,
+      "position_source": "SENSOR",
+      "vertical": null
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 20,
+          "length": 54,
+          "record_count": 1
+        },
+        "record": {
+          "fspec": "ffed8180",
+          "index": 0,
+          "item_octets": {
+            "I020/010": "2525",
+            "I020/020": "ffff00",
+            "I020/041": "00a38e3900400000",
+            "I020/042": "0061a8ffbe5f",
+            "I020/070": "0535",
+            "I020/090": "04d8",
+            "I020/105": "1388",
+            "I020/140": "2a3000",
+            "I020/161": "00c7",
+            "I020/170": "08",
+            "I020/202": "01e00280",
+            "I020/220": "0029ab",
+            "I020/230": "20e0",
+            "I020/245": "801584844b0c60"
+          },
+          "items": {
+            "I020/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I020/020": {
+              "dme": 1,
+              "first_extension": {
+                "chn": 1,
+                "crt": 1,
+                "gbs": 1,
+                "rab": 1,
+                "sim": 1,
+                "spi": 1,
+                "tst": 1
+              },
+              "hf": 1,
+              "ms": 1,
+              "ot": 1,
+              "second_extension": {
+                "cf": 0,
+                "cf_text": "Target with 24-bit ICAO address",
+                "spare_bits_6_2": 0
+              },
+              "ssr": 1,
+              "uat": 1,
+              "vdl4": 1
+            },
+            "I020/041": {
+              "latitude_raw": 10718777,
+              "longitude_raw": 4194304
+            },
+            "I020/042": {
+              "x_raw": 25000,
+              "y_raw": 16760415
+            },
+            "I020/070": {
+              "code": "2465",
+              "code_raw": 1333,
+              "g": 0,
+              "l": 0,
+              "spare_bit_13": 0,
+              "v": 0
+            },
+            "I020/090": {
+              "flight_level_raw": 1240,
+              "g": 0,
+              "v": 0
+            },
+            "I020/105": {
+              "geometric_height_raw": 5000
+            },
+            "I020/140": {
+              "time_of_day_raw": 2764800
+            },
+            "I020/161": {
+              "spare_bits_16_13": 0,
+              "track_number": 199
+            },
+            "I020/170": {
+              "cdm": 1,
+              "cdm_text": "Climbing",
+              "cnf": 0,
+              "cst": 0,
+              "mah": 0,
+              "sth": 0,
+              "tre": 0
+            },
+            "I020/202": {
+              "vx_raw": 480,
+              "vy_raw": 640
+            },
+            "I020/220": {
+              "address": "0029AB",
+              "address_raw": 10667
+            },
+            "I020/230": {
+              "aic": 1,
+              "arc": 1,
+              "b1a": 0,
+              "b1b": 0,
+              "casevn": 0,
+              "casevn_text": "Non-extended version",
+              "com": 1,
+              "com_text": "Comm. A and Comm. B capability",
+              "mssc": 1,
+              "stat": 0,
+              "stat_text": "No alert, no SPI, aircraft airborne"
+            },
+            "I020/245": {
+              "identification": "EXRDR01",
+              "identification_raw": 23658899377248,
+              "spare_bits_54_49": 0,
+              "sti": 2,
+              "sti_text": "Callsign downlinked from transponder"
+            }
+          },
+          "record_count": 1
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 020 \u2014 Multilateration Target Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat020",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 020 \u2014 Multilateration Target Reports",
+      "format_version": "Edition 1.11",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT020",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0029AB",
+        "system": "ICAO24"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "event_id": "52b02e6b-5983-575d-8c29-ed7742ce54ee",
+    "event_type": "DETECTION",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "event_type_basis": "a multilateration target report is a sensor's detection of a transmitter",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I020/140",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2764800,
+        "time_of_day_s": 21600.0
+      },
+      "record_count": 1,
+      "record_index": 0,
+      "severity_basis": {
+        "declined": [
+          "I020/020 SPI: an ident pulse a controller asked for"
+        ],
+        "severity": "INFO: this category defines no emergency declaration"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "ad697527-c90b-59c5-bb5b-a2a01297b8b2"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 20,
+          "length": 54,
+          "record_count": 1
+        },
+        "fspec": "ffed8180",
+        "record_index": 0
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 020 \u2014 Multilateration Target Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat020",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 020 \u2014 Multilateration Target Reports",
+      "format_version": "Edition 1.11",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT020",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0029AB",
+        "system": "ICAO24"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

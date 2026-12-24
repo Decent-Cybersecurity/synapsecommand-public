@@ -1,0 +1,75 @@
+{
+  "block": {
+    "category": 20,
+    "length": 28,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "f1090180",
+      "index": 0,
+      "item_octets": {
+        "I020/010": "2525",
+        "I020/020": "4101c0",
+        "I020/041": "00a38e3900400000",
+        "I020/140": "2a3000",
+        "I020/220": "0029ab",
+        "I020/230": "20e0"
+      },
+      "items": {
+        "I020/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I020/020": {
+          "dme": 0,
+          "first_extension": {
+            "chn": 0,
+            "crt": 0,
+            "gbs": 0,
+            "rab": 0,
+            "sim": 0,
+            "spi": 0,
+            "tst": 0
+          },
+          "hf": 0,
+          "ms": 1,
+          "ot": 0,
+          "second_extension": {
+            "cf": 3,
+            "cf_text": "Information not available",
+            "spare_bits_6_2": 0
+          },
+          "ssr": 0,
+          "uat": 0,
+          "vdl4": 0
+        },
+        "I020/041": {
+          "latitude_raw": 10718777,
+          "longitude_raw": 4194304
+        },
+        "I020/140": {
+          "time_of_day_raw": 2764800
+        },
+        "I020/220": {
+          "address": "0029AB",
+          "address_raw": 10667
+        },
+        "I020/230": {
+          "aic": 1,
+          "arc": 1,
+          "b1a": 0,
+          "b1b": 0,
+          "casevn": 0,
+          "casevn_text": "Non-extended version",
+          "com": 1,
+          "com_text": "Comm. A and Comm. B capability",
+          "mssc": 1,
+          "stat": 0,
+          "stat_text": "No alert, no SPI, aircraft airborne"
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}
