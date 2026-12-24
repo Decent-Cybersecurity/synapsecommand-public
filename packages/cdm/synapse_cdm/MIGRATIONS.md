@@ -896,11 +896,33 @@ now true of it.
 release tag is `v3.9.1`, and `3.9.1` is what the index serves — `PUBLICATION.md` entry 32 is the
 measurement.
 
-**What moved inside the distribution: one shipped document** — `MIGRATIONS.md`, this section, the
+**What moved inside the distribution: two shipped files** — `MIGRATIONS.md`, this section, the
 dated witness paragraphs in the release procedure and the pipeline section, the release's dated
-account in the pipeline section, and the index note in the 3.9.1 section being what moved in it.
-Everything else the round touched ships in nothing: the ledger, the witness record and its README,
-the release-pipeline and changelog pages, and two test modules.
+account in the pipeline section, and the index note in the 3.9.1 section being what moved in it;
+and `adapters/geopackage.py`, the correction the GeoPackage paragraph below describes.
+Everything else the witness round touched ships in nothing: the ledger, the witness record and its
+README, the release-pipeline and changelog pages, and two test modules; and the GeoPackage
+correction's tests, in `tests/test_cdm_geopackage_adapter.py`, ship in nothing either.
+
+**THE GEOPACKAGE READER UNDER SQLITE 3.54, 2026-12-24 — a correction to the reader's authorizer;
+no wire contract moves and no version is ruled here.** Measured on SQLite 3.54.1 (Python 3.14.7):
+the library resolves a column's DEFAULT clause when it prepares a statement that reads the column,
+and asks the authorizer about each function the clause names. OGC 12-128r19 prescribes
+`strftime('%Y-%m-%dT%H:%M:%fZ','now')` as the DEFAULT of `gpkg_contents.last_change`, so on that
+library the reader's own SELECT over `gpkg_contents` was refused with `not authorized to use
+function: strftime` and no conforming package could be read; an earlier library asked nothing and
+the same octets read. `adapters/geopackage.py` now admits a function for ONE statement when a
+DEFAULT clause of the table that statement reads names it — the words of the clause as
+`PRAGMA table_xinfo` reports it, string literals taken out — and for no other statement and no
+other table. The four functions the module calls and the one pragma are the allow-list as
+before; a view is still never selected from, a generated column is still refused, and a function
+no DEFAULT clause names is still denied. The clause is resolved and not evaluated: a record
+stored before its column existed reads NULL for it under a DEFAULT of `strftime(...)`,
+`CURRENT_TIMESTAMP`, `abs(-5)` or `random()`, and
+`test_a_default_clause_is_never_evaluated_by_a_read` holds that on whichever library runs the
+suite. This is the behaviour the 3.9.0 readiness report's point L-15 names as pinned around
+and not repaired; it is repaired here. The bump units this moves are left for the release
+round to rule.
 
 **THE 3.9.1 WITNESS ROUND's RECORD, 2026-10-26 — the record is the pipeline's own, for the ninth
 time.** Run 40338462124's `witness` job built `witness-3.9.1.json`, its verify step read `VERIFIED`

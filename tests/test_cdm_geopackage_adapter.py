@@ -558,6 +558,60 @@ def test_a_generated_column_is_refused_rather_than_evaluated():
         GeopackageAdapter().to_cdm(octets)
 
 
+def test_a_default_clause_function_is_admitted_for_the_read_of_its_own_table_and_no_other():
+    """SQLite 3.54 asks the authorizer about each function a column's DEFAULT clause names when
+    it prepares a statement reading that column (measured on 3.54.1); OGC 12-128r19 prescribes
+    `strftime('%Y-%m-%dT%H:%M:%fZ','now')` as the DEFAULT of `gpkg_contents.last_change`. The
+    admission is per statement and per table: it needs `columns()` to have read the table, it
+    ends with the statement, and it reaches no table whose DEFAULT clauses do not name the
+    function. Every assertion here holds on an older SQLite too."""
+    snapshot = module._Snapshot(DEMO.read_bytes(), wal_checkpointed=False)
+    try:
+        select = 'SELECT "table_name", "last_change" FROM "gpkg_contents" ORDER BY "table_name"'
+        call = "SELECT strftime('%Y', '2026-09-20')"
+        with pytest.raises(GeopackageError, match="not authorized"):
+            snapshot.query(call, reading="gpkg_contents")      # columns() has not read it yet
+        snapshot.columns("gpkg_contents")
+        assert "strftime" in snapshot._default_words["gpkg_contents"]
+        assert "now" not in snapshot._default_words["gpkg_contents"]   # a literal, not a word
+        rows = snapshot.query(select, reading="gpkg_contents")
+        assert rows and all(isinstance(stamp, str) for _, stamp in rows)
+        assert snapshot._admitted == frozenset()
+        with pytest.raises(GeopackageError, match="not authorized"):
+            snapshot.query(call)                                # the admission did not outlive it
+        snapshot.columns("gpkg_spatial_ref_sys")
+        assert "strftime" not in snapshot._default_words["gpkg_spatial_ref_sys"]
+        with pytest.raises(GeopackageError, match="not authorized"):
+            snapshot.query(call, reading="gpkg_spatial_ref_sys")
+        with pytest.raises(GeopackageError, match="not authorized"):
+            snapshot.query("SELECT hex(\"last_change\") FROM \"gpkg_contents\"",
+                           reading="gpkg_contents")            # a function no DEFAULT names
+        with pytest.raises(GeopackageError, match="not authorized"):
+            snapshot.query(select.replace("FROM", ", random() FROM"), reading="gpkg_contents")
+        assert snapshot._admitted == frozenset()               # reset after a refusal as well
+    finally:
+        snapshot.close()
+
+
+@pytest.mark.parametrize("default", ["(strftime('%Y-%m-%dT%H:%M:%fZ','now'))",
+                                     "CURRENT_TIMESTAMP", "(abs(-5))", "(random())"])
+def test_a_default_clause_is_never_evaluated_by_a_read(default):
+    """The admission above rests on this: a read resolves a DEFAULT clause and does not call it.
+    The row of `t` was stored before the column `stamp` existed, so its record is one field
+    short; the reader gets NULL for `stamp`, not the clock, not 5 and not a random number, and
+    two translations of the same octets are equal."""
+    declared = ('CREATE TABLE t ("fid" INTEGER PRIMARY KEY, geom POINT, name TEXT, payload BLOB, '
+                f"stamp TEXT DEFAULT {default})").replace("'", "''")
+    octets = _package([(1, _gpb([24.1, 57.0]), "EXERCISE", None)],
+                      extra_sql=("PRAGMA writable_schema = ON",
+                                 f"UPDATE sqlite_master SET sql = '{declared}' WHERE name = 't'"))
+    first, second = GeopackageAdapter().to_cdm(octets), GeopackageAdapter().to_cdm(octets)
+    row = first[0].residual.data["row"]
+    assert row["attributes"]["stamp"] is None and row["attribute_types"]["stamp"] == "null"
+    assert row["attributes"]["name"] == "EXERCISE"
+    assert _dump(first) == _dump(second)
+
+
 # ------------------------------------------------------------------ inventory and selection
 
 def test_a_mixed_package_ingests_the_vector_layer_only_and_every_object_says_so():

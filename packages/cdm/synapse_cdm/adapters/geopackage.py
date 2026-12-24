@@ -38,7 +38,13 @@ past `GEOPACKAGE_MAX_SQL_STEPS` virtual-machine steps; an authorizer installed b
 permits exactly SELECT, READ on `sqlite_master`, the four `gpkg_*` core tables and the SELECTED
 feature tables, the four functions this module calls (`count`, `length`, `max`, `typeof`) and
 one pragma (`table_xinfo`), and denies everything else — ATTACH, any write,
-any other function, any other table, and every view, so a view is never selected from. No
+any other function, any other table, and every view, so a view is never selected from. One
+narrow admission follows from SQLite itself: from 3.54 it resolves a column's DEFAULT clause when
+it prepares a statement that reads the column and asks the authorizer about the functions the
+clause names (the standard prescribes `strftime(...)` as the DEFAULT of
+`gpkg_contents.last_change`), so a function named in a DEFAULT clause of the table a statement
+reads is admitted for that one statement. The clause is not evaluated: a record shorter than its
+table reads NULL for such a column, and a test holds that. No
 trigger runs because nothing is written. Every identifier in every statement is a name read
 from `sqlite_master` or `PRAGMA table_xinfo`, validated and double-quoted; no caller-supplied
 SQL exists. R-tree index tables, `gpkg_metadata`, `gpkg_ogr_contents` and other extension
@@ -224,6 +230,15 @@ class _Snapshot:
         self.connection = sqlite3.connect(":memory:")
         self.readable: set[str] = {"sqlite_master", *CORE_TABLES}
         self._steps = 0
+        #: SQLite 3.54 resolves a column's DEFAULT clause when it prepares a statement that
+        #: reads the column, and asks the authorizer about each function the clause names
+        #: (measured on 3.54.1: `SQLITE_FUNCTION` for `strftime` on a plain SELECT of
+        #: `gpkg_contents.last_change`, whose DEFAULT the standard itself prescribes). It does
+        #: not evaluate the clause: a record shorter than its table still reads NULL there.
+        #: Per table, the words of its columns' DEFAULT clauses (lower case), filled by
+        #: `columns()`; and the set in force for the ONE statement now running, empty otherwise.
+        self._default_words: dict[str, frozenset[str]] = {}
+        self._admitted: frozenset[str] = frozenset()
         try:
             # Extension loading is OFF by default in the sqlite3 module; the explicit call is
             # the parser-safety policy's rule (§4) stated where it applies, and a build without
@@ -264,10 +279,38 @@ class _Snapshot:
         if action == sqlite3.SQLITE_READ:
             return sqlite3.SQLITE_OK if first in self.readable else sqlite3.SQLITE_DENY
         if action == sqlite3.SQLITE_FUNCTION:
-            return sqlite3.SQLITE_OK if second in _ALLOWED_FUNCTIONS else sqlite3.SQLITE_DENY
+            if second in _ALLOWED_FUNCTIONS:
+                return sqlite3.SQLITE_OK
+            # A function a DEFAULT clause of the table being read names: resolved by SQLite
+            # 3.54 while it prepares the read, never called by it. Admitted for that statement
+            # alone, and only when `query()` was told which table the statement reads.
+            if second is not None and second.lower() in self._admitted:
+                return sqlite3.SQLITE_OK
+            return sqlite3.SQLITE_DENY
         if action == sqlite3.SQLITE_PRAGMA:
             return sqlite3.SQLITE_OK if first in _ALLOWED_PRAGMAS else sqlite3.SQLITE_DENY
         return sqlite3.SQLITE_DENY
+
+    @staticmethod
+    def _words(clause: str) -> set[str]:
+        """The identifier words of a DEFAULT clause as `PRAGMA table_xinfo` reports it, lower
+        case, with its string literals passed over (`'now'` is a value, not a name)."""
+        words: set[str] = set()
+        word: list[str] = []
+        quoted = False
+        for character in clause + " ":
+            if quoted:
+                quoted = character != "'"       # a doubled quote closes and reopens the literal
+                continue
+            if character == "'":
+                quoted = True
+            if character.isascii() and (character.isalnum() or character == "_"):
+                word.append(character)
+                continue
+            if word and not word[0].isdigit():
+                words.add("".join(word).lower())
+            word = []
+        return words
 
     def _progress(self) -> int:
         """Called every `_PROGRESS_EVERY` VM steps; a non-zero return aborts the statement."""
@@ -278,8 +321,13 @@ class _Snapshot:
         rows = self.query(sql)
         return tuple(rows[0]) if rows else ()
 
-    def query(self, sql: str) -> list[tuple]:
+    def query(self, sql: str, *, reading: str | None = None) -> list[tuple]:
+        """Run one statement of this module's own text. `reading` names the table whose columns
+        the statement selects, so that the functions its DEFAULT clauses name pass the
+        authorizer for this statement and for no other; `columns()` must have read that table
+        first, and a table it has not read admits nothing."""
         self._steps = 0
+        self._admitted = self._default_words.get(reading, frozenset()) if reading else frozenset()
         try:
             return self.connection.execute(sql).fetchall()
         except sqlite3.Error as problem:
@@ -289,19 +337,25 @@ class _Snapshot:
                     "(GEOPACKAGE_MAX_SQL_STEPS) and was aborted by the progress handler; the "
                     "package is refused rather than read for ever") from problem
             raise GeopackageError(f"SQLite refused a read: {problem}") from problem
+        finally:
+            self._admitted = frozenset()
 
     def columns(self, table: str) -> list[dict[str, Any]]:
         """`PRAGMA table_xinfo` as dicts; a hidden (generated or virtual) column is refused
         because reading it would evaluate an expression the package supplied."""
         out = []
+        words: set[str] = set()
         for cid, name, declared, notnull, default, pk, hidden in self.query(
                 f"PRAGMA table_xinfo({_quote(table)})"):
             if hidden:
                 raise GeopackageError(f"table {table!r} column {name!r} is generated or hidden "
                                       "(PRAGMA table_xinfo hidden = {hidden}); a source-defined "
                                       "expression is never evaluated")
+            if isinstance(default, str):
+                words.update(self._words(default))
             out.append({"cid": cid, "name": name, "declared_type": declared or "",
                         "not_null": bool(notnull), "primary_key": int(pk)})
+        self._default_words[table] = frozenset(words)
         return out
 
 
@@ -474,7 +528,8 @@ def _core_rows(snapshot: _Snapshot, table: str, master: dict[str, str]
                 "gpkg_extensions": '"table_name", "column_name", "extension_name"'}[table]
     select = ", ".join(_quote(c) for c in ordered)
     out = []
-    for values in snapshot.query(f"SELECT {select} FROM {_quote(table)} ORDER BY {order_by}"):
+    for values in snapshot.query(f"SELECT {select} FROM {_quote(table)} ORDER BY {order_by}",
+                                 reading=table):
         out.append({name: _plain(value) for name, value in zip(ordered, values)})
     return out
 
@@ -523,7 +578,7 @@ def _describe_layer(snapshot: _Snapshot, name: str, candidate: dict[str, Any],
     row_count = snapshot.query(f"SELECT count(*) FROM {_quote(name)}")[0][0]
     lengths = snapshot.query("SELECT " + ", ".join(f"max(length({_quote(c['name'])}))"
                                                     for c in columns)
-                             + f" FROM {_quote(name)}")[0]
+                             + f" FROM {_quote(name)}", reading=name)[0]
     for spec, longest in zip(columns, lengths):
         if longest is not None and longest > GEOPACKAGE_MAX_BLOB_BYTES:
             raise BlobSizeExceeded(
@@ -560,7 +615,8 @@ def _rows(snapshot: _Snapshot, descriptor: dict[str, Any], budget: list[int],
                        + [f"{_quote(c)}, typeof({_quote(c)})" for c in attribute_columns])
     expected = GEOMETRY_TYPE_NAMES[descriptor["geometry_type_name"].upper()]
     out = []
-    for values in snapshot.query(f"SELECT {select} FROM {_quote(name)} ORDER BY {_quote(key)}"):
+    for values in snapshot.query(f"SELECT {select} FROM {_quote(name)} ORDER BY {_quote(key)}",
+                                 reading=name):
         pk, blob = values[0], values[1]
         where = f"layer {name!r} pk {pk!r}"
         if not isinstance(pk, int):
