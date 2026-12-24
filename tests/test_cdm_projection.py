@@ -527,15 +527,30 @@ _IEM_N0Q_EVENTS = (
 )
 
 
+#: The `cat010` fixtures (2026-12-24): how many Entities in each golden state a position whose
+#: source is `SENSOR`, a member CDM 3.1.0 added; the Events state no property newer than 3.0.0.
+_CAT010_SENSOR_POSITIONS = {
+    "addresses_that_name_no_target": 2,
+    "aircraft_by_multilateration": 1,
+    "every_item_a_target_report_may_carry": 1,
+    "field_monitor": 1,
+    "ground_vehicle_in_trouble": 1,
+    "helicopter_above_the_surface": 1,
+    "one_update_cycle_of_two_sensors": 2,
+    "vehicle_known_only_by_its_fleet": 1,
+}
+
+
 def test_the_golden_census_is_what_the_tree_holds():
-    """785 golden files (631 at R0, the 26 `readsb_trace` wrote on 2026-10-15, the 10 `nexrad2`
+    """831 golden files (631 at R0, the 26 `readsb_trace` wrote on 2026-10-15, the 10 `nexrad2`
     wrote the same day, the 23 of the three station-text adapters the same day: 8 `ndbc_stdmet`,
     7 `coops_csv`, 8 `airnow_hourly`, the 26 `grib2` wrote on 2026-10-17, the 20 `cog` wrote the
     same day, the 8 `iem_n0q` wrote the same day, the 10 `barentswatch_hais` and the 10
     `frost_observations` wrote on 2026-10-22, the 12 `cesmo_internal` wrote on 2026-10-24, whose
     Events carry `"validity": null` and so reach no refusal, and the 9 of the three STANAG 4559
     translators, 3 each, wrote on 2026-10-24, whose Events state no 3.2.0 member and so reach no
-    refusal); the refusal branch
+    refusal, and the 46 `cat010` wrote on
+    2026-12-24, which state no 3.2.0 member); the refusal branch
     below is reached by six objects at a 3.1.0
     position source, an Entity and its Track in each of three `link16_gateway` goldens (counted
     with grep when this was written), by the 26 `readsb_trace` Tracks at their populated 3.2.0
@@ -545,8 +560,9 @@ def test_the_golden_census_is_what_the_tree_holds():
     the 4 `cog` Events at theirs, one in each golden of its two sensed band files, and by the 8
     `iem_n0q` Events at theirs, one in each of its goldens, by the 10 `barentswatch_hais` Tracks at
     their populated 3.2.0 `attributes`, one in each of its goldens, and by the 34 `frost_observations`
-    Events at their 3.2.0 `validity`, one to five in each of its goldens."""
-    assert len(GOLDENS) == 785
+    Events at their 3.2.0 `validity`, one to five in each of its goldens, and by the 20 `cat010`
+    Entities whose position is the 3.1.0 source `SENSOR`, one or two in each of sixteen goldens."""
+    assert len(GOLDENS) == 831
     refused = []
     for path in GOLDENS:
         doc = json.loads(path.read_text(encoding="utf-8"))
@@ -606,6 +622,13 @@ def test_the_golden_census_is_what_the_tree_holds():
         for _ in range(events)
     ]
     assert len(frost_observations) == 34
+    cat010 = [
+        (f"cat010/golden/{name}{suffix}", "entity", ("position.position_source", "3.1.0"))
+        for name, entities in _CAT010_SENSOR_POSITIONS.items()
+        for suffix in (".cdm.json", ".parsed.cdm.json")
+        for _ in range(entities)
+    ]
+    assert len(cat010) == 20
     assert sorted(refused) == sorted(
         [
             (
@@ -647,6 +670,7 @@ def test_the_golden_census_is_what_the_tree_holds():
         + iem_n0q
         + barentswatch_hais
         + frost_observations
+        + cat010
     )
 
 

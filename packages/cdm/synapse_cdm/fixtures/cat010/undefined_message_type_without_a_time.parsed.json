@@ -1,0 +1,26 @@
+{
+  "block": {
+    "category": 10,
+    "length": 7,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "c0",
+      "index": 0,
+      "item_octets": {
+        "I010/000": "05",
+        "I010/010": "0010"
+      },
+      "items": {
+        "I010/000": {
+          "message_type": 5
+        },
+        "I010/010": {
+          "sac": 0,
+          "sic": 16
+        }
+      }
+    }
+  ]
+}

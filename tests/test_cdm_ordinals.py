@@ -85,6 +85,7 @@ ALIASES: dict[str, tuple[str, ...]] = {
     "cat034": ("cat034", "CAT034", "Category 034"),
     "cat062": ("cat062", "CAT062", "Category 062"),
     "cat023": ("cat023", "CAT023", "Category 023"),
+    "cat010": ("cat010", "CAT010", "Category 010"),
 }
 
 #: Which module implements which registry name, for the docstring check. `pntmap` is absent from
@@ -94,6 +95,7 @@ MODULES: dict[str, str] = {
     "asterix_cat021": "cat021", "stanag4676": "stanag4676", "gmtif": "gmti",
     "asterix_cat048": "cat048", "asterix_cat034": "cat034",
     "asterix_cat062": "cat062", "asterix_cat023": "cat023",
+    "asterix_cat010": "cat010",
 }
 
 #: Files swept. Everything that states an ordinal, found by grepping the tree for the claim form
@@ -102,6 +104,7 @@ SWEPT = (
     "packages/cdm/synapse_cdm/FORMAT_COVERAGE.md",
     "packages/cdm/synapse_cdm/MIGRATIONS.md",
     "packages/cdm/synapse_cdm/README.md",
+    "packages/cdm/synapse_cdm/fixtures/cat010/README.md",
     "packages/cdm/synapse_cdm/fixtures/cat034/README.md",
     "packages/cdm/synapse_cdm/fixtures/cat048/README.md",
     "packages/cdm/synapse_cdm/fixtures/cat023/README.md",

@@ -1,0 +1,229 @@
+{
+  "what_this_is": "The pinned identity of the document the CAT010 row set in FORMAT_COVERAGE.md was read from, plus what a later reader needs and cannot get from the row set. House style: fixtures/cat034/spec/cat034_pin.json.",
+  "adapter": {
+    "name": "cat010",
+    "phase": "Document, row set and code landed in one change: adapters/asterix_cat010.py on adapters/cat010_codec.py.",
+    "ordinal_is_held_elsewhere": "The table in FORMAT_COVERAGE.md, 'The adapter ordinals, and the reserved-ordinal rule'. Not repeated here, so it cannot disagree.",
+    "fixture_directory": "cat010",
+    "name_ruling": {
+      "ruled": "cat010",
+      "confidence": "settled",
+      "why": "Every ASTERIX adapter in the roster is `cat` plus the three-digit category number, with the fixture directory the same string. The cover, section 4.8.2 and Table 3 all write the category as 010."
+    }
+  },
+  "source": {
+    "document": "EUROCONTROL Standard Document for Surveillance Data Exchange, Part 7: Category 010, Transmission of Monosensor Surface Movement Data",
+    "document_identifier": "SUR.ET1.ST05.2000-STD-07-01",
+    "edition": "1.1",
+    "edition_date_as_the_document_states_it": "March 2007 on the cover; 27 March 2007 on the document identification sheet and in the change record",
+    "status": "Released Issue",
+    "classification": "General Public",
+    "contact_person_as_the_document_states_it": "A. Engel",
+    "retrieved_at": "2026-12-24T19:11:36Z",
+    "retrieved_from": "https://www.eurocontrol.int/sites/default/files/service/content/documents/nm/asterix/cat010-asterix-monoradar-surface-movement-data-part-7.pdf, linked from https://www.eurocontrol.int/publication/cat010-eurocontrol-specification-surveillance-data-exchange-part-7-category-010",
+    "bytes": 357241,
+    "sha256": "1155b10c097e08b808752915d6eeb4742a0af5c5cc72c463352e74ed7ccd91b7",
+    "pages": 43,
+    "pdf_version": "1.4",
+    "local_path": "fixtures/cat010/spec/eurocontrol-asterix-cat010-pt7-ed11.pdf",
+    "verification_performed": [
+      "SHA-256 and byte count computed from the file on disk at the path above.",
+      "Page count by the ruled method: 43 page objects reachable from the catalog's /Pages tree, and the file's own /Pages /Count is 43. A raw-object scan also gives 43. The two `%%EOF` markers are there because the file is linearized.",
+      "Printed folios reconciled against the tree count: the cover, then ii to vii, then 1 to 36. 1 + 6 + 36 = 43.",
+      "Sections 2 to 5 read from this copy: every item of section 5.2, Table 1, Table 2 and Table 3."
+    ]
+  },
+  "the_pin_IS_the_current_edition": {
+    "availability_check": {
+      "edition": "1.1",
+      "offered": true,
+      "checked_on": "2026-12-24",
+      "what_was_checked": "EUROCONTROL's publication page for ASTERIX Part 7 Category 010, the second URL in source.retrieved_from. It lists editions 0.20 to 0.31, 1.0 and 1.1.",
+      "result": "Edition 1.1 is offered and is the newest file on the page. It is the edition pinned here.",
+      "what_is_NOT_claimed": "That no later edition exists unpublished."
+    }
+  },
+  "licence_terms": {
+    "licence_class": "PUBLIC_GOVERNMENT",
+    "what_the_document_says": "Its identification sheet classifies it General Public. The text of this edition carries no notice of rights, no terms of use and no licence.",
+    "what_the_publisher_offers": "A free download from its public library, with no account and no agreement.",
+    "consequence": "Not redistributed: with no stated permission there is none to rely on. A pin, an edition and a hash identify the document without it."
+  },
+  "what_the_document_defines": {
+    "data_items": [
+      "I010/000",
+      "I010/010",
+      "I010/020",
+      "I010/040",
+      "I010/041",
+      "I010/042",
+      "I010/060",
+      "I010/090",
+      "I010/091",
+      "I010/131",
+      "I010/140",
+      "I010/161",
+      "I010/170",
+      "I010/200",
+      "I010/202",
+      "I010/210",
+      "I010/220",
+      "I010/245",
+      "I010/250",
+      "I010/270",
+      "I010/280",
+      "I010/300",
+      "I010/310",
+      "I010/500",
+      "I010/550"
+    ],
+    "count": 25,
+    "data_items_locus": "Section 5.1 Table 1, section 5.2 and section 5.3 Table 3 list the same twenty-five.",
+    "message_types": {
+      "001": "Target Report",
+      "002": "Start of Update Cycle",
+      "003": "Periodic Status Message",
+      "004": "Event-triggered Status Message"
+    },
+    "message_types_locus": "Section 5.2.1 NOTE 3. NOTE 2 reserves every value for common standard use.",
+    "table_2_locus": "Section 5.2.1 Table 2, items per message type: M mandatory, O optional, X never present.",
+    "mandatory_by_message_type": {
+      "001": [
+        "I010/000",
+        "I010/010",
+        "I010/020",
+        "I010/140"
+      ],
+      "002": [
+        "I010/000",
+        "I010/010",
+        "I010/140"
+      ],
+      "003": [
+        "I010/000",
+        "I010/010",
+        "I010/140",
+        "I010/550"
+      ],
+      "004": [
+        "I010/000",
+        "I010/010",
+        "I010/140",
+        "I010/550"
+      ]
+    },
+    "the_data_source_is_airport_local": "Section 4.5.3 fixes the SAC to zero, to indicate a local data flow. So a SAC/SIC pair is unique on one airport only."
+  },
+  "the_uap": {
+    "locus": "Section 5.3 Table 3. Section 4.8.1: one UAP for target reports and service messages.",
+    "frn_count_total_slots": 28,
+    "fspec_octets_maximum": 4,
+    "by_frn": {
+      "1": "I010/010",
+      "2": "I010/000",
+      "3": "I010/020",
+      "4": "I010/140",
+      "5": "I010/041",
+      "6": "I010/040",
+      "7": "I010/042",
+      "8": "I010/200",
+      "9": "I010/202",
+      "10": "I010/161",
+      "11": "I010/170",
+      "12": "I010/060",
+      "13": "I010/220",
+      "14": "I010/245",
+      "15": "I010/250",
+      "16": "I010/300",
+      "17": "I010/090",
+      "18": "I010/091",
+      "19": "I010/270",
+      "20": "I010/550",
+      "21": "I010/310",
+      "22": "I010/500",
+      "23": "I010/280",
+      "24": "I010/131",
+      "25": "I010/210",
+      "26": "Spare",
+      "27": "SP",
+      "28": "RE"
+    },
+    "the_spare_frn": "FRN 26 has no item and no length. A record that sets it is refused: it cannot be skipped without losing the place of every item after it.",
+    "sp_comes_before_re": "FRN 27 is SP and FRN 28 is RE."
+  },
+  "relative_positions": {
+    "locus": "Section 4.3",
+    "polar": "I010/040 is a slant range and an azimuth from the sensor, with local geographical north as the reference (section 4.3.1).",
+    "cartesian": "I010/042 is in the radar plane, X = RHO * SIN(THETA) and Y = RHO * COS(THETA) (section 4.3.2.1), or in a plane tangential to the WGS-84 ellipsoid at the reference point (section 4.3.2.2). I010/170 TCC says which.",
+    "no_item_states_the_origin": "Neither the sensor site nor the reference point is an item of the category, so a relative position needs a site from configuration."
+  },
+  "not_committed": {
+    "the_pdf_is_not_in_git": true,
+    "why": "Same rule as every pin here: .gitignore refuses `*.pdf`, the wheel excludes it, and a clone gets this record."
+  },
+  "ambiguity_register": {
+    "convention": "Numbered from 1 within this row set. A number here is not the same number in another section's register. `disposition` is what the adapter does.",
+    "entries": {
+      "1": {
+        "what": "The edition carries three dates: March 2007 on the cover, 27 March 2007 on the identification sheet and in the change record, and 1 March 2007 on the publication page.",
+        "disposition": "The document's own dates are recorded; the page's is not used."
+      },
+      "2": {
+        "what": "The cover says 'Surveillance Data Exchange'; the identification sheet and the running headers say 'Radar Data Exchange - Part 7'. Section 4.8.2 and the publication page's file name say monoradar where the title says monosensor.",
+        "disposition": "The cover's title is used."
+      },
+      "3": {
+        "what": "I010/131: Table 1 gives a resolution of 1 dBm; section 5.2.10 calls the amplitude radar-dependent with 0 the minimum detectable level.",
+        "disposition": "The value is carried with no unit."
+      },
+      "4": {
+        "what": "I010/500: Table 1 gives 0.25 m2 for the whole item; section 5.2.24 gives the two standard deviations an LSB of 0.25 m and the covariance 0.25 m2.",
+        "disposition": "Section 5.2.24 is used: a standard deviation is a length."
+      },
+      "5": {
+        "what": "Section 5.2 has no 5.2.18, and the heading of I010/250 is numbered 1.1.1 in its place.",
+        "disposition": "I010/250 is cited by its item number."
+      },
+      "6": {
+        "what": "Values with no meaning assigned: I010/000 other than 1 to 4, I010/020 LOP 11, I010/170 DOU 111, I010/245 STI 11, I010/300 above 16, I010/310 MSG 0 and above 5, I010/550 NOGO 11. I010/020 TYP 110 is printed as 'Not defined'.",
+        "disposition": "The raw value goes to `attributes.unresolved_raw` with a reason; none is refused and none is given a meaning. TYP 110 keeps the printed words."
+      },
+      "7": {
+        "what": "The third part of I010/020, I010/170 and I010/270 ends in an FX bit whose set value means a further extent, and no section defines a fourth part.",
+        "disposition": "A set FX there is refused."
+      },
+      "8": {
+        "what": "I010/280 gives DRHO and DTHETA a range of plus or minus 127 units and does not state how a negative value is written. Its REP is not excluded from being 0.",
+        "disposition": "Two's complement, as section 5.2's other signed items state. The pattern 80 is 128 units and is recorded in `attributes.unresolved_raw`. REP = 0 is an item with no presences."
+      },
+      "9": {
+        "what": "I010/140 states an LSB and a reset at midnight, and no range.",
+        "disposition": "86400 s and above is refused."
+      },
+      "10": {
+        "what": "Section 4.5.3 and I010/010 fix the SAC to zero, and neither says what a receiver does with another value.",
+        "disposition": "A non-zero SAC is carried as sent and noted in `attributes.data_source.basis`."
+      },
+      "11": {
+        "what": "I010/091 is a height above a plane 'tangential to the WGS-84 Ellipsoid at the location of the reference point'; for a radar the same section puts the origin at the radar head, which is not on the ellipsoid.",
+        "disposition": "The height is read as measured from the sensor, and only to correct a slant range. It fills no canonical altitude."
+      },
+      "12": {
+        "what": "SP and RE are rows of Table 3 with length `1+` and no description. The legend reads `1+` as a first part of one octet followed by extents, which is the FX mechanism and not a length octet.",
+        "disposition": "The ASTERIX family's convention, as in the sibling adapters here: a one-octet length that counts itself, and opaque contents."
+      },
+      "13": {
+        "what": "Neither velocity item repeats the reference of its angle or of its axes.",
+        "disposition": "Section 4.3 is applied: local geographical north, Y north and X east."
+      },
+      "14": {
+        "what": "The change record is headed as the complete history and goes from 0.25 to 0.27.",
+        "disposition": "Recorded only."
+      },
+      "15": {
+        "what": "The reference list cites ASTERIX Part 1 as a working draft of December 2001.",
+        "disposition": "Part 1 is not pinned here and nothing is claimed from it."
+      }
+    }
+  }
+}

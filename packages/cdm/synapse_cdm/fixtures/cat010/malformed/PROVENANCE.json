@@ -1,0 +1,24 @@
+{
+  "directory": "cat010/malformed",
+  "fixtures": [
+    {
+      "classification": "PUBLIC",
+      "file": "declared_length_longer_than_the_block.cat010",
+      "operational_data": false,
+      "origin": "Synthetic malformed CAT010 payload, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "truncated_payload.cat010",
+      "operational_data": false,
+      "origin": "Synthetic malformed CAT010 payload, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    }
+  ],
+  "schema_id": "synapse.fixture-provenance/v1"
+}

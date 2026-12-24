@@ -1,0 +1,215 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN: no item of the category states an allegiance",
+      "data_source": {
+        "basis": "I010/010, the system the data came from (\u00a75.2.2)",
+        "sac": 0,
+        "sic": 16
+      },
+      "entity_type_basis": "I010/020 TOT = Helicopter",
+      "identity_basis": "I010/220, the 24-bit target address, under the name the other address-carrying adapters file it under, so one target derives one entity_id through any of them",
+      "integrity_basis": "the category has no checksum at any level. What passed is structure: LEN, the FSPEC, every item's length and Table 2's mandatory items",
+      "items": {
+        "measured_height": {
+          "datum": "the local 2D co-ordinate reference system; not barometric",
+          "ft": 150.0
+        },
+        "target_address": "0029B1",
+        "target_report": {
+          "chain": 1,
+          "corrupted_replies": false,
+          "differential_correction": false,
+          "field_monitor": false,
+          "loop": "Undetermined",
+          "simulated": false,
+          "target_type": "Helicopter",
+          "test_target": false,
+          "transponder_ground_bit": false,
+          "type": "SSR multilateration"
+        }
+      },
+      "items_never_present_for_this_type": [],
+      "message_type": {
+        "raw": 1,
+        "text": "Target Report"
+      },
+      "position_basis": {
+        "derived": false,
+        "item": "I010/041",
+        "position_source": "SENSOR: the surveillance system's own solution"
+      },
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "71856284-f511-5311-9c7c-e78d979d6316",
+    "entity_type": "PLATFORM",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 57.39020001143217,
+      "lon": 21.56120002269745,
+      "position_source": "SENSOR",
+      "vertical": null
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 10,
+          "length": 27,
+          "record_count": 1
+        },
+        "record": {
+          "fspec": "f90510",
+          "index": 0,
+          "item_octets": {
+            "I010/000": "01",
+            "I010/010": "0010",
+            "I010/020": "0106",
+            "I010/041": "28cf912c0f5518c0",
+            "I010/091": "0018",
+            "I010/140": "2a3000",
+            "I010/220": "0029b1"
+          },
+          "items": {
+            "I010/000": {
+              "message_type": 1
+            },
+            "I010/010": {
+              "sac": 0,
+              "sic": 16
+            },
+            "I010/020": {
+              "parts": [
+                {
+                  "chn": 0,
+                  "crt": 0,
+                  "dcr": 0,
+                  "gbs": 0,
+                  "typ": 0
+                },
+                {
+                  "lop": 0,
+                  "rab": 0,
+                  "sim": 0,
+                  "tot": 3,
+                  "tst": 0
+                }
+              ]
+            },
+            "I010/041": {
+              "latitude_raw": 684691756,
+              "longitude_raw": 257235136
+            },
+            "I010/091": {
+              "height_raw": 24
+            },
+            "I010/140": {
+              "time_of_day_raw": 2764800
+            },
+            "I010/220": {
+              "address_raw": 10673
+            }
+          }
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat010",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "format_version": "Edition 1.1",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT010",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0029B1",
+        "system": "ICAO24"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "event_id": "3ecaf941-37be-57eb-91bc-a84505dad8a6",
+    "event_type": "DETECTION",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "event_basis": {
+        "event_type": "a sensor's report of a target it detected",
+        "severity": "INFO: a routine report"
+      },
+      "message_type": {
+        "raw": 1,
+        "text": "Target Report"
+      },
+      "observed_at_basis": {
+        "date_from": "the day of receipt",
+        "item": "I010/140",
+        "time_of_day_s": 21600.0
+      },
+      "record_count": 1,
+      "record_index": 0
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "71856284-f511-5311-9c7c-e78d979d6316"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 10,
+          "length": 27,
+          "record_count": 1
+        },
+        "record_entity_id": "71856284-f511-5311-9c7c-e78d979d6316",
+        "record_index": 0
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat010",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "format_version": "Edition 1.1",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT010",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0029B1",
+        "system": "ICAO24"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

@@ -2421,7 +2421,7 @@ class Stanag4676Adapter(Adapter):
             "choosing between a producer's own competing classifications is a judgement")
 
     def _source_ids(self, track_data: dict, objects_stated: list, lid_scope: str | None) -> list:
-        """Every stable key this TrackData offers, including the one five adapters share."""
+        """Every stable key this TrackData offers, including the one six adapters share."""
         from synapse_cdm.models import SourceId
 
         seen: list[SourceId] = []
@@ -2439,7 +2439,7 @@ class Stanag4676Adapter(Adapter):
                 if iff.get("mode") == IFF_MODE_S and ICAO24_RE.match(str(iff.get("value", ""))):
                     # The same 24-bit address adsb.py, asterix_cat021.py,
                     # asterix_cat048.py and asterix_cat062.py key on,
-                    # so one airframe seen by five adapters derives
+                    # so one airframe seen by six adapters derives
                     # one entity_id. Narrow on purpose:
                     # IFFCode.value is a bare String with no stated syntax for any mode, so a
                     # value that is not unambiguously six hex digits is parked and not keyed.

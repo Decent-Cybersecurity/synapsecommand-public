@@ -1,0 +1,734 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN: no item of the category states an allegiance",
+      "data_source": {
+        "basis": "I010/010, the system the data came from (\u00a75.2.2)",
+        "sac": 0,
+        "sic": 16
+      },
+      "entity_type_basis": "a service message is about the system that sends it, and \u00a74.5.2 says 'a System is a Sensor'",
+      "identity_basis": "the SAC/SIC pair, in a namespace of this category's own because \u00a74.5.3 makes the pair local to one airport",
+      "integrity_basis": "the category has no checksum at any level. What passed is structure: LEN, the FSPEC, every item's length and Table 2's mandatory items",
+      "items": {},
+      "items_never_present_for_this_type": [],
+      "message_type": {
+        "raw": 2,
+        "text": "Start of Update Cycle"
+      },
+      "position_basis": {
+        "derived": false,
+        "item": null,
+        "reason": "no service message states where its sensor is"
+      },
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "cac94e7c-c3c1-575a-9e1d-524735a2c0cd",
+    "entity_type": "SENSOR",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 10,
+          "length": 57,
+          "record_count": 4
+        },
+        "record": {
+          "fspec": "d0",
+          "index": 0,
+          "item_octets": {
+            "I010/000": "02",
+            "I010/010": "0010",
+            "I010/140": "2a3000"
+          },
+          "items": {
+            "I010/000": {
+              "message_type": 2
+            },
+            "I010/010": {
+              "sac": 0,
+              "sic": 16
+            },
+            "I010/140": {
+              "time_of_day_raw": 2764800
+            }
+          }
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat010",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "format_version": "Edition 1.1",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT010",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0010",
+        "system": "ASTERIX_CAT010_LOCAL"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN: no item of the category states an allegiance",
+      "data_source": {
+        "basis": "I010/010, the system the data came from (\u00a75.2.2)",
+        "sac": 0,
+        "sic": 16
+      },
+      "entity_type_basis": "neither I010/020 TOT nor I010/300 states what the target is. Not read as an aircraft: ground vehicles are surface targets too, and carry transponders",
+      "identity_basis": "the record states no I010/220, so the id is this REPORT's: the data source, the time of day, the stated position and the record index. I010/161 is a recycled number of one track file and is not used",
+      "integrity_basis": "the category has no checksum at any level. What passed is structure: LEN, the FSPEC, every item's length and Table 2's mandatory items",
+      "items": {
+        "target_report": {
+          "chain": 1,
+          "corrupted_replies": false,
+          "differential_correction": false,
+          "transponder_ground_bit": false,
+          "type": "PSR"
+        }
+      },
+      "items_never_present_for_this_type": [],
+      "message_type": {
+        "raw": 1,
+        "text": "Target Report"
+      },
+      "position_basis": {
+        "derived": false,
+        "item": "I010/041",
+        "position_source": "SENSOR: the surveillance system's own solution"
+      },
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "60d01387-be3a-5578-ae0b-a3feb22bb5c5",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 57.38960003480315,
+      "lon": 21.55940000899136,
+      "position_source": "SENSOR",
+      "vertical": null
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 10,
+          "length": 57,
+          "record_count": 4
+        },
+        "record": {
+          "fspec": "f8",
+          "index": 1,
+          "item_octets": {
+            "I010/000": "01",
+            "I010/010": "0010",
+            "I010/020": "60",
+            "I010/041": "28cf75360f54c4dd",
+            "I010/140": "2a3000"
+          },
+          "items": {
+            "I010/000": {
+              "message_type": 1
+            },
+            "I010/010": {
+              "sac": 0,
+              "sic": 16
+            },
+            "I010/020": {
+              "parts": [
+                {
+                  "chn": 0,
+                  "crt": 0,
+                  "dcr": 0,
+                  "gbs": 0,
+                  "typ": 3
+                }
+              ]
+            },
+            "I010/041": {
+              "latitude_raw": 684684598,
+              "longitude_raw": 257213661
+            },
+            "I010/140": {
+              "time_of_day_raw": 2764800
+            }
+          }
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat010",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "format_version": "Edition 1.1",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT010",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0010|2a3000|28cf75360f54c4dd|-|-|1",
+        "system": "CAT010_REPORT"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN: no item of the category states an allegiance",
+      "data_source": {
+        "basis": "I010/010, the system the data came from (\u00a75.2.2)",
+        "sac": 0,
+        "sic": 17
+      },
+      "entity_type_basis": "I010/020 TOT = Aircraft",
+      "identity_basis": "I010/220, the 24-bit target address, under the name the other address-carrying adapters file it under, so one target derives one entity_id through any of them",
+      "integrity_basis": "the category has no checksum at any level. What passed is structure: LEN, the FSPEC, every item's length and Table 2's mandatory items",
+      "items": {
+        "target_address": "0029AB",
+        "target_report": {
+          "chain": 1,
+          "corrupted_replies": false,
+          "differential_correction": false,
+          "field_monitor": false,
+          "loop": "Undetermined",
+          "simulated": false,
+          "target_type": "Aircraft",
+          "test_target": false,
+          "transponder_ground_bit": false,
+          "type": "Mode S multilateration"
+        }
+      },
+      "items_never_present_for_this_type": [],
+      "message_type": {
+        "raw": 1,
+        "text": "Target Report"
+      },
+      "position_basis": {
+        "derived": false,
+        "item": "I010/041",
+        "position_source": "SENSOR: the surveillance system's own solution"
+      },
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "ad697527-c90b-59c5-bb5b-a2a01297b8b2",
+    "entity_type": "PLATFORM",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 57.39099998027086,
+      "lon": 21.56199999153614,
+      "position_source": "SENSOR",
+      "vertical": null
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 10,
+          "length": 57,
+          "record_count": 4
+        },
+        "record": {
+          "fspec": "f904",
+          "index": 2,
+          "item_octets": {
+            "I010/000": "01",
+            "I010/010": "0011",
+            "I010/020": "2102",
+            "I010/041": "28cfb6740f553e08",
+            "I010/140": "2a3000",
+            "I010/220": "0029ab"
+          },
+          "items": {
+            "I010/000": {
+              "message_type": 1
+            },
+            "I010/010": {
+              "sac": 0,
+              "sic": 17
+            },
+            "I010/020": {
+              "parts": [
+                {
+                  "chn": 0,
+                  "crt": 0,
+                  "dcr": 0,
+                  "gbs": 0,
+                  "typ": 1
+                },
+                {
+                  "lop": 0,
+                  "rab": 0,
+                  "sim": 0,
+                  "tot": 1,
+                  "tst": 0
+                }
+              ]
+            },
+            "I010/041": {
+              "latitude_raw": 684701300,
+              "longitude_raw": 257244680
+            },
+            "I010/140": {
+              "time_of_day_raw": 2764800
+            },
+            "I010/220": {
+              "address_raw": 10667
+            }
+          }
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat010",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "format_version": "Edition 1.1",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT010",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0029AB",
+        "system": "ICAO24"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN: no item of the category states an allegiance",
+      "data_source": {
+        "basis": "I010/010, the system the data came from (\u00a75.2.2)",
+        "sac": 0,
+        "sic": 17
+      },
+      "entity_type_basis": "a service message is about the system that sends it, and \u00a74.5.2 says 'a System is a Sensor'",
+      "identity_basis": "the SAC/SIC pair, in a namespace of this category's own because \u00a74.5.3 makes the pair local to one airport",
+      "integrity_basis": "the category has no checksum at any level. What passed is structure: LEN, the FSPEC, every item's length and Table 2's mandatory items",
+      "items": {
+        "system_status": {
+          "diversity_degraded": true,
+          "operational_status": "Degraded",
+          "overload": false,
+          "test_target_failure": false,
+          "time_source_valid": true
+        }
+      },
+      "items_never_present_for_this_type": [],
+      "message_type": {
+        "raw": 3,
+        "text": "Periodic Status Message"
+      },
+      "position_basis": {
+        "derived": false,
+        "item": null,
+        "reason": "no service message states where its sensor is"
+      },
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "8823b74b-4b45-5783-a6d7-f94ee011f8eb",
+    "entity_type": "SENSOR",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 10,
+          "length": 57,
+          "record_count": 4
+        },
+        "record": {
+          "fspec": "d10104",
+          "index": 3,
+          "item_octets": {
+            "I010/000": "03",
+            "I010/010": "0011",
+            "I010/140": "2a3000",
+            "I010/550": "48"
+          },
+          "items": {
+            "I010/000": {
+              "message_type": 3
+            },
+            "I010/010": {
+              "sac": 0,
+              "sic": 17
+            },
+            "I010/140": {
+              "time_of_day_raw": 2764800
+            },
+            "I010/550": {
+              "div": 1,
+              "nogo": 1,
+              "ovl": 0,
+              "spare": 0,
+              "tsv": 0,
+              "ttf": 0
+            }
+          }
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat010",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "format_version": "Edition 1.1",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT010",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0011",
+        "system": "ASTERIX_CAT010_LOCAL"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "event_id": "8ed48570-a928-5d84-8abd-9b0bf0404987",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "event_basis": {
+        "event_type": "STATUS_CHANGE: the system states what it is doing",
+        "severity": "INFO: nothing in the message reports a fault"
+      },
+      "message_type": {
+        "raw": 2,
+        "text": "Start of Update Cycle"
+      },
+      "observed_at_basis": {
+        "date_from": "the day of receipt",
+        "item": "I010/140",
+        "time_of_day_s": 21600.0
+      },
+      "record_count": 4,
+      "record_index": 0
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "cac94e7c-c3c1-575a-9e1d-524735a2c0cd"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 10,
+          "length": 57,
+          "record_count": 4
+        },
+        "record_entity_id": "cac94e7c-c3c1-575a-9e1d-524735a2c0cd",
+        "record_index": 0
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat010",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "format_version": "Edition 1.1",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT010",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0010",
+        "system": "ASTERIX_CAT010_LOCAL"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "01386c6a-9987-5ff1-970e-022ac3f662bf",
+    "event_type": "DETECTION",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "event_basis": {
+        "event_type": "a sensor's report of a target it detected",
+        "severity": "INFO: a routine report"
+      },
+      "message_type": {
+        "raw": 1,
+        "text": "Target Report"
+      },
+      "observed_at_basis": {
+        "date_from": "the day of receipt",
+        "item": "I010/140",
+        "time_of_day_s": 21600.0
+      },
+      "record_count": 4,
+      "record_index": 1
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "60d01387-be3a-5578-ae0b-a3feb22bb5c5"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 10,
+          "length": 57,
+          "record_count": 4
+        },
+        "record_entity_id": "60d01387-be3a-5578-ae0b-a3feb22bb5c5",
+        "record_index": 1
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat010",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "format_version": "Edition 1.1",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT010",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0010|2a3000|28cf75360f54c4dd|-|-|1",
+        "system": "CAT010_REPORT"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "c008d3f1-9b8d-56cc-9bd2-4676c294d0b4",
+    "event_type": "DETECTION",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "event_basis": {
+        "event_type": "a sensor's report of a target it detected",
+        "severity": "INFO: a routine report"
+      },
+      "message_type": {
+        "raw": 1,
+        "text": "Target Report"
+      },
+      "observed_at_basis": {
+        "date_from": "the day of receipt",
+        "item": "I010/140",
+        "time_of_day_s": 21600.0
+      },
+      "record_count": 4,
+      "record_index": 2
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "ad697527-c90b-59c5-bb5b-a2a01297b8b2"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 10,
+          "length": 57,
+          "record_count": 4
+        },
+        "record_entity_id": "ad697527-c90b-59c5-bb5b-a2a01297b8b2",
+        "record_index": 2
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat010",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "format_version": "Edition 1.1",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT010",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0029AB",
+        "system": "ICAO24"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "e1876f4a-cf3e-5f69-b811-7acbc50efa89",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "event_basis": {
+        "event_type": "STATUS_CHANGE: the system states what it is doing",
+        "severity": [
+          "WARNING: I010/550 NOGO = 1, Degraded",
+          "WARNING: I010/550 DIV = 1, Diversity degraded"
+        ]
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Periodic Status Message"
+      },
+      "observed_at_basis": {
+        "date_from": "the day of receipt",
+        "item": "I010/140",
+        "time_of_day_s": 21600.0
+      },
+      "record_count": 4,
+      "record_index": 3,
+      "system_status": {
+        "diversity_degraded": true,
+        "operational_status": "Degraded",
+        "overload": false,
+        "test_target_failure": false,
+        "time_source_valid": true
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "8823b74b-4b45-5783-a6d7-f94ee011f8eb"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 10,
+          "length": 57,
+          "record_count": 4
+        },
+        "record_entity_id": "8823b74b-4b45-5783-a6d7-f94ee011f8eb",
+        "record_index": 3
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data"
+    },
+    "schema_version": "3.2.0",
+    "severity": "WARNING",
+    "source": {
+      "adapter": "cat010",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "format_version": "Edition 1.1",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT010",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0011",
+        "system": "ASTERIX_CAT010_LOCAL"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

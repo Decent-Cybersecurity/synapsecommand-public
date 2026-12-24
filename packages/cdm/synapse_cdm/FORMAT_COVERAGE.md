@@ -95,6 +95,9 @@ run is a guess with a table around it.
 | `cesmo_internal 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: every object holds the Exchange's envelope without its `records` (`residual.data.envelope`, the `snapshot` included) and its own record verbatim (`residual.data.record`); the snapshot Event holds the envelope alone |
 | `stanag4559_* 1.0.0 · provisional` | implemented by each of `adapters/stanag4559_catalog.py`, `adapters/stanag4559_stream.py` and `adapters/stanag4559_workflow.py`, on the shared base in `adapters/stanag4559_common.py` and the record module `isr_record.py`, with three record fixtures and a golden file each per family — and **the record they read is this project's internal profile**, `urn:synapsecommand:isr:record:1`, not a NATO encoding (`binding: provisional-internal-profile`); no STANAG 4559 wire interoperability is claimed (landed 2026-10-24) |
 | `stanag4559_* 1.0.0 · record · provisional` | implemented, and the value is carried in `Event.payload` under `record`, the whole record verbatim, which is the specification's own form; `Event.residual` stays null (`residual: legacy`, by the dated ruling of 2026-10-24 in ARCHITECTURE.md §5) (landed 2026-10-24) |
+| `cat010 1.0.0` | implemented by `adapters/asterix_cat010.py` on the codec in `adapters/cat010_codec.py`, with a data block fixture, its parsed twin and a golden file (landed 2026-12-24) |
+| `cat010 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual (`Entity.residual`): `residual.data.record` holds the record's FSPEC, every item's raw integers and every item's octets, and `residual.data.block` the block's header (landed 2026-12-24) |
+| `cat010 1.0.0 · egress` | implemented in the `from_cdm()` direction (landed 2026-12-24) |
 
 **What `· provisional` qualifies, precisely.** It is a statement about the **XML element name**,
 not about the mapping. The normative XSD is distributed through NATO national representatives
@@ -317,6 +320,7 @@ friendly-force-tracking document to arrive. The next park gets the same treatmen
 | 35 | `stanag4559_catalog` | shipped | `adapters/stanag4559_catalog.py`, whose docstring claims the ordinal, `fixtures/stanag4559_catalog/README.md` and `fixtures/stanag4559_catalog/spec/stanag4559_pin.json`, which records it beside the adapter's name. One SC ISR gateway record of the catalogue family — this project's internal record contract of the STANAG 4559 translation layer (SC ISR 4559 001), not a NATO wire message — becomes one `STATUS_CHANGE` `Event` carrying the record verbatim; ingest only, binding `provisional-internal-profile`, the first of the three translators that declare `residual: legacy` by the dated ruling of that day. The class, the fixture set, its goldens and its tests landed together on 2026-10-24 with its two siblings, so the row had no Phase 1 in this table |
 | 36 | `stanag4559_stream` | shipped | `adapters/stanag4559_stream.py`, whose docstring claims the ordinal, `fixtures/stanag4559_stream/README.md` and `fixtures/stanag4559_stream/spec/stanag4559_pin.json`, which records it beside the adapter's name. One SC ISR gateway record of the stream family — this project's internal record contract of the STANAG 4559 translation layer (SC ISR 4559 001), not a NATO wire message — becomes one `STATUS_CHANGE` `Event` carrying the record verbatim; ingest only, binding `provisional-internal-profile`, the second of the three. The class, the fixture set, its goldens and its tests landed together on 2026-10-24 with its two siblings, so the row had no Phase 1 in this table |
 | 37 | `stanag4559_workflow` | shipped | `adapters/stanag4559_workflow.py`, whose docstring claims the ordinal, `fixtures/stanag4559_workflow/README.md` and `fixtures/stanag4559_workflow/spec/stanag4559_pin.json`, which records it beside the adapter's name. One SC ISR gateway record of the workflow family — this project's internal record contract of the STANAG 4559 translation layer (SC ISR 4559 001), not a NATO wire message — becomes one `STATUS_CHANGE` `Event` carrying the record verbatim; ingest only, binding `provisional-internal-profile`, the third of the three. The class, the fixture set, its goldens and its tests landed together on 2026-10-24 with its two siblings, so the row had no Phase 1 in this table |
+| 38 | `cat010` | shipped | `adapters/asterix_cat010.py`, "Adapter #38", this document's CAT010 section, `fixtures/cat010/spec/cat010_pin.json` and `fixtures/cat010/README.md`. EUROCONTROL ASTERIX Part 7, Edition 1.1: one data block becomes, per record, the `Entity` of a surface target or of the sensor, and one `Event`; bidirectional, octet for octet. The class, the fixture set, its goldens and its tests landed together on 2026-12-24, so the row had no Phase 1 in this table |
 
 `tests/test_cdm_ordinals.py` treats this table as the authority and checks every other site against
 it: one adapter per ordinal, one ordinal per adapter, and a Phase 1 ordinal permitted to have no
@@ -355,6 +359,8 @@ tests in one change and never at Phase 1 here, so the count still stays at one.
 `stanag4559_catalog` at #35, `stanag4559_stream` at #36 and `stanag4559_workflow` at #37 landed on
 2026-10-24 the same way, the three with their classes, fixtures, goldens and tests in one change and
 never at Phase 1 here, so the count still stays at one.
+`cat010` at #38 landed on 2026-12-24 the same way, with its class, fixtures, goldens and tests in
+one change and never at Phase 1 here, so the count still stays at one.
 
 ## Cursor-on-Target (TAK) — ingest and egress
 
@@ -15574,6 +15580,119 @@ semantic digest recomputed, written by each fixture directory's `spec/build_fixt
 | a key the contract does not define, a missing member, any other breach of the published schema | — | refused | `unknown-key`, `missing-field`, `schema-violation`, naming the path and the schema keyword and never a value |
 | a reversed source interval, `LOCAL_LIBRARY` beside a foreign authority, an invalid polygon, a graph edge to no node, a repeated node id, occurrences not running from zero, a nil attribute with a value, a value neither normalised nor kept lexically | — | refused | `interval-reversed`, `local-library-authority`, `ring-not-closed`, `ring-repeated-vertex`, `ring-degenerate`, `ring-self-intersects`, `rings-cross`, `hole-outside-exterior`, `holes-nested`, `parts-overlap`, `graph-dangling-edge`, `graph-duplicate-node`, `graph-occurrence-gap`, `graph-nil-with-value`, `graph-value-unretained` |
 | egress | — | refused | Ingest only: `from_cdm` is the base class's refusal and the manifest advertises no egress; the gateway's outbound commands are separate contracts (section 5) |
+
+## ASTERIX Category 010 (EUROCONTROL SUR.ET1.ST05.2000-STD-07-01, Edition 1.1) — ingest and egress
+
+`cat010` is #38 in the ordinal table: `adapters/asterix_cat010.py` on the codec in
+`adapters/cat010_codec.py`, landed 2026-12-24. The document is "Surveillance Data Exchange, Part 7:
+Category 010, Transmission of Monosensor Surface Movement Data", Edition 1.1 of 27 March 2007, the
+newest edition EUROCONTROL's publication page offered on 2026-12-24.
+`fixtures/cat010/spec/cat010_pin.json` holds its hash and its page count, and the register of what
+it leaves unclear, with what the adapter does about each entry. Every § below is that document's.
+
+One block is one or more records, and one record becomes an `Entity` and an `Event`. The Entities
+come first, in block order, and then the Events, in block order. A target report (message type 001)
+is about the target. A start of update cycle, a periodic status and an event-triggered status (002,
+003, 004) are about the sensor. The Entity's structured residual keeps every item as its raw integers
+and its octets, so `from_cdm` gives the block back octet for octet.
+
+### Row set — the block and the record
+
+| CAT010 | CDM field | Status | Notes |
+|---|---|---|---|
+| `CAT` | — | `cat010 1.0.0` | 10, or the block is refused: another category read against this UAP gives plausible wrong values |
+| `LEN` | `Entity.residual`, `Event.residual` | `cat010 1.0.0 · residual` | Must equal the octets given (§4.8.2). On every object as `residual.data.block`, with the record count |
+| `FSPEC` | `Entity.residual` | `cat010 1.0.0 · residual` | One to four octets (§5.3 Table 3), kept as sent: a longer one than the items need goes out as it came in |
+| FRN 26, "Spare" | — | refused | Table 3 gives it no item and no length, so it cannot be skipped without losing the place of every item after it |
+| a record's position in its block | `Event.payload`, `Event.residual` | `cat010 1.0.0` | `record_index` and `record_count`. The Event's residual names the record and the Entity that carries it, and does not repeat it |
+| every item, every field, every spare bit group | `Entity.residual` | `cat010 1.0.0 · residual` | `residual.data.record`: `items` holds the raw integers and `item_octets` the octets. §4.4 says a decoder never relies on a spare bit, so a set one is kept and is not an error |
+
+### Row set — what every record states
+
+| CAT010 | CDM field | Status | Notes |
+|---|---|---|---|
+| `I010/010` Data Source Identifier, FRN 1 | `Entity.source_ids`, `Entity.attributes` | `cat010 1.0.0` | The sensor's identity in a service message, under `ASTERIX_CAT010_LOCAL` and not the name CAT034 uses: §4.5.3 fixes the SAC to zero, so the pair is unique on one airport only. In a target report it is `attributes.data_source`. A non-zero SAC is carried as sent and noted |
+| `I010/000` Message Type, FRN 2 | `Entity.entity_type`, `Event.event_type`, `Entity.attributes` | `cat010 1.0.0` | 001 is a target; 002, 003 and 004 are a `SENSOR` and a `STATUS_CHANGE`. Any other value is a `SENSOR`, `STATUS_CHANGE` and `ADVISORY`, with the value in `attributes.unresolved_raw`: §5.2.1 NOTE 2 reserves every value for common use |
+| `I010/140` Time of Day, FRN 4 | `Event.observed_at`, `Entity.valid_from` | `cat010 1.0.0` | 1/128 s. The format states a time of day and never a date, so the date is the one that puts the instant nearest to the injected clock, and `payload.observed_at_basis` says which day that was. 86400 s and above is refused. Table 2 makes the item mandatory in all four message types and the record without it is refused; only an undefined message type may lack it, and then the clock's instant stands in and says so |
+
+### Row set — a target report: where the target is and how it moves
+
+| CAT010 | CDM field | Status | Notes |
+|---|---|---|---|
+| `I010/041` Position in WGS-84 Co-ordinates, FRN 5 | `Position.lat`, `Position.lon`, `Position.position_source` | `cat010 1.0.0` | Used as stated, before any relative position. `GNSS` when `TYP` is ADS-B, `ESTIMATED` when `CST` says the track is extrapolated, `SENSOR` otherwise, a member CDM 3.1.0 added, so the projection to 3.0.0 refuses that Entity rather than change it. A latitude past 90 degrees is refused |
+| `I010/040` Measured Position in Polar Co-ordinates, FRN 6 | `Position.lat`, `Position.lon`, `Entity.attributes` | `cat010 1.0.0` | A slant range and an azimuth from the sensor. A position only when the caller injects `sensor_position` and the record states a height to correct the slant by. The raw figures are in `attributes.items.polar_position` either way |
+| `I010/042` Position in Cartesian Co-ordinates, FRN 7 | `Position.lat`, `Position.lon`, `Entity.attributes` | `cat010 1.0.0` | `TCC` = 1 is the ground plane and needs only the injected site; `TCC` = 0 is the sensor plane, a slant range again (§4.3.2.1), and needs a height too. Without `I010/170` nothing says which plane it is, so it is not converted |
+| the position a record does not give | `Entity.position`, `Entity.attributes` | `cat010 1.0.0` | Null, and `attributes.position_basis` names what was missing. A position is never borrowed from another record |
+| `I010/091` Measured Height, FRN 18 | `Entity.attributes` | `cat010 1.0.0` | 6.25 ft above the local plane. It corrects a slant range and fills no altitude: `Position.alt_m` is height above the ellipsoid |
+| `I010/090` Flight Level, FRN 17 | `Entity.attributes` | `cat010 1.0.0` | 1/4 FL with its validated and garbled bits. A pressure level, so it fills no altitude; a validated, ungarbled one stands in for a height when a slant range needs one, and the basis says so |
+| `I010/200` Calculated Track Velocity in Polar Co-ordinates, FRN 8 | `Kinematics.speed_mps`, `Kinematics.course_deg` | `cat010 1.0.0` | 2^-14 NM/s at 1852 m to the NM, and 360/2^16 degrees. Preferred to `I010/202` when both are sent |
+| `I010/202` Calculated Track Velocity in Cartesian Co-ordinates, FRN 9 | `Kinematics.speed_mps`, `Kinematics.course_deg` | `cat010 1.0.0` | 0.25 m/s on X east and Y north (§4.3). A velocity of zero has no course, and none is stated |
+| `I010/210` Calculated Acceleration, FRN 25 | `Entity.attributes` | `cat010 1.0.0` | 0.25 m/s2; the model has no acceleration |
+| `I010/500` Standard Deviation of Position, FRN 22 | `Entity.attributes` | `cat010 1.0.0` | Two standard deviations and a covariance. `Position.accuracy_m` stays null: two axes and a covariance are not one radius |
+
+### Row set — a target report: what and who the target is
+
+| CAT010 | CDM field | Status | Notes |
+|---|---|---|---|
+| `I010/020` Target Report Descriptor, FRN 3, `TYP` | `Event.event_type`, `Position.position_source`, `Entity.attributes` | `cat010 1.0.0` | ADS-B is a `TRACK_UPDATE`, because the target reports itself; every other source is a `DETECTION` |
+| `I010/020` `TOT`, `RAB` | `Entity.entity_type` | `cat010 1.0.0` | An aircraft, a ground vehicle or a helicopter is a `PLATFORM`; a field monitor is a `FACILITY`; undetermined, or no first extent, is `UNKNOWN`. A target with a transponder address is not read as an aircraft |
+| `I010/020` `DCR`, `CHN`, `GBS`, `CRT`, `SIM`, `TST`, `LOP`, `SPI` | `Entity.attributes` | `cat010 1.0.0` | Under `attributes.items.target_report`, each in words. SPI raises nothing: it is an identification a controller asks for |
+| `I010/220` Target Address, FRN 13 | `Entity.entity_id`, `Entity.source_ids` | `cat010 1.0.0` | Under `ICAO24`, the name the other address-carrying adapters use, so one target has one id through any of them. All zeros and all ones name no target; that record, and one with no address, gets an id of its own report |
+| `I010/245` Target Identification, FRN 14 | `Entity.attributes` | `cat010 1.0.0` | Eight six-bit characters and where they came from. A callsign or a registration is not an identity here |
+| `I010/060` Mode-3/A Code, FRN 12 | `Entity.attributes` | `cat010 1.0.0` | Four octal digits with the validated, garbled and extracted bits |
+| `I010/161` Track Number, FRN 10 | `Entity.attributes` | `cat010 1.0.0` | A recycled twelve-bit number of one track file. Kept as a statement and never used as an identity |
+| `I010/300` Vehicle Fleet Identification, FRN 16 | `Entity.entity_type`, `Entity.attributes` | `cat010 1.0.0` | A fleet the edition defines makes the target a `PLATFORM` when `TOT` does not say what it is |
+| `I010/270` Target Size and Orientation, FRN 19 | `Entity.attributes` | `cat010 1.0.0` | Length, orientation and width. The orientation is where the nose points and not a course |
+| `I010/250` Mode S MB Data, FRN 15 | `Entity.attributes` | `cat010 1.0.0` | Each register's number and its 56 bits, not interpreted: this document defines no register's contents |
+
+### Row set — a target report: what happened to it
+
+| CAT010 | CDM field | Status | Notes |
+|---|---|---|---|
+| `I010/170` Track Status, FRN 11, `TRE` | `Event.event_type` | `cat010 1.0.0` | The last report of a track is a `STATUS_CHANGE`. `Entity.valid_to` stays null: a track record ended, not the target |
+| `I010/170` `CST` | `Event.event_type`, `Position.position_source` | `cat010 1.0.0` | An extrapolated track is a `TRACK_UPDATE` with an `ESTIMATED` position: nothing was detected |
+| `I010/170` `CNF`, `MAH`, `TCC`, `STH`, `TOM`, `DOU`, `MRS`, `GHO` | `Entity.attributes` | `cat010 1.0.0` | Under `attributes.items.track_status`, each in words. `TCC` also decides how `I010/042` is read |
+| `I010/310` Pre-programmed Message, FRN 21, `TRB` | `Event.event_type`, `Event.severity`, `Event.payload` | `cat010 1.0.0` | In trouble is an `ALERT` at `WARNING`: the vehicle's own call, which the document does not grade |
+| `I010/310` `MSG` | `Event.payload`, `Entity.attributes` | `cat010 1.0.0` | In words. "Emergency operation" raises nothing: the vehicle is doing emergency work |
+| `I010/131` Amplitude of Primary Plot, FRN 24 | `Entity.attributes` | `cat010 1.0.0` | The number with no unit: Table 1 says 1 dBm and §5.2.10 says radar-dependent |
+| `I010/280` Presence, FRN 23 | `Entity.attributes` | `cat010 1.0.0` | Each presence's range and azimuth differences. They are differences from the plot, so they are not positions |
+
+### Row set — a service message, and the two opaque fields
+
+| CAT010 | CDM field | Status | Notes |
+|---|---|---|---|
+| `I010/550` System Status, FRN 20 | `Event.severity`, `Event.payload`, `Entity.attributes` | `cat010 1.0.0` | `NOGO` is `CRITICAL` and degraded is `WARNING`; an overload, an invalid time source, a degraded diversity or a test target failure is `WARNING`. The highest one wins and `payload.event_basis` lists them all |
+| `SP` Special Purpose Field, FRN 27 | `Entity.attributes` | `cat010 1.0.0` | Its octets, opaque. Table 3 lists it and no section describes it; the length octet that counts itself is the ASTERIX family's convention |
+| `RE` Reserved Expansion Field, FRN 28 | `Entity.attributes` | `cat010 1.0.0` | As `SP` |
+| a value the edition gives no meaning | `Entity.attributes` | `cat010 1.0.0` | The raw value and a reason in `attributes.unresolved_raw`; never refused and never guessed. The pin's register entry 6 lists them |
+| an item Table 2 marks X, "never present", for the message type | `Entity.attributes` | `cat010 1.0.0` | Read, kept, and listed in `attributes.items_never_present_for_this_type` |
+| an allegiance | `Entity.affiliation` | `cat010 1.0.0` | `UNKNOWN`: no item states one |
+
+### Row set — egress, CDM back to a CAT010 data block
+
+| CDM field | CAT010 | Status | Notes |
+|---|---|---|---|
+| `Entity.residual` | every record, in the order of the Entities given | `cat010 1.0.0 · egress` | Each item is encoded from its raw integers and compared with the octets kept beside them; a difference is refused. `LEN` is computed again, so records of several blocks can be joined, up to the 65535 octets `LEN` can state |
+| `Entity.position`, `Entity.kinematics`, `Entity.attributes` | — | not emitted | Read-only views of the raw integers. A change made to one of them does not reach the wire |
+| `Event`, `Track`, `PlanObject`, and any Entity of another adapter | — | refused | An `Event` is passed over beside its Entity. An Entity with no CAT010 residual has no data source, message type or FSPEC to write, and none is invented |
+
+### What is refused
+
+| CAT010 | CDM field | Status | Notes |
+|---|---|---|---|
+| a mandatory item missing for the message type (Table 2) | — | refused | The category has no checksum, so this is the only sign of a record that is not what it says |
+| a set FX in the third part of `I010/020`, `I010/170` or `I010/270` | — | refused | It leads to a part no section defines, with no length |
+| `I010/250` with `REP` = 0; `SP` or `RE` with a length of 0; an item cut off by the end of the block; a fifth FSPEC octet | — | refused | Each breaks the item's own stated format |
+| a parsed twin that its own octets do not parse to | — | refused | The twin is encoded and read again, so it is held to every rule above |
+
+### Not in scope
+
+| What | Why |
+|---|---|
+| The position of the sensor or of the reference point | No item of the category states it. It is configuration: `sensor_position` |
+| Joining the reports of one track | Without `I010/220` nothing in the format identifies a target between two reports; the fusion layer does it |
+| The contents of `SP`, `RE` and the Mode S registers | Other documents define them, and none is pinned for this adapter |
+| The transport: UDP, the recording formats around a block | The adapter reads one data block |
 
 ## Gaps, and what each one costs
 

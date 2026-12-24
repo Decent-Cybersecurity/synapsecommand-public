@@ -97,6 +97,7 @@ DIST_SRC = REPO / "packages" / "cdm"
 #: one now does too, and the harness refuses an empty `--schemas` directory outright.
 PACKAGE_ONLY_TESTS = (
     "test_cdm_adapter_contract.py", "test_cdm_adsb_adapter.py", "test_cdm_ais_adapter.py",
+    "test_cdm_asterix_cat010_adapter.py",
     "test_cdm_asterix_cat021_adapter.py", "test_cdm_asterix_cat023_adapter.py",
     "test_cdm_asterix_cat034_adapter.py", "test_cdm_asterix_cat048_adapter.py",
     "test_cdm_asterix_cat062_adapter.py", "test_cdm_gmtif_adapter.py", "test_cdm_gmtif_codec.py",

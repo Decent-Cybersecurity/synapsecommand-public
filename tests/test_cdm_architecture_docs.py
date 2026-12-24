@@ -64,7 +64,9 @@ NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, 
                 "twenty-one": 21, "twenty-two": 22, "twenty-three": 23, "twenty-four": 24,
                 "twenty-five": 25, "twenty-six": 26, "twenty-seven": 27, "twenty-eight": 28,
                 "twenty-nine": 29, "thirty": 30, "thirty-one": 31, "thirty-two": 32,
-                "thirty-three": 33, "thirty-four": 34, "thirty-five": 35, "thirty-six": 36}
+                "thirty-three": 33, "thirty-four": 34, "thirty-five": 35, "thirty-six": 36,
+                # Added 2026-12-24 (`cat010`): thirty-seven.
+                "thirty-seven": 37}
 _NUMBER_WORD = "|".join(sorted(NUMBER_WORDS, key=len, reverse=True))
 
 

@@ -1,0 +1,440 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN: no item of the category states an allegiance",
+      "data_source": {
+        "basis": "I010/010, the system the data came from (\u00a75.2.2)",
+        "sac": 0,
+        "sic": 16
+      },
+      "entity_type_basis": "neither I010/020 TOT nor I010/300 states what the target is. Not read as an aircraft: ground vehicles are surface targets too, and carry transponders",
+      "identity_basis": "the record states no I010/220, so the id is this REPORT's: the data source, the time of day, the stated position and the record index. I010/161 is a recycled number of one track file and is not used",
+      "integrity_basis": "the category has no checksum at any level. What passed is structure: LEN, the FSPEC, every item's length and Table 2's mandatory items",
+      "items": {
+        "target_report": {
+          "chain": 1,
+          "corrupted_replies": false,
+          "differential_correction": false,
+          "transponder_ground_bit": false,
+          "type": "PSR"
+        },
+        "track_number": 1204,
+        "track_status": {
+          "confirmed": true,
+          "doubt": "Previously coasted",
+          "extrapolation": "Extrapolation due to unpredictable absence of detection",
+          "horizontal_manoeuvre": false,
+          "last_report": false,
+          "merge_or_split": "Merge or split indication undetermined",
+          "movement": "Landing",
+          "plane": "Sensor Plane",
+          "position": "Measured"
+        }
+      },
+      "items_never_present_for_this_type": [],
+      "message_type": {
+        "raw": 1,
+        "text": "Target Report"
+      },
+      "position_basis": {
+        "derived": false,
+        "item": "I010/041",
+        "position_source": "ESTIMATED: I010/170 CST says the track is extrapolated"
+      },
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "2c0cf764-c33a-5014-8a39-b0929ae1c9d6",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 57.38990002311766,
+      "lon": 21.55710001476109,
+      "position_source": "ESTIMATED",
+      "vertical": null
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 10,
+          "length": 44,
+          "record_count": 2
+        },
+        "record": {
+          "fspec": "f930",
+          "index": 0,
+          "item_octets": {
+            "I010/000": "01",
+            "I010/010": "0010",
+            "I010/020": "60",
+            "I010/041": "28cf83310f5459ad",
+            "I010/140": "2a3000",
+            "I010/161": "04b4",
+            "I010/170": "31b0"
+          },
+          "items": {
+            "I010/000": {
+              "message_type": 1
+            },
+            "I010/010": {
+              "sac": 0,
+              "sic": 16
+            },
+            "I010/020": {
+              "parts": [
+                {
+                  "chn": 0,
+                  "crt": 0,
+                  "dcr": 0,
+                  "gbs": 0,
+                  "typ": 3
+                }
+              ]
+            },
+            "I010/041": {
+              "latitude_raw": 684688177,
+              "longitude_raw": 257186221
+            },
+            "I010/140": {
+              "time_of_day_raw": 2764800
+            },
+            "I010/161": {
+              "spare": 0,
+              "track_number": 1204
+            },
+            "I010/170": {
+              "parts": [
+                {
+                  "cnf": 0,
+                  "cst": 3,
+                  "mah": 0,
+                  "sth": 0,
+                  "tcc": 0,
+                  "tre": 0
+                },
+                {
+                  "dou": 6,
+                  "mrs": 0,
+                  "tom": 2
+                }
+              ]
+            }
+          }
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat010",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "format_version": "Edition 1.1",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT010",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0010|2a3000|28cf83310f5459ad|-|-|0",
+        "system": "CAT010_REPORT"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN: no item of the category states an allegiance",
+      "data_source": {
+        "basis": "I010/010, the system the data came from (\u00a75.2.2)",
+        "sac": 0,
+        "sic": 16
+      },
+      "entity_type_basis": "neither I010/020 TOT nor I010/300 states what the target is. Not read as an aircraft: ground vehicles are surface targets too, and carry transponders",
+      "identity_basis": "the record states no I010/220, so the id is this REPORT's: the data source, the time of day, the stated position and the record index. I010/161 is a recycled number of one track file and is not used",
+      "integrity_basis": "the category has no checksum at any level. What passed is structure: LEN, the FSPEC, every item's length and Table 2's mandatory items",
+      "items": {
+        "target_report": {
+          "chain": 1,
+          "corrupted_replies": false,
+          "differential_correction": false,
+          "transponder_ground_bit": false,
+          "type": "PSR"
+        },
+        "track_number": 1204,
+        "track_status": {
+          "confirmed": true,
+          "extrapolation": "Extrapolation due to unpredictable absence of detection",
+          "horizontal_manoeuvre": false,
+          "last_report": true,
+          "plane": "Sensor Plane",
+          "position": "Measured"
+        }
+      },
+      "items_never_present_for_this_type": [],
+      "message_type": {
+        "raw": 1,
+        "text": "Target Report"
+      },
+      "position_basis": {
+        "derived": false,
+        "item": "I010/041",
+        "position_source": "ESTIMATED: I010/170 CST says the track is extrapolated"
+      },
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "cf09340b-7677-5d31-bc03-9bb1a280961e",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 57.38990002311766,
+      "lon": 21.55710001476109,
+      "position_source": "ESTIMATED",
+      "vertical": null
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 10,
+          "length": 44,
+          "record_count": 2
+        },
+        "record": {
+          "fspec": "f930",
+          "index": 1,
+          "item_octets": {
+            "I010/000": "01",
+            "I010/010": "0010",
+            "I010/020": "60",
+            "I010/041": "28cf83310f5459ad",
+            "I010/140": "2a3080",
+            "I010/161": "04b4",
+            "I010/170": "70"
+          },
+          "items": {
+            "I010/000": {
+              "message_type": 1
+            },
+            "I010/010": {
+              "sac": 0,
+              "sic": 16
+            },
+            "I010/020": {
+              "parts": [
+                {
+                  "chn": 0,
+                  "crt": 0,
+                  "dcr": 0,
+                  "gbs": 0,
+                  "typ": 3
+                }
+              ]
+            },
+            "I010/041": {
+              "latitude_raw": 684688177,
+              "longitude_raw": 257186221
+            },
+            "I010/140": {
+              "time_of_day_raw": 2764928
+            },
+            "I010/161": {
+              "spare": 0,
+              "track_number": 1204
+            },
+            "I010/170": {
+              "parts": [
+                {
+                  "cnf": 0,
+                  "cst": 3,
+                  "mah": 0,
+                  "sth": 0,
+                  "tcc": 0,
+                  "tre": 1
+                }
+              ]
+            }
+          }
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat010",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "format_version": "Edition 1.1",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT010",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0010|2a3080|28cf83310f5459ad|-|-|1",
+        "system": "CAT010_REPORT"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:01.000Z",
+    "valid_to": null
+  },
+  {
+    "event_id": "f4927f08-4653-5b60-9156-c32a8ac01800",
+    "event_type": "TRACK_UPDATE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "event_basis": {
+        "event_type": "I010/170 CST = 3, Extrapolation due to unpredictable absence of detection: no detection is behind this report",
+        "severity": "INFO: a routine report"
+      },
+      "message_type": {
+        "raw": 1,
+        "text": "Target Report"
+      },
+      "observed_at_basis": {
+        "date_from": "the day of receipt",
+        "item": "I010/140",
+        "time_of_day_s": 21600.0
+      },
+      "record_count": 2,
+      "record_index": 0
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "2c0cf764-c33a-5014-8a39-b0929ae1c9d6"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 10,
+          "length": 44,
+          "record_count": 2
+        },
+        "record_entity_id": "2c0cf764-c33a-5014-8a39-b0929ae1c9d6",
+        "record_index": 0
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat010",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "format_version": "Edition 1.1",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT010",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0010|2a3000|28cf83310f5459ad|-|-|0",
+        "system": "CAT010_REPORT"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "601a0d07-573a-5f0b-978f-cbc31be8580a",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:01.000Z",
+    "oes": null,
+    "payload": {
+      "event_basis": {
+        "event_type": "I010/170 TRE = 1, 'Last report for a track'",
+        "severity": "INFO: a routine report"
+      },
+      "message_type": {
+        "raw": 1,
+        "text": "Target Report"
+      },
+      "observed_at_basis": {
+        "date_from": "the day of receipt",
+        "item": "I010/140",
+        "time_of_day_s": 21601.0
+      },
+      "record_count": 2,
+      "record_index": 1
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "cf09340b-7677-5d31-bc03-9bb1a280961e"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 10,
+          "length": 44,
+          "record_count": 2
+        },
+        "record_entity_id": "cf09340b-7677-5d31-bc03-9bb1a280961e",
+        "record_index": 1
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat010",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "format_version": "Edition 1.1",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT010",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "0010|2a3080|28cf83310f5459ad|-|-|1",
+        "system": "CAT010_REPORT"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

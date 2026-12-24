@@ -86,7 +86,8 @@ README says, and no workflow runs its tests.
 
 `python -m synapse_cdm.harness --adapter <name> --schemas schemas`, run over the roster with no
 `--fixtures` on this tree, every verdict read from the run; declared maturity and claim status
-are read from `manifests/<name>.json`. `python -m synapse_cdm.harness --list-adapters` prints `36
+are read from `manifests/<name>.json`. The rows marked **post-3.9.1** landed in the tree
+after that tag and are in no release. At `v3.9.1` `python -m synapse_cdm.harness --list-adapters` prints `36
 adapters registered`.
 
 | Adapter | Direction | Fixture verdicts | Declared maturity | Claim |
@@ -127,6 +128,7 @@ adapters registered`.
 | `stanag4559_catalog` | ingest | 3 | L3 | PROVISIONAL |
 | `stanag4559_stream` | ingest | 3 | L3 | PROVISIONAL |
 | `stanag4559_workflow` | ingest | 3 | L3 | PROVISIONAL |
+| `cat010` | bidirectional | 46 | L4 | VERIFIED (**post-3.9.1**, in no release) |
 
 **765 fixture verdicts, 0 failed** across the thirty-six, against the published 3.2.0
 schemas, every golden byte for byte as 3.9.0 shipped it. The wheel gate's `resources` and

@@ -145,10 +145,10 @@ PATHS = _cdm_paths()
 #: absent, and absence is what this closure exists to make impossible.
 EGRESS_HEADER = re.compile(
     r"^\|\s*(?P<cdm>CDM|CDM field)\s*\|\s*"
-    r"(?P<format>AIS|ADS-B|CAT021|CAT023|CAT034|CAT048|CAT062|GMTIF|KLV|NITS)"
+    r"(?P<format>AIS|ADS-B|CAT010|CAT021|CAT023|CAT034|CAT048|CAT062|GMTIF|KLV|NITS)"
     r"\s*\|\s*Status\s*\|\s*Notes\s*\|$")
 
-#: The ten formats with an egress row set of their own. `tak` is absent deliberately and it is
+#: The eleven formats with an egress row set of their own. `tak` is absent deliberately and it is
 #: not an omission: its egress rows live INSIDE the ingress table, marked `· egress` in the status
 #: column, because CoT egress emits the same element shape it ingests. `legion` and `pntmap` are
 #: ingest-only. `stanag5527` is Phase 1 and specifies no egress table yet.
@@ -164,7 +164,9 @@ EGRESS_HEADER = re.compile(
 #: they have to be collected NOW rather than when the adapters land — an egress table nothing
 #: reads is a row set whose CDM paths are never resolved against the models, which is the state
 #: five of the first seven were in until the header ruling.
-EGRESS_FORMATS = ("AIS", "ADS-B", "CAT021", "CAT023", "CAT034", "CAT048", "CAT062",
+#:
+#: `CAT010` joined on 2026-12-24, in the commit that landed its adapter.
+EGRESS_FORMATS = ("AIS", "ADS-B", "CAT010", "CAT021", "CAT023", "CAT034", "CAT048", "CAT062",
                   "GMTIF", "KLV", "NITS")
 
 

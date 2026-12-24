@@ -155,7 +155,7 @@ behind it.
    stays a PRE-CHECK and does not become a sixth condition: the workflow checks condition 1
    already, and what a clone changes is only whether the finding arrives before the tag or after
    it.
-2. **All thirty-six harnesses are green**, and at least one of them run against the INSTALLED
+2. **All thirty-seven harnesses are green**, and at least one of them run against the INSTALLED
    wheel rather than the source tree — `gates/wheel_install.py` does both halves and is the gate
    this condition means. The workflow runs it with `--mutation-check`, so the release build also
    proves the gate can still fail. Neither the count nor the roster is written down anywhere that a
@@ -896,13 +896,96 @@ now true of it.
 release tag is `v3.9.1`, and `3.9.1` is what the index serves — `PUBLICATION.md` entry 32 is the
 measurement.
 
-**What moved inside the distribution: two shipped files** — `MIGRATIONS.md`, this section, the
+**What moved inside the distribution: 126 files** — `MIGRATIONS.md`, this section, the
 dated witness paragraphs in the release procedure and the pipeline section, the release's dated
 account in the pipeline section, and the index note in the 3.9.1 section being what moved in it;
 and `adapters/geopackage.py`, the correction the GeoPackage paragraph below describes.
 Everything else the witness round touched ships in nothing: the ledger, the witness record and its
 README, the release-pipeline and changelog pages, and two test modules; and the GeoPackage
 correction's tests, in `tests/test_cdm_geopackage_adapter.py`, ship in nothing either.
+
+**THE ASTERIX CATEGORY 010 ADAPTER LANDS, 2026-12-24: `cat010` as #38, on the codec `cat010_codec`,
+the roster moves to thirty-seven, and no wire contract moves.** It reads and writes EUROCONTROL
+ASTERIX Part 7, Category 010, monosensor surface movement data, Edition 1.1 of March 2007
+(SUR.ET1.ST05.2000-STD-07-01), pinned at `fixtures/cat010/spec/cat010_pin.json`. One data block
+gives, per record, the `Entity` of a surface target or of the sensor and one `Event`, and `from_cdm`
+gives the block back octet for octet from the structured residual. A target is a `PLATFORM` only
+when the record says what it is, a stated WGS-84 position is used as stated, and a polar or
+Cartesian one becomes a position only with an injected `sensor_position`. `SCHEMA_VERSION` stays at
+3.2.0: no model, enum, published schema or golden of another adapter moved. **The version need this
+records is a MINOR of the package**: an `Adapter` subclass, a codec module and a fixture set appear
+and nothing is removed. The number is the release round's to rule.
+
+The files this landing moved inside the distribution. New: `adapters/asterix_cat010.py` and
+`adapters/cat010_codec.py`; under `fixtures/cat010/`, `PROVENANCE.json`, `README.md`,
+`addresses_that_name_no_target.cat010`,
+`ads_b_target_in_the_southern_and_western_hemispheres.cat010`, `aircraft_by_multilateration.cat010`,
+`an_item_table_2_marks_never_present.cat010`, `event_triggered_status_nogo_with_every_fault.cat010`,
+`every_item_a_target_report_may_carry.cat010`, `extrapolated_track_then_its_last_report.cat010`,
+`field_monitor.cat010`, `fspec_longer_than_it_needs_to_be.cat010`,
+`ground_vehicle_in_trouble.cat010`, `helicopter_above_the_surface.cat010`,
+`magnetic_loop_start.cat010`, `one_update_cycle_of_two_sensors.cat010`,
+`periodic_status_operational.cat010`, `primary_plot_polar_only.cat010`,
+`reported_before_midnight_and_received_after.cat010`, `spare_bits_set.cat010`,
+`start_of_update_cycle.cat010`, `track_in_the_ground_plane.cat010`,
+`track_in_the_sensor_plane.cat010`, `undefined_message_type_without_a_time.cat010`,
+`values_the_edition_does_not_define.cat010`, `vehicle_known_only_by_its_fleet.cat010`,
+`addresses_that_name_no_target.parsed.json`,
+`ads_b_target_in_the_southern_and_western_hemispheres.parsed.json`,
+`aircraft_by_multilateration.parsed.json`, `an_item_table_2_marks_never_present.parsed.json`,
+`event_triggered_status_nogo_with_every_fault.parsed.json`,
+`every_item_a_target_report_may_carry.parsed.json`,
+`extrapolated_track_then_its_last_report.parsed.json`, `field_monitor.parsed.json`,
+`fspec_longer_than_it_needs_to_be.parsed.json`, `ground_vehicle_in_trouble.parsed.json`,
+`helicopter_above_the_surface.parsed.json`, `magnetic_loop_start.parsed.json`,
+`one_update_cycle_of_two_sensors.parsed.json`, `periodic_status_operational.parsed.json`,
+`primary_plot_polar_only.parsed.json`, `reported_before_midnight_and_received_after.parsed.json`,
+`spare_bits_set.parsed.json`, `start_of_update_cycle.parsed.json`,
+`track_in_the_ground_plane.parsed.json`, `track_in_the_sensor_plane.parsed.json`,
+`undefined_message_type_without_a_time.parsed.json`,
+`values_the_edition_does_not_define.parsed.json`, `vehicle_known_only_by_its_fleet.parsed.json`;
+under its `golden/`, `addresses_that_name_no_target.cdm.json`,
+`addresses_that_name_no_target.parsed.cdm.json`,
+`ads_b_target_in_the_southern_and_western_hemispheres.cdm.json`,
+`ads_b_target_in_the_southern_and_western_hemispheres.parsed.cdm.json`,
+`aircraft_by_multilateration.cdm.json`, `aircraft_by_multilateration.parsed.cdm.json`,
+`an_item_table_2_marks_never_present.cdm.json`,
+`an_item_table_2_marks_never_present.parsed.cdm.json`,
+`event_triggered_status_nogo_with_every_fault.cdm.json`,
+`event_triggered_status_nogo_with_every_fault.parsed.cdm.json`,
+`every_item_a_target_report_may_carry.cdm.json`,
+`every_item_a_target_report_may_carry.parsed.cdm.json`,
+`extrapolated_track_then_its_last_report.cdm.json`,
+`extrapolated_track_then_its_last_report.parsed.cdm.json`, `field_monitor.cdm.json`,
+`field_monitor.parsed.cdm.json`, `fspec_longer_than_it_needs_to_be.cdm.json`,
+`fspec_longer_than_it_needs_to_be.parsed.cdm.json`, `ground_vehicle_in_trouble.cdm.json`,
+`ground_vehicle_in_trouble.parsed.cdm.json`, `helicopter_above_the_surface.cdm.json`,
+`helicopter_above_the_surface.parsed.cdm.json`, `magnetic_loop_start.cdm.json`,
+`magnetic_loop_start.parsed.cdm.json`, `one_update_cycle_of_two_sensors.cdm.json`,
+`one_update_cycle_of_two_sensors.parsed.cdm.json`, `periodic_status_operational.cdm.json`,
+`periodic_status_operational.parsed.cdm.json`, `primary_plot_polar_only.cdm.json`,
+`primary_plot_polar_only.parsed.cdm.json`, `reported_before_midnight_and_received_after.cdm.json`,
+`reported_before_midnight_and_received_after.parsed.cdm.json`, `spare_bits_set.cdm.json`,
+`spare_bits_set.parsed.cdm.json`, `start_of_update_cycle.cdm.json`,
+`start_of_update_cycle.parsed.cdm.json`, `track_in_the_ground_plane.cdm.json`,
+`track_in_the_ground_plane.parsed.cdm.json`, `track_in_the_sensor_plane.cdm.json`,
+`track_in_the_sensor_plane.parsed.cdm.json`, `undefined_message_type_without_a_time.cdm.json`,
+`undefined_message_type_without_a_time.parsed.cdm.json`,
+`values_the_edition_does_not_define.cdm.json`, `values_the_edition_does_not_define.parsed.cdm.json`,
+`vehicle_known_only_by_its_fleet.cdm.json`, `vehicle_known_only_by_its_fleet.parsed.cdm.json`; under
+its `refusals/`, `PROVENANCE.json`, `extent_past_the_third_part.cat010`,
+`fspec_with_a_fifth_octet.cat010`, `item_cut_off_by_the_end_of_the_block.cat010`,
+`latitude_past_the_pole.cat010`, `length_disagrees_with_the_buffer.cat010`,
+`missing_data_source.cat010`, `mode_s_registers_repeated_zero_times.cat010`, `spare_frn_set.cat010`,
+`special_purpose_field_of_length_zero.cat010`, `target_report_missing_its_time_of_day.cat010`,
+`time_of_day_that_is_no_time_of_day.cat010`, `wrong_category.cat010`; under its `malformed/`,
+`PROVENANCE.json`, `README.md`, `declared_length_longer_than_the_block.cat010`,
+`truncated_payload.cat010`; and under its `spec/`, `build_fixtures.py` and `cat010_pin.json`.
+Changed, for the roster and its counts: `FORMAT_COVERAGE.md` (which also gains the row set), the
+package `README.md`, `__init__.py`, `adapter.py`, `adapters/stanag4676.py` (two comments),
+`lossless.py`, `symbology.py`, `version.py` and `pyproject.toml`. Outside the distribution: the test
+module `tests/test_cdm_asterix_cat010_adapter.py`, `manifests/cat010.json`, the support matrix, and
+the documents and tests that state the roster.
 
 **THE GEOPACKAGE READER UNDER SQLITE 3.54, 2026-12-24 — a correction to the reader's authorizer;
 no wire contract moves and no version is ruled here.** Measured on SQLite 3.54.1 (Python 3.14.7):

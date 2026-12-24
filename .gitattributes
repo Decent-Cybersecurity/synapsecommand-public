@@ -42,6 +42,9 @@
 # arrives in the commit that produces the blocks.
 *.cat023 -text -diff
 
+# ASTERIX category 010, raw data blocks: the same reason, in the commit that produces the blocks.
+*.cat010 -text -diff
+
 # The KLV family and the STANAG 4586 messages, and the marker is explicit for the reason every
 # entry above gives. They were missing here from the day their fixtures landed — 65 `.klv`, 30
 # `.imapb`, 26 `.klvframe` and 14 `.s4586` files by 2026-09-16 — and git's NUL heuristic carried

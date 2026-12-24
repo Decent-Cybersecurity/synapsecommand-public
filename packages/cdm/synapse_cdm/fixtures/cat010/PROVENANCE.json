@@ -1,0 +1,420 @@
+{
+  "directory": "cat010",
+  "fixtures": [
+    {
+      "classification": "PUBLIC",
+      "file": "addresses_that_name_no_target.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "addresses_that_name_no_target.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "ads_b_target_in_the_southern_and_western_hemispheres.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "ads_b_target_in_the_southern_and_western_hemispheres.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "aircraft_by_multilateration.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "aircraft_by_multilateration.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "an_item_table_2_marks_never_present.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "an_item_table_2_marks_never_present.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "event_triggered_status_nogo_with_every_fault.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "event_triggered_status_nogo_with_every_fault.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "every_item_a_target_report_may_carry.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "every_item_a_target_report_may_carry.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "extrapolated_track_then_its_last_report.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "extrapolated_track_then_its_last_report.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "field_monitor.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "field_monitor.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "fspec_longer_than_it_needs_to_be.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "fspec_longer_than_it_needs_to_be.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "ground_vehicle_in_trouble.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "ground_vehicle_in_trouble.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "helicopter_above_the_surface.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "helicopter_above_the_surface.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "magnetic_loop_start.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "magnetic_loop_start.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "one_update_cycle_of_two_sensors.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "one_update_cycle_of_two_sensors.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "periodic_status_operational.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "periodic_status_operational.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "primary_plot_polar_only.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "primary_plot_polar_only.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "reported_before_midnight_and_received_after.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "reported_before_midnight_and_received_after.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "spare_bits_set.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "spare_bits_set.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "start_of_update_cycle.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "start_of_update_cycle.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "track_in_the_ground_plane.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "track_in_the_ground_plane.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "track_in_the_sensor_plane.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "track_in_the_sensor_plane.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "undefined_message_type_without_a_time.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "undefined_message_type_without_a_time.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "values_the_edition_does_not_define.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "values_the_edition_does_not_define.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "vehicle_known_only_by_its_fleet.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "vehicle_known_only_by_its_fleet.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    }
+  ],
+  "schema_id": "synapse.fixture-provenance/v1"
+}

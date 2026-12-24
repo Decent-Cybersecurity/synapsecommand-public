@@ -1,0 +1,106 @@
+{
+  "adapter": {
+    "adapter_version": "1.0.0",
+    "binding": "standard-encoding",
+    "capabilities": {
+      "directions_exercised": [
+        "ingest",
+        "egress"
+      ],
+      "limits": {
+        "absent_because": {
+          "max_decompressed_bytes": "this adapter accepts no archived or compressed payload, so there is no expansion to bound",
+          "max_depth": "an ASTERIX data block nests only through its items, to a depth the UAP fixes",
+          "max_objects": "no separate bound is declared: the shortest record is four octets (one of FSPEC, two of I010/010, one of I010/000), so the byte bound admits at most 16383 records and two objects each",
+          "max_parse_seconds": "no wall-clock bound is enforced by this adapter; every step is linear in a bounded input"
+        },
+        "declared_because": {
+          "max_input_bytes": {
+            "enforced_at": "`Adapter.__init_subclass__` wraps this class's own `to_cdm` with `enforce_input_bound` at class-definition time (`adapter.py`, `_bind_input_bound`), so the payload is measured and refused before any decoder in this module runs",
+            "kind": "normative",
+            "source": "NORMATIVE. \u00a74.8.2 lays a data block out as CAT, LEN and records and makes LEN 'a two-octet field indicating the total length in octets of the Data Block, including the CAT and LEN fields'. Two octets reach 65535 (`MAX_BLOCK_OCTETS`, `adapters/asterix_cat010.py`), so no conforming block is longer. The number is the document's and not this repository's.",
+            "test": "tests/test_cdm_input_bounds.py::test_every_adapter_refuses_one_octet_over_its_declared_bound"
+          }
+        },
+        "max_decompressed_bytes": null,
+        "max_depth": null,
+        "max_input_bytes": 65535,
+        "max_objects": null,
+        "max_parse_seconds": null
+      },
+      "message_types": [
+        "001 Target Report \u2014 an Entity for the target and one Event",
+        "002 Start of Update Cycle, 003 Periodic Status Message, 004 Event-triggered Status Message \u2014 an Entity for the sensor and one STATUS_CHANGE Event"
+      ],
+      "unknown_fields": "none",
+      "unknown_fields_basis": "ASTERIX is a closed catalogue of data items selected by an FSPEC bitmask: an item the catalogue does not define cannot be expressed on the wire, and the parsed twin this adapter also accepts is a rendering of that closed record. Every defined item is kept in the structured residual whether it is mapped or not",
+      "wire": true
+    },
+    "claim_external_system": null,
+    "claim_status": "VERIFIED",
+    "constituents": [],
+    "direction": "bidirectional",
+    "evidence": {
+      "available": false
+    },
+    "format": {
+      "name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
+      "version": "Edition 1.1"
+    },
+    "id": "cat010",
+    "license_class": "PUBLIC_GOVERNMENT",
+    "limitations": [
+      {
+        "id": "relative-positions-need-a-site",
+        "notes": null,
+        "severity": null,
+        "summary": "I010/040 and I010/042 are relative to the sensor or to the system's reference point, which no item of the category states. They become a position only with `sensor_position=(lat, lon, alt_m)` injected, and then only when the record states what the conversion needs: TCC = 1 for a ground-plane vector, a height for a slant range. Otherwise the raw values are kept and `attributes.position_basis` names what is missing",
+        "unsupported_paths": []
+      },
+      {
+        "id": "airport-local-identity",
+        "notes": null,
+        "severity": null,
+        "summary": "\u00a74.5.3 fixes the SAC to zero, so a SAC/SIC pair names a sensor on one airport only: two airports' sensors with one SIC derive one entity_id. A consumer merging airports separates the feeds before it merges the objects",
+        "unsupported_paths": []
+      },
+      {
+        "id": "no-track-continuity-without-an-address",
+        "notes": null,
+        "severity": null,
+        "summary": "a target report with no usable I010/220 is one observation with an id of its own. I010/161 is a recycled 12-bit number and is kept as a statement, never used as an identity, so successive reports of one track are not joined here",
+        "unsupported_paths": []
+      },
+      {
+        "id": "opaque-contents",
+        "notes": null,
+        "severity": null,
+        "summary": "the SP and RE fields and the 56-bit Mode S registers of I010/250 are carried verbatim and never interpreted: the pinned document defines the contents of none of them. The one-octet length of SP and RE that counts itself is the ASTERIX family's convention, taken from the sibling adapters, because Part 7 describes neither field",
+        "unsupported_paths": []
+      },
+      "heights reach no canonical field: I010/091 is above a local plane and I010/090 is a pressure level, and neither is metres above the ellipsoid. `Position.accuracy_m` is null as well, because I010/500 states two axes and a covariance, not one radius",
+      "`from_cdm` emits Entities this adapter produced and refuses any other object: no other object states a data source, a message type or an FSPEC",
+      "every packaged fixture is synthetic; nothing here was compared with another decoder or with recorded traffic",
+      "`evidence.available` is false because no published Release carries this adapter's records yet; it becomes true at the first release that attaches them"
+    ],
+    "limitations_empty_reason": null,
+    "maturity": {
+      "basis": "L4 ROUND-TRIP VERIFIED, from evidence that runs today. The harness's `translate`, `schema` and `provenance` checks are PASS on every fixture of this adapter (L1 to L3). Its `lossless` column rests on the PATH-BOUND LEDGER: this adapter declares `MAPPINGS` that hold every leaf of record n to Entity n's structured residual, and the ledger reports no LOST leaf on any fixture. Its `roundtrip` column is PASS: `from_cdm(to_cdm(raw))` reproduces every byte fixture octet for octet under the declared `bytes` tolerance (`ROUNDTRIP_TOLERANCE`), each item re-encoded from its fields, so `synapse conformance run --adapter cat010` computes E = PASS. The adapter's own statement of the round-trip claim is tests/test_cdm_asterix_cat010_adapter.py::test_every_fixture_round_trips_byte_for_byte. L5 is NOT declared: the rung above L4 rests on `M` (streaming) being inapplicable, and a rung passed vacuously is not a rung declared (ARCHITECTURE.md \u00a73.6, rule 4).",
+      "external_exercise": null,
+      "level": "L4"
+    },
+    "name": "ASTERIX CAT010",
+    "payload_adapter": null,
+    "profiles": [],
+    "residual": "structured"
+  },
+  "api": {
+    "version": "3"
+  },
+  "cdm": {
+    "schema_version": "3.2.0",
+    "supported": "3.x"
+  },
+  "manifest_schema_version": "2.1.0",
+  "schema_id": "synapse.adapter-manifest/v1"
+}

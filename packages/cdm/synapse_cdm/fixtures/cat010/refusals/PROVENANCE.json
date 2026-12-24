@@ -1,0 +1,114 @@
+{
+  "directory": "cat010/refusals",
+  "fixtures": [
+    {
+      "classification": "PUBLIC",
+      "file": "extent_past_the_third_part.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block the adapter refuses, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "fspec_with_a_fifth_octet.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block the adapter refuses, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "item_cut_off_by_the_end_of_the_block.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block the adapter refuses, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "latitude_past_the_pole.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block the adapter refuses, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "length_disagrees_with_the_buffer.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block the adapter refuses, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "missing_data_source.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block the adapter refuses, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "mode_s_registers_repeated_zero_times.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block the adapter refuses, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "spare_frn_set.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block the adapter refuses, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "special_purpose_field_of_length_zero.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block the adapter refuses, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "target_report_missing_its_time_of_day.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block the adapter refuses, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "time_of_day_that_is_no_time_of_day.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block the adapter refuses, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "wrong_category.cat010",
+      "operational_data": false,
+      "origin": "Synthetic CAT010 data block the adapter refuses, built from field values by cat010/spec/build_fixtures.py, the only thing that writes this directory. No recorded traffic is behind it.",
+      "personal_data": false,
+      "standard_ref": "cat010/spec/cat010_pin.json",
+      "synthetic": true
+    }
+  ],
+  "schema_id": "synapse.fixture-provenance/v1"
+}
