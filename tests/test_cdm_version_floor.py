@@ -252,6 +252,9 @@ def test_the_declared_floor_is_still_the_one_this_round_ruled_for():
 ROOTS = (PKG, REPO / "tests", REPO / "gates", REPO / ".github" / "scripts", REPO / "examples",
          REPO / "packages" / "link16_bridge" / "synapse_link16_bridge",
          REPO / "packages" / "link16_bridge" / "tests",
+         # The standalone TAK client and its tests both promise Python 3.11.
+         REPO / "packages" / "tak_bridge" / "synapse_tak_bridge",
+         REPO / "packages" / "tak_bridge" / "tests",
          REPO / "packages" / "hla" / "src" / "synapse_hla",
          REPO / "packages" / "hla" / "tests")
 

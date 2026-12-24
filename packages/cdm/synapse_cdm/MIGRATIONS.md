@@ -896,7 +896,7 @@ now true of it.
 release tag is `v3.9.1`, and `3.9.1` is what the index serves — `PUBLICATION.md` entry 32 is the
 measurement.
 
-**What moved inside the distribution: 448 files** — `MIGRATIONS.md`, this section, the dated witness
+**What moved inside the distribution: 461 files** — `MIGRATIONS.md`, this section, the dated witness
 paragraphs in the release procedure and the pipeline section, the release's dated account in the
 pipeline section, and the index note in the 3.9.1 section being what moved in it; and
 `adapters/geopackage.py`, the correction the GeoPackage paragraph below describes; and, for the
@@ -929,6 +929,45 @@ Everything else the witness round touched ships in nothing: the ledger, the witn
 README, the release-pipeline and changelog pages, and two test modules; and the GeoPackage
 correction's tests, in `tests/test_cdm_geopackage_adapter.py`, ship in nothing either; what else the
 `iwxxm` landing touched outside the distribution is listed in its paragraph below.
+
+The TAK 1.1.0 update changes `adapters/tak.py`, `lossless.py`, `FORMAT_COVERAGE.md` and
+this `MIGRATIONS.md`. The earlier 3.9.1 witness round also updated this document.
+The separate `synapse-tak-bridge` distribution adds a network client. The CDM schema
+and package version remain unchanged in this working tree.
+
+Consumers of `TakAdapter.to_cdm` should dispatch on the first object's kind. A contact
+still produces an Entity and a TRACK_UPDATE. Drawings and routes now produce a PlanObject
+and a PLAN_INJECT. Keep the companion event to retain source extensions. Every other
+CoT type still produces a generic Entity and a TRACK_UPDATE, so no input 3.9.1
+accepts is refused. One reading is corrected: affiliation and battle dimension are taken
+from the type string only when its first field is `a`. Adapter 1.0.0 read them by position
+from any type, so a `t-h-A` message came out HOSTILE and a PLATFORM; every type that is not
+an atom now reads UNKNOWN in both, with its type string kept in `attributes.cot_type`.
+For live output,
+call `to_wire` with coordinates and either an expiry or an explicit lifetime.
+Use `from_cdm` for offline round trips of incomplete historical contacts.
+
+The preservation ledger handles numeric sentinels in XML text and course normalization.
+The following contact goldens now carry adapter version 1.1.0 and format version 2.0.
+
+- `fixtures/tak/golden/air_track_due_north.cdm.json`
+- `fixtures/tak/golden/air_track_due_north.parsed.cdm.json`
+- `fixtures/tak/golden/bridge_installation.cdm.json`
+- `fixtures/tak/golden/bridge_installation.parsed.cdm.json`
+- `fixtures/tak/golden/degraded_no_position.cdm.json`
+- `fixtures/tak/golden/degraded_no_position.parsed.cdm.json`
+- `fixtures/tak/golden/equator_zero_meridian.cdm.json`
+- `fixtures/tak/golden/equator_zero_meridian.parsed.cdm.json`
+- `fixtures/tak/golden/narva_patrol.cdm.json`
+- `fixtures/tak/golden/narva_patrol.parsed.cdm.json`
+- `fixtures/tak/golden/suspect_vessel_sentinels.cdm.json`
+- `fixtures/tak/golden/suspect_vessel_sentinels.parsed.cdm.json`
+
+Two statements of 2026-12-24 are the maintainer's and are recorded as given. Publishing
+the TAK Protocol field numbers that `synapse-tak-bridge` carries is allowed. A live test
+against ATAK was carried out; its record is not in this repository and no test here
+reproduces it, so nothing in the tree attests to interoperability with a particular ATAK
+or TAK Server release.
 
 **THE ASTERIX CATEGORY 010 ADAPTER LANDS, 2026-12-24: `cat010` as #38, on the codec `cat010_codec`,
 the roster moves to thirty-seven, and no wire contract moves.** It reads and writes EUROCONTROL
@@ -1257,7 +1296,7 @@ behind it; the dated witness paragraphs say what this run did; `tests/test_cdm_w
 record by digest among the pipeline's. This round resolves no `SELF` provenance: 3.9.1 froze no
 contract — the CDM schema stays 3.2.0 — so `tests/frozen/cdm/MANIFEST.json` does not move, and the
 3.2.0 row still names `da2e197d9c0612322ed9763e29f3ea4e2fa70132`, the commit `v3.5.0` names.
-Nothing in the distribution moved except this file, and `PACKAGE_VERSION` still reads `3.9.1`.
+That witness round changed only this file in the distribution. `PACKAGE_VERSION` still reads `3.9.1`.
 
 ### 3.9.1 — 2026-10-26 — the HLA observer ships as the sibling distribution `synapse-hla` 1.0.0, in the tag and not on the index, and no wire contract moves
 

@@ -21,9 +21,9 @@ run is a guess with a table around it.
 
 | Status | Means |
 |---|---|
-| `tak 1.0.0` | implemented by `adapters/tak.py`, with a fixture and a golden file |
-| `tak 1.0.0 · parked` | implemented, but the value lands in `attributes` because of a named gap below |
-| `tak 1.0.0 · egress` | implemented in the `from_cdm()` direction |
+| `tak 1.1.0` | implemented by `adapters/tak.py`, with a fixture and a golden file |
+| `tak 1.1.0 · parked` | implemented, but the value lands in `attributes` because of a named gap below |
+| `tak 1.1.0 · egress` | implemented in the `from_cdm()` direction |
 | `ais 1.0.0` | implemented by `adapters/ais.py`, with a fixture and a golden file |
 | `ais 1.0.0 · parked` | implemented, but the value lands in `attributes` because of a named gap below |
 | `ais 1.0.0 · egress` | implemented in the `from_cdm()` direction |
@@ -381,34 +381,40 @@ one change and never at Phase 1 here, so the count still stays at one.
 
 ## Cursor-on-Target (TAK) — ingest and egress
 
-Implemented by `adapters/tak.py` (bidirectional). Ingest translates a CoT **atom** into an
-`Entity` + an `Event`; egress turns a `PlanObject` into a `u-d-f` drawing and an `Entity` back
-into an atom. A drawing arriving on *ingest* is deliberately not special-cased — see that
-module's docstring for why.
+Implemented by `adapters/tak.py` (bidirectional). Contact atoms produce an `Entity` and a
+`TRACK_UPDATE`. Free-form drawings, rectangles and routes produce a `PlanObject` and a
+`PLAN_INJECT` event. Pass the companion event back to preserve source details and original times.
+`from_cdm` supports archival round trips, including incomplete messages. For live output,
+`to_wire` requires coordinates and a source expiry or positive lifetime. It preserves access
+markings and uses `Undefined` for absent access. The bridge handles network and messaging.
 
 | CoT | CDM field | Status | Notes |
 |---|---|---|---|
-| `event/@uid` | `Entity.source_ids[].external_id` | `tak 1.0.0` | system `TAK`; the UID is what TAK dedupes on |
-| `event/@type` | `Entity.affiliation` | `tak 1.0.0` | via `symbology.affiliation_from_cot`; original string parked at `attributes.cot_type` |
-| `event/@type` | `Entity.entity_type` | `tak 1.0.0` | battle-dimension letter (`G`/`A`/`S`) → UNIT/PLATFORM/…; `G` + function `I` → FACILITY, because calling a bridge a UNIT is a false statement and CoT says which |
-| `event/@time` | `Event.observed_at` | `tak 1.0.0` | re-rendered to fixed milliseconds — a declared transform |
-| `event/@start` | `Entity.valid_from` | `tak 1.0.0` | absent in the wild; falls back to `@time` and RECORDS the fallback at `attributes.valid_from_basis` |
-| `event/@stale` | `Entity.valid_to` | `tak 1.0.0` | CoT staleness IS an interval end — maps exactly |
-| `event/@how` | `Position.position_source` | `tak 1.0.0` | `m-g` machine/GPS → GNSS, `h-e` human entered → MANUAL; an unrecognised `how` → ESTIMATED, which understates rather than overstates the fix |
-| `point/@lat` | `Position.lat` | `tak 1.0.0` | `0.0` is a real coordinate, not a "no position" sentinel |
-| `point/@lon` | `Position.lon` | `tak 1.0.0` | absent `@lat`/`@lon` → `position: None`, never (0, 0) |
-| `point/@hae` | `Position.alt_m` | `tak 1.0.0` | both WGS84 HAE metres — no conversion. CoT's `9999999` sentinel → null |
-| `point/@ce` | `Position.accuracy_m` | `tak 1.0.0` | circular error, metres. `9999999` → null |
-| `point/@le` | `Entity.attributes` | `tak 1.0.0 · parked` | **gap 6** — no canonical linear (vertical) error field; parked at `attributes.vertical_error_m` |
-| `detail/track/@speed` | `Kinematics.speed_mps` | `tak 1.0.0` | CoT speed is m/s — no conversion |
-| `detail/track/@course` | `Kinematics.course_deg` | `tak 1.0.0` | degrees true; CoT's `360.0` is reduced to `0.0`, the same bearing and the only one the field admits |
-| `detail/contact/@callsign` | `Entity.attributes` | `tak 1.0.0 · parked` | **gap 1** — no canonical name field; parked at `attributes.callsign` |
-| `detail/remarks` | `Entity.attributes` | `tak 1.0.0` | free text, no canonical home by design |
-| `detail/__group/@name` | `Entity.attributes` | `tak 1.0.0` | colour-based team, not an affiliation |
-| drawing `u-d-f` shapes | `PlanObject.geometry` | `tak 1.0.0 · egress` | one `<link point="lat,lon,hae"/>` per vertex — note CoT's lat,lon order is the reverse of GeoJSON's |
-| drawing stroke/fill | `PlanObject.style` | `tak 1.0.0 · egress` | hints only — style may never carry meaning. Unmapped style keys ride on `<synapse_style/>` rather than being dropped |
-| drawing label | `PlanObject.label` | `tak 1.0.0 · egress` | `<contact callsign="…"/>`; an unlabelled object emits no element at all |
-| `event/@stale` (egress) | `PlanObject.expires_at` | `tak 1.0.0 · egress` | omitted rather than emptied when there is no expiry |
+| `event/@uid` | `Entity.source_ids[].external_id` | `tak 1.1.0` | system `TAK`; the UID is what TAK dedupes on |
+| `event/@type` | `Entity.affiliation` | `tak 1.1.0` | via `symbology.affiliation_from_cot`; original string parked at `attributes.cot_type` |
+| `event/@type` | `Entity.entity_type` | `tak 1.1.0` | battle-dimension letter (`G`/`A`/`S`) → UNIT/PLATFORM/…; `G` + function `I` → FACILITY, because calling a bridge a UNIT is a false statement and CoT says which |
+| `event/@time` | `Event.observed_at` | `tak 1.1.0` | re-rendered to fixed milliseconds — a declared transform |
+| `event/@start` | `Entity.valid_from` | `tak 1.1.0` | absent in the wild; falls back to `@time` and RECORDS the fallback at `attributes.valid_from_basis` |
+| `event/@stale` | `Entity.valid_to` | `tak 1.1.0` | CoT staleness IS an interval end — maps exactly |
+| `event/@how` | `Position.position_source` | `tak 1.1.0` | `m-g` machine/GPS → GNSS, `h-e` human entered → MANUAL; an unrecognised `how` → ESTIMATED, which understates rather than overstates the fix |
+| `point/@lat` | `Position.lat` | `tak 1.1.0` | `0.0` is a real coordinate, not a "no position" sentinel |
+| `point/@lon` | `Position.lon` | `tak 1.1.0` | absent `@lat`/`@lon` → `position: None`, never (0, 0) |
+| `point/@hae` | `Position.alt_m` | `tak 1.1.0` | both WGS84 HAE metres — no conversion. CoT's `9999999` sentinel → null |
+| `point/@ce` | `Position.accuracy_m` | `tak 1.1.0` | circular error, metres. `9999999` → null |
+| `point/@le` | `Entity.attributes` | `tak 1.1.0 · parked` | **gap 6** — no canonical linear (vertical) error field; parked at `attributes.vertical_error_m` |
+| `detail/track/@speed` | `Kinematics.speed_mps` | `tak 1.1.0` | CoT speed is m/s — no conversion |
+| `detail/track/@course` | `Kinematics.course_deg` | `tak 1.1.0` | degrees true; CoT's `360.0` is reduced to `0.0`, the same bearing and the only one the field admits |
+| `detail/contact/@callsign` | `Entity.attributes` | `tak 1.1.0 · parked` | **gap 1** — no canonical name field; parked at `attributes.callsign` |
+| `detail/remarks` | `Entity.attributes` | `tak 1.1.0` | free text, no canonical home by design |
+| `detail/__group/@name` | `Entity.attributes` | `tak 1.1.0` | colour-based team, not an affiliation |
+| drawing and route `link/@point` | `PlanObject.geometry` | `tak 1.1.0` | Incoming `u-d-f`, `u-d-r` and `b-m-r` coordinates are converted to GeoJSON order |
+| Spot Map and waypoint markers | `PlanObject.geometry` | `tak 1.1.0` | Read `b-m-p-s-m`, `b-m-p-w`, `b-m-p-i` and `b-m-p-c` from the event point. New live point annotations use Spot Map |
+| native rectangles and routes | `PlanObject.geometry` and `style` | `tak 1.1.0` | Rectangles have four corner links and a closed GeoJSON ring. Route `link_attr` color and stroke map to stroke color and width |
+| drawing and route detail | `Event.payload` | `tak 1.1.0` | The companion event keeps waypoint metadata and unrecognised children under `source_extras` |
+| drawing `u-d-f` shapes | `PlanObject.geometry` | `tak 1.1.0 · egress` | one `<link point="lat,lon,hae"/>` per vertex. Live links omit unknown altitude |
+| drawing stroke/fill | `PlanObject.style` | `tak 1.1.0 · egress` | hints only — style may never carry meaning. Unmapped style keys ride on `<synapse_style/>` rather than being dropped |
+| drawing label | `PlanObject.label` | `tak 1.1.0 · egress` | `<contact callsign="…"/>`; an unlabelled object emits no element at all |
+| `event/@stale` (egress) | `PlanObject.expires_at` | `tak 1.1.0 · egress` | omitted rather than emptied when there is no expiry |
 
 ### What the TAK adapter fills that CoT does not state
 
@@ -417,12 +423,12 @@ declared — and each one says so in the object itself rather than leaving a con
 
 | CoT | CDM field | Status | Notes |
 |---|---|---|---|
-| *(derived)* | `Entity.symbol` | `tak 1.0.0` | CoT states a type, not a 2525D SIDC. Derived from affiliation via `symbology.sidc_from_affiliation`, and `attributes.symbol_basis` says so |
-| `event/@uid` + `@time` | `Event.event_id` | `tak 1.0.0` | keyed on BOTH: a CoT uid identifies the object and repeats on every report, so uid alone would collapse a thousand reports into one event |
-| *(none — CoT has no urgency field)* | `Event.severity` | `tak 1.0.0` | `INFO`, with `payload.severity_basis` recording that this is the format's silence and not a misread severity |
-| *(none)* | `Event.event_type` | `tak 1.0.0` | `TRACK_UPDATE`. `DETECTION` would claim a sensor found something new, which one message cannot establish |
-| everything unmapped | `Entity.attributes` | `tak 1.0.0` | `attributes.source_extras`, structure intact — `@version`, `contact/@endpoint`, `__group/@role`, `status/@battery` and anything a future CoT extension adds |
-| `PlanObject.object_id` (egress) | `PlanObject.object_id` | `tak 1.0.0 · egress` | on `<synapse_plan/>`: the uid carries the TAK identifier, so without this a consumer holding the drawing cannot get back to the CDM object |
+| *(derived)* | `Entity.symbol` | `tak 1.1.0` | CoT states a type, not a 2525D SIDC. Derived from affiliation via `symbology.sidc_from_affiliation`, and `attributes.symbol_basis` says so |
+| `event/@uid` + `@time` | `Event.event_id` | `tak 1.1.0` | keyed on BOTH: a CoT uid identifies the object and repeats on every report, so uid alone would collapse a thousand reports into one event |
+| *(none — CoT has no urgency field)* | `Event.severity` | `tak 1.1.0` | `INFO`, with `payload.severity_basis` recording that this is the format's silence and not a misread severity |
+| *(none)* | `Event.event_type` | `tak 1.1.0` | `TRACK_UPDATE`. `DETECTION` would claim a sensor found something new, which one message cannot establish |
+| everything unmapped | `Entity.attributes` | `tak 1.1.0` | `attributes.source_extras`, structure intact — `@version`, `contact/@endpoint`, `__group/@role`, `status/@battery` and anything a future CoT extension adds |
+| `PlanObject.object_id` (egress) | `PlanObject.object_id` | `tak 1.1.0 · egress` | on `<synapse_plan/>`: the uid carries the TAK identifier, so without this a consumer holding the drawing cannot get back to the CDM object |
 
 **Licensing posture, read 2026-09-07.** `fixtures/tak/spec/tak_terms.json` records it, and the document states its own terms in its own header: the CoT Base-Event Schema republished by the TAK Product Center at `raw.githubusercontent.com/TAK-Product-Center/atak-civ/main/takcot/mitre/` answered **200** at **2026-09-07T20:58:01Z** and reads *"All rights reserved. / Approved for Public Release; Distribution Unlimited. / MITRE Case #11-3895 (Event-PUBLIC.xsd)"*, under an attribution line naming The MITRE Corporation and the year 2005 that the record describes rather than pastes — a notice of that shape in a tracked file is what `test_the_only_copyright_notices_are_in_licence_files` refuses, and NOTICE is where this repository states its policy. The same two sentences appear under a second case number in `CoT_link.xsd` (**200** at **20:57:37Z**). MITRE's own CoT page answered **403** at **20:55:40Z**, and so did `www.mitre.org/` at its own root at **20:56:17Z**, so that 403 is an Akamai edge block and not a statement; `tak.gov` answered **200** at **20:55:39Z** and says nothing about the schema's terms (the word "Cursor" does not occur on it). **Class: `PUBLIC_GOVERNMENT`**, ruled by M 2026-09-07T21:39:33Z over the defensible alternative `OPEN` — the mapping rule does not decide "All rights reserved" standing beside "Distribution Unlimited" on its own words. Nothing was acquired: this is a reading of a publisher's page, not a pin.
 

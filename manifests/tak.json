@@ -1,6 +1,6 @@
 {
   "adapter": {
-    "adapter_version": "1.0.0",
+    "adapter_version": "1.1.0",
     "binding": "standard-encoding",
     "capabilities": {
       "directions_exercised": [
@@ -9,9 +9,7 @@
       ],
       "limits": {
         "absent_because": {
-          "max_decompressed_bytes": "this adapter accepts no archived or compressed payload, so there is no expansion to bound",
-          "max_objects": "no bound is enforced by this adapter today; the parser-safety policy's concrete bounds are owed by P5 (ARCHITECTURE.md \u00a79)",
-          "max_parse_seconds": "no wall-clock bound is enforced by this adapter today; the parser-safety policy's concrete bounds are owed by P5 (ARCHITECTURE.md \u00a79)"
+          "max_decompressed_bytes": "this adapter accepts no archived or compressed payload, so there is no expansion to bound"
         },
         "declared_because": {
           "max_depth": {
@@ -25,17 +23,31 @@
             "kind": "implementation_cap",
             "source": "Cursor-on-Target is XML and no document in this tree states a maximum event size. 1 MiB is chosen from the parser audit: the document reaches `ET.fromstring` (`adapters/tak.py`'s `_parse_cot`), the largest TAK fixture in this package is 1003 octets, and the bound is what makes the stdlib-XML posture defensible in Part 1 \u2014 it bounds the document, and libexpat's own amplification limit bounds what internal entities may expand it to. This is an IMPLEMENTATION CAP under M's F5.4 ruling and is NOT the format's normative maximum.",
             "test": "tests/test_cdm_input_bounds.py::test_every_adapter_refuses_one_octet_over_its_declared_bound"
+          },
+          "max_objects": {
+            "enforced_at": "TakAdapter.to_cdm checks the result before returning it.",
+            "kind": "implementation_cap",
+            "source": "One CoT message yields one subject and one reporting event.",
+            "test": "tests/test_cdm_tak_adapter.py::test_translation_limits"
+          },
+          "max_parse_seconds": {
+            "enforced_at": "TakAdapter.to_cdm checks elapsed monotonic time after decode and before return. This cannot interrupt a native call.",
+            "kind": "implementation_cap",
+            "source": "A two-second cooperative translation budget per bounded message.",
+            "test": "tests/test_cdm_tak_adapter.py::test_translation_limits"
           }
         },
         "max_decompressed_bytes": null,
         "max_depth": 64,
         "max_input_bytes": 1048576,
-        "max_objects": null,
-        "max_parse_seconds": null
+        "max_objects": 2,
+        "max_parse_seconds": 2.0
       },
       "message_types": [
         "CoT atoms (`a-.-...`) \u2014 contact reports",
-        "CoT drawing shapes, on egress"
+        "CoT free-form drawings and rectangles (u-d-f, u-d-r)",
+        "CoT routes (b-m-r)",
+        "Spot Map and waypoint markers (b-m-p-s-m, b-m-p-w, b-m-p-c, b-m-p-i)"
       ],
       "unknown_fields": "preserved",
       "unknown_fields_basis": "Cursor-on-Target's `<detail>` is an open extension point by design \u2014 the schema states that its contents are not constrained \u2014 and the parsed twin is an open document; every child this adapter does not consume is parked verbatim under `source_extras`",
@@ -50,23 +62,21 @@
     },
     "format": {
       "name": "Cursor-on-Target (TAK)",
-      "version": null
+      "version": "2.0"
     },
     "id": "tak",
     "license_class": "PUBLIC_GOVERNMENT",
     "limitations": [
-      "the CoT schema edition this adapter is written against is NOT STATED by any document in this repository \u2014 `fixtures/tak/spec/tak_terms.json` records the Base-Event Schema's own version as its publisher states it, which is a reading of that page and not a statement that this implementation targets it, so `format.version` is null rather than guessed",
-      "contact atoms only on ingest; CoT types outside `a-.-...` are out of scope",
-      "leftovers are parked in `Entity.attributes` / `Event.payload` under `source_extras` (`lossless.residual()`), not in the origin-identifying container ARCHITECTURE.md \u00a75 gives to P3 \u2014 the Part 1 stance that section rules for the adapters already shipped",
-      "the evidence RECORD for this adapter is not IN the distribution: `evidence/` is untracked and unpackaged, CI generates the set on every run and the release pipeline attaches it to the GitHub Release. `evidence.available` is true because the records for 2.1.2 are attached to the `v2.1.2` Release and retrievable by a third party, and it says nothing about what the wheel contains",
-      "of \u00a73.5's five resource limits this adapter enforces TWO \u2014 `max_input_bytes`, declared in `capabilities.limits` with its basis beside it and refused before decode by the base class (round P5), and `max_depth`, declared the same way and refused by this module immediately after the XML parse and before anything recurses into the tree (2026-09-16). The other three are still absent, each with its own reason in `capabilities.limits.absent_because`; an object-count, decompression or wall-clock bound is not enforced here today",
-      "XML is parsed with the standard library's `xml.etree.ElementTree` and NOT with `defusedxml`, which is not a dependency of this package (M's F5.5 ruling, round P5). An EXTERNAL entity is not resolved and an external DTD is not fetched \u2014 the parser never reads the external subset \u2014 but an INTERNAL entity IS expanded, and what stops an entity bomb is libexpat's own input-amplification limit rather than anything in this package. That protection belongs to the RUNTIME's expat build (2.4.0 and later, on by default), so a deployment on an older expat loses it without this package changing; `max_input_bytes` bounds the document either way. tests/test_cdm_parser_safety.py reads the linked version and takes every one of these readings rather than asserting them"
+      "Targets the CoT 2.0 base event schema with the May 2023 access amendment. The offline from_cdm path can reproduce partial historical records. Use to_wire to require coordinates and an expiry before transmission.",
+      "Contact atom ledger coverage is limited to the parsed twins. Drawing source extensions ride in the companion PLAN_INJECT event. Only the exterior polygon ring is representable. A type outside contacts, drawings and routes translates to a generic Entity of unknown affiliation and type; the sibling bridge models chat, transfers and deletion.",
+      "`evidence.available` is true because prior releases publish conformance records for the tak adapter. The records are separate from the wheel and do not attest to this checkout or to interoperability with an external TAK system.",
+      "Elapsed time is checked cooperatively. The XML decoder refuses DTDs and limits nodes after the standard library xml.etree.ElementTree parse. The package does not depend on defusedxml."
     ],
     "limitations_empty_reason": null,
     "maturity": {
-      "basis": "L3 PROVENANCE VERIFIED, from evidence that runs today. The harness's `translate`, `schema` and `provenance` checks are PASS on every fixture of this adapter, which carries L1 to L3. Its `lossless` check is PASS on every fixture as well, but that PASS rests on the value-presence heuristic and not on the path-bound ledger, because this adapter declares no `MAPPINGS` (the report's `preservation.basis` reads `heuristic`). Since 2026-09-16 its `roundtrip` column is PASS: XML permits insignificant whitespace, attribute order and namespace prefix choice, so this adapter declares the `values` tolerance (`ROUNDTRIP_TOLERANCE`) and the harness re-ingests what `from_cdm` emitted and finds no source value missing from any parsed twin, so `synapse conformance run --adapter tak` computes E = PASS and `maturity_eligible` reads above this declaration. L4 is NOT declared (ruled 2026-09-20, audit remediation F02, register \u00a74): 'applicable information survives source -> CDM -> source' is the claim the heuristic cannot prove, so the declaration stops at the last rung whose evidence is path-bound and regains L4 only when this adapter's field mappings are declared and the ledger reports no loss. The adapter's own statement of the round-trip claim is tests/test_cdm_tak_adapter.py::test_ingest_round_trip_loses_no_source_value. L5 is likewise not declared: the rung above L4 rests on `M` (streaming) being inapplicable to every adapter in this repository, and a rung passed vacuously is not a rung declared (ARCHITECTURE.md \u00a73.6, rule 4 \u2014 the reading the ingest-only adapters apply to `E`).",
+      "basis": "L4. synapse conformance run --adapter tak passes the `values` tolerance (`ROUNDTRIP_TOLERANCE`) as exercised by tests/test_cdm_tak_adapter.py::test_ingest_round_trip_loses_no_source_value. Contact twins are checked by the preservation ledger. Drawing tests cover geometry and source details separately. No claim of live ATAK verification or streaming in this package.",
       "external_exercise": null,
-      "level": "L3"
+      "level": "L4"
     },
     "name": "Cursor-on-Target",
     "payload_adapter": null,

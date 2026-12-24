@@ -774,3 +774,175 @@ def test_every_declared_transform_names_a_path_the_adapter_consumes():
         assert path in consumed, (
             f"TRANSFORMS declares {path!r}, which is not in CONSUMED — either the adapter "
             "stopped reading it or the declaration is a leftover")
+
+
+@pytest.mark.parametrize("path", EGRESS_FIXTURES, ids=lambda p: p.stem)
+def test_drawing_ingest_keeps_geometry_and_never_produces_a_unit(path):
+    adapter = _adapter()
+    original = _plan(path.name)
+    xml = adapter.from_cdm([original])
+    plan, event = adapter.to_cdm(xml)
+    assert isinstance(plan, PlanObject)
+    assert event.event_type == EventType.PLAN_INJECT
+    for key in ("geometry", "object_id", "object_type", "style", "label", "expires_at"):
+        assert getattr(plan, key) == getattr(original, key)
+    sent = adapter.to_wire([plan, event], lifetime=600)
+    root = tak.ET.fromstring(sent)
+    assert root.get("stale") and root.get("access") == "Undefined"
+    assert adapter.to_cdm(sent)[0].geometry == original.geometry
+
+
+def test_route_keeps_waypoints_extensions_and_repeated_siblings():
+    adapter = _adapter()
+    root = tak.ET.fromstring(adapter.to_wire([_plan("patrol_route_linestring.json")],
+                                            native_route=True, lifetime=600))
+    assert root.get("type") == "b-m-r"
+    links = root.findall("./detail/link")
+    assert len({link.get("uid") for link in links}) == 3
+    for text in ["one", "two"]:
+        tak.ET.SubElement(root.find("detail"), "custom").text = text
+    plan, event = adapter.to_cdm(tak.ET.tostring(root))
+    again = tak.ET.fromstring(adapter.to_wire([plan, event]))
+    assert [item.attrib for item in again.findall("./detail/link")] == [i.attrib for i in links]
+    assert [item.text for item in again.findall("./detail/custom")] == ["one", "two"]
+
+
+def test_remarks_with_metadata_and_repeated_extensions_roundtrip():
+    a = _adapter()
+    root = tak.ET.parse(FIXTURES / "narva_patrol.xml").getroot()
+    root.find("./detail/remarks").set("source", "test")
+    for i in range(3):
+        tak.ET.SubElement(root.find("detail"), "custom", {"n": str(i)})
+    result = tak.ET.fromstring(a.from_cdm(a.to_cdm(tak.ET.tostring(root))))
+    assert result.find("./detail/remarks").attrib == {"source": "test"}
+    assert result.findtext("./detail/remarks") == root.findtext("./detail/remarks")
+    assert [node.get("n") for node in result.findall("./detail/custom")] == ["0", "1", "2"]
+
+
+def test_live_egress_requires_coordinates_and_explicit_expiry_policy():
+    with pytest.raises(ValueError, match="position"):
+        _adapter().to_wire(list(_translate("degraded_no_position.xml")), lifetime=60)
+    with pytest.raises(ValueError, match="expiry"):
+        _adapter().to_wire([_plan("annotation_point_unlabelled.json")])
+
+
+@pytest.mark.parametrize("cot_type", ["b-t-f", "t-x-d-d", "b-a-o-tbl", "u-d-c-c", "t-h-A", "c-f"])
+def test_a_type_outside_contacts_drawings_and_routes_keeps_the_generic_path(cot_type):
+    """Adapter 1.0.0 accepted these as a generic entity, and 1.1.0 refuses none of them.
+
+    What 1.1.0 corrects is the reading: 1.0.0 took affiliation and battle dimension by position
+    from any type string, so `t-h-A` came out HOSTILE and a PLATFORM and `b-t-f` a UNIT. Only
+    an atom states either, so every other type is UNKNOWN in both and keeps its type string.
+    """
+    document = (
+        f'<event version="2.0" uid="other-1" type="{cot_type}" time="2026-12-24T10:00:00Z" '
+        'start="2026-12-24T10:00:00Z" stale="2026-12-24T10:05:00Z" how="h-g-i-g-o">'
+        '<point lat="1.0" lon="2.0" hae="9999999.0" ce="9999999.0" le="9999999.0"/>'
+        '<detail><remarks>synthetic</remarks></detail></event>'
+    ).encode()
+    entity, event = _adapter().to_cdm(document)
+    assert isinstance(entity, Entity) and isinstance(event, Event)
+    assert entity.affiliation is Affiliation.UNKNOWN
+    assert entity.entity_type is EntityType.UNKNOWN
+    assert entity.attributes.get("cot_affiliation_letter") is None
+    assert entity.attributes.get("cot_battle_dimension") is None
+    assert event.event_type is EventType.TRACK_UPDATE
+    assert entity.attributes["cot_type"] == cot_type
+
+
+def test_translation_limits(monkeypatch):
+    a = _adapter()
+    raw = (FIXTURES / "narva_patrol.xml").read_bytes()
+    with monkeypatch.context() as m:
+        m.setattr(tak, "COT_MAX_OBJECTS", 1)
+        with pytest.raises(ValueError, match="object limit"):
+            a.to_cdm(raw)
+    with monkeypatch.context() as m:
+        m.setattr(tak, "COT_MAX_SECONDS", -1)
+        with pytest.raises(ValueError, match="time limit"):
+            a.to_cdm(raw)
+    with monkeypatch.context() as m:
+        m.setattr(tak, "COT_MAX_NODES", 1)
+        with pytest.raises(ValueError, match="element count"):
+            a.to_cdm(raw)
+
+
+def test_contact_ledger_catches_swapped_coordinates():
+    raw = json.loads((FIXTURES / "narva_patrol.parsed.json").read_text())
+    objs = [obj.model_dump(mode="json") for obj in _adapter().to_cdm(raw)]
+    assert not lossless.ledger(raw, objs, TakAdapter.MAPPINGS).lost
+    point = objs[0]["position"]
+    point["lat"], point["lon"] = point["lon"], point["lat"]
+    assert lossless.ledger(raw, objs, TakAdapter.MAPPINGS).lost
+
+
+def test_live_annotation_uses_a_spot_map_marker():
+    a = _adapter()
+    plan = _plan("annotation_point_unlabelled.json")
+    sent = a.to_wire([plan], lifetime=60)
+    root = tak.ET.fromstring(sent)
+    assert root.get("type") == "b-m-p-s-m"
+    assert root.find("./detail/link") is None
+    assert a.to_cdm(sent)[0].geometry == plan.geometry
+
+
+@pytest.mark.parametrize("kind", ["b-m-p-s-m", "b-m-p-w", "b-m-p-i", "b-m-p-c"])
+def test_native_marker_uses_event_position_even_when_there_is_a_related_link(kind):
+    a = _adapter()
+    link = {"@point": "1,2", "@relation": "p-p", "@uid": "parent"}
+    node = {"@uid": "note", "@type": kind, "@time": "2026-04-29T06:00:00Z",
+            "@start": "2026-04-29T06:00:00Z", "@how": "h-e",
+            "point": {"@lat": 0, "@lon": 0, "@hae": 0, "@ce": 5, "@le": 6}}
+    assert a.to_cdm({"event": node})[0].geometry.coordinates == [0, 0, 0]
+    node["detail"] = {"link": link, "contact": {"@callsign": "Lake"}}
+    plan, event = a.to_cdm({"event": node})
+    assert plan.label == "Lake" and plan.geometry.coordinates == [0, 0, 0]
+    assert event.event_type == EventType.PLAN_INJECT
+    sent = tak.ET.fromstring(a.to_wire([plan, event], lifetime=60))
+    assert sent.get("type") == kind
+    assert sent.find("point").get("le") == "6" and sent.find("point").get("ce") == "5"
+    assert [e.attrib for e in sent.findall("./detail/link")] == [
+        {"point": "1,2", "relation": "p-p", "uid": "parent"}]
+
+
+def test_native_rectangle_keeps_four_corners_and_separate_relationship():
+    a = _adapter()
+    root = tak.ET.fromstring(a.to_wire([_plan("coa_sketch_polygon.json")]))
+    root.set("type", "u-d-r")
+    detail = root.find("detail")
+    detail.remove(detail.find("synapse_plan"))
+    detail.remove(detail.findall("link")[-1])
+    relation = tak.ET.SubElement(detail, "link", relation="p-p", uid="parent", point="1,2")
+    plan, event = a.to_cdm(tak.ET.tostring(root))
+    assert plan.geometry == _plan("coa_sketch_polygon.json").geometry
+    sent = tak.ET.fromstring(a.to_wire([plan, event]))
+    links = sent.findall("./detail/link")
+    assert len(links) == 5 and links[-1].attrib == relation.attrib
+    assert len({link.get("point") for link in links[:-1]}) == 4
+    detail.remove(detail.find("link"))
+    with pytest.raises(ValueError, match="four distinct corners"):
+        a.to_cdm(tak.ET.tostring(root))
+
+
+def test_native_route_has_ordered_waypoints_and_preserves_control_points_and_route_style():
+    a = _adapter()
+    plan = _plan("patrol_route_linestring.json")
+    root = tak.ET.fromstring(a.to_wire([plan], native_route=True, lifetime=60))
+    links = root.findall("./detail/link")
+    assert [len(link.get("point").split(",")) for link in links] == [3, 2, 2]
+    assert all(link.get("relation") == "c" for link in links)
+    links[1].set("type", "b-m-p-c")
+    del links[1].attrib["callsign"]
+    attrs = root.find("./detail/link_attr")
+    assert attrs.get("color") == plan.style["stroke_color"]
+    attrs.attrib.update(color="-65536", stroke="2", method="Walking")
+    plan, event = a.to_cdm(tak.ET.tostring(root))
+    assert plan.style == {"stroke_color": "-65536", "stroke_weight": "2"}
+    plan.style["stroke_weight"] = "3.0"
+    sent = tak.ET.fromstring(a.to_wire([plan, event], native_route=True))
+    assert sent.find("./detail/link_attr").attrib == {
+        "color": "-65536", "stroke": "3", "method": "Walking"}
+    assert [link.attrib for link in sent.findall("./detail/link")] == [item.attrib for item in links]
+    plan.style["stroke_color"] = "red"
+    with pytest.raises(ValueError, match="route color"):
+        a.to_wire([plan, event])

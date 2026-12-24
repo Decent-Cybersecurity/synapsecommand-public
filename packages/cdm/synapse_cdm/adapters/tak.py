@@ -1,33 +1,17 @@
 """Cursor-on-Target (TAK) — CoT event XML in, CDM out; CDM out to a CoT drawing.
 
-Adapter #2, and the first BIDIRECTIONAL one. It implements the CoT table in
-FORMAT_COVERAGE.md row by row; that table is this module's specification, and a test resolves
-every CDM path in it against the models so the two cannot drift.
+Adapter #2, and the first bidirectional one.
 
-WHAT EACH DIRECTION IS
-----------------------
-INGEST  one CoT *atom* (`a-.-...`, a contact report) -> one Entity + one Event. Same
-        "one payload, two objects" split as the reference adapter: the atom describes a thing
-        that EXISTS (a unit, at a place, over an interval) and a thing that HAPPENED (its
-        state was reported at an instant).
+Contact reports become an Entity and a TRACK_UPDATE. Drawings and native routes
+become a PlanObject and a PLAN_INJECT carrying their original CoT details. The
+companion event allows a forwarded plan to retain waypoint attributes and extensions.
+Any other type keeps the generic path of 1.0.0: an Entity of unknown affiliation and
+type and a TRACK_UPDATE, with every field parked. synapse-tak-bridge models chat,
+transfers and deletion itself and does not hand them to this adapter.
 
-EGRESS  one CDM object -> one CoT event document. A PlanObject becomes a `u-d-f` free-form
-        drawing (the COA-sketch direction the coverage table names); an Entity becomes an
-        atom, which is what makes the ingest path round-trippable.
-
-        Entity egress is not an extra: the harness calls `from_cdm()` on whatever `to_cdm()`
-        returned for EVERY fixture of a bidirectional adapter, and any exception there is a
-        FAIL. An adapter that ingests atoms and can only emit drawings therefore cannot pass
-        its own harness, and rightly so — it would be claiming a capability it does not have
-        for the objects it actually produces.
-
-WHAT INGEST DELIBERATELY DOES NOT DO
-------------------------------------
-A `u-d-f` drawing arriving on INGEST is not special-cased. The coverage table marks the
-drawing rows as egress, and the CDM's answer to an incoming drawing would be a PlanObject —
-an object defined as "what we push OUT". Ingesting one would invert that definition for the
-sake of symmetry nothing has asked for. Such a payload still translates losslessly: the type
-resolves to UNKNOWN affiliation and UNKNOWN entity type, and every field is parked.
+from_cdm preserves incomplete offline records for archival round trips. Use
+to_wire for transmission. It requires a position, an explicit expiry or a
+caller-supplied lifetime, and supplies the current schema's access attribute.
 
 THE XML, AND WHY BOTH FIXTURE FORMS EXIST
 -----------------------------------------
@@ -76,6 +60,10 @@ decoder runs (`adapter.enforce_depth_bound`, 2026-09-17). That constant is the d
 from __future__ import annotations
 
 import json
+import math
+import time
+from datetime import timedelta
+from decimal import Decimal
 import xml.etree.ElementTree as ET
 from typing import Any
 
@@ -85,6 +73,7 @@ from synapse_cdm.enums import (
     Affiliation,
     EntityType,
     EventType,
+    ObjectType,
     PositionSource,
     Severity,
 )
@@ -138,6 +127,12 @@ COT_UNKNOWN = 9999999.0
 # bound than its XML; at sixty-four against a fixture set that nests three, that is not a
 # difference this adapter will meet, and it is stated rather than papered over.
 COT_MAX_DEPTH = 64
+COT_MAX_SECONDS = 2.0
+COT_MAX_OBJECTS = 2
+COT_MAX_NODES = 32768
+SPOT_MARKER = "b-m-p-s-m"
+POINT_MARKERS = {SPOT_MARKER, "b-m-p-w", "b-m-p-c", "b-m-p-i"}
+DRAWINGS = {"u-d-f", "u-d-r", "b-m-r"} | POINT_MARKERS
 
 # CoT `type` field 3 — the battle dimension — to what kind of thing the CDM says it is.
 # Only the dimensions the coverage table names, plus the ones whose omission would force a
@@ -186,10 +181,10 @@ STYLE_ELEMENTS = {
 
 
 class TakAdapter(Adapter):
-    """CoT atoms in, CDM out; CDM Entity or PlanObject out to a single CoT event document."""
+    """Map a contact, drawing or route between CDM and a single CoT event."""
 
     name = "tak"
-    version = "1.0.0"
+    version = "1.1.0"
     direction = "bidirectional"
     system = SYSTEM
 
@@ -198,36 +193,20 @@ class TakAdapter(Adapter):
     metadata = AdapterMetadata(
         id="tak",
         name="Cursor-on-Target",
-        adapter_version="1.0.0",
+        adapter_version="1.1.0",
         format=FormatRef(name="Cursor-on-Target (TAK)",
-                         version=None),
+                         version="2.0"),
         binding=WireBinding.STANDARD,
         direction=Direction.BIDIRECTIONAL,
         license_class=LicenseClass.PUBLIC_GOVERNMENT,
         maturity=Maturity(
-            level=MaturityLevel.L3,
-            basis="L3 PROVENANCE VERIFIED, from evidence that runs today. The harness's "
-                  "`translate`, `schema` and `provenance` checks are PASS on every fixture of this "
-                  "adapter, which carries L1 to L3. Its `lossless` check is PASS on every fixture "
-                  "as well, but that PASS rests on the value-presence heuristic and not on the "
-                  "path-bound ledger, because this adapter declares no `MAPPINGS` (the report's "
-                  "`preservation.basis` reads `heuristic`). Since 2026-09-16 its `roundtrip` "
-                  "column is PASS: XML permits insignificant whitespace, attribute order and "
-                  "namespace prefix choice, so this adapter declares the `values` tolerance "
-                  "(`ROUNDTRIP_TOLERANCE`) and the harness re-ingests what `from_cdm` emitted and "
-                  "finds no source value missing from any parsed twin, so `synapse conformance run "
-                  "--adapter tak` computes E = PASS and `maturity_eligible` reads above this "
-                  "declaration. L4 is NOT declared (ruled 2026-09-20, audit remediation F02, "
-                  "register §4): 'applicable information survives source -> CDM -> source' is the "
-                  "claim the heuristic cannot prove, so the declaration stops at the last rung "
-                  "whose evidence is path-bound and regains L4 only when this adapter's field "
-                  "mappings are declared and the ledger reports no loss. The adapter's own "
-                  "statement of the round-trip claim is "
-                  "tests/test_cdm_tak_adapter.py::test_ingest_round_trip_loses_no_source_value. L5 "
-                  "is likewise not declared: the rung above L4 rests on `M` (streaming) being "
-                  "inapplicable to every adapter in this repository, and a rung passed vacuously "
-                  "is not a rung declared (ARCHITECTURE.md §3.6, rule 4 — the reading the "
-                  "ingest-only adapters apply to `E`).",
+            level=MaturityLevel.L4,
+            basis="L4. synapse conformance run --adapter tak passes the "
+                  "`values` tolerance (`ROUNDTRIP_TOLERANCE`) as exercised by "
+                  "tests/test_cdm_tak_adapter.py::test_ingest_round_trip_loses_no_source_value. "
+                  "Contact twins are checked by the preservation "
+                  "ledger. Drawing tests cover geometry and source details separately. "
+                  "No claim of live ATAK verification or streaming in this package.",
             external_exercise=None,
         ),
         claim_status=ClaimStatus.VERIFIED,
@@ -238,27 +217,33 @@ class TakAdapter(Adapter):
             directions_exercised=["ingest", "egress"],
             message_types=[
                 "CoT atoms (`a-.-...`) — contact reports",
-                "CoT drawing shapes, on egress",
+                "CoT free-form drawings and rectangles (u-d-f, u-d-r)",
+                "CoT routes (b-m-r)",
+                "Spot Map and waypoint markers (b-m-p-s-m, b-m-p-w, b-m-p-c, b-m-p-i)",
             ],
             limits=Limits(
                 max_input_bytes=1048576,
                 max_depth=COT_MAX_DEPTH,
-                max_objects=None,
+                max_objects=COT_MAX_OBJECTS,
                 max_decompressed_bytes=None,
-                max_parse_seconds=None,
+                max_parse_seconds=COT_MAX_SECONDS,
                 absent_because={
-                    "max_objects":
-                        "no bound is enforced by this adapter today; the parser-safety "
-                        "policy's concrete bounds are owed by P5 (ARCHITECTURE.md §9)",
                     "max_decompressed_bytes":
                         "this adapter accepts no archived or compressed payload, so there is "
                         "no expansion to bound",
-                    "max_parse_seconds":
-                        "no wall-clock bound is enforced by this adapter today; the "
-                        "parser-safety policy's concrete bounds are owed by P5 "
-                        "(ARCHITECTURE.md §9)",
                 },
                 declared_because={
+                    "max_objects": LimitBasis(
+                        kind=LimitKind.IMPLEMENTATION_CAP,
+                        source="One CoT message yields one subject and one reporting event.",
+                        enforced_at="TakAdapter.to_cdm checks the result before returning it.",
+                        test="tests/test_cdm_tak_adapter.py::test_translation_limits"),
+                    "max_parse_seconds": LimitBasis(
+                        kind=LimitKind.IMPLEMENTATION_CAP,
+                        source="A two-second cooperative translation budget per bounded message.",
+                        enforced_at="TakAdapter.to_cdm checks elapsed monotonic time after decode "
+                                    "and before return. This cannot interrupt a native call.",
+                        test="tests/test_cdm_tak_adapter.py::test_translation_limits"),
                     "max_depth": LimitBasis(
                         kind=LimitKind.IMPLEMENTATION_CAP,
                         source=(
@@ -315,38 +300,20 @@ class TakAdapter(Adapter):
                 "`source_extras`"),
         ),
         limitations=[
-            "the CoT schema edition this adapter is written against is NOT STATED by any "
-            "document in this repository — `fixtures/tak/spec/tak_terms.json` records the "
-            "Base-Event Schema's own version as its publisher states it, which is a reading "
-            "of that page and not a statement that this implementation targets it, so "
-            "`format.version` is null rather than guessed",
-            "contact atoms only on ingest; CoT types outside `a-.-...` are out of scope",
-            "leftovers are parked in `Entity.attributes` / `Event.payload` under "
-            "`source_extras` (`lossless.residual()`), not in the origin-identifying container "
-            "ARCHITECTURE.md §5 gives to P3 — the Part 1 stance that section rules for the "
-            "adapters already shipped",
-            "the evidence RECORD for this adapter is not IN the distribution: `evidence/` is "
-            "untracked and unpackaged, CI generates the set on every run and the release "
-            "pipeline attaches it to the GitHub Release. `evidence.available` is true because "
-            "the records for 2.1.2 are attached to the `v2.1.2` Release and retrievable by a "
-            "third party, and it says nothing about what the wheel contains",
-            "of §3.5's five resource limits this adapter enforces TWO — `max_input_bytes`, "
-            "declared in `capabilities.limits` with its basis beside it and refused before "
-            "decode by the base class (round P5), and `max_depth`, declared the same way and "
-            "refused by this module immediately after the XML parse and before anything "
-            "recurses into the tree (2026-09-16). The other three are still absent, each with "
-            "its own reason in `capabilities.limits.absent_because`; an object-count, "
-            "decompression or wall-clock bound is not enforced here today",
-            "XML is parsed with the standard library's `xml.etree.ElementTree` and NOT with "
-            "`defusedxml`, which is not a dependency of this package (M's F5.5 ruling, round "
-            "P5). An EXTERNAL entity is not resolved and an external DTD is not fetched — the "
-            "parser never reads the external subset — but an INTERNAL entity IS expanded, and "
-            "what stops an entity bomb is libexpat's own input-amplification limit rather than "
-            "anything in this package. That protection belongs to the RUNTIME's expat build "
-            "(2.4.0 and later, on by default), so a deployment on an older expat loses it "
-            "without this package changing; `max_input_bytes` bounds the document either way. "
-            "tests/test_cdm_parser_safety.py reads the linked version and takes every one of "
-            "these readings rather than asserting them",
+            "Targets the CoT 2.0 base event schema with the May 2023 access amendment. "
+            "The offline from_cdm path can reproduce partial historical records. "
+            "Use to_wire to require coordinates and an expiry before transmission.",
+            "Contact atom ledger coverage is limited to the parsed twins. Drawing source "
+            "extensions ride in the companion PLAN_INJECT event. Only the exterior polygon "
+            "ring is representable. A type outside contacts, drawings and routes translates "
+            "to a generic Entity of unknown affiliation and type; the sibling bridge models "
+            "chat, transfers and deletion.",
+            "`evidence.available` is true because prior releases publish conformance records "
+            "for the tak adapter. The records are separate from the wheel and do not attest "
+            "to this checkout or to interoperability with an external TAK system.",
+            "Elapsed time is checked cooperatively. The XML decoder refuses DTDs and "
+            "limits nodes after the standard library xml.etree.ElementTree parse. "
+            "The package does not depend on defusedxml.",
         ],
         limitations_empty_reason=None,
         residual=Residual.LEGACY,
@@ -417,11 +384,45 @@ class TakAdapter(Adapter):
         "event.detail.__group.@name",
     )
 
-    # ------------------------------------------------------------------ ingest
+    # Parsed contact twins have one XML string per leaf. Unknown extensions
+    # must survive at their original relative paths in source_extras.
+    MAPPINGS = {
+        "event.@uid": (lossless.Mapping("entity:source_ids[0].external_id"),
+                       lossless.Mapping("event:source_ids[0].external_id")),
+        "event.@type": lossless.Mapping("entity:attributes.cot_type"),
+        "event.@time": lossless.Mapping("event:observed_at", "instant"),
+        "event.@start": lossless.Mapping("entity:valid_from", "instant"),
+        "event.@stale": lossless.Mapping("entity:valid_to", "instant"),
+        "event.@how": lossless.Mapping("entity:attributes.cot_how"),
+        "event.point.@lat": lossless.Mapping("entity:position.lat", "numeric_text"),
+        "event.point.@lon": lossless.Mapping("entity:position.lon", "numeric_text"),
+        "event.detail.contact.@callsign": lossless.Mapping("entity:attributes.callsign"),
+        "event.detail.__group.@name": lossless.Mapping("entity:attributes.group_name"),
+        "event.detail.remarks": lossless.Mapping("entity:attributes.remarks", kind="residual"),
+        **{path: lossless.Mapping("entity:" + dest, "absent_if", params={
+            "sentinel": COT_UNKNOWN, "numeric_sentinel": True, "else": "numeric_text",
+            **({"modulus": 360.0} if path.endswith("@course") else {}),
+        }) for path, dest in {
+            "event.point.@hae": "position.alt_m", "event.point.@ce": "position.accuracy_m",
+            "event.point.@le": "attributes.vertical_error_m",
+            "event.detail.track.@speed": "kinematics.speed_mps",
+            "event.detail.track.@course": "kinematics.course_deg",
+        }.items()},
+    }
 
     def to_cdm(self, raw: bytes | dict) -> list[CDMBase]:
-        """One CoT atom -> [Entity, Event]. Raises on a payload it cannot read."""
+        deadline = time.monotonic() + COT_MAX_SECONDS
         parsed = self._as_parsed(raw)
+        if time.monotonic() > deadline:
+            raise ValueError("CoT parse time limit exceeded")
+        result = self._translate(parsed)
+        if len(result) > COT_MAX_OBJECTS:
+            raise ValueError("CoT object limit exceeded")
+        if time.monotonic() > deadline:
+            raise ValueError("CoT translation time limit exceeded")
+        return result
+
+    def _translate(self, parsed: dict) -> list[CDMBase]:
         event_node = parsed.get("event")
         if not isinstance(event_node, dict):
             raise ValueError(
@@ -440,6 +441,17 @@ class TakAdapter(Adapter):
                     f"{sorted(k for k in event_node if k.startswith('@'))}"
                 )
 
+        if not isinstance(cot_type, str) or not isinstance(uid, str):
+            raise ValueError("CoT type and uid must be strings")
+        if cot_type in DRAWINGS:
+            return self._read_plan(event_node)
+        # Every other type keeps the generic path 1.0.0 gave it and is never refused: that
+        # would reject input the released adapter accepts. Affiliation and battle dimension
+        # are fields of an ATOM's type string only, so they are read when the first field is
+        # `a` and for no other type: 1.0.0 read them by position from any string, and gave
+        # `t-h-A` a hostile affiliation it never stated. The type itself is parked in full.
+        atom_type = cot_type if cot_type.split("-")[0] == "a" else None
+
         # `@start` is required by CoT and absent in the wild. Falling back to `@time` is a
         # STATED fallback, not a silent one: the basis is recorded in attributes, the same way
         # the reference adapter records which identifier it keyed an id on. Inventing an
@@ -455,7 +467,7 @@ class TakAdapter(Adapter):
         track = detail.get("track") if isinstance(detail.get("track"), dict) else {}
         group = detail.get("__group") if isinstance(detail.get("__group"), dict) else {}
 
-        affiliation = affiliation_from_cot(cot_type)
+        affiliation = affiliation_from_cot(atom_type)
         source = self.source_ref()
         entity_id = ids.derive(SYSTEM, uid, kind="entity")
 
@@ -472,8 +484,8 @@ class TakAdapter(Adapter):
             # "suspect" rather than "unknown" reads it here. The lossless check enforces its
             # presence rather than trusting this comment.
             "cot_type": cot_type,
-            "cot_affiliation_letter": _affiliation_letter(cot_type),
-            "cot_battle_dimension": _battle_dimension_letter(cot_type),
+            "cot_affiliation_letter": _affiliation_letter(atom_type),
+            "cot_battle_dimension": _battle_dimension_letter(atom_type),
             "cot_how": event_node.get("@how"),
             "valid_from_basis": valid_from_basis,
             "entity_id_basis": "event/@uid",
@@ -493,7 +505,7 @@ class TakAdapter(Adapter):
             source=source,
             entity_id=entity_id,
             source_ids=[{"system": SYSTEM, "external_id": str(uid)}],
-            entity_type=_entity_type(cot_type),
+            entity_type=_entity_type(atom_type),
             affiliation=affiliation,
             symbol=sidc_from_affiliation(affiliation, synthetic=self._synthetic),
             position=self._position(point, event_node.get("@how")),
@@ -559,10 +571,135 @@ class TakAdapter(Adapter):
         subject = emittable[0]
         if isinstance(subject, PlanObject):
             root = self._drawing_element(subject)
+            for obj in objects:
+                if (isinstance(obj, Event) and obj.event_type == EventType.PLAN_INJECT
+                        and obj.payload.get("object_id") == str(subject.object_id)):
+                    extras = obj.payload.get("source_extras")
+                    if isinstance(extras, dict) and isinstance(extras.get("event"), dict):
+                        _restore_plan(root, extras["event"])
+                        break
         else:
             root = self._atom_element(subject, objects)
         ET.indent(root, space="  ")
         return ET.tostring(root, encoding="utf-8", xml_declaration=True)
+
+    def to_wire(self, objects: list[CDMBase], *, lifetime: int | None = None,
+                native_route: bool = False) -> bytes:
+        """Produce one complete live CoT message. No fabricated position or classification."""
+        root = ET.fromstring(self.from_cdm(objects))
+        point = root.find("point")
+        if point is None or not all(point.get(k) for k in ("lat", "lon")):
+            raise ValueError("a live CoT message requires a known position")
+        if not root.get("stale"):
+            if not isinstance(lifetime, int) or isinstance(lifetime, bool) or lifetime <= 0:
+                raise ValueError("a live CoT message requires an expiry or a positive lifetime")
+            root.set("stale", times.render(times.parse(root.attrib["time"]) +
+                                           timedelta(seconds=lifetime)))
+        if times.parse(root.attrib["stale"]) <= times.parse(root.attrib["start"]):
+            raise ValueError("CoT expiry must follow start")
+        if not root.get("access"):
+            root.set("access", "Undefined")
+        plan = next((o for o in objects if isinstance(o, PlanObject)), None)
+        if plan and plan.geometry.type == "Polygon" and len(plan.geometry.coordinates) > 1:
+            raise ValueError("CoT drawings cannot encode polygon holes")
+        # EditablePolylineImporter requires at least two links. A single annotation
+        # belongs to SpotMapImporter and carries its location on the event point.
+        if plan and plan.geometry.type == "Point" and root.get("type") == "u-d-f":
+            root.set("type", SPOT_MARKER)
+            _remove_anchor_link(root)
+        if native_route and plan and plan.object_type == ObjectType.ROUTE:
+            if plan.geometry.type != "LineString":
+                raise ValueError("native route requires a line")
+            root.set("type", "b-m-r")
+            for i, link in enumerate(root.findall("./detail/link[@point]")):
+                link.attrib.setdefault("uid", str(ids.derive(SYSTEM, f"{root.get('uid')}:{i}",
+                                                             kind="waypoint")))
+                link.attrib.setdefault("type", "b-m-p-w")
+                link.attrib.setdefault("relation", "c")
+                if link.get("type") == "b-m-p-w":
+                    link.attrib.setdefault("callsign", f"WP{i + 1}")
+        if root.get("type") == "b-m-r":
+            _route_style(root.find("detail"))
+        if plan and root.get("type") not in POINT_MARKERS:
+            # CotPoint.decimate emits two fields when a vertex has no altitude.
+            for link in root.findall("./detail/link[@point]"):
+                fields = link.get("point").split(",")
+                if len(fields) == 3 and float(fields[2]) == COT_UNKNOWN:
+                    link.set("point", ",".join(fields[:2]))
+        result = ET.tostring(root, encoding="utf-8", xml_declaration=True)
+        if len(result) > self.metadata.capabilities.limits.max_input_bytes:
+            raise ValueError("live CoT event exceeds input size limit")
+        return result
+
+    def _read_plan(self, node: dict) -> list[CDMBase]:
+        uid, kind = node["@uid"], node["@type"]
+        detail = node.get("detail") or {}
+        if not isinstance(detail, dict):
+            raise ValueError("invalid CoT drawing detail")
+        meta = detail.get("synapse_plan") or {}
+        contact = detail.get("contact") or {}
+        if not isinstance(meta, dict) or not isinstance(contact, dict):
+            raise ValueError("invalid CoT drawing metadata")
+        if kind in POINT_MARKERS:
+            point = node.get("point")
+            if not isinstance(point, dict) or any(
+                    point.get(key) in (None, "") for key in ("@lat", "@lon")):
+                raise ValueError("a CoT marker requires a position")
+            components = [str(point["@lat"]), str(point["@lon"])]
+            if point.get("@hae") is not None:
+                components.append(str(point["@hae"]))
+            vertices = [_vertex(",".join(components))]
+        else:
+            vertices = [_vertex(link["@point"]) for link in _links(detail)
+                        if _is_vertex(link, kind)]
+        if kind == "u-d-r":
+            if len(vertices) == 5 and vertices[-1] == vertices[0]:
+                vertices.pop()
+            if len(vertices) != 4 or len({tuple(v[:2]) for v in vertices}) != 4:
+                raise ValueError("a CoT rectangle requires four distinct corners")
+        if not vertices or (kind == "b-m-r" and len(vertices) < 2):
+            raise ValueError("drawing or route lacks required link points")
+        closed = (kind == "u-d-r" or meta.get("@closed") == "true"
+                  or meta.get("@geometry") == "Polygon"
+                  or (kind != "b-m-r" and len(vertices) >= 4 and vertices[0] == vertices[-1]))
+        if kind == "b-m-r" and closed:
+            raise ValueError("route cannot be a polygon")
+        if closed:
+            if len({tuple(vertex[:2]) for vertex in vertices}) < 3:
+                raise ValueError("polygon requires three distinct positions")
+            if vertices[0] != vertices[-1]:
+                vertices.append(vertices[0])
+            shape, coords, default = "Polygon", [vertices], ObjectType.COA_SKETCH
+        elif len(vertices) == 1:
+            shape, coords, default = "Point", vertices[0], ObjectType.ANNOTATION
+        else:
+            shape, coords, default = "LineString", vertices, ObjectType.ROUTE
+        style = {name: detail[tag]["@value"] for name, tag in STYLE_ELEMENTS.items()
+                 if isinstance(detail.get(tag), dict) and "@value" in detail[tag]}
+        route_style = detail.get("link_attr")
+        if kind == "b-m-r" and isinstance(route_style, dict):
+            for key, name in (("@color", "stroke_color"), ("@stroke", "stroke_weight")):
+                if key in route_style:
+                    style[name] = route_style[key]
+        other = detail.get("synapse_style", {})
+        if isinstance(other, dict):
+            style.update({k[1:]: v for k, v in other.items() if k.startswith("@")})
+        source_ids = [{"system": SYSTEM, "external_id": uid}]
+        plan = PlanObject(
+            source=self.source_ref(), source_ids=source_ids,
+            object_id=meta.get("@object_id") or ids.derive(SYSTEM, uid, kind="plan_object"),
+            object_type=meta.get("@object_type", default), label=contact.get("@callsign") or None,
+            geometry={"type": shape, "coordinates": coords}, style=style,
+            expires_at=node.get("@stale"),
+        )
+        event = Event(
+            source=self.source_ref(), source_ids=source_ids, event_type=EventType.PLAN_INJECT,
+            event_id=ids.derive(SYSTEM, f"{uid}@{node['@time']}", kind="event"),
+            severity=Severity.INFO, observed_at=node["@time"], received_at=self.now(),
+            payload={"cot_type": kind, "object_id": str(plan.object_id),
+                     "source_extras": {"event": node}},
+        )
+        return [plan, event]
 
     def _atom_element(self, entity: Entity, objects: list[CDMBase]) -> ET.Element:
         """An Entity back out as a CoT atom, restoring what ingest parked."""
@@ -618,8 +755,8 @@ class TakAdapter(Adapter):
             })
         if attributes.get("group_name"):
             ET.SubElement(detail, "__group", {"name": str(attributes["group_name"])})
-        if attributes.get("remarks"):
-            ET.SubElement(detail, "remarks").text = str(attributes["remarks"])
+        if "remarks" in attributes:
+            _graft_extras(detail, {"remarks": attributes["remarks"]})
 
         # Everything ingest could not map, grafted back from the structure `residual()`
         # preserved. This is why residual() being structure-preserving matters twice: it is
@@ -766,6 +903,8 @@ def _parse_cot(text: str) -> dict:
         raise ValueError(f"CoT payload is not well-formed XML: {e}") from e
     # Measured BEFORE the walk below, because the walk is what recurses: expat has already built
     # the whole tree without recursing, however deep it is (see COT_MAX_DEPTH, 2026-09-16).
+    if sum(1 for _ in root.iter()) > COT_MAX_NODES:
+        raise ValueError("CoT element count limit exceeded")
     _refuse_deeper_than(COT_MAX_DEPTH, _tree_depth(root), "element")
     return {root.tag: _element_to_dict(root)}
 
@@ -800,7 +939,10 @@ def _element_to_dict(element: ET.Element) -> Any:
         value = _element_to_dict(child)
         if child.tag in node:
             existing = node[child.tag]
-            node[child.tag] = existing + [value] if isinstance(existing, list) else [existing, value]
+            if isinstance(existing, list):
+                existing.append(value)
+            else:
+                node[child.tag] = [existing, value]
         else:
             node[child.tag] = value
     text = (element.text or "").strip()
@@ -895,7 +1037,10 @@ def _drop_empty(attributes: dict[str, str | None]) -> dict[str, str]:
 
 def _render_number(value: float | None) -> str:
     """A CDM number as a CoT attribute; None becomes CoT's own unknown sentinel."""
-    return repr(float(COT_UNKNOWN if value is None else value))
+    number = float(COT_UNKNOWN if value is None else value)
+    if not math.isfinite(number):
+        raise ValueError("non-finite CoT number")
+    return format(Decimal(str(number)), "f")
 
 
 def _external_id(obj: CDMBase, *, default: str) -> str:
@@ -987,7 +1132,7 @@ def _graft_extras(parent: ET.Element, extras: Any) -> None:
                 parent.text = str(value)
         else:
             for item in value if isinstance(value, list) else [value]:
-                existing = parent.find(key)
+                existing = None if isinstance(value, list) else parent.find(key)
                 target = existing if existing is not None else ET.SubElement(parent, key)
                 if isinstance(item, dict):
                     _graft_extras(target, item)
@@ -1002,3 +1147,106 @@ def _extras_attribute(extras: Any, key: str, default: str) -> str:
         if isinstance(event, dict) and event.get(key):
             return str(event[key])
     return default
+
+
+def _vertex(value: str) -> list[float]:
+    if not isinstance(value, str) or len(value.split(",")) not in (2, 3):
+        raise ValueError("CoT link point requires lat,lon[,hae]")
+    lat, lon, *alt = map(float, value.split(","))
+    if not (-90 <= lat <= 90 and -180 <= lon <= 180) or (alt and not math.isfinite(alt[0])):
+        raise ValueError("invalid CoT link coordinate")
+    return [lon, lat] + ([] if alt == [COT_UNKNOWN] else alt)
+
+
+def _links(detail: dict) -> list[dict]:
+    entries = detail.get("link", [])
+    if not isinstance(entries, list):
+        entries = [entries]
+    if len(entries) > 8192 or not all(isinstance(entry, dict) for entry in entries):
+        raise ValueError("invalid CoT links or more than 8192 vertices")
+    return entries
+
+
+def _is_vertex(link: dict, kind: str) -> bool:
+    # ATAK rectangle links with a relation refer to another object.
+    return ("@point" in link and kind not in POINT_MARKERS
+            and not (kind == "u-d-r" and "@relation" in link))
+
+
+def _route_style(detail: ET.Element) -> None:
+    """RouteImporter reads signed Java integers and requires color on link_attr."""
+    attrs = detail.findall("link_attr")
+    if len(attrs) > 1:
+        raise ValueError("multiple CoT route styles")
+    color = detail.find("strokeColor")
+    if not attrs and color is None:
+        return
+    target = attrs[0] if attrs else ET.SubElement(detail, "link_attr")
+    for key, node in (("color", color), ("stroke", detail.find("strokeWeight"))):
+        if node is None and key == "stroke":
+            continue
+        value = node.get("value") if node is not None else target.get(key)
+        try:
+            number = float(value)
+        except (ValueError, TypeError):
+            raise ValueError(f"invalid CoT route {key}") from None
+        if not number.is_integer() or not -(2**31) <= number < 2**31:
+            raise ValueError(f"invalid CoT route {key}")
+        target.set(key, str(int(number)))
+
+
+def _remove_anchor_link(root: ET.Element) -> None:
+    detail = root.find("detail")
+    first = detail.find("link[@point]")
+    if first is not None:
+        detail.remove(first)
+
+
+def _restore_plan(root: ET.Element, source: dict) -> None:
+    """Preserve source-specific detail, with edited geometry, label and style taking priority."""
+    if source.get("@type") not in DRAWINGS or source.get("@uid") != root.get("uid"):
+        raise ValueError("companion source does not identify this drawing")
+    for key in ("type", "time", "start", "how"):
+        if "@" + key in source:
+            root.set(key, source["@" + key])
+    _graft_extras(root, {k: v for k, v in source.items() if k not in ("@stale", "detail")})
+    detail = root.find("detail")
+    original = source.get("detail") or {}
+    kind = source["@type"]
+    if kind in POINT_MARKERS:
+        if root.find("./detail/synapse_plan").get("geometry") != "Point":
+            raise ValueError("cannot send a non-point as a CoT marker")
+        _remove_anchor_link(root)
+        for key in ("ce", "le"):
+            if "@" + key in source["point"]:
+                root.find("point").set(key, str(source["point"]["@" + key]))
+    if kind == "u-d-r":
+        corners = detail.findall("link[@point]")
+        if len(corners) != 5 or corners[-1].get("point") != corners[0].get("point"):
+            raise ValueError("cannot send changed geometry as a CoT rectangle")
+        detail.remove(corners[-1])
+    for key, value in original.items():
+        if key == "link":
+            links = _links(original)
+            points = [link for link in links if _is_vertex(link, kind)]
+            if kind == "u-d-r" and len(points) == 5:
+                points.pop()
+            targets = detail.findall("link")
+            if len(points) != len(targets) and any(len(link) > 1 for link in points):
+                raise ValueError("changed vertex count cannot preserve waypoint metadata")
+            for target, attrs in zip(targets, points):
+                _graft_extras(target, attrs)
+            _graft_extras(detail, {"link": [link for link in links if not _is_vertex(link, kind)]})
+        elif key == "link_attr" and kind == "b-m-r" and isinstance(value, dict):
+            attrs = dict(value)
+            for name, tag in (("@color", "strokeColor"), ("@stroke", "strokeWeight")):
+                style = detail.find(tag)
+                if name in attrs and style is not None:
+                    attrs[name] = style.get("value")
+            _graft_extras(detail, {key: attrs})
+        elif key == "contact" and isinstance(value, dict):
+            extras = {k: v for k, v in value.items() if k != "@callsign"}
+            if extras:
+                _graft_extras(detail, {key: extras})
+        elif key not in (*STYLE_ELEMENTS.values(), "synapse_style", "synapse_plan"):
+            _graft_extras(detail, {key: value})

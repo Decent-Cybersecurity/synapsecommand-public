@@ -656,6 +656,8 @@ def _rule_numeric_text(source, observed, tolerance, params):
         return "source text is not a number"
     if value != value or value in (float("inf"), float("-inf")):
         return "source text is not a finite number"
+    if "modulus" in params:
+        value %= params["modulus"]
     return None if abs(value - float(observed)) <= (tolerance or 0.0) else "outside tolerance"
 
 
@@ -710,7 +712,13 @@ def _rule_instant(source, observed, tolerance, params):
 
 
 def _rule_absent_if(source, observed, tolerance, params):
-    if source == params["sentinel"]:
+    candidate = source
+    if params.get("numeric_sentinel") and isinstance(source, str):
+        try:
+            candidate = float(source)
+        except ValueError:
+            return "invalid numeric sentinel"
+    if candidate == params["sentinel"]:
         return None if observed is _ABSENT or observed is None else "sentinel must become absent"
     if observed is _ABSENT:
         return "missing"
