@@ -1,0 +1,159 @@
+{
+  "directory": "cat019/refusals",
+  "fixtures": [
+    {
+      "classification": "PUBLIC",
+      "file": "event_status_without_a_status.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "fspec_of_a_third_octet.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "item_runs_past_the_block.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "latitude_beyond_the_pole.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "length_disagrees_with_buffer.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "longitude_of_exactly_180.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "missing_data_source_identifier.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "missing_message_type.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "no_record_in_the_block.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "periodic_status_without_a_status.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "remote_sensors_repeated_zero_times.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "reserved_field_of_length_zero.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "spare_frn_11.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "spare_frn_12.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "time_of_day_of_a_whole_day.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "transponder_chain_past_the_block.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "wrong_category.cat019",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT019 data blocks that must be REFUSED, built by `cat019/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat019/spec/cat019_pin.json",
+      "synthetic": true
+    }
+  ],
+  "schema_id": "synapse.fixture-provenance/v1"
+}

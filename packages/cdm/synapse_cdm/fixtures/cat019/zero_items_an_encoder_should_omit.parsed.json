@@ -1,0 +1,88 @@
+{
+  "block": {
+    "category": 19,
+    "length": 16,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "fe",
+      "index": 0,
+      "item_octets": {
+        "I019/000": "02",
+        "I019/010": "2525",
+        "I019/140": "2a3000",
+        "I019/550": "00",
+        "I019/551": "00",
+        "I019/552": "010000",
+        "I019/553": "00"
+      },
+      "items": {
+        "I019/000": {
+          "message_type": 2
+        },
+        "I019/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I019/140": {
+          "time_of_day_raw": 2764800
+        },
+        "I019/550": {
+          "nogo": 0,
+          "ovl": 0,
+          "spare_3_1": 0,
+          "tsv": 0,
+          "ttf": 0
+        },
+        "I019/551": {
+          "processors": [
+            {
+              "exec": 0,
+              "good": 0
+            },
+            {
+              "exec": 0,
+              "good": 0
+            },
+            {
+              "exec": 0,
+              "good": 0
+            },
+            {
+              "exec": 0,
+              "good": 0
+            }
+          ]
+        },
+        "I019/552": {
+          "rep": 1,
+          "sensors": [
+            {
+              "good": 0,
+              "online": 0,
+              "receiver_1090": 0,
+              "rs_identification": 0,
+              "spare_1": 0,
+              "spare_2": 0,
+              "spare_8": 0,
+              "transmitter_1030": 0,
+              "transmitter_1090": 0
+            }
+          ]
+        },
+        "I019/553": {
+          "octets": [
+            {
+              "first": 0,
+              "second": 0,
+              "spare_2": 0,
+              "spare_6_5": 0
+            }
+          ]
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

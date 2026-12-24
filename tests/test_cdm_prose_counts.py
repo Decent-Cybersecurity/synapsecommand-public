@@ -27,8 +27,8 @@ pattern that stops matching is a FAILURE with the path and the pattern quoted, a
 re-anchor it deliberately rather than to delete the row.
 
 The double-count sites are the ones this exists for most. `symbology.py` and
-`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that thirty-eight adapters
-cannot grow thirty-eight slightly different opinions" — and that is exactly the shape that half-edited
+`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that thirty-nine adapters
+cannot grow thirty-nine slightly different opinions" — and that is exactly the shape that half-edited
 last time: commit 94c000a had to repair "seven adapters cannot grow six slightly different
 opinions", a sentence that had been half-updated and read as prose either way.
 """
@@ -1637,12 +1637,23 @@ def test_the_reference_adapter_the_readme_calls_the_shortest_is_the_shortest():
     # them. Named here, not derived from every import, because every adapter also imports
     # framework modules that are not its reader; the guard below holds each name to an import the
     # base module actually makes.
-    shared_reader_of = {"stanag4559_common.py": ("isr_record.py",)}
+    #
+    # AND WITH A CODEC MODULE (2026-12-24): `asterix_cat019.py` holds the mapping and no reader; the
+    # octets are read by `cat019_codec.py` on `asterix_frame.py`, both imported and neither in the
+    # class's MRO. It is the one codec-backed adapter whose own file is shorter than `pntmap.py`,
+    # and a named reader only ever ADDS lines, so the codecs of the others, uncounted here, cannot
+    # change which file is the shortest.
+    shared_reader_of = {
+        "stanag4559_common.py": ("isr_record.py",),
+        "asterix_cat019.py": ("adapters/cat019_codec.py", "adapters/asterix_frame.py"),
+    }
     for base_file, readers in shared_reader_of.items():
         base_source = (PKG / "adapters" / base_file).read_text()
         for reader in readers:
             stem = pathlib.Path(reader).stem
-            assert re.search(rf"^from synapse_cdm import [^\n]*\b{stem}\b", base_source, re.M), (
+            home = re.escape(".".join(("synapse_cdm", *pathlib.Path(reader).parent.parts)))
+            assert re.search(rf"^from {home}(?: import [^\n]*\b{stem}\b|\.{stem} import )",
+                             base_source, re.M), (
                 f"{base_file} no longer imports {stem}, so it is no longer the reader it runs on")
     lengths = {}
     for cls in shipped_adapters().values():

@@ -239,14 +239,15 @@ def test_the_shipped_adapters_declare_legacy_and_the_sweep_says_so_rather_than_p
     # carries its record whole and the Event names the Entity and the record.
     # `cat020` (2026-12-24, ASTERIX category 020) is structured: its Entity carries the parsed
     # record and the block's envelope, its Event the envelope and which record it is.
+    # `cat019` (2026-12-24, ASTERIX category 019) is structured in `cat020`'s shape.
     assert census[ResidualStance.STRUCTURED] == ["airnow_hourly", "aixm511", "aixm52",
                                                  "barentswatch_hais", "c2sim", "cat010",
-                                                 "cat020", "cesmo_internal", "cog", "coops_csv",
-                                                 "dis7", "frost_observations", "geojson",
-                                                 "geopackage", "grib2", "iem_n0q",
+                                                 "cat019", "cat020", "cesmo_internal", "cog",
+                                                 "coops_csv", "dis7", "frost_observations",
+                                                 "geojson", "geopackage", "grib2", "iem_n0q",
                                                  "link16_gateway", "ndbc_stdmet", "nexrad2",
                                                  "readsb_trace", "tacticalapi"]
-    assert len(roster) == 38
+    assert len(roster) == 39
     swept = 0
     for cls in roster.values():
         adapter = cls.fixture_instance(synthetic=True)

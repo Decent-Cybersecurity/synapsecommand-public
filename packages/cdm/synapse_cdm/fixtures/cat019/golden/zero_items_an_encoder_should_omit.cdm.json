@@ -1,0 +1,286 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status message states no allegiance",
+      "data_source": {
+        "basis": "I019/010, 'Identification of the system from which the data is received'. The system is the object, so the pair is its SourceId",
+        "sac": 37,
+        "sic": 37
+      },
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "message_type": {
+        "raw": 2,
+        "text": "Periodic Status Message"
+      },
+      "position_basis": {
+        "geoid_undulation_m": null,
+        "height_above_mean_sea_level_m": null,
+        "item": null,
+        "reason": "the record carries no I019/600. Table 2 makes it optional in two message types and never present in the third, so its absence is ordinary; a position stated by an earlier message is not held for this one"
+      },
+      "reference_transponders": [
+        {
+          "number": 1,
+          "raw": 0,
+          "text": null
+        },
+        {
+          "number": 2,
+          "raw": 0,
+          "text": null
+        }
+      ],
+      "remote_sensors": [
+        {
+          "operational": "Offline",
+          "receiver_1090_mhz": false,
+          "rs_identification": 0,
+          "status": "Faulted",
+          "transmitter_1030_mhz": false,
+          "transmitter_1090_mhz": false
+        }
+      ],
+      "system_status": {
+        "operational_release_status": {
+          "raw": 0,
+          "text": "Operational"
+        },
+        "overload": false,
+        "test_target_operative": true,
+        "time_source_valid": true
+      },
+      "table_2_disposition": {
+        "message_type": 2,
+        "present_and_never_present_by_the_table": []
+      },
+      "tracking_processors": [
+        {
+          "number": 1,
+          "role": null,
+          "status": null,
+          "used": false
+        },
+        {
+          "number": 2,
+          "role": null,
+          "status": null,
+          "used": false
+        },
+        {
+          "number": 3,
+          "role": null,
+          "status": null,
+          "used": false
+        },
+        {
+          "number": 4,
+          "role": null,
+          "status": null,
+          "used": false
+        }
+      ],
+      "tracking_processors_basis": "\u00a75.2.5: 'Both Bits of one TP set to zero means, that this TP is not used in the system', so a faulted standby processor and an unused one are the same two bits and are read as the note says",
+      "unavailable_fields": [],
+      "unresolved_raw": {
+        "I019/553 status 00": {
+          "reason": "\u00a75.2.7 prints the value 00 with no text beside it. An octet holds two transponders, so an odd number of them leaves a last half that names none, and the document does not say that 00 marks it",
+          "transponders": [
+            1,
+            2
+          ]
+        }
+      }
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "SENSOR",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 19,
+          "length": 16,
+          "record_count": 1
+        },
+        "record": {
+          "fspec": "fe",
+          "index": 0,
+          "item_octets": {
+            "I019/000": "02",
+            "I019/010": "2525",
+            "I019/140": "2a3000",
+            "I019/550": "00",
+            "I019/551": "00",
+            "I019/552": "010000",
+            "I019/553": "00"
+          },
+          "items": {
+            "I019/000": {
+              "message_type": 2
+            },
+            "I019/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I019/140": {
+              "time_of_day_raw": 2764800
+            },
+            "I019/550": {
+              "nogo": 0,
+              "ovl": 0,
+              "spare_3_1": 0,
+              "tsv": 0,
+              "ttf": 0
+            },
+            "I019/551": {
+              "processors": [
+                {
+                  "exec": 0,
+                  "good": 0
+                },
+                {
+                  "exec": 0,
+                  "good": 0
+                },
+                {
+                  "exec": 0,
+                  "good": 0
+                },
+                {
+                  "exec": 0,
+                  "good": 0
+                }
+              ]
+            },
+            "I019/552": {
+              "rep": 1,
+              "sensors": [
+                {
+                  "good": 0,
+                  "online": 0,
+                  "receiver_1090": 0,
+                  "rs_identification": 0,
+                  "spare_1": 0,
+                  "spare_2": 0,
+                  "spare_8": 0,
+                  "transmitter_1030": 0,
+                  "transmitter_1090": 0
+                }
+              ]
+            },
+            "I019/553": {
+              "octets": [
+                {
+                  "first": 0,
+                  "second": 0,
+                  "spare_2": 0,
+                  "spare_6_5": 0
+                }
+              ]
+            }
+          },
+          "record_count": 1
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 019 \u2014 Multilateration System Status Messages"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat019",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 019 \u2014 Multilateration System Status Messages",
+      "format_version": "Edition 1.3",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT019",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "event_id": "b7f75558-3578-5fbd-9af3-ba6fda0d2408",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "message_type": 2,
+      "message_type_text": "Periodic Status Message",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I019/140",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2764800,
+        "time_of_day_s": 21600.0,
+        "time_source": "I019/550 TSV = 0: the system states its time source valid"
+      },
+      "record_count": 1,
+      "record_index": 0,
+      "severity_basis": {
+        "basis": "INFO: a start of cycle, a periodic status and an event-triggered status are each the system saying what it is doing, and the message type itself is not an alarm",
+        "carried_and_not_raised": [],
+        "why_not_raised": "\u00a75.2.4 calls NOGO the 'Operational Release Status of the System'. It governs what a consumer does with the system's target reports, and this record is none of them; the other bits are the system describing its own parts"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 19,
+          "length": 16,
+          "record_count": 1
+        },
+        "fspec": "fe",
+        "record_index": 0
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 019 \u2014 Multilateration System Status Messages"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat019",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 019 \u2014 Multilateration System Status Messages",
+      "format_version": "Edition 1.3",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT019",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

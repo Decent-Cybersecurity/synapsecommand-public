@@ -155,7 +155,7 @@ behind it.
    stays a PRE-CHECK and does not become a sixth condition: the workflow checks condition 1
    already, and what a clone changes is only whether the finding arrives before the tag or after
    it.
-2. **All thirty-eight harnesses are green**, and at least one of them run against the INSTALLED
+2. **All thirty-nine harnesses are green**, and at least one of them run against the INSTALLED
    wheel rather than the source tree — `gates/wheel_install.py` does both halves and is the gate
    this condition means. The workflow runs it with `--mutation-check`, so the release build also
    proves the gate can still fail. Neither the count nor the roster is written down anywhere that a
@@ -896,7 +896,7 @@ now true of it.
 release tag is `v3.9.1`, and `3.9.1` is what the index serves — `PUBLICATION.md` entry 32 is the
 measurement.
 
-**What moved inside the distribution: 269 files** — `MIGRATIONS.md`, this section, the
+**What moved inside the distribution: 389 files** — `MIGRATIONS.md`, this section, the
 dated witness paragraphs in the release procedure and the pipeline section, the release's dated
 account in the pipeline section, and the index note in the 3.9.1 section being what moved in it;
 and `adapters/geopackage.py`, the correction the GeoPackage paragraph below describes.
@@ -1062,6 +1062,67 @@ under `golden/` `address_kind_not_available.cdm.json`, `address_kind_not_availab
 `time_of_day_of_a_whole_day.cat020`, `wrong_category.cat020`; under `spec/` `build_fixtures.py`,
 `cat020_pin.json`.
 
+For the `cat019` landing of 2026-12-24: the modules `asterix_cat019.py`, `cat019_codec.py` under
+`adapters/`; the roster counts and lists in `__init__.py`, `adapter.py`, `lossless.py`,
+`symbology.py`, `version.py`, `pyproject.toml` (comments only) and `README.md`;
+`FORMAT_COVERAGE.md`, with its status rows, ordinal row and section; and the fixture set under
+`fixtures/cat019/`: at the top level `PROVENANCE.json`, `README.md`,
+`event_triggered_degraded.cat019`, `event_triggered_degraded.parsed.json`,
+`every_item_in_one_record.cat019`, `every_item_in_one_record.parsed.json`,
+`five_reference_transponders.cat019`, `five_reference_transponders.parsed.json`,
+`fspec_longer_than_necessary.cat019`, `fspec_longer_than_necessary.parsed.json`,
+`height_and_no_reference_point.cat019`, `height_and_no_reference_point.parsed.json`,
+`height_without_undulation.cat019`, `height_without_undulation.parsed.json`,
+`no_time_of_day.cat019`, `no_time_of_day.parsed.json`, `nogo_and_every_status_bit.cat019`,
+`nogo_and_every_status_bit.parsed.json`, `periodic_status.cat019`, `periodic_status.parsed.json`,
+`processor_not_used_in_the_system.cat019`, `processor_not_used_in_the_system.parsed.json`,
+`reference_point_in_an_event_message.cat019`, `reference_point_in_an_event_message.parsed.json`,
+`reference_point_without_height.cat019`, `reference_point_without_height.parsed.json`,
+`release_status_undefined.cat019`, `release_status_undefined.parsed.json`,
+`reserved_and_special_fields_carried.cat019`, `reserved_and_special_fields_carried.parsed.json`,
+`southern_and_western_limits.cat019`, `southern_and_western_limits.parsed.json`,
+`spare_bits_nonzero.cat019`, `spare_bits_nonzero.parsed.json`, `stamped_before_midnight.cat019`,
+`stamped_before_midnight.parsed.json`, `start_of_update_cycle.cat019`,
+`start_of_update_cycle.parsed.json`, `two_messages_at_one_instant.cat019`,
+`two_messages_at_one_instant.parsed.json`, `two_systems_one_block.cat019`,
+`two_systems_one_block.parsed.json`, `undefined_message_type.cat019`,
+`undefined_message_type.parsed.json`, `undulation_with_bit_8_set.cat019`,
+`undulation_with_bit_8_set.parsed.json`, `zero_items_an_encoder_should_omit.cat019`,
+`zero_items_an_encoder_should_omit.parsed.json`; under `golden/`
+`event_triggered_degraded.cdm.json`, `event_triggered_degraded.parsed.cdm.json`,
+`every_item_in_one_record.cdm.json`, `every_item_in_one_record.parsed.cdm.json`,
+`five_reference_transponders.cdm.json`, `five_reference_transponders.parsed.cdm.json`,
+`fspec_longer_than_necessary.cdm.json`, `fspec_longer_than_necessary.parsed.cdm.json`,
+`height_and_no_reference_point.cdm.json`, `height_and_no_reference_point.parsed.cdm.json`,
+`height_without_undulation.cdm.json`, `height_without_undulation.parsed.cdm.json`,
+`no_time_of_day.cdm.json`, `no_time_of_day.parsed.cdm.json`, `nogo_and_every_status_bit.cdm.json`,
+`nogo_and_every_status_bit.parsed.cdm.json`, `periodic_status.cdm.json`,
+`periodic_status.parsed.cdm.json`, `processor_not_used_in_the_system.cdm.json`,
+`processor_not_used_in_the_system.parsed.cdm.json`, `reference_point_in_an_event_message.cdm.json`,
+`reference_point_in_an_event_message.parsed.cdm.json`, `reference_point_without_height.cdm.json`,
+`reference_point_without_height.parsed.cdm.json`, `release_status_undefined.cdm.json`,
+`release_status_undefined.parsed.cdm.json`, `reserved_and_special_fields_carried.cdm.json`,
+`reserved_and_special_fields_carried.parsed.cdm.json`, `southern_and_western_limits.cdm.json`,
+`southern_and_western_limits.parsed.cdm.json`, `spare_bits_nonzero.cdm.json`,
+`spare_bits_nonzero.parsed.cdm.json`, `stamped_before_midnight.cdm.json`,
+`stamped_before_midnight.parsed.cdm.json`, `start_of_update_cycle.cdm.json`,
+`start_of_update_cycle.parsed.cdm.json`, `two_messages_at_one_instant.cdm.json`,
+`two_messages_at_one_instant.parsed.cdm.json`, `two_systems_one_block.cdm.json`,
+`two_systems_one_block.parsed.cdm.json`, `undefined_message_type.cdm.json`,
+`undefined_message_type.parsed.cdm.json`, `undulation_with_bit_8_set.cdm.json`,
+`undulation_with_bit_8_set.parsed.cdm.json`, `zero_items_an_encoder_should_omit.cdm.json`,
+`zero_items_an_encoder_should_omit.parsed.cdm.json`; under `malformed/` `PROVENANCE.json`,
+`README.md`, `declared_length_longer_than_the_block.cat019`, `truncated_payload.cat019`; under
+`refusals/` `PROVENANCE.json`, `event_status_without_a_status.cat019`,
+`fspec_of_a_third_octet.cat019`, `item_runs_past_the_block.cat019`,
+`latitude_beyond_the_pole.cat019`, `length_disagrees_with_buffer.cat019`,
+`longitude_of_exactly_180.cat019`, `missing_data_source_identifier.cat019`,
+`missing_message_type.cat019`, `no_record_in_the_block.cat019`,
+`periodic_status_without_a_status.cat019`, `remote_sensors_repeated_zero_times.cat019`,
+`reserved_field_of_length_zero.cat019`, `spare_frn_11.cat019`, `spare_frn_12.cat019`,
+`time_of_day_of_a_whole_day.cat019`, `transponder_chain_past_the_block.cat019`,
+`wrong_category.cat019`; under `spec/` `build_fixtures.py`, `cat019_pin.json`.
+
 **THE GEOPACKAGE READER UNDER SQLITE 3.54, 2026-12-24 — a correction to the reader's authorizer;
 no wire contract moves and no version is ruled here.** Measured on SQLite 3.54.1 (Python 3.14.7):
 the library resolves a column's DEFAULT clause when it prepares a statement that reads the column,
@@ -1102,6 +1163,30 @@ other implementation has been exercised. The document is pinned at
 `test_cdm_asterix_cat020_adapter.py`, the roster-pin tests and the release notes' post-3.9.1 row.
 `SCHEMA_VERSION` stays at 3.2.0: no model, enum, published schema or golden of another adapter moved.
 The bump this derives is MINOR (an `Adapter` subclass, three modules' public names and a fixture set
+appear; nothing is removed), so the next release is at least 3.10.0.
+
+**THE ASTERIX CATEGORY 019 ADAPTER LANDS, 2026-12-24: `cat019` as #40, the roster moves thirty-eight to thirty-nine, and no wire contract moves.**
+`cat019` 1.0.0 reads one data block of EUROCONTROL ASTERIX Part 18 Category 019, multilateration
+system status messages, Edition 1.3 of December 2010, as its octets or its parsed twin, and writes
+one `SENSOR` `Entity` and one `STATUS_CHANGE` `Event` per record, every Entity first; `from_cdm`
+turns its own Entities back into the same octets. All ten data items and the RE and SP fields are
+read. The Entity is the multilateration system under the `ASTERIX_SAC_SIC` namespace the category
+034 and category 023 stations use, and its remote sensors, tracking processors and reference
+transponders are carried under it. The position is the system reference point with source `MANUAL`,
+for its own record and no other; `alt_m` is the height above mean sea level plus the undulation when
+one record states both, and an undulation octet with bit 8 set is carried raw because the document
+does not say how a negative value is written. Table 2 is applied: a missing mandatory item is
+refused, the time of day excepted, and an item the table says is never present is carried and named.
+The NOGO status raises no severity. The item catalogue is `adapters/cat019_codec.py` on the shared
+`adapters/asterix_frame.py`. Maturity L4 on the path-bound ledger and the octet round trip,
+`residual: structured`, `evidence.available` false until a release attaches its records. Every
+fixture is synthetic and no other implementation has been exercised. The document is pinned at
+`fixtures/cat019/spec/cat019_pin.json` and not carried. Outside the distribution:
+`manifests/cat019.json`, the support matrix, the parser-safety and roster-count pages,
+`.gitattributes`, `gates/wheel_install.py`'s package-only list, the new test module
+`test_cdm_asterix_cat019_adapter.py`, the roster-pin tests and the release notes' post-3.9.1 row.
+`SCHEMA_VERSION` stays at 3.2.0: no model, enum, published schema or golden of another adapter moved.
+The bump this derives is MINOR (an `Adapter` subclass, two modules' public names and a fixture set
 appear; nothing is removed), so the next release is at least 3.10.0.
 
 **THE 3.9.1 WITNESS ROUND's RECORD, 2026-10-26 — the record is the pipeline's own, for the ninth

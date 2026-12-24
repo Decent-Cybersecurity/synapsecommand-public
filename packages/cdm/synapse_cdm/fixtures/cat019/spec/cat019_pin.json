@@ -1,0 +1,157 @@
+{
+  "what_this_is": "The pinned identity of the document the CAT019 row set in FORMAT_COVERAGE.md was read from, and every value taken from it that a ruling cites, each with its locus. A quotation with no pin behind it is a recollection.",
+  "adapter": {
+    "name": "cat019",
+    "ordinal": 40,
+    "phase": "shipped: adapters/asterix_cat019.py on the item catalogue in adapters/cat019_codec.py and the shared block and FSPEC rules in adapters/asterix_frame.py, bidirectional, octet-exact.",
+    "fixture_directory": "cat019",
+    "name_ruling": "The category number and nothing else, for the adapter and its fixture directory, as the other ASTERIX adapters are named. The module carries the family prefix, asterix_cat019, as theirs do."
+  },
+  "source": {
+    "document": "EUROCONTROL Standard Document for Surveillance Data Exchange, Part 18: Category 019, Multilateration System Status Messages",
+    "document_identifier": "SUR.ET1.ST05.2000-STD-18-02",
+    "edition": "1.3",
+    "edition_date_as_the_document_states_it": "December 2010",
+    "edition_date_where": "The cover and the document identification sheet on PDF page 2 both state December 2010. The change record on PDF page 4 dates the same edition November 2010.",
+    "edition_date_on_the_publication_page": "1 December 2010",
+    "status_on_the_cover": "Released Issue",
+    "class_on_the_cover": "General Public",
+    "retrieved_at": "2026-12-24",
+    "retrieved_from": "https://www.eurocontrol.int/sites/default/files/content/documents/nm/asterix/cat019-asterix-multilateration-system-status-messages-part-18.pdf, linked from https://www.eurocontrol.int/publication/cat019-eurocontrol-standard-document-surveillance-data-exchange-part-18-category-19",
+    "bytes": 97439,
+    "sha256": "ba15c1b3c0f59a430d7fe1d06ea8e7cc3f5f9796c88e958589fb274cc3201ac5",
+    "pages": 27,
+    "pdf_version": "1.4",
+    "local_path": "fixtures/cat019/spec/eurocontrol-asterix-cat019-pt18-ed13.pdf",
+    "verification_performed": [
+      "SHA-256 and byte count computed from the file on disk at the path above.",
+      "Pages: the page objects reachable from the catalog's /Pages tree, walked in /Kids order, are 27. The declared /Count is 27 and a scan of raw page objects finds 27.",
+      "Identity read from the document and not from the filename: the cover and the identification sheet both state Edition 1.3 and SUR.ET1.ST05.2000-STD-18-02.",
+      "Every item of section 5.2, Table 2 of section 5.2.1 and Table 3 of section 5.3.1 read from this copy."
+    ]
+  },
+  "licence": {
+    "class": "PUBLIC_GOVERNMENT",
+    "where": "nowhere in the document: its 27 pages print no reuse terms. The cover's class is General Public and the publisher offers the file for download without charge or registration",
+    "terms_in_substance": "None are printed in this copy, so none are claimed.",
+    "consequence": "The document is not redistributed here: the PDF is untracked and this record reproduces its identity. No EUROCONTROL text is carried beyond the short quotations a ruling needs."
+  },
+  "the_pin_IS_the_current_edition": {
+    "availability_check": {
+      "edition": "1.3",
+      "offered": true,
+      "checked_on": "2026-12-24",
+      "what_was_checked": "EUROCONTROL's publication page for ASTERIX Part 18 Category 19, named in source.retrieved_from.",
+      "result": "Edition 1.3 is the newest file on the page.",
+      "what_is_NOT_claimed": "That no later edition exists unpublished."
+    }
+  },
+  "what_the_document_defines": {
+    "data_items": [
+      "I019/000",
+      "I019/010",
+      "I019/140",
+      "I019/550",
+      "I019/551",
+      "I019/552",
+      "I019/553",
+      "I019/600",
+      "I019/610",
+      "I019/620"
+    ],
+    "count": 10,
+    "locus": "sections 5.2.1 to 5.2.10",
+    "mandatory": "Table 2 of section 5.2.1 prints M in every column for I019/000, I019/010 and I019/140, and for I019/550 in the columns of message types 002 and 003. The note under the table excepts I019/140 in case of failure of all sources of time-stamping."
+  },
+  "the_uap": {
+    "locus": "section 5.3.1, Table 3",
+    "single": true,
+    "order_by_frn": [
+      "I019/010",
+      "I019/000",
+      "I019/140",
+      "I019/550",
+      "I019/551",
+      "I019/552",
+      "I019/553",
+      "I019/600",
+      "I019/610",
+      "I019/620",
+      "spare",
+      "spare",
+      "RE",
+      "SP"
+    ],
+    "frn_count": 14,
+    "spare_frns": [
+      11,
+      12
+    ],
+    "fspec_octets_maximum": 2,
+    "how_the_maximum_is_derived": "Table 3 prints an FX row after FRN 7 and after FRN 14. No FRN 15 exists, so an FX bit set in the second octet leads nowhere and the block is refused."
+  },
+  "table_2": {
+    "001": {
+      "I019/000": "M",
+      "I019/010": "M",
+      "I019/140": "M",
+      "I019/550": "O",
+      "I019/551": "O",
+      "I019/552": "O",
+      "I019/553": "O",
+      "I019/600": "O",
+      "I019/610": "O",
+      "I019/620": "O"
+    },
+    "002": {
+      "I019/000": "M",
+      "I019/010": "M",
+      "I019/140": "M",
+      "I019/550": "M",
+      "I019/551": "O",
+      "I019/552": "O",
+      "I019/553": "O",
+      "I019/600": "O",
+      "I019/610": "O",
+      "I019/620": "O"
+    },
+    "003": {
+      "I019/000": "M",
+      "I019/010": "M",
+      "I019/140": "M",
+      "I019/550": "M",
+      "I019/551": "O",
+      "I019/552": "O",
+      "I019/553": "O",
+      "I019/600": "X",
+      "I019/610": "X",
+      "I019/620": "X"
+    }
+  },
+  "table_2_ruling": "Section 5.2.1, Table 2. A missing M is refused, except the time of day. A present X is carried and named in attributes.table_2_disposition. A message type outside 001 to 003 has no column and none is applied.",
+  "the_reference_point": {
+    "position": "I019/600, section 5.2.8: two 32-bit two's-complement fields, LSB 180/2^30 degrees, latitude -90 to 90 inclusive and longitude from -180 inclusive to 180 exclusive. The fields reach 360 degrees either way, so a value outside the ranges is representable and is refused.",
+    "height": "I019/610, section 5.2.9: 16 bits, two's complement, LSB 0.25 m, with mean sea level as the zero reference level.",
+    "undulation": "I019/620, section 5.2.10: 8 bits, LSB 1 m, the difference between the ellipsoidal height and the height above mean sea level.",
+    "ruling": "Entity.position is the reference point, alt_m is height plus undulation when one record states both, and the point is used for no other record."
+  },
+  "the_time_of_day": "I019/140, section 5.2.3: 24 bits, LSB 1/128 s, UTC, reset to zero each day at midnight. No date and no printed range. The date comes from the injected clock by the nearest-midnight rule; a value of 86400 s or more is refused.",
+  "not_committed": {
+    "the_pdf_is_not_in_git": true,
+    "why": "No PDF is tracked in this repository. An edition, a byte count and a SHA-256 let any reader fetch the same file and check it."
+  },
+  "ambiguity_register": {
+    "convention": "Numbered from 1 within this row set.",
+    "entries": {
+      "1": "Edition 1.3 has two dates, December 2010 on the cover and November 2010 in the change record. The cover is what is recorded as the date.",
+      "2": "Section 5.2.1 announces items for 'the four message types' and Table 2 has three columns, for the three types NOTE 3 standardises. The three columns are applied.",
+      "3": "Section 4.8.1 says the single UAP 'shall be used for both target reports and service messages', and section 4.6 says target reports are category 020. This adapter reads category 019 only.",
+      "4": "Section 5.2.6 heads bits 8/5 of a remote sensor's second octet 'RS Type' and bits 4/1 'Status', then lays the octet out bit by bit. The bit table is what is read.",
+      "5": "Section 5.2.7 prints the status value 00 with no text beside it. It is kept raw and named, and is not read as an absent transponder.",
+      "6": "Section 5.2.9 heads the field 'Height (WGS-84)' and defines it against mean sea level. The definition is followed, so the figure is never alt_m by itself.",
+      "7": "Section 5.2.10 gives a range of +/- 127 m and no encoding for a negative value, where section 5.2.9 beside it states two's complement. An octet with bit 8 set is carried raw and yields no altitude.",
+      "8": "Sections 5.2.5 to 5.2.7 say an item 'shall be transmitted only if different from zero'. That binds the encoder: an item of zeros is read and kept, not refused.",
+      "9": "Section 5.2.5's note reads two zero bits as a processor not used in the system, so a faulted standby processor cannot be told from an unused one. The note is followed."
+    }
+  }
+}

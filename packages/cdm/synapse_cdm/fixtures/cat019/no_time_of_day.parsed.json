@@ -1,0 +1,119 @@
+{
+  "block": {
+    "category": 19,
+    "length": 29,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "dfe0",
+      "index": 0,
+      "item_octets": {
+        "I019/000": "02",
+        "I019/010": "2525",
+        "I019/550": "00",
+        "I019/551": "d0",
+        "I019/552": "03017c024c0340",
+        "I019/553": "c4",
+        "I019/600": "1471c71c08000000",
+        "I019/610": "0031",
+        "I019/620": "14"
+      },
+      "items": {
+        "I019/000": {
+          "message_type": 2
+        },
+        "I019/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I019/550": {
+          "nogo": 0,
+          "ovl": 0,
+          "spare_3_1": 0,
+          "tsv": 0,
+          "ttf": 0
+        },
+        "I019/551": {
+          "processors": [
+            {
+              "exec": 1,
+              "good": 1
+            },
+            {
+              "exec": 0,
+              "good": 1
+            },
+            {
+              "exec": 0,
+              "good": 0
+            },
+            {
+              "exec": 0,
+              "good": 0
+            }
+          ]
+        },
+        "I019/552": {
+          "rep": 3,
+          "sensors": [
+            {
+              "good": 1,
+              "online": 1,
+              "receiver_1090": 1,
+              "rs_identification": 1,
+              "spare_1": 0,
+              "spare_2": 0,
+              "spare_8": 0,
+              "transmitter_1030": 1,
+              "transmitter_1090": 1
+            },
+            {
+              "good": 1,
+              "online": 1,
+              "receiver_1090": 1,
+              "rs_identification": 2,
+              "spare_1": 0,
+              "spare_2": 0,
+              "spare_8": 0,
+              "transmitter_1030": 0,
+              "transmitter_1090": 0
+            },
+            {
+              "good": 0,
+              "online": 0,
+              "receiver_1090": 1,
+              "rs_identification": 3,
+              "spare_1": 0,
+              "spare_2": 0,
+              "spare_8": 0,
+              "transmitter_1030": 0,
+              "transmitter_1090": 0
+            }
+          ]
+        },
+        "I019/553": {
+          "octets": [
+            {
+              "first": 3,
+              "second": 1,
+              "spare_2": 0,
+              "spare_6_5": 0
+            }
+          ]
+        },
+        "I019/600": {
+          "latitude_raw": 343000860,
+          "longitude_raw": 134217728
+        },
+        "I019/610": {
+          "height_raw": 49
+        },
+        "I019/620": {
+          "undulation_raw": 20
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

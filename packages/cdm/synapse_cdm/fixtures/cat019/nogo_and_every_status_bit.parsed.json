@@ -1,0 +1,39 @@
+{
+  "block": {
+    "category": 19,
+    "length": 11,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "f0",
+      "index": 0,
+      "item_octets": {
+        "I019/000": "03",
+        "I019/010": "2525",
+        "I019/140": "2a3000",
+        "I019/550": "b8"
+      },
+      "items": {
+        "I019/000": {
+          "message_type": 3
+        },
+        "I019/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I019/140": {
+          "time_of_day_raw": 2764800
+        },
+        "I019/550": {
+          "nogo": 2,
+          "ovl": 1,
+          "spare_3_1": 0,
+          "tsv": 1,
+          "ttf": 1
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

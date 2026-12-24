@@ -85,6 +85,7 @@ ALIASES: dict[str, tuple[str, ...]] = {
     "cat034": ("cat034", "CAT034", "Category 034"),
     "cat062": ("cat062", "CAT062", "Category 062"),
     "cat023": ("cat023", "CAT023", "Category 023"),
+    "cat019": ("cat019", "CAT019", "Category 019"),
     "cat020": ("cat020", "CAT020", "Category 020"),
     "cat010": ("cat010", "CAT010", "Category 010"),
 }
@@ -96,6 +97,7 @@ MODULES: dict[str, str] = {
     "asterix_cat021": "cat021", "stanag4676": "stanag4676", "gmtif": "gmti",
     "asterix_cat048": "cat048", "asterix_cat034": "cat034",
     "asterix_cat062": "cat062", "asterix_cat023": "cat023",
+    "asterix_cat019": "cat019",
     "asterix_cat020": "cat020",
     "asterix_cat010": "cat010",
 }

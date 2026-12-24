@@ -101,6 +101,9 @@ run is a guess with a table around it.
 | `cat020 1.0.0` | implemented by `adapters/asterix_cat020.py` on the item catalogue in `adapters/cat020_codec.py` and the shared `adapters/asterix_frame.py`, with a binary fixture, its parsed twin and a golden file each (landed 2026-12-24) |
 | `cat020 1.0.0 · parked` | implemented, but the value lands in `attributes`/`payload` because the CDM has no field that means it |
 | `cat020 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: each Entity holds its record as parsed, every spare bit and octet included (`residual.data.record`), with the block's envelope (`residual.data.block`); each Event holds the envelope and which record it is |
+| `cat019 1.0.0` | implemented by `adapters/asterix_cat019.py` on the item catalogue in `adapters/cat019_codec.py` and the shared `adapters/asterix_frame.py`, with a binary fixture, its parsed twin and a golden file each (landed 2026-12-24) |
+| `cat019 1.0.0 · parked` | implemented, but the value lands in `attributes`/`payload` because the CDM has no field that means it |
+| `cat019 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: each Entity holds its record as parsed, every spare bit and octet included (`residual.data.record`), with the block's envelope (`residual.data.block`); each Event holds the envelope and which record it is |
 
 **What `· provisional` qualifies, precisely.** It is a statement about the **XML element name**,
 not about the mapping. The normative XSD is distributed through NATO national representatives
@@ -325,6 +328,7 @@ friendly-force-tracking document to arrive. The next park gets the same treatmen
 | 37 | `stanag4559_workflow` | shipped | `adapters/stanag4559_workflow.py`, whose docstring claims the ordinal, `fixtures/stanag4559_workflow/README.md` and `fixtures/stanag4559_workflow/spec/stanag4559_pin.json`, which records it beside the adapter's name. One SC ISR gateway record of the workflow family — this project's internal record contract of the STANAG 4559 translation layer (SC ISR 4559 001), not a NATO wire message — becomes one `STATUS_CHANGE` `Event` carrying the record verbatim; ingest only, binding `provisional-internal-profile`, the third of the three. The class, the fixture set, its goldens and its tests landed together on 2026-10-24 with its two siblings, so the row had no Phase 1 in this table |
 | 38 | `cat010` | shipped | `adapters/asterix_cat010.py`, "Adapter #38", this document's CAT010 section, `fixtures/cat010/spec/cat010_pin.json` and `fixtures/cat010/README.md`. EUROCONTROL ASTERIX Part 7, Edition 1.1: one data block becomes, per record, the `Entity` of a surface target or of the sensor, and one `Event`; bidirectional, octet for octet. The class, the fixture set, its goldens and its tests landed together on 2026-12-24, so the row had no Phase 1 in this table |
 | 39 | `cat020` | shipped | this document's CAT020 section and `fixtures/cat020/spec/cat020_pin.json`, which records it beside the adapter's name. ASTERIX Part 14 Category 020 multilateration target reports |
+| 40 | `cat019` | shipped | this document's CAT019 section and `fixtures/cat019/spec/cat019_pin.json`, which records it beside the adapter's name. ASTERIX Part 18 Category 019 multilateration system status messages |
 
 `tests/test_cdm_ordinals.py` treats this table as the authority and checks every other site against
 it: one adapter per ordinal, one ordinal per adapter, and a Phase 1 ordinal permitted to have no
@@ -366,6 +370,8 @@ never at Phase 1 here, so the count still stays at one.
 `cat010` at #38 landed on 2026-12-24 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 `cat020` at #39 landed on 2026-12-24 the same way, with its class, fixtures, goldens and tests in
+one change and never at Phase 1 here, so the count still stays at one.
+`cat019` at #40 landed on 2026-12-24 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 
 ## Cursor-on-Target (TAK) — ingest and egress
@@ -15775,6 +15781,66 @@ descriptor that none of them can supply.
 Projecting I020/042 (ruling 1). Associating records into a `Track` (a tracker's work). Decoding BDS
 registers, the Resolution Advisory and the Reserved Expansion Field (their layouts are in documents
 this repository does not pin).
+
+## ASTERIX Category 019 — Multilateration System Status Messages (Part 18, Edition 1.3) — ingest and egress
+
+Implemented by `adapters/asterix_cat019.py` on the item catalogue in `adapters/cat019_codec.py` and
+the block, FSPEC and round-trip rules in `adapters/asterix_frame.py`. One data block becomes one
+`Entity` and one `Event` per record, every Entity first. The Entity is the multilateration system,
+as the category 034 and category 023 Entities are the station. The adapter reads category 019 only:
+§4.6 puts target reports in category 020, and a block of it is refused by its CAT octet.
+
+| | |
+|---|---|
+| Category | **019** — Multilateration System Status Messages |
+| Specification | SUR.ET1.ST05.2000-STD-18-02, ASTERIX Part 18 Category 019, **Edition 1.3**, December 2010, Released Issue |
+| SHA-256 | `ba15c1b3c0f59a430d7fe1d06ea8e7cc3f5f9796c88e958589fb274cc3201ac5`, 97 439 bytes, 27 pages, `fixtures/cat019/spec/eurocontrol-asterix-cat019-pt18-ed13.pdf` |
+
+Edition 1.3 is the newest file on the publisher's page for the category, checked 2026-12-24. The
+pin record, `fixtures/cat019/spec/cat019_pin.json`, holds the UAP, Table 2, the loci and a nine-entry
+ambiguity register.
+
+**Four rulings decide the rows below.**
+
+1. **The system is the object and its parts are not.** §4.5.2: a system is a sensor. Remote sensors,
+   tracking processors and reference transponders are numbered inside it, with no position and no
+   identity of their own, so they are carried under it.
+2. **The reference point is used for its own record.** A category 020 position in metres from it
+   stays in metres, because the two arrive in different payloads.
+3. **`alt_m` needs two items.** I019/610 is above mean sea level and I019/620 is the undulation. The
+   sum is the ellipsoidal height, and it is stated only when one record gives both.
+4. **NOGO is carried and raises nothing.** It governs what a consumer does with target reports this
+   adapter does not read, which is the ruling on the NOGO bits of categories 034 and 023.
+
+| CAT019 | CDM field | Status | Notes |
+|---|---|---|---|
+| CAT, LEN and the FSPEC | `Entity.residual` | `cat019 1.0.0 · residual` | §4.8.2. LEN must equal the buffer. The FSPEC octets are kept as read. FRNs 11 and 12 are spare in Table 3: a record that sets one is refused, because a spare FRN has no length |
+| I019/010 Data Source Identifier | `Entity.entity_id`, `Entity.source_ids` | `cat019 1.0.0` | `ASTERIX_SAC_SIC`, the namespace the category 034 and category 023 stations use, so one pair is one station. Mandatory: absent is refused |
+| I019/000 Message Type | `Event.payload`, `Event.severity` | `cat019 1.0.0` | 001 to 003 give `STATUS_CHANGE` and `INFO`. Any other value is translated with `ADVISORY` and listed as unresolved, and no column of Table 2 is applied. Mandatory: absent is refused |
+| Table 2, items per message type | `Entity.attributes` | `cat019 1.0.0` | A missing `M` is refused, the time of day excepted by the table's own note. A present `X` is carried and named in `table_2_disposition` |
+| I019/140 Time of Day | `Event.observed_at`, `Entity.valid_from` | `cat019 1.0.0` | 1/128 s since midnight and never a date. The date is the injected clock's by the nearest-midnight rule. 86 400 s or more is refused |
+| I019/550 System Status | `Entity.attributes`, `Event.payload` | `cat019 1.0.0 · parked` | NOGO, OVL, TSV and TTF. Ruling 4. An invalid time source is named beside the time it stamped. NOGO = 3 is printed as undefined and kept raw |
+| I019/551 Tracking Processor Detailed Status | `Entity.attributes` | `cat019 1.0.0 · parked` | Four processors, each exec or standby and good or faulted. Two zero bits are read as the note says: not used in the system |
+| I019/552 Remote Sensor Detailed Status | `Entity.attributes` | `cat019 1.0.0 · parked` | One entry per remote sensor by its 8-bit number. A repetition factor of zero is refused |
+| I019/553 Reference Transponder Detailed Status | `Entity.attributes` | `cat019 1.0.0 · parked` | Two per octet, numbered along the FX series. The value 00 has no text in the document and is kept raw and listed |
+| I019/600 Position of the MLT System Reference Point | `Position.lat`, `Position.lon`, `Position.position_source` | `cat019 1.0.0` | 180/2^30 degrees, `MANUAL`: a published site figure. A value outside the stated range is refused |
+| I019/610 Height and I019/620 WGS-84 Undulation | `Position.alt_m`, `Entity.attributes` | `cat019 1.0.0` | Ruling 3. The document does not say how a negative undulation is written, so an octet with bit 8 set is kept raw and yields no altitude |
+| RE and SP | `Entity.attributes` | `cat019 1.0.0 · parked` | Octets carried verbatim and never interpreted: the pinned document defines the contents of neither |
+| Every spare bit | `Entity.residual` | `cat019 1.0.0 · residual` | Kept as read and written back as read. §4.4: a decoder shall never rely on its value |
+| Every item as decoded, and its octets | `Entity.residual` | `cat019 1.0.0 · residual` | `residual.data.record` on the record's Entity and `residual.data.block` beside it. Each octet string is compared with its re-encoding on egress |
+
+**Values the format cannot state** are null or `UNKNOWN` with the reason on the object: affiliation,
+confidence, motion, horizontal accuracy and the end of validity.
+
+**Egress** turns Entities this adapter made back into one data block, octet for octet. The octets
+come from the record in the residual and never from the CDM view. An Entity from another adapter, an
+Entity whose residual is gone and an Entity whose position was changed after it was read are each
+refused with the reason, because Table 2 requires a source identifier and a message type that none
+of them can supply.
+
+**Out of scope, each with its reason.** Categories 020 and 025 (each is another category's adapter).
+Projecting category 020 positions from I019/600 (ruling 2). An Entity per remote sensor (ruling 1).
+The Reserved Expansion Field's contents (defined in a document this repository does not pin).
 
 ## Gaps, and what each one costs
 
