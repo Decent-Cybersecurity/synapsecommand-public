@@ -11,7 +11,7 @@ because the section "Adapters that landed with no schema change" is thirteen ent
 every one of them would have been a package release. Both are declared in `version.py`, which is the
 one place the distinction is argued; nothing here restates it. They were both `1.0.0` at first
 release, by coincidence of two first releases, and they parted at the 1.1.0 release below:
-`PACKAGE_VERSION` is `3.10.0` and `SCHEMA_VERSION` is `3.2.0`. (That sentence was typed at the
+`PACKAGE_VERSION` is `3.11.0` and `SCHEMA_VERSION` is `3.2.0`. (That sentence was typed at the
 1.2.1 release and not moved for the eleven tags after it; since 2026-09-16 it is held to
 `version.py` by `tests/test_cdm_packaging.py`, so a release moves it or goes red. Level at the
 3.0.0 release of 2026-09-20 by two majors argued apart, and apart again the same day by the 3.0.1
@@ -35,10 +35,12 @@ apart at the 3.9.0 release of the same day, the seventh for the ordinary reason 
 package took a MINOR for three adapter modules, the record module they share and its packaged
 contract, and the wire contract had no part in it; seven MINORs and a PATCH apart at the 3.9.1
 release of 2026-10-26 — the package took a PATCH for one shipped document while the sibling
-distribution `synapse-hla` landed beside it, and the wire contract had no part in it; and eight
+distribution `synapse-hla` landed beside it, and the wire contract had no part in it; eight
 MINORs apart at the 3.10.0 release of 2026-12-25, the eighth for the ordinary reason again — the
 package took a MINOR for four adapter modules and for `tak` 1.1.0, and the wire contract had no part
-in it.)
+in it; and nine MINORs apart at the 3.11.0 release of the same day, the ninth for the ordinary reason
+once more — the package took a MINOR for five adapter modules, and the wire contract had no part in
+it.)
 
 ## What each bump means
 
@@ -230,7 +232,7 @@ behind it.
 ### The sequence
 
 ```bash
-git tag -a v3.10.0 -m "..."                          # annotated, never lightweight
+git tag -a v3.11.0 -m "..."                          # annotated, never lightweight
 python gates/release_ref_rehearsal.py                # MANDATORY, and red means do not push
 git push origin main --follow-tags                   # this is the whole of it
 ```
@@ -673,7 +675,7 @@ pushed to its own remote; `main` moves once, at the release:
 git fetch origin
 git switch main
 git merge --ff-only soif/1.0     # a refusal is a STOP: never a merge commit, never a rebase
-git tag -a v3.10.0 -m "..."      # on main's new tip, after the fast-forward
+git tag -a v3.11.0 -m "..."      # on main's new tip, after the fast-forward
 git push origin main --follow-tags
 ```
 
@@ -944,11 +946,77 @@ now true of it.
 
 ## History
 
-### Unreleased
+### 3.11.0 — 2026-12-25 — five adapter modules land, `cat063` as #42, `cat065` as #43, `cat001` as #44, `cat002` as #45 and `fixm` as #46, a Release links the known limitations it repeated, the sibling distribution `synapse-swim-bridge` 0.1.0 lands in the tag and not on the index, the roster moves forty to forty-five, and no wire contract moves
 
-**Nothing in this section is in a release: there is no release that contains it.** The newest
-release tag is `v3.10.0`, and `3.10.0` is what the index serves — `PUBLICATION.md` entry 33 is the
-measurement.
+**This section carried the pending-arc heading and this release absorbed it** — the token itself is elided here, as at every roll since the third one recreated the carrier defect, because prose that spells the heading is read by the citation sweep as a pointer to a section this roll removed.
+
+**This section is a release and no longer the pending arc.** `PACKAGE_VERSION` is `3.11.0` and
+`SCHEMA_VERSION` is `3.2.0` at this commit, in `version.py`, and the tag `v3.11.0` is to name the
+commit that carries this release state. What the index actually serves is a measured fact about an
+upload rather than about this tree, so it is recorded in `PUBLICATION.md`'s ledger by the round that
+watched the upload and is not asserted here before it has happened. The paragraph this replaces
+said that nothing in the section was in a release, that the newest release tag was `v3.10.0` and
+that `3.10.0` was what the index served (`PUBLICATION.md` entry 33) — the first clause stops being
+true at this commit and the other two stay true until an upload changes them.
+
+**THE PACKAGE VERSION MOVED 3.10.0 -> 3.11.0 ON 2026-12-25, AND THE NUMBER IS THE DERIVED FLOOR.**
+On the arc's last landing commit, before any number was typed, `gates/bump_derivation.py` read "the
+arc since 3.10.0 derives MINOR with 0 unruled, so the next release is at least 3.11.0". The floor
+comes from what the landings below added, and no exported name was removed: the `Adapter` subclasses
+`AsterixCat063Adapter`, `AsterixCat065Adapter`, `AsterixCat001Adapter`, `AsterixCat002Adapter` and
+`FixmAdapter`, the four codec modules, the shared module `adapters/asterix_monoradar.py`, the binding
+name `fixm` and five fixture sets. Over the arc the gate's table decides 324 signals, 151 MINOR
+and 173 PATCH, and the three `**Bump ruling.**` paragraphs of this section decide the three units
+it cannot: `normative_validation.py`'s `BINDINGS`, MINOR, ruled by the `fixm` landing, and
+`release_notes.py`'s `render`, MINOR, and `main`, PATCH, ruled by the commit that bounded the Release
+body. So the floor and the number are one number and no Version ruling is needed or present. Until the
+tag names this tree the gate reads rulings under the pending heading this commit removed and refuses
+those three units, the transitional reading every release commit whose arc carries a ruling records;
+`--mutation-check` reads `1 check, 0 failed` from the tag on. `SCHEMA_VERSION` does not move and stays
+at `3.2.0`: no model, no enum and no published CDM schema moved (`python -m synapse_cdm.schemas
+--check` reads CURRENT at 3.2.0 and `git diff v3.10.0 -- schemas/` is empty), no golden of the forty
+that predate the arc moved, and the two axes are nine MINORs apart. `ADAPTER_API_VERSION`
+stays at `3.1.0`, and `MANIFEST_SCHEMA_VERSION` 2.1.0 and `EVIDENCE_SCHEMA_VERSION` 2.0.0 stay where
+the 3.0.0 release put them. Of the sibling distributions `synapse-link16-bridge` 1.1.0 and
+`synapse-hla` 1.0.0 did not move, `synapse-tak-bridge` 0.1.0 moved one test and one comment and keeps
+its version, and `synapse-swim-bridge` 0.1.0 is new; all four are in the tag and not on the index, and
+`.github/workflows/publish.yml` neither builds nor uploads them. The floors of the TAK and SWIM bridges stay
+at `synapse-cdm` 3.10.0, because neither uses a name this release adds.
+
+**THE RELEASE TRANSITION ITSELF, 2026-12-25 — the release-state set and nothing else.**
+`version.py`'s constant, its dated comment and the live readings in its docstring; this section's
+heading and its opening paragraphs, the re-tensed sentences of the landing paragraphs below, a dated
+clause on the 3.10.0 witness round's paragraph, the transition's clause in the count paragraph, the
+introduction's two-number sentence and its parting clause, and the two tag-command examples in the
+procedure and in the pipeline section; `RELEASE_NOTES.md`, rewritten for this release with every count
+derived; `README.md`'s tag example (the new adapters' availability sentences landed with them and
+were already written for this number); `VERSIONING.md`'s package-version figure, its tag-command
+example and a dated note under §4; `docs/docs/changelog.mdx`'s live pair of numbers in a dated
+paragraph; `docs/docs/current-contracts.mdx`, regenerated; the readiness report's re-qualification;
+the two version literals `tests/test_cdm_packaging.py` pins; the one retired `RELEASE_NOTES.md`
+exemption row in `tests/test_cdm_prose_counts.py`; the evidence literal of
+`tests/test_cdm_fixm_adapter.py`; and the twentieth `UNRULED_HISTORICAL_ARCS` row in
+`tests/test_cdm_bump_derivation.py`, for `("v3.10.0", "v3.11.0")` at the three units this section
+rules, written before the tag exists from the raw derivation. One declaration moves with the release
+and not with the arc: the new adapters landed declaring `evidence.available: false`, and
+`tests/test_cdm_evidence.py` holds the field to the newest tag's tree, so this commit flips it to
+`true` in the five adapter modules, with the sentence the 3.10.0 release wrote beside it; the five
+manifests and the support matrix are regenerated.
+
+**What the release does NOT assert, for the reason every section since 2.0.0 gives.** What the
+index serves, the digests of the published files, the run that uploaded them, the approval that
+let it, and whether the pipeline's `witness` job produced a record this time are measured facts
+about an upload and not about this tree. They are recorded in `PUBLICATION.md`'s ledger and in the
+witness record under `releases/witness/` by the witness round that reads them from PyPI and from
+the Release API after the fact. Nothing here is written before it has happened. Four things the
+release notes say and this section repeats because they are the honest boundary of the arc: every
+fixture of the new adapters is synthetic, written from the pinned document or schema, and no
+recorded traffic, no operational message and no other implementation has been read or exercised;
+a `cat001` record received more than 256 seconds after its stamp, or 192 near midnight, is timed
+wrongly, because the format's time of day repeats every 512 seconds; a FIXM message without a
+timestamp needs the caller's `as_of` or is refused, and eleven of the publisher's twelve examples
+state none; and `synapse-swim-bridge` has met a loopback peer only, never a broker or a SWIM service,
+needs a C compiler to install, delivers at least once and does not reconnect by itself.
 
 **What moved inside the distribution: 515 shipped files**: `MIGRATIONS.md`, this section, the roster
 count in the release procedure, the dated witness paragraphs in that procedure and in the pipeline
@@ -957,6 +1025,13 @@ section; `release_notes.py`, whose known limitations section links the text it u
 files below, named landing by landing. Everything else the witness round and the Release body change
 touched ships in nothing: the ledger, the witness record and its README, the release-pipeline and
 changelog pages, and test modules.
+For the release transition of 2026-12-25, no file the arc had not moved before it: it moved again,
+within the files already counted, `version.py` (the constant, its dated comment and the live
+readings in its docstring), this file (this section's roll, the re-tensed landing sentences, the
+introduction's two-number sentence and parting clause, and the two tag-command examples) and the
+adapter modules `asterix_cat063.py`, `asterix_cat065.py`, `asterix_cat001.py`, `asterix_cat002.py`
+and `fixm.py` (the evidence declaration and the limitation beside it). What else the transition
+touched ships in nothing and is named in the paragraph that begins THE RELEASE TRANSITION ITSELF.
 
 For the `cat063` landing of 2026-12-25: the modules `asterix_cat063.py`, `cat063_codec.py` under
 `adapters/`; the roster counts and lists in `__init__.py`, `adapter.py`, `lossless.py`,
@@ -1217,14 +1292,15 @@ rules, and a populated spoofing indication from a sensor with CON 0 is the one s
 severity, to `WARNING`. The biases are carried and applied to nothing. The item catalogue is
 `adapters/cat063_codec.py` on the shared `adapters/asterix_frame.py`. Maturity L4 on the path-bound
 ledger and the octet round trip, `residual: structured`, `evidence.available` false until a release
-attaches its records. Every fixture is synthetic and no other implementation has been exercised. The
+attaches its records (the 3.11.0 release commit flipped it; re-tensed at the 3.11.0 roll). Every fixture is synthetic and no other implementation has been exercised. The
 document is pinned at `fixtures/cat063/spec/cat063_pin.json` and not carried. Outside the
 distribution: `manifests/cat063.json`, the support matrix, the parser-safety and roster-count pages,
 `.gitattributes`, `gates/wheel_install.py`'s package-only list, the new test module
 `test_cdm_asterix_cat063_adapter.py`, the roster-pin tests and the release notes' post-3.10.0 row.
 `SCHEMA_VERSION` stays at 3.2.0: no model, enum, published schema or golden of another adapter moved.
 The bump this derives is MINOR (an `Adapter` subclass, two modules' public names and a fixture set
-appear; nothing is removed), so the next release is at least 3.11.0.
+appear; nothing is removed), so the next release was at least 3.11.0, and the release commit of
+2026-12-25 typed `3.11.0` (re-tensed at the 3.11.0 roll).
 
 **THE ASTERIX CATEGORY 065 ADAPTER LANDS, 2026-12-25: `cat065` as #43, the roster moves forty-one to forty-two, and no wire contract moves.**
 `cat065` 1.0.0 reads one data block of EUROCONTROL ASTERIX Part 15 Category 065, SDPS service status
@@ -1239,14 +1315,15 @@ defined value: `CRITICAL` for a service interrupted by contingency and for one w
 The system's own status raises none. Nothing is handed to `cat062`. The item catalogue is
 `adapters/cat065_codec.py` on the shared `adapters/asterix_frame.py`. Maturity L4 on the path-bound
 ledger and the octet round trip, `residual: structured`, `evidence.available` false until a release
-attaches its records. Every fixture is synthetic and no other implementation has been exercised. The
+attaches its records (the 3.11.0 release commit flipped it; re-tensed at the 3.11.0 roll). Every fixture is synthetic and no other implementation has been exercised. The
 document is pinned at `fixtures/cat065/spec/cat065_pin.json` and not carried. Outside the
 distribution: `manifests/cat065.json`, the support matrix, the parser-safety and roster-count pages,
 `.gitattributes`, `gates/wheel_install.py`'s package-only list, the new test module
 `test_cdm_asterix_cat065_adapter.py`, the roster-pin tests and the release notes' post-3.10.0 row.
 `SCHEMA_VERSION` stays at 3.2.0: no model, enum, published schema or golden of another adapter moved.
 The bump this derives is MINOR (an `Adapter` subclass, two modules' public names and a fixture set
-appear; nothing is removed), so the next release is at least 3.11.0.
+appear; nothing is removed), so the next release was at least 3.11.0, and the release commit of
+2026-12-25 typed `3.11.0` (re-tensed at the 3.11.0 roll).
 
 **THE ASTERIX CATEGORY 001 ADAPTER LANDS, 2026-12-25: `cat001` as #44, the roster moves forty-two to forty-three, and no wire contract moves.**
 `cat001` 1.0.0 reads one data block of EUROCONTROL ASTERIX Part 2a Category 001, monoradar target
@@ -1263,15 +1340,16 @@ or emergency and the military emergency bit are `CRITICAL` with an `ALERT`. EURO
 says category 048 replaces this one; no item mapping between them is claimed. The item catalogue is
 `adapters/cat001_codec.py`; `adapters/asterix_monoradar.py` is new and holds the random field sequence
 that Parts 2a and 2b share; both run on the unchanged `adapters/asterix_frame.py`. Maturity L4 on the
-path-bound ledger and the octet round trip, `residual: structured`, `evidence.available` false until a
-release attaches its records. Every fixture is synthetic and no other implementation has been
+path-bound ledger and the octet round trip, `residual: structured`, `evidence.available` false until a release
+attaches its records (the 3.11.0 release commit flipped it; re-tensed at the 3.11.0 roll). Every fixture is synthetic and no other implementation has been
 exercised. The document is pinned at `fixtures/cat001/spec/cat001_pin.json` and not carried. Outside
 the distribution: `manifests/cat001.json`, the support matrix, the parser-safety and roster-count
 pages, `.gitattributes`, `gates/wheel_install.py`'s package-only list, the new test module
 `test_cdm_asterix_cat001_adapter.py`, the roster-pin tests and the release notes' post-3.10.0 row.
 `SCHEMA_VERSION` stays at 3.2.0: no model, enum, published schema or golden of another adapter moved.
 The bump this derives is MINOR (an `Adapter` subclass, three modules' public names and a fixture set
-appear; nothing is removed), so the next release is at least 3.11.0.
+appear; nothing is removed), so the next release was at least 3.11.0, and the release commit of
+2026-12-25 typed `3.11.0` (re-tensed at the 3.11.0 roll).
 
 **THE ASTERIX CATEGORY 002 ADAPTER LANDS, 2026-12-25: `cat002` as #45, the roster moves forty-three to forty-four, and no wire contract moves.**
 `cat002` 1.0.0 reads one data block of EUROCONTROL ASTERIX Part 2b Category 002, monoradar service
@@ -1288,7 +1366,8 @@ this one; no item mapping between them is claimed, and three statements of `FORM
 no copy of the document was in hand are corrected with the date. The item catalogue is
 `adapters/cat002_codec.py` on `adapters/asterix_monoradar.py` and the unchanged
 `adapters/asterix_frame.py`. Maturity L4 on the path-bound ledger and the octet round trip,
-`residual: structured`, `evidence.available` false until a release attaches its records. Every fixture
+`residual: structured`, `evidence.available` false until a release
+attaches its records (the 3.11.0 release commit flipped it; re-tensed at the 3.11.0 roll). Every fixture
 is synthetic and no other implementation has been exercised. The document is pinned at
 `fixtures/cat002/spec/cat002_pin.json` and not carried. Outside the distribution:
 `manifests/cat002.json`, the support matrix, the parser-safety and roster-count pages,
@@ -1296,7 +1375,8 @@ is synthetic and no other implementation has been exercised. The document is pin
 `test_cdm_asterix_cat002_adapter.py`, the roster-pin tests and the release notes' post-3.10.0 row.
 `SCHEMA_VERSION` stays at 3.2.0: no model, enum, published schema or golden of another adapter moved.
 The bump this derives is MINOR (an `Adapter` subclass, two modules' public names and a fixture set
-appear; nothing is removed), so the next release is at least 3.11.0.
+appear; nothing is removed), so the next release was at least 3.11.0, and the release commit of
+2026-12-25 typed `3.11.0` (re-tensed at the 3.11.0 roll).
 
 **THE RELEASE BODY STOPS REPEATING EVERY LIMITATION, 2026-12-25 — contract change: yes.** `synapse
 release-notes` renders a GitHub Release's body, and GitHub refuses one over 125,000 characters, after
@@ -1358,7 +1438,9 @@ release commit among them; the dated witness paragraphs say what this run did;
 `tests/frozen/cdm/MANIFEST.json` does not move, and the 3.2.0 row still names
 `da2e197d9c0612322ed9763e29f3ea4e2fa70132`, the commit `v3.5.0` names.
 That witness round changed only this file in the distribution. `PACKAGE_VERSION` still reads
-`3.10.0`.
+`3.10.0`. (Dated 2026-12-25, at the 3.11.0 roll: those two sentences cover the witness round alone.
+The landings recorded in this section moved the distribution beside it, the count clause above
+accounts for every file, and `PACKAGE_VERSION` reads `3.11.0` from the release commit on.)
 
 **THE FIXM ADAPTER LANDS, 2026-12-25: `fixm` as #46, the roster moves forty-four to forty-five, and
 no wire contract moves.** `fixm` 1.0.0 reads one FF-ICE message of the Flight Information Exchange
@@ -1378,7 +1460,8 @@ request, the Basic Message application and every other release are refused by na
 limitation in the manifest. Decisions D90 to D94 of `docs/adapter-expansion-implementation.md`
 record the choices. The binding is `standard-encoding` with claim `VERIFIED` and licence `OPEN` on
 the readings `fixtures/fixm/spec/fixm_terms.json` records; maturity L3, ingest only,
-`evidence.available` false until a release attaches its records. `normative_validation.py` gains the
+`evidence.available` false until a release
+attaches its records (the 3.11.0 release commit flipped it; re-tensed at the 3.11.0 roll). `normative_validation.py` gains the
 binding name `fixm` (`SYNAPSE_CDM_FIXM_XSD_DIR`): the schema closure stays outside this repository,
 `fixtures/fixm/spec/fixm_pin.json` records it by digest, and every translated fixture was validated
 against it. Outside the distribution: `manifests/fixm.json`, the support matrix, the parser-safety
@@ -1386,9 +1469,9 @@ and roster-count pages, CONTRIBUTING.md's rule for a synthetic flight, `.gitattr
 `gates/wheel_install.py`'s classification of `test_cdm_fixm_adapter.py` (package-only), the
 roster-pin and normative-validation tests, and the release notes' post-3.10.0 row. `SCHEMA_VERSION`
 stays at 3.2.0: no model, enum, published CDM schema or golden of the forty-four moved, and
-`PACKAGE_VERSION` still reads `3.10.0`. **The version need is a MINOR**: an `Adapter` subclass, a
-fixture set and a binding name appear and nothing is removed, so the next release is at least
-3.11.0. No number is typed here.
+`PACKAGE_VERSION` read `3.10.0` at the landing. **The version need is a MINOR**: an `Adapter` subclass, a
+fixture set and a binding name appear and nothing is removed, so the next release was at least
+3.11.0, and the release commit of 2026-12-25 typed `3.11.0` (re-tensed at the 3.11.0 roll).
 
 **Bump ruling.** `synapse_cdm/normative_validation.py:BINDINGS` — MINOR: the external validator
 bindings gain the name `fixm`, with its own environment variable, on 2026-12-25; no entry is

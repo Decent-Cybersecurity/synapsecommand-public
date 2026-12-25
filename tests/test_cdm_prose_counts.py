@@ -2553,12 +2553,10 @@ TREE_EXEMPT: tuple[tuple[str, str, str], ...] = (
      'printed `wrote release-notes-3.9.0.md (133865 bytes, 36 adapters in the sweep)`',
      "ledger entry 31's record of what the release pipeline printed when it built the 3.9.0 notes, when the roster was thirty-six; a dated reading, kept as written"),
     # ADDED 2026-12-25 (the ASTERIX category 063 landing, the first adapter after `v3.10.0`), the
-    # shape of the landings above again: one row exempts RELEASE_NOTES.md's roster heading while
-    # the notes describe the 3.10.0 artefact, and retires with the next release commit; the three
-    # readiness rows are dated readings and stay.
-    ('RELEASE_NOTES.md',
-     '# Forty adapters, all harness-verified',
-     "the 3.10.0 notes describe the 3.10.0 artefact, a roster of forty, beside the rows marked post-3.10.0; a reading of the released tree, which the release round that rewrites the notes retires"),
+    # shape of the landings above again: one row exempted RELEASE_NOTES.md's roster heading while
+    # the notes described the 3.10.0 artefact, a roster of forty. It retired the same day with the
+    # 3.11.0 release commit, which rewrote the notes for a roster of forty-five; the three readiness
+    # rows are dated readings and stay.
     ('docs/soif-part1-release-readiness.md',
      '`manifests --check` for the forty shipped adapters, the support-matrix and current-contracts checks',
      "the 3.10.0 readiness report's reading of the release tree it certified, when the roster was forty; a dated certification, kept as written"),

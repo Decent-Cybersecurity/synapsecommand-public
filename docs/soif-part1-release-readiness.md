@@ -1085,6 +1085,26 @@ deliberately not written here, for the reason the section's first paragraph give
 3.10.0 is to be placed on it after `main` is fast-forwarded to it, and contains every commit named in
 this paragraph.
 
+**Re-qualification, 2026-12-25, the 3.11.0 release commit.** `v3.10.0` was placed on **`520a067`** and
+published (`PUBLICATION.md` entry 33). `main` then moved by fast-forward through ten commits, the last
+of them the tip of `main` and of `origin/main` at the time of writing, and this report describes all
+ten: the 3.10.0 witness round **`772b8c7`**; the bounded Release body **`79f685d`**; two commits in
+`packages/tak_bridge/`, a test's correction **`ec34333`** and a comment **`118cd29`**; the four ASTERIX
+landings `cat063` **`00cfffa`**, `cat065` **`0b741f0`**, `cat001` **`99049f0`** and `cat002`
+**`a0a7c71`**; the `fixm` landing **`179a8d4`**, the roster forty to forty-five; and the landing of the
+sibling distribution `synapse-swim-bridge` 0.1.0 **`ab4f8ebd4ea17bfbc74f0394a858fb6ed290f138`**. On `79f685d` `CI` run 51753323057,
+`CodeQL` run 51753322851, `Gateway bridge package` run 51753322857 and `TAK bridge package` run
+51753322901 read `success`. The `CI` runs of `772b8c7` and `118cd29` and the `CodeQL` run of `118cd29`
+were cancelled by the next push to `main`, and the commits pushed together have no run of their own but
+the last one's. On `ab4f8eb` `CodeQL` run 51760799845, `SWIM bridge package` run 51760799796,
+`TAK bridge package` run 51760799746 and `Gateway bridge package` run 51760799950 read `success`; its
+`CI` run 51760799760 had not finished when this paragraph was written, and no verdict of it is claimed
+here. The tag-conditional set is the nine tests the 3.10.0 paragraph above names. The release commit
+sits on `ab4f8eb`, so `main` can be fast-forwarded to it; its subject begins `Release 3.11.0` and its
+hash is deliberately not written here, for the reason the section's first paragraph gives. The tag that
+names 3.11.0 is to be placed on it after `main` is fast-forwarded to it, and contains every commit named
+in this paragraph.
+
 ## 19. Release status
 
 **The verdict is `ready for PR` (corrective 2.1.2)** — §57's own phrase for an empty blocker list,
@@ -1687,6 +1707,29 @@ release but 2025-2, or a Schematron run; and, for `tak` 1.1.0 and the bridge, in
 particular ATAK or TAK Server release, the bridge's reference tests being skipped without material
 this repository does not hold and the maintainer's live test having left no record in it. No §58 line and no blocker.
 
+**Re-qualification, 2026-12-25, the 3.11.0 release: the verdict is `ready for PR` (3.11.0), read on
+the arc section 18's paragraph of this date and number names.** The release commit types
+`PACKAGE_VERSION` **3.11.0** (MINOR, derived: on `ab4f8eb`, before the number was typed,
+`gates/bump_derivation.py` read the arc since `v3.10.0` as MINOR, the next release at least 3.11.0,
+with nothing unruled), and the wire contract does not move: `SCHEMA_VERSION` stays **3.2.0**, because
+no model, enum or published CDM schema changed (`schemas --check` CURRENT at 3.2.0; `git diff v3.10.0
+-- schemas/` is empty). `KNOWN_CONTRACTS`, the frozen contracts and the version matrix do not move.
+`ADAPTER_API_VERSION` 3.1.0, the manifest schema 2.1.0 and the evidence schema 2.0.0 stay where they
+were, and so do the versions of the sibling distributions `synapse-link16-bridge`, `synapse-hla` and
+`synapse-tak-bridge`. The fourth sibling, `synapse-swim-bridge` 0.1.0, is in the tag and not on the
+index. No released adapter changes what a consumer reads. What was read on the release tree: `schemas
+--check`, `manifests --check` for the forty-five shipped adapters, the support-matrix and
+current-contracts checks CURRENT; ruff, the pin; and the harness over all forty-five, 1111 fixture
+verdicts and 0 failed. The suite's counts at a local annotated `v3.11.0` in a throwaway clone and the
+wheel gate's reading are taken on the release commit itself, so they are the release round's to state. Not read here:
+`CI` and `CodeQL` on the pushed release commit, and everything about the upload. **What is NOT
+claimed:** that any of the five new modules has met anything but this repository's own fixtures —
+every one is synthetic, and no recorded traffic, no operational message and no other implementation was
+read or exercised; the right time for a `cat001` record received more than 256 seconds after its stamp,
+or 192 near midnight; a reading of a FIXM message without a timestamp unless the caller gives one; and,
+for `synapse-swim-bridge`, conformance with the profile or interoperability with any broker or SWIM
+service, its tests having used a loopback peer only. No §58 line and no blocker.
+
 ## 20. Blockers
 
 ```text
@@ -1886,6 +1929,16 @@ implementation for each of the four adapters, which nothing in this repository h
 external reference material for the bridge's skipped tests; and the
 index projects for the three sibling distributions, of which two have waited for the account owner
 since 3.4.0 and 3.9.1. The machine-readable statement below is unchanged.
+
+**Re-qualification, 2026-12-25, the 3.11.0 release: none.** On the arc section 18's paragraph of this
+date and number names and on the release tree, the arc's rulings are complete, and nothing in section 15
+or in the arc's own open items rises to a blocker. The first open item of the 3.10.0 paragraph above,
+the length of the Release body, is closed by `79f685d`, which links the known limitations and holds the
+length by a test at twice the roster. The open items are listed for the maintainer and not argued here:
+the two `domutils` exceptions, which expire on 2027-02-22; recorded traffic or a second implementation
+for each of the five new modules; a test of `synapse-swim-bridge` against a real broker, for which its
+README holds the procedure; and the index projects for the four sibling distributions. The
+machine-readable statement below is unchanged.
 
 ## Appendix — §58's definition of done, line by line
 

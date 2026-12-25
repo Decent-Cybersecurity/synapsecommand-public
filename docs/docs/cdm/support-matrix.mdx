@@ -301,7 +301,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - each report is its own Entity: the category has no aircraft address, and a track number is unique only within one track file
 - the Special Purpose Field is carried verbatim and never interpreted: its contents are agreed between users
 - every packaged fixture is synthetic; no recorded traffic and no other implementation has been read or exercised
-- `evidence.available` is false because no published Release carries this adapter's records yet; it becomes true at the first release that attaches them
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains
 
 ### `cat002` — ASTERIX CAT002
 
@@ -320,7 +320,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - the Special Purpose Field is carried verbatim and never interpreted: its contents are agreed between users
 - the time of day carries no date: the date comes from the injected clock by the nearest-midnight rule, so a record received more than twelve hours after it was stamped is dated wrongly
 - every packaged fixture is synthetic; no recorded traffic and no other implementation has been read or exercised
-- `evidence.available` is false because no published Release carries this adapter's records yet; it becomes true at the first release that attaches them
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains
 
 ### `cat010` — ASTERIX CAT010
 
@@ -474,7 +474,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - the Reserved Expansion and Special Purpose fields are carried verbatim and never interpreted: the pinned document defines the contents of neither
 - the time of day carries no date: the date comes from the injected clock by the nearest-midnight rule, so a record received more than twelve hours after it was stamped is dated wrongly
 - every packaged fixture is synthetic; no recorded traffic and no other implementation has been read or exercised
-- `evidence.available` is false because no published Release carries this adapter's records yet; it becomes true at the first release that attaches them
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains
 
 ### `cat065` — ASTERIX CAT065
 
@@ -493,7 +493,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - the Reserved Expansion and Special Purpose fields are carried verbatim and never interpreted: the pinned document defines the contents of neither
 - the time of day carries no date: the date comes from the injected clock by the nearest-midnight rule, so a record received more than twelve hours after it was stamped is dated wrongly
 - every packaged fixture is synthetic; no recorded traffic and no other implementation has been read or exercised
-- `evidence.available` is false because no published Release carries this adapter's records yet; it becomes true at the first release that attaches them
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains
 
 ### `cesmo_internal` — SC CESMO Internal Exchange
 
@@ -601,7 +601,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - a flight level in tens of metres (SM) has no unit in the CDM and is not converted: the waypoint has no vertical and the block states the level
 - the message templates are not validated at run time: a message that omits an item its template requires is read when the reading does not need it
 - every fixture is synthetic, written from the pinned schema; the publisher's examples prove the schema closure outside the repository and are not part of it
-- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false until a published distribution carries this adapter
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains
 
 ### `frost_observations` — MET Norway Frost ObservationResponse (observations/v0.jsonld) translator
 

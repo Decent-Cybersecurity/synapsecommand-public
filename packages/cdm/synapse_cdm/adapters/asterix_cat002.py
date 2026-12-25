@@ -170,14 +170,16 @@ class AsterixCat002Adapter(Adapter):
             "stamped is dated wrongly",
             "every packaged fixture is synthetic; no recorded traffic and no other implementation "
             "has been read or exercised",
-            "`evidence.available` is false because no published Release carries this adapter's "
-            "records yet; it becomes true at the first release that attaches them",
+            "the evidence record for this adapter is not in the distribution: the release pipeline "
+            "generates it and attaches it to the GitHub Release of each version. "
+            "`evidence.available` is true because every published distribution that carries this "
+            "adapter has that Release, and it says nothing about what the wheel contains",
         ],
         limitations_empty_reason=None,
         residual=Residual.STRUCTURED,
         payload_adapter=None,
         constituents=[],
-        evidence=Evidence(available=False),
+        evidence=Evidence(available=True),
     )
 
     ROUNDTRIP_TOLERANCE = "bytes"

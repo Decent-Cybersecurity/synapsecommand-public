@@ -87,7 +87,7 @@ comment lines were added above `MANIFEST_SCHEMA_VERSION` — and both are re-rea
 
 | axis | spec name | tree name | version today | authored in |
 |---|---|---|---|---|
-| Python package | `PACKAGE_VERSION` | `PACKAGE_VERSION` | `PACKAGE_VERSION` is `3.10.0` | `packages/cdm/synapse_cdm/version.py`, the top-level assignment of `PACKAGE_VERSION` |
+| Python package | `PACKAGE_VERSION` | `PACKAGE_VERSION` | `PACKAGE_VERSION` is `3.11.0` | `packages/cdm/synapse_cdm/version.py`, the top-level assignment of `PACKAGE_VERSION` |
 | CDM schema | `CDM_SCHEMA_VERSION` | `SCHEMA_VERSION` | `SCHEMA_VERSION` is `3.2.0` | `packages/cdm/synapse_cdm/version.py`, the top-level assignment of `SCHEMA_VERSION` |
 | SC-OES specification | `SC_OES_VERSION` | `SC_OES_VERSION` | `SC_OES_VERSION` is `0.1.0` | `packages/cdm/synapse_cdm/version.py`, the top-level assignment of `SC_OES_VERSION` |
 | Adapter API | `ADAPTER_API_VERSION` | `ADAPTER_API_VERSION` | `ADAPTER_API_VERSION` is `3.1.0` | `packages/cdm/synapse_cdm/version.py`, the top-level assignment of `ADAPTER_API_VERSION` |
@@ -443,6 +443,20 @@ axes above is, and with its floor at `synapse-cdm` 3.10.0; it is in the tag and 
 of drawings, routes, point markers and types that are not atoms changed; `MIGRATIONS.md`'s 3.10.0
 section rules that change a MINOR of the package and says what a consumer has to do.
 
+**Dated note, 2026-12-25: the release after 3.10.0 is `3.11.0`, a MINOR for the ordinary reason.**
+The arc since `v3.10.0` added five `Adapter` subclasses, registered as `cat063`, `cat065`, `cat001`,
+`cat002` and `fixm` — the roster forty → forty-five — with their codec modules and fixture sets,
+made the release notes link the known limitations they repeated, and removed no exported name.
+`gates/bump_derivation.py` read the arc as MINOR with nothing unruled before the number was typed,
+and derives MINOR over it once `MIGRATIONS.md`'s rulings in the 3.11.0 section are read; the release
+commit types that floor. The CDM schema stays 3.2.0 (no model, enum or published CDM schema moved;
+`schemas --check` CURRENT), the Adapter API stays 3.1.0 (no member of the contract moved; the new
+adapters implement it), and the manifest and evidence schemas stay 2.1.0 and 2.0.0. SC-OES, the
+ontology and the profiles did not move, and neither did the versions of the sibling distributions
+`synapse-link16-bridge` 1.1.0, `synapse-hla` 1.0.0 and `synapse-tak-bridge` 0.1.0. A fourth sibling
+landed, `synapse-swim-bridge` 0.1.0 under `packages/swim_bridge/`, with a version of its own and with
+its floor at `synapse-cdm` 3.10.0; it is in the tag and not on the index.
+
 ---
 
 ## 5. Main advancement
@@ -475,7 +489,7 @@ matters is the one that cannot be undone.
 git fetch origin
 git switch main
 git merge --ff-only soif/1.0        # STOP here if it refuses. Do not merge. Do not rebase.
-git tag -a v3.10.0 -m "…"           # annotated; the workflow refuses a lightweight tag
+git tag -a v3.11.0 -m "…"           # annotated; the workflow refuses a lightweight tag
 git push origin main --follow-tags
 ```
 

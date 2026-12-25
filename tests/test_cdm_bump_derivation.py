@@ -769,6 +769,18 @@ UNRULED_HISTORICAL_ARCS = {
         "synapse_cdm/lossless.py:_rule_absent_if",
         "synapse_cdm/lossless.py:_rule_numeric_text",
         "synapse_cdm/normative_validation.py:BINDINGS"},
+    # The twentieth row, written IN the 3.11.0 release commit (2026-12-25) from the gate's own
+    # `derive(snapshot_at("v3.10.0"), snapshot_at(None))` on that tree, the 3.10.0 row's route.
+    # Three units, each ruled in MIGRATIONS.md's `### 3.11.0` section by the commit that moved it:
+    # `normative_validation.py`'s `BINDINGS`, which gained `fixm` (MINOR), and `release_notes.py`'s
+    # `render` (MINOR) and `main` (PATCH), which the bounded Release body changed. The five adapter
+    # modules, their codec modules, `asterix_monoradar.py` and the five fixture sets are units the
+    # arc ADDED, the release's evidence flips among them. The arc's 324 signals (151 MINOR,
+    # 173 PATCH) derive the MINOR the number types; the schema did not move.
+    ("v3.10.0", "v3.11.0"): {
+        "synapse_cdm/normative_validation.py:BINDINGS",
+        "synapse_cdm/release_notes.py:main",
+        "synapse_cdm/release_notes.py:render"},
 }
 
 
