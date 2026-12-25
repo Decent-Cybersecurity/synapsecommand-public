@@ -233,7 +233,7 @@ def test_the_copy_beside_the_package_is_byte_identical_to_the_original(name):
     """The copy is allowed to exist only because this makes drift impossible.
 
     Two files with one text is exactly what `schemas.py` argues against for the schemas and what
-    the repository does for CLAUDE.md/AGENTS.md: permitted when a test forbids divergence. The
+    the repository does for its paired instructions: permitted when a test forbids divergence. The
     alternatives were worse. A symlink is not portable to a Windows clone and setuptools would
     resolve it into the archive anyway; moving the originals down into `packages/cdm/` would take
     `LICENSE` out of the repository root, where GitHub's licence detection and every SPDX scanner

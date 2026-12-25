@@ -9,7 +9,7 @@ for consumers that are not Python — a Go service, a TAK plugin, a validator in
 Because they are a publication, they can go stale the moment someone edits a model and forgets
 to re-export. So `check()` compares the files on disk with what the models generate now, and
 tests/test_cdm_schemas.py fails the build on a difference. That is the same gate the repository
-already puts on CLAUDE.md/AGENTS.md agreement and on the agent roster: the copy is allowed to
+already puts on its paired instruction files and on the agent roster: the copy is allowed to
 exist only because a test makes drift impossible.
 
     python -m synapse_cdm.schemas --out schemas          # write/refresh

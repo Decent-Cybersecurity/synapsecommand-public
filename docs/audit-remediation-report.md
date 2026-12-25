@@ -2497,7 +2497,7 @@ NOTES:
 - Register §S10 reads "137 unruled" before any S10 edit while §3 cites `s10_bump.json` at 140; the difference is S10's own three code edits (`suite.py`, `schemas.py:_schema`, `stanag4676.py`) adding ambiguous units before the rulings were written — consistent, but the register does not say so.
 - `git diff --stat` now reads 86 tracked files (register's 85 was the pre-S10 reading), 26 untracked paths as stated; `.remediation/` and `evidence/` are ignored.
 
-### FINAL (claude-fable-5-1) S10 — 2026-09-20 04:50 — UNPARSED
+### FINAL (automated review) S10 — 2026-09-20 04:50 — UNPARSED
 
 I'll start by locating the brief's sections and the register, then read them in targeted ranges.
 Still reviewing: the register sections came back as saved files, so I'm reading those three files now.
@@ -2505,7 +2505,7 @@ Register read in full. Now I'll kick off the per-finding quick runs in the backg
 Sandbox refused the chained command. I'll put the per-finding runs in a scratch script outside the repository and run that in the background, while reading the remaining diffs.
 Everything that doesn't depend on test results has now been re-derived. The remaining items are the full-suite result (running in the background) and the per-finding quick runs, which I'll start once the full run finishes so the two never overlap. Waiting for the full run's completion notification.
 
-### FINAL (claude-fable-5-1) S10 — 2026-09-20 08:16 — ACCEPT_WITH_NOTES
+### FINAL (automated review) S10 — 2026-09-20 08:16 — ACCEPT_WITH_NOTES
 
 I'll start with the operator's full-suite summary, then the brief sections and the register.
 The register is 2229 lines and the prompt asks for it in full. I'll read it in ranges alongside the diff stat.

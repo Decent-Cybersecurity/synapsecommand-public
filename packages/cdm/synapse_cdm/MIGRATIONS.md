@@ -896,7 +896,7 @@ now true of it.
 release tag is `v3.9.1`, and `3.9.1` is what the index serves — `PUBLICATION.md` entry 32 is the
 measurement.
 
-**What moved inside the distribution: 461 files** — `MIGRATIONS.md`, this section, the dated witness
+**What moved inside the distribution: 462 files** — `MIGRATIONS.md`, this section, the dated witness
 paragraphs in the release procedure and the pipeline section, the release's dated account in the
 pipeline section, and the index note in the 3.9.1 section being what moved in it; and
 `adapters/geopackage.py`, the correction the GeoPackage paragraph below describes; and, for the
@@ -928,7 +928,10 @@ and the standard's section; and the fixture set under `fixtures/iwxxm/` — at t
 Everything else the witness round touched ships in nothing: the ledger, the witness record and its
 README, the release-pipeline and changelog pages, and two test modules; and the GeoPackage
 correction's tests, in `tests/test_cdm_geopackage_adapter.py`, ship in nothing either; what else the
-`iwxxm` landing touched outside the distribution is listed in its paragraph below.
+`iwxxm` landing touched outside the distribution is listed in its paragraph below. For the wording
+correction of 2026-12-25, `schemas.py`: one sentence of its module docstring names the two files it
+compares itself with by what they are and not by their file names. No code, schema or exported name
+of the module moved, and `python -m synapse_cdm.schemas --check` reads CURRENT.
 
 The TAK 1.1.0 update changes `adapters/tak.py`, `lossless.py`, `FORMAT_COVERAGE.md` and
 this `MIGRATIONS.md`. The earlier 3.9.1 witness round also updated this document.
