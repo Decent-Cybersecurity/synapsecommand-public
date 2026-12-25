@@ -1135,17 +1135,18 @@ class GmdssDscAdapter(Adapter):
             ),
             Limitation(
                 id="evidence-availability",
-                summary="the evidence record for this adapter is not in the distribution: the release "
-                "pipeline generates it and attaches it to the GitHub Release of each version. "
-                "`evidence.available` is false because no published distribution carries this adapter "
-                "yet, and it says nothing about what the wheel contains",
+                summary="the evidence record for this adapter is not in the distribution: the "
+                "release pipeline generates it and attaches it to the GitHub Release of each "
+                "version. `evidence.available` is true because every published distribution that "
+                "carries this adapter has that Release, and it says nothing about what the wheel "
+                "contains",
             ),
         ],
         limitations_empty_reason=None,
         residual=ResidualStance.STRUCTURED,
         payload_adapter=None,
         constituents=[],
-        evidence=Evidence(available=False),
+        evidence=Evidence(available=True),
     )
 
     #: The ledger. The whole twin is the Event's residual, so every leaf binds there; the symbols that say

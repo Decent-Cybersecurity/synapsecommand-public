@@ -47,7 +47,7 @@ authored, which is the same rule stated one level up. The full set, as of 2026-0
     the union was nine before this constant existed and is nine after it, because listing an
     owed axis before it exists is exactly what that table is for.)
 
-    Python package        3.12.0  this file, ``PACKAGE_VERSION``. Semver over the importable
+    Python package        3.13.0  this file, ``PACKAGE_VERSION``. Semver over the importable
                                   surface, the ``Adapter`` contract, the harness CLI, the
                                   fixture set. What ``pip install synapse-cdm==…`` resolves.
     CDM schema            3.2.0   this file, ``SCHEMA_VERSION``. The WIRE CONTRACT, carried in
@@ -163,7 +163,12 @@ authored, which is the same rule stated one level up. The full set, as of 2026-0
                                   ``aixm45``, ``adexp``, ``oldi``, ``aidc`` and ``netrid``
                                   adapters with their fixture sets, and moved no model, enum
                                   or published CDM schema, so the package took a MINOR the
-                                  wire contract had no part in.)
+                                  wire contract had no part in.
+                                  And later the same day, at 3.13.0 against 3.2.0, for the
+                                  ordinary reason once more: the arc since 3.12.0 added the
+                                  ``gmdss_dsc`` adapter with its fixture set, and moved no
+                                  model, enum or published CDM schema, so the package took a
+                                  MINOR the wire contract had no part in.)
     SC-OES                0.1.0   this file, ``SC_OES_VERSION``. The wire-SEMANTIC contract in
                                   ``spec/sc-oes/``, claimed by a producer in
                                   ``Event.oes.spec_version``. Still a Draft specification.
@@ -216,8 +221,8 @@ test_cdm_packaging.py`` sweeps for an assignment that would, and §46 forbids de
 WHY THEY MUST BE ALLOWED TO DIVERGE — AND, SINCE 1.1.0, WHY THAT IS NO LONGER AN ARGUMENT
 -----------------------------------------------------------------------------------------
 **They have diverged, and 1.2.0 widened the gap without anybody arguing about it.**
-``PACKAGE_VERSION`` is ``3.12.0`` and ``SCHEMA_VERSION`` is ``3.2.0``, and this paragraph is the
-twenty-fourth version of itself that does not have to reason about a hypothetical. (Corrected
+``PACKAGE_VERSION`` is ``3.13.0`` and ``SCHEMA_VERSION`` is ``3.2.0``, and this paragraph is the
+twenty-fifth version of itself that does not have to reason about a hypothetical. (Corrected
 2026-09-08, round P3. It read "``SCHEMA_VERSION`` is ``2.0.0``" and "third version" for one day:
 the schema took a MINOR for the CDM foundation primitives and the package took nothing, so the
 paragraph below — written the day the two became equal — is already describing a state that has
@@ -387,6 +392,12 @@ over the arc with nothing unruled once MIGRATIONS.md's ruling in the 3.12.0 sect
 schema moved by nothing: no model, no enum, no published CDM schema and no golden of the forty-five
 that predate the arc changed. The two numbers read 3.12.0 and 3.2.0. MIGRATIONS.md's 3.12.0 section
 is the record.)
+**Corrected a twenty-second time 2026-12-25, the 3.13.0 release, and the parting is eleven MINORs
+wide, for the ordinary reason again**: the arc since ``v3.12.0`` added one ``Adapter`` subclass,
+registered as ``gmdss_dsc``, with its fixture set, and removed no exported name;
+``gates/bump_derivation.py`` derived MINOR over the arc with nothing unruled. The schema moved by
+nothing: no model, no enum, no published CDM schema and no golden of the fifty that predate the arc
+changed. The two numbers read 3.13.0 and 3.2.0. MIGRATIONS.md's 3.13.0 section is the record.)
 
 **AND ON 2026-09-07 THEY BECAME EQUAL AGAIN, WHICH IS A COINCIDENCE AND NOT A DERIVATION.**
 ``PACKAGE_VERSION`` moved 1.8.0 -> 2.0.0 by ADR 0005's decision, over its own table: a third
@@ -793,7 +804,15 @@ SCHEMA_VERSION = "3.2.0"
 #: stays at 3.2.0: no model, enum, published CDM schema or golden of the forty-five moved. No sibling
 #: distribution's version moved. `ADAPTER_API_VERSION` stays at 3.1.0, and `MANIFEST_SCHEMA_VERSION` and
 #: `EVIDENCE_SCHEMA_VERSION` stay where the 3.0.0 release put them.
-PACKAGE_VERSION = "3.12.0"
+#: Moved 3.12.0 -> 3.13.0 on 2026-12-25, a MINOR, and this one IS the derived floor: the arc since
+#: `v3.12.0` adds one `Adapter` subclass, registered as `gmdss_dsc`, with its fixture set, and removes
+#: no exported name — the roster moves fifty -> fifty-one. `gates/bump_derivation.py` read the arc as
+#: MINOR with nothing unruled and the next release at least 3.13.0 before this number was typed, so no
+#: Version ruling is needed. `SCHEMA_VERSION` stays at 3.2.0: no model, enum, published CDM schema or
+#: golden of the fifty moved. No sibling distribution's version moved. `ADAPTER_API_VERSION` stays at
+#: 3.1.0, and `MANIFEST_SCHEMA_VERSION` and `EVIDENCE_SCHEMA_VERSION` stay where the 3.0.0 release
+#: put them.
+PACKAGE_VERSION = "3.13.0"
 
 #: The SC-OES wire-semantic contract's version, and a THIRD axis. Carried by a producer in
 #: `Event.oes.spec_version`; read by nothing in this package as a gate, because an event written

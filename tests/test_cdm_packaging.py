@@ -461,6 +461,11 @@ def test_the_two_versions_are_independent_and_nothing_derives_one_from_the_other
     3.11.0 typed `3.12.0` at the derivation gate's floor — the `aixm45`, `adexp`, `oldi`, `aidc` and
     `netrid` adapter modules with their codec module and fixture sets added — and no model, enum or
     published CDM schema moved: the numbers are `3.12.0` and `3.2.0`.
+
+    **AND LATER THAT DAY TO ELEVEN MINORS, FOR THE ORDINARY REASON AGAIN.** The arc since 3.12.0
+    typed `3.13.0` at the derivation gate's floor — the `gmdss_dsc` adapter module with its fixture
+    set added — and no model, enum or published CDM schema moved: the numbers are `3.13.0` and
+    `3.2.0`.
     """
     offenders = []
     for path in sorted(PKG.rglob("*.py")):
@@ -480,10 +485,10 @@ def test_the_two_versions_are_independent_and_nothing_derives_one_from_the_other
     # The instruction the previous form of this assertion carried — "that is the expected event,
     # and the fix is to update this assertion to the two numbers you now mean, not to re-link
     # them" — is what was followed to get these values, and it still applies to the next bump.
-    assert (PACKAGE_VERSION, SCHEMA_VERSION) == ("3.12.0", "3.2.0"), (
+    assert (PACKAGE_VERSION, SCHEMA_VERSION) == ("3.13.0", "3.2.0"), (
         f"the two versions are {PACKAGE_VERSION} and {SCHEMA_VERSION}; this test pins them at "
-        "3.12.0 and 3.2.0. They are ten MINORs apart since 2026-12-25, the 3.12.0 release — the "
-        "arc since 3.11.0 added five adapter modules, a package MINOR, and no model, enum or "
+        "3.13.0 and 3.2.0. They are eleven MINORs apart since 2026-12-25, the 3.13.0 release — the "
+        "arc since 3.12.0 added one adapter module, a package MINOR, and no model, enum or "
         "published CDM schema moved, so the schema stayed where 3.5.0 put it — so the "
         "sweep above is quiet and kept for the day a schema change closes the gap. If you bumped one of them just now: that is the expected event, "
         "and the fix is to update this assertion to the two numbers you now mean, not to re-link "

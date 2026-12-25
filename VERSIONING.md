@@ -87,7 +87,7 @@ comment lines were added above `MANIFEST_SCHEMA_VERSION` — and both are re-rea
 
 | axis | spec name | tree name | version today | authored in |
 |---|---|---|---|---|
-| Python package | `PACKAGE_VERSION` | `PACKAGE_VERSION` | `PACKAGE_VERSION` is `3.12.0` | `packages/cdm/synapse_cdm/version.py`, the top-level assignment of `PACKAGE_VERSION` |
+| Python package | `PACKAGE_VERSION` | `PACKAGE_VERSION` | `PACKAGE_VERSION` is `3.13.0` | `packages/cdm/synapse_cdm/version.py`, the top-level assignment of `PACKAGE_VERSION` |
 | CDM schema | `CDM_SCHEMA_VERSION` | `SCHEMA_VERSION` | `SCHEMA_VERSION` is `3.2.0` | `packages/cdm/synapse_cdm/version.py`, the top-level assignment of `SCHEMA_VERSION` |
 | SC-OES specification | `SC_OES_VERSION` | `SC_OES_VERSION` | `SC_OES_VERSION` is `0.1.0` | `packages/cdm/synapse_cdm/version.py`, the top-level assignment of `SC_OES_VERSION` |
 | Adapter API | `ADAPTER_API_VERSION` | `ADAPTER_API_VERSION` | `ADAPTER_API_VERSION` is `3.1.0` | `packages/cdm/synapse_cdm/version.py`, the top-level assignment of `ADAPTER_API_VERSION` |
@@ -469,6 +469,15 @@ adapters implement it), and the manifest and evidence schemas stay 2.1.0 and 2.0
 ontology and the profiles did not move, and neither did the version of any sibling distribution; three of
 their copies of `NOTICE` were refreshed, and `packages/hla`'s was not.
 
+**Dated note, 2026-12-25: the release after 3.12.0 is `3.13.0`, a MINOR for the ordinary reason.**
+The arc since `v3.12.0` added one `Adapter` subclass, registered as `gmdss_dsc` — the roster fifty →
+fifty-one — with its fixture set, and removed no exported name. `gates/bump_derivation.py` read the
+arc as MINOR with nothing unruled before the number was typed, and the release commit types that
+floor. The CDM schema stays 3.2.0 (no model, enum or published CDM schema moved; `schemas --check`
+CURRENT), the Adapter API stays 3.1.0, and the manifest and evidence schemas stay 2.1.0 and 2.0.0.
+SC-OES, the ontology and the profiles did not move. The sibling `synapse-tak-bridge` changed and its
+version stayed 0.1.0.
+
 ---
 
 ## 5. Main advancement
@@ -501,7 +510,7 @@ matters is the one that cannot be undone.
 git fetch origin
 git switch main
 git merge --ff-only soif/1.0        # STOP here if it refuses. Do not merge. Do not rebase.
-git tag -a v3.12.0 -m "…"           # annotated; the workflow refuses a lightweight tag
+git tag -a v3.13.0 -m "…"           # annotated; the workflow refuses a lightweight tag
 git push origin main --follow-tags
 ```
 

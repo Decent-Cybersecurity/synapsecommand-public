@@ -11,7 +11,7 @@ because the section "Adapters that landed with no schema change" is thirteen ent
 every one of them would have been a package release. Both are declared in `version.py`, which is the
 one place the distinction is argued; nothing here restates it. They were both `1.0.0` at first
 release, by coincidence of two first releases, and they parted at the 1.1.0 release below:
-`PACKAGE_VERSION` is `3.12.0` and `SCHEMA_VERSION` is `3.2.0`. (That sentence was typed at the
+`PACKAGE_VERSION` is `3.13.0` and `SCHEMA_VERSION` is `3.2.0`. (That sentence was typed at the
 1.2.1 release and not moved for the eleven tags after it; since 2026-09-16 it is held to
 `version.py` by `tests/test_cdm_packaging.py`, so a release moves it or goes red. Level at the
 3.0.0 release of 2026-09-20 by two majors argued apart, and apart again the same day by the 3.0.1
@@ -41,7 +41,9 @@ package took a MINOR for four adapter modules and for `tak` 1.1.0, and the wire 
 in it; and nine MINORs apart at the 3.11.0 release of the same day, the ninth for the ordinary reason
 once more — the package took a MINOR for five adapter modules, and the wire contract had no part in
 it; and ten MINORs apart at the 3.12.0 release of the same day, the tenth for the ordinary reason as
-well — the package took a MINOR for five adapter modules, and the wire contract had no part in it.)
+well — the package took a MINOR for five adapter modules, and the wire contract had no part in it;
+and eleven MINORs apart at the 3.13.0 release of the same day, for the same ordinary reason — the
+package took a MINOR for one adapter module, and the wire contract had no part in it.)
 
 ## What each bump means
 
@@ -233,7 +235,7 @@ behind it.
 ### The sequence
 
 ```bash
-git tag -a v3.12.0 -m "..."                          # annotated, never lightweight
+git tag -a v3.13.0 -m "..."                          # annotated, never lightweight
 python gates/release_ref_rehearsal.py                # MANDATORY, and red means do not push
 git push origin main --follow-tags                   # this is the whole of it
 ```
@@ -719,7 +721,7 @@ pushed to its own remote; `main` moves once, at the release:
 git fetch origin
 git switch main
 git merge --ff-only soif/1.0     # a refusal is a STOP: never a merge commit, never a rebase
-git tag -a v3.12.0 -m "..."      # on main's new tip, after the fast-forward
+git tag -a v3.13.0 -m "..."      # on main's new tip, after the fast-forward
 git push origin main --follow-tags
 ```
 
@@ -1051,11 +1053,63 @@ now true of it.
 
 ## History
 
-### Unreleased
+### 3.13.0 — 2026-12-25 — one adapter module lands, `gmdss_dsc` as #52, the roster moves fifty to fifty-one, the sibling distribution `synapse-tak-bridge` changes in the tag, and no wire contract moves
 
-**Nothing in this section is in a release: there is no release that contains it.** The newest
-release tag is `v3.12.0`, and `3.12.0` is what the index serves — `PUBLICATION.md` entry 35 is the
-measurement.
+**This section carried the pending-arc heading and this release absorbed it** — the token itself is elided here, as at every roll since the third one recreated the carrier defect, because prose that spells the heading is read by the citation sweep as a pointer to a section this roll removed.
+
+**This section is a release and no longer the pending arc.** `PACKAGE_VERSION` is `3.13.0` and
+`SCHEMA_VERSION` is `3.2.0` at this commit, in `version.py`, and the tag `v3.13.0` is to name the
+commit that carries this release state. What the index actually serves is a measured fact about an
+upload rather than about this tree, so it is recorded in `PUBLICATION.md`'s ledger by the round that
+watched the upload and is not asserted here before it has happened. The paragraph this replaces
+said that nothing in the section was in a release, that the newest release tag was `v3.12.0` and
+that `3.12.0` was what the index served (`PUBLICATION.md` entry 35) — the first clause stops being
+true at this commit and the other two stay true until an upload changes them.
+
+**THE PACKAGE VERSION MOVED 3.12.0 -> 3.13.0 ON 2026-12-25, AND THE NUMBER IS THE DERIVED FLOOR.**
+On the arc's last commit, before any number was typed, `gates/bump_derivation.py` read "the arc
+since 3.12.0 derives MINOR with 0 unruled, so the next release is at least 3.13.0". The floor comes
+from what the landing below added, and no exported name was removed: the `Adapter` subclass
+`GmdssDscAdapter`, the public names of its module and one fixture set. Over the arc the gate's table
+decides 106 signals, 52 MINOR and 54 PATCH, and no unit needs a ruling, so no `**Bump ruling.**`
+and no Version ruling is written and `tests/test_cdm_bump_derivation.py` gains no historical row.
+`SCHEMA_VERSION` does not move and stays at `3.2.0`: no model, no enum and no published CDM schema
+moved (`python -m synapse_cdm.schemas --check` reads CURRENT and `git diff v3.12.0 -- schemas/` is
+empty), no golden of the fifty that predate the arc moved, and the two axes are eleven MINORs apart.
+`ADAPTER_API_VERSION` stays at `3.1.0`, and `MANIFEST_SCHEMA_VERSION` 2.1.0 and
+`EVIDENCE_SCHEMA_VERSION` 2.0.0 stay where the 3.0.0 release put them. No sibling distribution's
+version moved: `synapse-link16-bridge` 1.1.0, `synapse-hla` 1.0.0, `synapse-tak-bridge` 0.1.0 and
+`synapse-swim-bridge` 0.1.0 are in the tag and not on the index, and
+`.github/workflows/publish.yml` neither builds nor uploads them. `synapse-tak-bridge` did change in
+this arc, in `00f9c43` and `4c88242`; its behaviour changes are in `RELEASE_NOTES.md` and
+`docs/atak-integration-specification.md`. The copy of `NOTICE` in `packages/hla` is still one
+paragraph behind, so that package's own copy test is red and no workflow runs that suite.
+
+**THE RELEASE TRANSITION ITSELF, 2026-12-25 — the release-state set and nothing else.**
+`version.py`'s constant, its dated comment and the live readings in its docstring; this section's
+heading and its opening paragraphs, the re-tensed sentences of the landing paragraph below, the
+transition's clause in the count paragraph, the introduction's two-number sentence and its parting
+clause, and the two tag-command examples in the procedure and in the pipeline section;
+`RELEASE_NOTES.md`, rewritten for this release with every count derived; `README.md`'s tag example
+(the adapter's availability sentence landed with it and was already written for this number);
+`VERSIONING.md`'s package-version figure, its tag-command example and a dated note under §4;
+`docs/docs/changelog.mdx`'s live pair of numbers in a dated paragraph;
+`docs/docs/current-contracts.mdx`, regenerated; the readiness report's re-qualification; the two
+version literals `tests/test_cdm_packaging.py` pins; the one retired `RELEASE_NOTES.md` exemption
+row in `tests/test_cdm_prose_counts.py`; and the evidence literal of the `gmdss_dsc` adapter test.
+One declaration moves with the release and not with the arc: the adapter landed declaring
+`evidence.available: false`, and `tests/test_cdm_evidence.py` holds the field to the newest tag's
+tree, so this commit flips it to `true` in the module, with the sentence the earlier releases wrote
+beside it; its manifest and the support matrix are regenerated.
+
+**What the release does NOT assert, for the reason every section since 2.0.0 gives.** What the
+index serves, the digests of the published files, the run that uploaded them, the approval that
+let it, and whether the pipeline's `witness` job produced a record this time are measured facts
+about an upload and not about this tree. They are recorded in `PUBLICATION.md`'s ledger and in the
+witness record under `releases/witness/` by the witness round that reads them from PyPI and from
+the Release API after the fact. Nothing here is written before it has happened. What the release
+notes say and this section repeats because it is the honest boundary of the arc: every fixture of
+`gmdss_dsc` is synthetic, and no recorded call was read.
 
 **What moved inside the distribution: 170 shipped files**: `MIGRATIONS.md`, this section, the roster
 count in the release procedure, the dated witness paragraphs in the release procedure and the
@@ -1064,7 +1118,17 @@ pipeline section, the release's dated account in the pipeline section, and the i
 else the witness round touched ships in nothing: the ledger, the witness record and its README, the
 release-pipeline and changelog pages, and two test modules. `main` also carries `00f9c43`, a change
 after the tag to the sibling distribution `synapse-tak-bridge` and a document beside it; it is in no
-release of `synapse-cdm` and ships nothing in this distribution.
+release of `synapse-cdm` and ships nothing in this distribution. (Re-tensed at the 3.13.0 roll: the
+tag `v3.13.0` contains it and `4c88242`, the second change to that package; neither ships anything
+in the distribution.)
+
+For the release transition of 2026-12-25, no file the arc had not moved before it: it moved again,
+within the files already counted, `version.py` (the constant, its dated comment and the live
+readings in its docstring), this file (this section's roll, the re-tensed landing sentences, the
+introduction's two-number sentence and parting clause, and the two tag-command examples) and the
+adapter module `gmdss_dsc.py` (the evidence declaration and the limitation beside it). What else the
+transition touched ships in nothing and is named in the paragraph that begins THE RELEASE
+TRANSITION ITSELF.
 
 For the `gmdss_dsc` landing of 2026-12-25: the module `gmdss_dsc.py` under `adapters/`; the roster
 counts and lists in `__init__.py`, `adapter.py`, `lossless.py`, `symbology.py`, `version.py`,
@@ -1188,14 +1252,15 @@ D32 and D93. Both documents are pinned at `fixtures/gmdss_dsc/spec/gmdss_dsc_pin
 carried, the licence class is `PUBLIC_GOVERNMENT` on the readings of
 `fixtures/gmdss_dsc/spec/gmdss_dsc_terms.json`, the binding is `standard-encoding` with claim
 `VERIFIED`, maturity L3, ingest only, and `evidence.available` false until a release attaches its
-records. Every fixture is synthetic. Outside the distribution: `manifests/gmdss_dsc.json`, the
+records (the 3.13.0 release commit flipped it; re-tensed at the 3.13.0 roll). Every fixture is synthetic. Outside the distribution: `manifests/gmdss_dsc.json`, the
 support matrix, the parser-safety and roster-count pages, `.gitattributes`,
 `gates/wheel_install.py`'s package-only list, the identifier convention of `CONTRIBUTING.md`, the
 new test module `test_cdm_gmdss_dsc_adapter.py`, the roster-pin tests, and the release notes'
 post-3.12.0 row. `SCHEMA_VERSION` stays at 3.2.0: no model, enum, published CDM schema or golden of
-the fifty moved, and `PACKAGE_VERSION` still reads `3.12.0`. **The version need is a MINOR**: an
+the fifty moved, and `PACKAGE_VERSION` read `3.12.0` at the landing. **The version need is a MINOR**: an
 `Adapter` subclass, a module's public names and a fixture set appear and nothing is removed, so the
-next release is at least 3.13.0. No number is typed here.
+next release was at least 3.13.0, and the release commit of 2026-12-25 typed `3.13.0`
+(re-tensed at the 3.13.0 roll).
 
 ### 3.12.0 — 2026-12-25 — five adapter modules land, `aixm45` as #47, `adexp` as #48, `oldi` as #49, `aidc` as #50 and `netrid` as #51, the roster moves forty-five to fifty, and no wire contract moves
 

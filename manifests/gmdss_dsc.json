@@ -51,7 +51,7 @@
     "constituents": [],
     "direction": "ingest",
     "evidence": {
-      "available": false
+      "available": true
     },
     "format": {
       "name": "Maritime digital selective calling (Recommendation ITU-R M.493)",
@@ -176,7 +176,7 @@
         "id": "evidence-availability",
         "notes": null,
         "severity": null,
-        "summary": "the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false because no published distribution carries this adapter yet, and it says nothing about what the wheel contains",
+        "summary": "the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains",
         "unsupported_paths": []
       }
     ],

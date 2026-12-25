@@ -1124,6 +1124,18 @@ deliberately not written here, for the reason the section's first paragraph give
 3.12.0 is to be placed on it after `main` is fast-forwarded to it, and contains every commit named in
 this paragraph.
 
+**Re-qualification, 2026-12-25, the 3.13.0 release commit.** `v3.12.0` was placed on **`b34276b`** and
+published (`PUBLICATION.md` entry 35). `main` then moved by fast-forward through three commits, the last
+of them the tip of `main` on GitHub at the time of writing: the `synapse-tak-bridge` change
+**`00f9c43`**, the 3.12.0 witness round **`f77f5b4`** and the second `synapse-tak-bridge` change
+**`4c88242`**. On top of them sits one local commit, not pushed, the `gmdss_dsc` landing **`016370a`**,
+the roster fifty to fifty-one. This report describes all four. No workflow verdict on any of them is
+claimed here. The copy of `NOTICE` in `packages/hla` is still one paragraph behind, so that package's
+own copy test is red, and no workflow runs that suite. The release commit sits on `016370a`, so `main`
+can be fast-forwarded to it; its subject begins `Release 3.13.0` and its hash is deliberately not
+written here, for the reason the section's first paragraph gives. The tag that names 3.13.0 is to be
+placed on it after `main` is fast-forwarded to it, and contains every commit named in this paragraph.
+
 ## 19. Release status
 
 **The verdict is `ready for PR` (corrective 2.1.2)** — §57's own phrase for an empty blocker list,
@@ -1768,6 +1780,24 @@ fixtures and the publishers' examples — every packaged fixture is synthetic an
 read; anything about ASTM F3411; and a reading of the text whose syntax is ICAO Doc 4444's, which is
 carried and not checked. No §58 line and no blocker.
 
+**Re-qualification, 2026-12-25, the 3.13.0 release: the verdict is `ready for PR` (3.13.0), read on
+the arc section 18's paragraph of this date and number names.** The release commit types
+`PACKAGE_VERSION` **3.13.0** (MINOR, derived: on `016370a`, before the number was typed,
+`gates/bump_derivation.py` read the arc since `v3.12.0` as MINOR, the next release at least 3.13.0,
+with nothing unruled), and the wire contract does not move: `SCHEMA_VERSION` stays **3.2.0**, because
+no model, enum or published CDM schema changed (`schemas --check` CURRENT at 3.2.0; `git diff v3.12.0
+-- schemas/` is empty). `KNOWN_CONTRACTS`, the frozen contracts and the version matrix do not move.
+`ADAPTER_API_VERSION` 3.1.0, the manifest schema 2.1.0 and the evidence schema 2.0.0 stay where they
+were, and no sibling distribution's version moved. No released adapter changes what a consumer reads.
+What was read on the release tree: `schemas --check`, `manifests --check` for the fifty-one shipped
+adapters, the support-matrix and current-contracts checks CURRENT; and the harness over all
+fifty-one, 1321 fixture verdicts and 0 failed. The suite's counts at a local annotated `v3.13.0` in a
+throwaway clone, ruff and the wheel gate's reading are taken on the release commit itself, so they are
+the release round's to state. Not read here: `CI` and `CodeQL` on the pushed release commit, and
+everything about the upload. **What is NOT claimed:** that `gmdss_dsc` has met anything but this
+repository's own synthetic fixtures, or a reading of the sentence form that carries a call between
+devices, whose standard is not held. No §58 line and no blocker.
+
 ## 20. Blockers
 
 ```text
@@ -1984,6 +2014,13 @@ or in the arc's own open items rises to a blocker. The open items are listed for
 argued here: the two `domutils` exceptions, which expire on 2027-02-22; recorded traffic or a second
 implementation for each of the five new modules; and the open items of the 3.11.0 paragraph above that
 this arc did not touch. The machine-readable statement below is unchanged.
+
+**Re-qualification, 2026-12-25, the 3.13.0 release: none.** On the arc section 18's paragraph of this
+date and number names and on the release tree, no ruling is owed, and nothing in section 15 or in the
+arc's own open items rises to a blocker. The open items are listed for the maintainer and not argued
+here: the two `domutils` exceptions, which expire on 2027-02-22; a recorded call or a second
+implementation for `gmdss_dsc`; the `NOTICE` copy in `packages/hla`; and the open items of the
+paragraphs above that this arc did not touch. The machine-readable statement below is unchanged.
 
 ## Appendix — §58's definition of done, line by line
 
