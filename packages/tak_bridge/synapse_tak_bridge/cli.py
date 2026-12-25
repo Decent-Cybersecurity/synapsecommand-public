@@ -14,7 +14,7 @@ import zipfile
 from pathlib import Path
 
 from . import events, mission, wire
-from .transport import Bridge, Credentials, Endpoint
+from .transport import Bridge, Credentials, Endpoint, log
 
 
 def _certificates(parser):
@@ -107,16 +107,30 @@ def _stdin(loop, bridge, lifetime, failure):
             loop.call_soon_threadsafe(report, exc)
 
 
+def _record(line):
+    try:
+        return json.loads(line)
+    except (ValueError, RecursionError) as exc:
+        raise wire.Rejected("not a JSON record", "not_json") from exc
+
+
 def _send_records(source, loop, bridge, lifetime):
+    number = 0
     while line := source.readline(wire.MAX_SIZE + 1):
-        if len(line) > wire.MAX_SIZE:
-            print("input record too large, closing sender", file=sys.stderr)
-            return
+        number += 1
         try:
-            data = events.outgoing(json.loads(line), lifetime=lifetime)
+            if len(line) > wire.MAX_SIZE:
+                while line and not line.endswith(b"\n"):
+                    line = source.readline(wire.MAX_SIZE + 1)
+                raise wire.Rejected("input record too large", "input_too_large")
+            data = events.outgoing(_record(line), lifetime=lifetime)
             asyncio.run_coroutine_threadsafe(bridge.send(data), loop).result()
-        except (ValueError, TypeError, KeyError, AttributeError, OverflowError):
-            print("invalid input record", file=sys.stderr)
+        except wire.Rejected as exc:
+            facts = {"field": exc.field} if exc.field else {}
+            bridge.discard("rejected_input", exc.reason, line=number, **facts)
+        except (ValueError, TypeError, KeyError, AttributeError, OverflowError, RecursionError):
+            # The text of these errors can repeat the input, so only the line number is reported.
+            bridge.discard("rejected_input", "invalid_value", line=number)
 
 
 async def _connect(args):
@@ -241,7 +255,10 @@ def main(argv=None):
         sqlite3.Error,
         zipfile.BadZipFile,
     ) as exc:
-        print(f"synapse-tak: {exc}", file=sys.stderr)
+        if args.command == "connect":
+            log("stopped", type(exc).__name__, detail=str(exc))
+        else:
+            print(f"synapse-tak: {exc}", file=sys.stderr)
         return 1
     return 0
 

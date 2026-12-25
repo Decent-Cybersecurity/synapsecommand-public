@@ -1,5 +1,6 @@
 import asyncio
 import hashlib
+import json
 import os
 import subprocess
 import sys
@@ -340,3 +341,80 @@ def test_native_commoncommo_codec():
         inbound = native("mesh", cot)
         assert inbound.startswith(wire.MESH)
         _assert_semantics(cot, wire.decode(inbound[len(wire.MESH) :])[0])
+
+
+CHAT = {
+    "kind": "chat",
+    "sender": "s",
+    "callsign": "Lake",
+    "room": "R",
+    "text": "t",
+    "lat": 1,
+    "lon": 2,
+}
+
+
+def recipients(data):
+    return [d.attrib for d in wire.parse(data).iterfind("./detail/marti/dest")]
+
+
+def test_every_record_kind_can_name_its_recipients():
+    route = json.loads((FIX / "egress/patrol_route_linestring.json").read_bytes())
+    raw = events.address(wire.xml(events.envelope("b-a-o-tbl", "alert", 1, 2)), ["Old"])
+    offer = {
+        "kind": "offer",
+        "sender": "s",
+        "callsign": "Lake",
+        "filename": "a.zip",
+        "url": "https://tak.example.org:8443/Marti/sync/content?hash=" + "a" * 64,
+        "size": 3,
+        "digest": "a" * 64,
+        "lat": 1,
+        "lon": 2,
+    }
+    for record in (
+        CHAT,
+        {"kind": "delete", "target": "x", "lat": 1, "lon": 2},
+        offer,
+        {"objects": [route]},
+        route,
+        {"kind": "xml", "xml": raw.decode()},
+    ):
+        before = json.dumps(record)
+        data = events.outgoing({**record, "to": ["Hill", "Søren & Co"]}, lifetime=60)
+        named = [{"callsign": "Hill"}, {"callsign": "Søren & Co"}]
+        assert recipients(data) == named
+        assert recipients(wire.decode(wire.encode(data))[0]) == named
+        assert json.dumps(record) == before
+    assert recipients(events.outgoing(CHAT)) == []
+    assert recipients(events.outgoing({"kind": "xml", "xml": raw.decode()})) == [
+        {"callsign": "Old"}
+    ]
+
+
+@pytest.mark.parametrize("to", [[], None, "Hill", [""], [" "], ["Hill", 7], ["Hill", "Hill"], {}])
+def test_unusable_recipients_never_mean_everyone(to):
+    with pytest.raises(wire.Rejected) as caught:
+        events.outgoing({**CHAT, "to": to})
+    assert caught.value.reason == "invalid_recipients"
+
+
+@pytest.mark.parametrize(
+    "record,reason,field",
+    [
+        ([1], "not_an_object", None),
+        ({**CHAT, "kind": "shout"}, "unsupported_kind", None),
+        ({k: v for k, v in CHAT.items() if k != "text"}, "missing_field", "text"),
+        ({**CHAT, "txet": "private words"}, "unknown_field", None),
+        ({**CHAT, "uid": "private words"}, "unknown_field", None),
+        ({"kind": "xml"}, "missing_field", "xml"),
+        ({"objects": [{}]}, "missing_field", "object_kind"),
+        ({"objects": [{"object_kind": "private words"}]}, "unsupported_object", None),
+        ({"objects": [{"object_kind": "entity", "a": "private words"}]}, "invalid_object", None),
+    ],
+)
+def test_a_refused_record_says_what_is_wrong_without_repeating_it(record, reason, field):
+    with pytest.raises(wire.Rejected) as caught:
+        events.outgoing(record)
+    assert (caught.value.reason, caught.value.field) == (reason, field)
+    assert "private words" not in str(caught.value)

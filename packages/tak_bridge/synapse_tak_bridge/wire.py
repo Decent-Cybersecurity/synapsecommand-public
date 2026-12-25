@@ -43,7 +43,19 @@ TYPED = {
 }
 
 
-class BadMessage(ValueError):
+class Rejected(ValueError):
+    """The bridge refuses one message.
+
+    `reason` is a fixed code and `field` a name this package defines. Both are safe to log. The
+    text of other exceptions is not, because it can repeat a part of the message.
+    """
+
+    def __init__(self, message, reason, field=None):
+        super().__init__(message)
+        self.reason, self.field = reason, field
+
+
+class BadMessage(Rejected):
     """One message cannot be used, but its frame was complete, so the next one can be read."""
 
 
@@ -292,5 +304,5 @@ async def read_frame(reader, binary):
             try:
                 return decode(payload)[0]
             except ValueError as exc:
-                raise BadMessage("undecodable TAK v1 message") from exc
+                raise BadMessage("undecodable TAK v1 message", "undecodable_message") from exc
     raise ValueError("invalid TAK frame length")
