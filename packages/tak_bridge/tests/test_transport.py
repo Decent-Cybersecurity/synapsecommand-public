@@ -201,27 +201,34 @@ def test_cli_can_interrupt_while_waiting_for_another_record():
         server.settimeout(30)
         package = Path(__file__).resolve().parents[1]
         paths = [str(package), str(package.parent / "cdm"), os.getenv("PYTHONPATH", "")]
-        proc = subprocess.Popen(
-            [
-                sys.executable,
-                "-m",
-                "synapse_tak_bridge.cli",
-                "connect",
-                HOST,
-                str(server.getsockname()[1]),
-                "--transport",
-                "tcp",
-                "--protocol",
-                "xml",
-                "--send-stdin",
-                "--heartbeat",
-                "0",
-            ],
-            env={**os.environ, "PYTHONPATH": os.pathsep.join(paths)},
-            stdin=subprocess.PIPE,
-            stderr=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-        )
+        # A shell starts a background job with SIGINT ignored, and a child inherits that. Python
+        # then installs no KeyboardInterrupt handler, so the signal sent below would be lost.
+        # The console case is the one under test: a handler held here is the default in the child.
+        inherited = signal.signal(signal.SIGINT, signal.default_int_handler)
+        try:
+            proc = subprocess.Popen(
+                [
+                    sys.executable,
+                    "-m",
+                    "synapse_tak_bridge.cli",
+                    "connect",
+                    HOST,
+                    str(server.getsockname()[1]),
+                    "--transport",
+                    "tcp",
+                    "--protocol",
+                    "xml",
+                    "--send-stdin",
+                    "--heartbeat",
+                    "0",
+                ],
+                env={**os.environ, "PYTHONPATH": os.pathsep.join(paths)},
+                stdin=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+            )
+        finally:
+            signal.signal(signal.SIGINT, inherited)
         try:
             with server.accept()[0] as peer:
                 peer.settimeout(10)
