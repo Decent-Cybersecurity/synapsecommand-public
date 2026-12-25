@@ -556,6 +556,7 @@ SHIPPED_FIXTURE_DIRS = {"adsb": "adsb", "aixm45": "aixm45", "aixm511": "aixm511"
                         "oldi": "oldi",
                         "aidc": "aidc",
                         "fixm": "fixm",
+                        "netrid": "netrid",
                         "iwxxm": "iwxxm",
                         "readsb_trace": "readsb_trace",
                         "tacticalapi": "tacticalapi", "tak": "tak"}

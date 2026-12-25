@@ -1,0 +1,221 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "accuracy_basis": "accuracy_m is null: the interface states categories that bound an error and no probability, and the CDM field is one sigma",
+      "affiliation_basis": "UNKNOWN: the interface states no side",
+      "entity_id_basis": "the flight id, which the display provider issues; it need not be the id the remote ID system uses",
+      "entity_type_basis": "a flight is an aircraft, whatever its aircraft_type or without one",
+      "kinematics_basis": "ground speed in m/s, track in degrees east of true north, vertical speed in m/s positive up, as stated; absent, null and a special value are unknown, never zero",
+      "null_fields": [],
+      "position_source_basis": "UNKNOWN: the interface does not say how a position was obtained",
+      "recent_paths_basis": "the paths' positions state no instant, so no Track is made of them; they are in the residual",
+      "reported": {
+        "aircraft_type": "HybridLift",
+        "height_m": null,
+        "height_reference": "GroundLevel",
+        "horizontal_accuracy": "HAUnknown",
+        "msl_altitude_m": null,
+        "msl_reference_datum": null,
+        "recent_path_count": 0,
+        "recent_position_count": 0,
+        "speed_accuracy": "SAUnknown",
+        "timestamp_accuracy_s": null,
+        "vertical_accuracy": "VAUnknown"
+      },
+      "special_values": [
+        "current_state.speed",
+        "current_state.track",
+        "current_state.vertical_speed",
+        "most_recent_position.height.distance"
+      ],
+      "symbol_basis": "derived from the affiliation; the interface states no symbol",
+      "unknown_keys": [],
+      "valid_from_basis": "current_state.timestamp, when the display provider generated the message; the position is of that instant to within timestamp_accuracy, where one is stated",
+      "vertical_basis": "none: the response states no height the CDM has a reference for"
+    },
+    "confidence": null,
+    "entity_id": "d5e3e538-40aa-5abe-9521-2f3dab3bae58",
+    "entity_type": "PLATFORM",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 56.801,
+      "lon": 23.402,
+      "position_source": "UNKNOWN",
+      "vertical": null
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "flights": [
+          {
+            "aircraft_type": "HybridLift",
+            "current_state": {
+              "operational_status": "Emergency",
+              "speed": 255.0,
+              "speed_accuracy": "SAUnknown",
+              "timestamp": "2026-12-22T10:00:00Z",
+              "track": 361,
+              "vertical_speed": 63
+            },
+            "id": "EX-RID-0031",
+            "most_recent_position": {
+              "accuracy_h": "HAUnknown",
+              "accuracy_v": "VAUnknown",
+              "height": {
+                "distance": -1000.0,
+                "reference": "GroundLevel"
+              },
+              "lat": 56.801,
+              "lng": 23.402
+            }
+          }
+        ]
+      },
+      "namespace": "InterUSS Remote ID Display Data Observation"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "netrid",
+      "adapter_version": "1.0.0",
+      "format_name": "InterUSS Remote ID Display Data Observation",
+      "format_version": "0.3.0 (interuss/automated_testing_interfaces commit 1d90915b74e6)",
+      "observed_at": "2026-12-22T10:00:00.000Z",
+      "original_id": "EX-RID-0031",
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "NETRID",
+      "transformations": [
+        "flights[*].current_state.timestamp: the RFC 3339 date-time is converted to UTC and rendered with three decimals, cutting any further digits",
+        "flights[*]: a speed of 255, a vertical speed of 63, a track of 361 or a height of -1000 is read as no value, as the publisher's evaluator of this interface reads it, and becomes an absent field; the residual keeps the number"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "EX-RID-0031",
+        "system": "NETRID"
+      }
+    ],
+    "status": {
+      "attributes": {},
+      "namespace": "InterUSS Remote ID Display Data Observation",
+      "since": null,
+      "state": "Emergency"
+    },
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-12-22T10:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "accuracy_basis": "accuracy_m is null: the interface states categories that bound an error and no probability, and the CDM field is one sigma",
+      "affiliation_basis": "UNKNOWN: the interface states no side",
+      "entity_id_basis": "the flight id, which the display provider issues; it need not be the id the remote ID system uses",
+      "entity_type_basis": "a flight is an aircraft, whatever its aircraft_type or without one",
+      "kinematics_basis": "ground speed in m/s, track in degrees east of true north, vertical speed in m/s positive up, as stated; absent, null and a special value are unknown, never zero",
+      "null_fields": [],
+      "position_source_basis": "UNKNOWN: the interface does not say how a position was obtained",
+      "recent_paths_basis": "the paths' positions state no instant, so no Track is made of them; they are in the residual",
+      "reported": {
+        "aircraft_type": null,
+        "height_m": null,
+        "height_reference": null,
+        "horizontal_accuracy": null,
+        "msl_altitude_m": null,
+        "msl_reference_datum": null,
+        "recent_path_count": 0,
+        "recent_position_count": 0,
+        "speed_accuracy": null,
+        "timestamp_accuracy_s": null,
+        "vertical_accuracy": null
+      },
+      "special_values": [
+        "current_state.track"
+      ],
+      "symbol_basis": "derived from the affiliation; the interface states no symbol",
+      "unknown_keys": [],
+      "valid_from_basis": "current_state.timestamp, when the display provider generated the message; the position is of that instant to within timestamp_accuracy, where one is stated",
+      "vertical_basis": "alt, metres above the WGS 84 ellipsoid"
+    },
+    "confidence": null,
+    "entity_id": "fa477376-b6a9-538d-a3d2-0e02be9a36c2",
+    "entity_type": "PLATFORM",
+    "integrity": null,
+    "kinematics": {
+      "climb_mps": 0.5,
+      "course_deg": null,
+      "speed_mps": 3.0
+    },
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": 40.0,
+      "lat": 56.802,
+      "lon": 23.403,
+      "position_source": "UNKNOWN",
+      "vertical": {
+        "reference": "HAE",
+        "uncertainty": null,
+        "unit": "m",
+        "value": 40.0
+      }
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "flights": [
+          {
+            "current_state": {
+              "speed": 3.0,
+              "timestamp": "2026-12-22T10:00:00Z",
+              "track": 361,
+              "vertical_speed": 0.5
+            },
+            "id": "EX-RID-0032",
+            "most_recent_position": {
+              "alt": 40.0,
+              "lat": 56.802,
+              "lng": 23.403
+            }
+          }
+        ]
+      },
+      "namespace": "InterUSS Remote ID Display Data Observation"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "netrid",
+      "adapter_version": "1.0.0",
+      "format_name": "InterUSS Remote ID Display Data Observation",
+      "format_version": "0.3.0 (interuss/automated_testing_interfaces commit 1d90915b74e6)",
+      "observed_at": "2026-12-22T10:00:00.000Z",
+      "original_id": "EX-RID-0032",
+      "record_index": 1,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "NETRID",
+      "transformations": [
+        "flights[*].current_state.timestamp: the RFC 3339 date-time is converted to UTC and rendered with three decimals, cutting any further digits",
+        "flights[*]: a speed of 255, a vertical speed of 63, a track of 361 or a height of -1000 is read as no value, as the publisher's evaluator of this interface reads it, and becomes an absent field; the residual keeps the number"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "EX-RID-0032",
+        "system": "NETRID"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-12-22T10:00:00.000Z",
+    "valid_to": null
+  }
+]

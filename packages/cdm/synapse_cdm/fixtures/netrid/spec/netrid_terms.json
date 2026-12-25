@@ -1,0 +1,57 @@
+{
+  "adapter": "netrid",
+  "license_class_supported_by_these_readings": "OPEN",
+  "mapping_rule_applied": "The mapping rule the ais terms record quotes (fixtures/ais/spec/ais_terms.json): an open licence released by its author -> OPEN. Applied: the interface definition is published by InterUSS under the Apache License 2.0.",
+  "not_committed": "A reading of the publishers' own repositories. No file of theirs is tracked here, no description of theirs is reproduced, and this record states no permission.",
+  "read_at": "2026-12-25",
+  "standards": [
+    {
+      "availability": "free_public_repository",
+      "fetched_at": "2026-12-25",
+      "identifier": "interuss/automated_testing_interfaces, LICENSE.md",
+      "name": "The licence file of the repository that holds the definition",
+      "page_url": "https://github.com/interuss/automated_testing_interfaces/blob/1d90915b74e6259299465aba6266db1d84133020/LICENSE.md",
+      "publisher": "InterUSS",
+      "licence": "Apache License, Version 2.0",
+      "evidence": "the file is the licence's text; it entered with the repository's first commit, 461312f (2022-10-24), before either definition file. No file under rid/ states other terms.",
+      "notes": "The definition files stand in this repository itself, as the publisher's own interface for automated tests; no submodule is involved."
+    },
+    {
+      "availability": "free_public_repository",
+      "fetched_at": "2026-12-25",
+      "identifier": "interuss/tsc, CONTRIBUTING.md",
+      "name": "The publisher's contribution terms",
+      "page_url": "https://github.com/interuss/tsc/blob/654dfa1eac5b902139da1ea2da4c1cbf957a8412/CONTRIBUTING.md",
+      "publisher": "InterUSS Technical Steering Committee",
+      "quoted": "your contributions will be licensed under the Apache License Version 2.0",
+      "notes": "A contributor licence agreement is required of every contributor."
+    },
+    {
+      "availability": "free_public_repository",
+      "fetched_at": "2026-12-25",
+      "identifier": "uastech/standards at dd4016b09fc8cb98f30c2a17b5a088fb2995ab54",
+      "name": "The unofficial API definition that follows ASTM F3411",
+      "page_url": "https://github.com/uastech/standards/tree/dd4016b09fc8cb98f30c2a17b5a088fb2995ab54",
+      "publisher": "uastech",
+      "licence": "none stated",
+      "evidence": "the repository has a README.md, a remoteid directory and a tools directory; it has no licence file, neither README nor any file header states terms, and the hosting service detects no licence.",
+      "notes": "NOT USED. The publisher's dss and monitoring repositories, both under the Apache License 2.0, hold this definition only as git submodules that point here, so their licence file does not cover it."
+    },
+    {
+      "availability": "purchase",
+      "fetched_at": "2026-12-25",
+      "identifier": "ASTM F3411",
+      "name": "Standard Specification for Remote ID and Tracking",
+      "page_url": "https://store.astm.org/f3411-22a.html",
+      "publisher": "ASTM International",
+      "licence": "sold",
+      "evidence": "the store page offers it at a price; it is not held and was not read",
+      "notes": "NOT USED."
+    }
+  ],
+  "shared_text": {
+    "finding": "9 of the 55 descriptions in the two definition files read the same as descriptions in the unlicensed definition: eight in commons.yaml (LatLngPoint, OperatorAltitude.altitude_type, RIDHeight, RIDHeight.reference, HorizontalAccuracy, VerticalAccuracy, SpeedAccuracy, TimestampAccuracy) and one in observation.yaml (UAS.eu_classification).",
+    "how_they_came_in": "six were contributed to the publisher's repository by the author of nearly all of the unlicensed definition's commits, three by another contributor of the publisher, all under the contribution terms above.",
+    "what_was_done": "none of those texts, and no other description, is reproduced or paraphrased here. The adapter holds member names, types, bounds and enumeration values only."
+  }
+}

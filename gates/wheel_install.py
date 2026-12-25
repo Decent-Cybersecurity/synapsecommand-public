@@ -382,6 +382,11 @@ PACKAGE_ONLY_TESTS = (
     # runs the packaged builder's `--check`, all through `synapse_cdm.__file__`, writing only
     # under `tmp_path`.
     "test_cdm_aidc_adapter.py",
+    # `test_cdm_netrid_adapter.py` is package-only (2026-12-25, the `netrid` landing): it reads the
+    # adapter, its packaged fixtures, twins, goldens, refused payloads and pin under
+    # `fixtures/netrid/` and runs the packaged builder's `--check`, all through
+    # `synapse_cdm.__file__`, writing only under `tmp_path`.
+    "test_cdm_netrid_adapter.py",
 )
 
 #: The other half, each with the repository fact it is about. Not "the rest" — naming the reason

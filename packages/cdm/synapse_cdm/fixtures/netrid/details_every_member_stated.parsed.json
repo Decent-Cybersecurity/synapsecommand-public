@@ -1,0 +1,20 @@
+{
+  "operator": {
+    "id": "EXOPR0001",
+    "location": {
+      "lat": 57.0498,
+      "lng": 21.3991
+    },
+    "altitude": {
+      "altitude": 51.4,
+      "altitude_type": "Takeoff"
+    }
+  },
+  "uas": {
+    "id": "EX-UAS-0001",
+    "eu_classification": {
+      "category": "Open",
+      "class": "Class2"
+    }
+  }
+}

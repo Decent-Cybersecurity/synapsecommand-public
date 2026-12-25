@@ -1,0 +1,78 @@
+{
+  "flights": [
+    {
+      "id": "EX-RID-0011",
+      "current_state": {
+        "timestamp": "2026-12-22T10:00:00Z"
+      },
+      "aircraft_type": "Aeroplane",
+      "most_recent_position": {
+        "lat": 57.31,
+        "lng": 22.01,
+        "msl_alt": {
+          "meters": 212.5,
+          "reference_datum": "EGM2008"
+        },
+        "height": {
+          "distance": 190.0,
+          "reference": "GroundLevel"
+        }
+      }
+    },
+    {
+      "id": "EX-RID-0012",
+      "current_state": {
+        "timestamp": "2026-12-22T10:00:00Z"
+      },
+      "most_recent_position": {
+        "lat": 57.32,
+        "lng": 22.02,
+        "height": {
+          "distance": 60.0,
+          "reference": "GroundLevel"
+        }
+      }
+    },
+    {
+      "id": "EX-RID-0013",
+      "current_state": {
+        "timestamp": "2026-12-22T10:00:00Z"
+      },
+      "most_recent_position": {
+        "lat": 57.33,
+        "lng": 22.03,
+        "height": {
+          "distance": 45.0,
+          "reference": "TakeoffLocation"
+        }
+      }
+    },
+    {
+      "id": "EX-RID-0014",
+      "current_state": {
+        "timestamp": "2026-12-22T10:00:00Z"
+      },
+      "most_recent_position": {
+        "lat": 57.34,
+        "lng": 22.04,
+        "msl_alt": {
+          "meters": 88.0,
+          "reference_datum": "W84"
+        }
+      }
+    },
+    {
+      "id": "EX-RID-0015",
+      "current_state": {
+        "timestamp": "2026-12-22T10:00:00Z"
+      },
+      "most_recent_position": {
+        "lat": 57.35,
+        "lng": 22.05,
+        "msl_alt": {
+          "meters": 77.0
+        }
+      }
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # `synapse_cdm` — the Canonical Data Model and adapter framework
 
-Forty-nine integration adapters are shipped: PNTMAP GNSS alerts, TAK / Cursor-on-Target, AIS / NMEA
+Fifty integration adapters are shipped: PNTMAP GNSS alerts, TAK / Cursor-on-Target, AIS / NMEA
 0183 AIVDM, ADS-B 1090ES extended squitter, Picogrid Legion, ASTERIX category 021, STANAG 4676 /
 AEDP-12 Edition B NITS tracks, STANAG 4607 / AEDP-4607 Edition A GMTI, STANAG 4609 / MISP-2019.1 UAS
 Datalink Local Set KLV metadata, ASTERIX category 048 monoradar target reports, ASTERIX category 034
@@ -22,10 +22,10 @@ CESMO Internal Exchanges (the internal contract of the CESMO and EOB engineering
 4658), the SC ISR gateway record of the STANAG 4559 translation layer in its catalogue, stream and
 workflow families (this project's internal record contract, not a NATO wire message), IWXXM 2025-2
 METAR, SPECI and TAF, FIXM FF-ICE flight messages, AIXM 4.5 snapshot and update documents, ADEXP
-flight plan messages, OLDI co-ordination messages, and AIDC interfacility messages. Without a
-canonical model in the middle, forty-nine adapters means one thousand one hundred and seventy-six
-translations and forty-nine private notions of "a contact". With one, an adapter is a thin
-translator and nothing else.
+flight plan messages, OLDI co-ordination messages, AIDC interfacility messages, and InterUSS remote
+ID display data. Without a canonical model in the middle, fifty adapters means one thousand two
+hundred and twenty-five translations and fifty private notions of "a contact". With one, an adapter
+is a thin translator and nothing else.
 
 **Shipped so far:**
 
@@ -81,6 +81,7 @@ translator and nothing else.
 | [`adexp`](adapters/adexp.py) 1.0.0 | ingest | ADEXP, the ATS Data Exchange Presentation (EUROCONTROL-SPEC-107 Edition 4.0, pinned by digest and not carried; 1 MiB at most): one message about one flight's plan, slot or progress, as its text or its parsed twin → one `PLAN_INJECT` or `STATUS_CHANGE` Event whose `payload.adexp` is the flight as the message states it, and one ROUTE `PlanObject` when every route point has coordinates in the message; no named point, airway or procedure is resolved, no aircraft Entity is made, identity is the IFPLID and never the call sign, and a message without a time needs the caller's as-of context; proposals, requests, repetitive plans, airspace, code-assignment and co-ordination messages are refused |
 | [`oldi`](adapters/oldi.py) 1.0.0 | ingest | OLDI, On-Line Data Interchange (EUROCONTROL-SPEC-106 Edition 6.0, pinned by digest and not carried; 1 MiB at most): one co-ordination message between two ATC units, in ADEXP, as its text or its parsed twin → one `STATUS_CHANGE` Event whose `payload.oldi` is the transfer as the message states it, a point or a gate, a time and a level, with the role of the message (a proposal is not an agreement) and the messages it refers to; identity is the message number and never the call sign, the caller states the day through an as-of context, no state is held between messages, no aircraft Entity and no PlanObject is made, and the ICAO format of earlier editions is refused |
 | [`aidc`](adapters/aidc.py) 1.0.0 | ingest | AIDC, ATS Interfacility Data Communications (Pan Regional ICD Version 1.0 of ICAO's NAT and APAC groups, pinned by digest and not carried; 64 KiB at most): one message between two ATS units, with the header that holds its number, time stamp and checksum, as its text or its parsed twin → one Event whose `payload.aidc` is the message as stated: the estimate with its block level, crossing condition, Mach number and deviation, the track update, the data link logon or the error report; `PLAN_INJECT` for a current flight plan, `STATUS_CHANGE` for the other twenty, a WARNING for EMG; the fields whose syntax is ICAO Doc 4444's stay text, a wrong checksum or a missing header is refused, no state is held between messages, and no aircraft Entity and no PlanObject is made |
+| [`netrid`](adapters/netrid.py) 1.0.0 | ingest | InterUSS remote ID display data: one response of the Remote ID Display Data Observation interface 0.3.0 (pinned by commit and digest and not carried; 16 MiB at most), as its octets or as a parsed object → one `Entity` for each flight with its stated position, height and motion, and one ANNOTATION `PlanObject` for each cluster; a details response → one `Entity` under the flight id and instant the caller gives, with the operator and the aircraft's identifier in the residual only, because they are personal data; recent paths state no instants, so no Track is made; nothing is claimed about ASTM F3411, which was not read |
     external format ──▶ Adapter.to_cdm() ──▶ Entity | Event | Track | PlanObject ──▶ platform
     platform        ──▶ Adapter.from_cdm() ─▶ external format          (egress, e.g. TAK)
 
@@ -383,7 +384,7 @@ structurally, and the SKIP text read "the adapter must ship its own round-trip t
 an instruction that was correct and unreachable from a wheel, because `tests/` is not packaged, so
 a consumer who installed from PyPI read a pointer to a directory they did not have. The floor a
 wheel-only consumer got was **ingress** conformance, and egress byte-exactness was proved only in a
-clone. Every adapter that declares an egress direction was affected — twenty-two of the forty-nine
+clone. Every adapter that declares an egress direction was affected — twenty-two of the fifty
 shipped adapters, every one of which now declares its tolerance: the eleven that existed on
 2026-09-16 each emitted something the check could not parse as JSON, and the eleven that shipped since
 (`geojson`, `c2sim`, `dis7`, `link16_gateway`, `cat010`, `cat020`, `cat019`, `cat063`, `cat065`, `cat001` and `cat002`) declared theirs from the start. The second
@@ -428,9 +429,9 @@ cannot find a site nobody has added to it. The sweep is:
 2. **Check the pair arithmetic at every site that states a number**, not just the count. Two
    documents disagreed on whether it is `N×(N−1)` or `N(N−1)/2`, which for the nine adapters of
    the day was 72 against 36; neither was wrong on its own page and together they were a
-   contradiction. At today's forty-nine adapters it is 2352 against 1176.
+   contradiction. At today's fifty adapters it is 2450 against 1225.
 3. **Read every sentence that states the count TWICE.** `symbology.py` and
-   `docs/docs/cdm/entity.mdx` both carry "so that forty-nine adapters cannot grow forty-nine
+   `docs/docs/cdm/entity.mdx` both carry "so that fifty adapters cannot grow fifty
    slightly different opinions", and commit 94c000a had to repair that sentence half-updated —
    "seven adapters cannot grow six" — which reads as prose either way.
 4. **Read the gap list's own tallies.** `FORMAT_COVERAGE.md` gap 1 counts how many adapters park

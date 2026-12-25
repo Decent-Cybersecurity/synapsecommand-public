@@ -2967,6 +2967,41 @@ document with room — the deepest XML nests 15 elements and the deepest JSON tw
   73 examples of chapters 4 and 6 are read; the pin record gives the reason for each other one.
 - **Covering tests.** `tests/test_cdm_aidc_adapter.py`.
 
+### D102 — `netrid`: the InterUSS display data observation interface 0.3.0, and nothing of ASTM F3411
+
+- **What.** The `netrid` adapter reads the two responses of one interface: the Remote ID Display Data
+  Observation, `rid/v1/observation.yaml` and the `rid/v1/commons.yaml` it refers to, in
+  `interuss/automated_testing_interfaces` at commit `1d90915b74e6`. It claims nothing about ASTM
+  F3411. `fixtures/netrid/spec/netrid_pin.json` states the files, their digests and every line read;
+  `fixtures/netrid/spec/netrid_terms.json` states the licence readings.
+- **Why.** The standard is sold and is not held. The unofficial API definition that follows it
+  (`uastech/standards`) states no licence, and the publisher's Apache-2.0 repositories hold it as a
+  git submodule, so their licence file does not cover it. The observation interface is the
+  publisher's own document in its own repository, under the Apache License 2.0 by its licence file
+  and its contribution terms.
+- **Alternatives.** The unofficial definition, or the types generated from it (no licence). Reading
+  the exchange between service providers and display providers from the observation interface's
+  schemas: one source read and another claimed. A position inside `current_state`, where a comment of
+  the definition plans to move it, is refused for that reason and not read as an unknown member.
+- **Known limit of the reading.** Nine descriptions in the two files read the same as descriptions in
+  the unlicensed definition. The terms record names them, and no description of either is reproduced.
+- **Covering tests.** `tests/test_cdm_netrid_adapter.py`: the tables against the pin, and the refusals.
+
+### D103 — Personal data stays in the residual, a cluster is an annotation, and recent paths are no Track
+
+- **What.** The operator's identifier, location and altitude and the aircraft's identifier are in the
+  residual of the details Entity and nowhere else. A details response names neither its flight nor an
+  instant, so the caller gives both (`NetridAdapter(flight_id=..., as_of=AsOf(instant, basis))`). A
+  cluster is an ANNOTATION `PlanObject`. Recent paths are counted and stay in the residual.
+- **Why.** A typed field is copied, indexed and projected; the residual is the one place a caller can
+  empty before storing the object. A cluster is an area whose flights the provider withholds, so an
+  Entity would be an aircraft nobody stated. A recent position states no instant, and the rule that
+  reads a list as a Track rests on each element stating its own.
+- **Alternatives.** The operator as an Entity with a position (a person placed on the map from a
+  registration record). A Track whose samples share the flight's timestamp (instants nobody stated).
+- **Covering tests.** The personal data, cluster and recent path tests of
+  `tests/test_cdm_netrid_adapter.py`.
+
 ## Progress
 
 ### Phase 0 — Baseline, source pins and normative resources — COMPLETE (2026-09-20)

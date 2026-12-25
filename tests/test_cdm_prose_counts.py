@@ -27,8 +27,8 @@ pattern that stops matching is a FAILURE with the path and the pattern quoted, a
 re-anchor it deliberately rather than to delete the row.
 
 The double-count sites are the ones this exists for most. `symbology.py` and
-`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that forty-nine adapters
-cannot grow forty-nine slightly different opinions" — and that is exactly the shape that half-edited
+`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that fifty adapters
+cannot grow fifty slightly different opinions" — and that is exactly the shape that half-edited
 last time: commit 94c000a had to repair "seven adapters cannot grow six slightly different
 opinions", a sentence that had been half-updated and read as prose either way.
 """
@@ -123,6 +123,17 @@ def spelled(word: str) -> int:
         f"{word!r} is not a number word this test knows. Either it is a typo, or a count is "
         "now spelled a way nothing here parses — both need a human, which is the point"
     )
+
+
+def test_a_count_past_a_thousand_is_read_in_its_two_shapes_only():
+    assert spelled("one thousand and thirty-five") == 1035 == pairs(46)
+    assert spelled("one thousand one hundred and twenty-eight") == 1128 == pairs(48)
+    assert spelled("one thousand two hundred and twenty-five") == 1225 == pairs(50)
+    for word in ("ten hundred and thirty-five", "one thousand thirty-five", "thousand and one",
+                 "one thousand and one hundred", "one thousand two hundred twenty-five",
+                 "one thousand twelve hundred", "one thousand"):
+        with pytest.raises(AssertionError):
+            spelled(word)
 
 
 def pairs(n: int) -> int:

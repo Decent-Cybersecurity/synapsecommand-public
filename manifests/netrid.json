@@ -1,0 +1,209 @@
+{
+  "adapter": {
+    "adapter_version": "1.0.0",
+    "binding": "standard-encoding",
+    "capabilities": {
+      "directions_exercised": [
+        "ingest"
+      ],
+      "limits": {
+        "absent_because": {
+          "max_decompressed_bytes": "this adapter accepts no compressed payload; HTTP content encoding is the caller's to undo, so there is no expansion to bound",
+          "max_parse_seconds": "no wall-clock bound is enforced: this module reads no clock, and the byte, depth, object and carried-copy bounds make every walk linear in a bounded input; the conformance suite's worker kills a decode that overruns its deadline"
+        },
+        "declared_because": {
+          "max_depth": {
+            "enforced_at": "the base class: `Adapter.__init_subclass__`'s wrapper calls `adapter.enforce_depth_bound` on the octets and on a parsed object before this class's `to_cdm` runs",
+            "kind": "implementation_cap",
+            "source": "A response nests eight containers (a height in a position of a recent path); a member the interface does not name can add more. 96 (`MAX_DEPTH`) follows the repository's rule of at least eight times the deepest JSON document shipped beside the fixtures, a golden that nests ten, rounded up. This is an IMPLEMENTATION CAP and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_parser_safety.py::test_the_json_adapters_declare_a_depth_bound_and_refuse_a_document_past_it"
+          },
+          "max_input_bytes": {
+            "enforced_at": "`Adapter.__init_subclass__` wraps this class's own `to_cdm` with `enforce_input_bound` at class-definition time (`adapter.py`, `_bind_input_bound`), so the octets are measured and refused before this module decodes anything",
+            "kind": "implementation_cap",
+            "source": "The interface states no maximum response size. A flight with a minute of recent positions is about 10 kB, so 16 MiB (16 777 216 octets, `MAX_INPUT_BYTES`, `adapters/netrid.py`) holds more than a thousand of them. This is an IMPLEMENTATION CAP and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_input_bounds.py::test_every_adapter_refuses_one_octet_over_its_declared_bound"
+          },
+          "max_objects": {
+            "enforced_at": "`to_cdm`, before any flight or cluster is read: the lengths of the two lists are added and compared, refused `too-many-objects`",
+            "kind": "implementation_cap",
+            "source": "One object per flight and one per cluster. The interface states no maximum; 10 000 (`MAX_OBJECTS`) is far above what one view shows. This is an IMPLEMENTATION CAP and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_netrid_adapter.py::test_max_objects_admits_the_bound_and_refuses_one_past"
+          }
+        },
+        "max_decompressed_bytes": null,
+        "max_depth": 96,
+        "max_input_bytes": 16777216,
+        "max_objects": 10000,
+        "max_parse_seconds": null
+      },
+      "message_types": [
+        "GetDisplayDataResponse (GET /display_data): one Entity per flight and one ANNOTATION PlanObject per cluster",
+        "GetDetailsResponse (GET /display_data/{id}): one Entity, under the caller's flight id and as-of instant"
+      ],
+      "unknown_fields": "preserved",
+      "unknown_fields_basis": "the residual of each object holds its own flight or cluster whole, and every member of the response beside the two lists, so a member the interface does not name is kept at its own path; the names inside a flight are also listed at `attributes.unknown_keys`. A response with no flight and no cluster yields no object to keep one on",
+      "wire": true
+    },
+    "claim_external_system": null,
+    "claim_status": "VERIFIED",
+    "constituents": [],
+    "direction": "ingest",
+    "evidence": {
+      "available": false
+    },
+    "format": {
+      "name": "InterUSS Remote ID Display Data Observation",
+      "version": "0.3.0 (interuss/automated_testing_interfaces commit 1d90915b74e6)"
+    },
+    "id": "netrid",
+    "license_class": "OPEN",
+    "limitations": [
+      {
+        "id": "not-astm-f3411",
+        "notes": null,
+        "severity": null,
+        "summary": "reads the InterUSS display data observation interface and claims nothing about ASTM F3411, which was not read",
+        "unsupported_paths": []
+      },
+      {
+        "id": "position-beside-current-state",
+        "notes": null,
+        "severity": null,
+        "summary": "a flight with a position inside `current_state` is refused, because version 0.3.0 states it beside that member",
+        "unsupported_paths": []
+      },
+      {
+        "id": "testing-interface",
+        "notes": null,
+        "severity": null,
+        "summary": "the interface was written for automated tests of display providers, and no provider's response is part of the evidence",
+        "unsupported_paths": []
+      },
+      {
+        "id": "personal-data-in-the-residual",
+        "notes": null,
+        "severity": null,
+        "summary": "operator and aircraft identifiers and an operator's location and altitude stay in the residual; removing them is the caller's",
+        "unsupported_paths": []
+      },
+      {
+        "id": "details-need-the-callers-context",
+        "notes": null,
+        "severity": null,
+        "summary": "a details response is refused without the caller's flight id and as-of instant, because it states neither",
+        "unsupported_paths": []
+      },
+      {
+        "id": "flight-without-a-timestamp",
+        "notes": null,
+        "severity": null,
+        "summary": "a flight without a timestamp is refused unless the caller gives an as-of instant",
+        "unsupported_paths": []
+      },
+      {
+        "id": "recent-paths-are-no-track",
+        "notes": null,
+        "severity": null,
+        "summary": "no Track is made of recent paths, because their positions state no instants",
+        "unsupported_paths": []
+      },
+      {
+        "id": "accuracy-categories-not-converted",
+        "notes": null,
+        "severity": null,
+        "summary": "accuracy categories are carried as words, and `accuracy_m` stays null",
+        "unsupported_paths": []
+      },
+      {
+        "id": "takeoff-height-has-no-reference",
+        "notes": null,
+        "severity": null,
+        "summary": "a height above the takeoff location is reported and not mapped",
+        "unsupported_paths": []
+      },
+      {
+        "id": "special-values-from-the-evaluator",
+        "notes": null,
+        "severity": null,
+        "summary": "speed 255, vertical speed 63, track 361 and height -1000 are read as no value, as the publisher's evaluator reads them; the definition names none of them",
+        "unsupported_paths": []
+      },
+      {
+        "id": "flight-id-is-the-providers",
+        "notes": null,
+        "severity": null,
+        "summary": "flight ids of different display providers are neither matched nor kept apart",
+        "unsupported_paths": []
+      },
+      {
+        "id": "cluster-has-no-identity",
+        "notes": null,
+        "severity": null,
+        "summary": "a cluster states no identifier, so its object id does not follow it from one response to the next",
+        "unsupported_paths": []
+      },
+      {
+        "id": "cluster-box",
+        "notes": null,
+        "severity": null,
+        "summary": "a cluster box without area, or 180 degrees wide or more, is refused",
+        "unsupported_paths": []
+      },
+      {
+        "id": "emergency-raises-no-event",
+        "notes": null,
+        "severity": null,
+        "summary": "an `Emergency` status is the Entity's status and raises no Event",
+        "unsupported_paths": []
+      },
+      {
+        "id": "one-response-per-call",
+        "notes": null,
+        "severity": null,
+        "summary": "pagination, polling and correlation across calls are the caller's",
+        "unsupported_paths": []
+      },
+      {
+        "id": "no-operational-intents",
+        "notes": null,
+        "severity": null,
+        "summary": "operational intents (ASTM F3548) are another interface and are not read",
+        "unsupported_paths": []
+      },
+      {
+        "id": "empty-response",
+        "notes": null,
+        "severity": null,
+        "summary": "a response with no flight and no cluster yields no object, so nothing else it states is kept",
+        "unsupported_paths": []
+      },
+      {
+        "id": "evidence-availability",
+        "notes": null,
+        "severity": null,
+        "summary": "the evidence record for this adapter is not in the distribution, and `evidence.available` is false until a published release carries the adapter",
+        "unsupported_paths": []
+      }
+    ],
+    "limitations_empty_reason": null,
+    "maturity": {
+      "basis": "L3 PROVENANCE VERIFIED, from evidence that runs today: `python -m synapse_cdm.harness --adapter netrid` reports `translate`, `schema` and `provenance` PASS on every fixture, which carries L1 to L3, and its `lossless` column rests on the path-bound ledger (`MAPPINGS` declared) with no LOST leaf. L4 is NOT declared: this adapter is ingest-only, so the roundtrip check is inapplicable rather than passed. Every fixture is synthetic; no display provider's response is part of the evidence.",
+      "external_exercise": null,
+      "level": "L3"
+    },
+    "name": "InterUSS remote ID display data translator",
+    "payload_adapter": null,
+    "profiles": [],
+    "residual": "structured"
+  },
+  "api": {
+    "version": "3"
+  },
+  "cdm": {
+    "schema_version": "3.2.0",
+    "supported": "3.x"
+  },
+  "manifest_schema_version": "2.1.0",
+  "schema_id": "synapse.adapter-manifest/v1"
+}

@@ -1,0 +1,57 @@
+{
+  "flights": [
+    {
+      "id": "EX-RID-0001",
+      "current_state": {
+        "timestamp": "2026-12-22T11:59:58.250+02:00",
+        "timestamp_accuracy": 0.5,
+        "operational_status": "Airborne",
+        "track": 47.0,
+        "speed": 11.25,
+        "speed_accuracy": "SA1mps",
+        "vertical_speed": -1.5
+      },
+      "aircraft_type": "Helicopter",
+      "most_recent_position": {
+        "lat": 57.0512,
+        "lng": 21.4033,
+        "alt": 131.4,
+        "accuracy_h": "HA10m",
+        "accuracy_v": "VA3m",
+        "msl_alt": {
+          "meters": 109.9,
+          "reference_datum": "EGM96"
+        },
+        "height": {
+          "distance": 80.0,
+          "reference": "TakeoffLocation"
+        }
+      },
+      "recent_paths": [
+        {
+          "positions": [
+            {
+              "lat": 57.05,
+              "lng": 21.4,
+              "alt": 134.0
+            },
+            {
+              "lat": 57.0506,
+              "lng": 21.4017,
+              "alt": 132.7
+            }
+          ]
+        },
+        {
+          "positions": [
+            {
+              "lat": 57.0512,
+              "lng": 21.4033,
+              "alt": 131.4
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

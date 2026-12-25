@@ -1,7 +1,7 @@
 # Contributing
 
 This repository holds the SynapseCommand **Canonical Data Model** — the contract layer that
-forty-nine integration adapters translate into. A contract is the wrong place for a surprise, so the
+fifty integration adapters translate into. A contract is the wrong place for a surprise, so the
 rules below are short and they are enforced by something that fails a build rather than by
 review alone.
 
@@ -236,6 +236,11 @@ copied wrongly the first time it is inconvenient.
 - **Aeronautical information in AIXM 4.5: the flight plans' block.** Aerodromes, named points,
   navaids and airways as in the rule above; airspaces `XZZA1` to `XZZA9`; an organisation is
   `XZZ` and a name that says it is an exercise (added 2026-12-25).
+- **Remote ID display data: every identifier begins `EX`.** A flight id is `EX-RID-` and four
+  digits, an operator id `EXOPR` and four digits and an aircraft id `EX-UAS-` and four digits. None
+  has the form of a registration number or of a serial number a manufacturer issues. An operator is
+  a person, so an operator's location is invented like every other position and lies inside the
+  rectangle below (added 2026-12-25).
 - **Places: the Baltic rectangle, 56.0° N to 58.5° N and 20.0° E to 24.5° E.** Every position, grid
   corner, footprint vertex and tile a new fixture states lies inside it. It is the smallest
   half-degree rectangle around the positions the existing fixture READMEs name — the Gulf of

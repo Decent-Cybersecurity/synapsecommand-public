@@ -1,0 +1,18 @@
+{
+  "clusters": [
+    {
+      "corners": [
+        {
+          "lat": 57.0,
+          "lng": 21.0
+        },
+        {
+          "lat": 57.0,
+          "lng": 21.0
+        }
+      ],
+      "area_sqm": 1000.0,
+      "number_of_flights": 1
+    }
+  ]
+}

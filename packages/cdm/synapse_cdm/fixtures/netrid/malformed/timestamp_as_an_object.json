@@ -1,0 +1,12 @@
+{
+  "flights": [
+    {
+      "id": "EX-RID-0091",
+      "current_state": {
+        "timestamp": {
+          "value": "10:00"
+        }
+      }
+    }
+  ]
+}

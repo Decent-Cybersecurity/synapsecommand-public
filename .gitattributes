@@ -240,3 +240,10 @@ packages/cdm/synapse_cdm/fixtures/oldi/** -text
 # SHA-256 of every one, and `spec/build_fixtures.py --check` compares them byte for byte, so no line
 # ending may be rewritten on checkout. Added 2026-12-25 in the change that lands the adapter.
 packages/cdm/synapse_cdm/fixtures/aidc/** -text
+
+# Remote ID display data (the `netrid` adapter): `<name>.netrid` is a response body's octets, some of
+# them not JSON or not UTF-8 on purpose, beside its parsed twin, and `spec/build_fixtures.py --check`
+# compares every file byte for byte, so no line ending may be rewritten on checkout. Added
+# 2026-12-25 in the change that lands the adapter.
+packages/cdm/synapse_cdm/fixtures/netrid/** -text
+*.netrid -text -diff

@@ -1,0 +1,14 @@
+{
+  "flights": [
+    {
+      "id": "EX-RID-0091",
+      "current_state": {
+        "timestamp": "2026-12-22T10:00:00Z"
+      },
+      "most_recent_position": {
+        "lat": 90.5,
+        "lng": 21.0
+      }
+    }
+  ]
+}

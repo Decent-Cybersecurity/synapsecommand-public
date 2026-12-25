@@ -1,0 +1,65 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN: the interface states no side",
+      "entity_id_basis": "the flight id, which the display provider issues; it need not be the id the remote ID system uses",
+      "entity_type_basis": "the details of a flight; the response states no type",
+      "null_fields": [
+        "operator.location",
+        "uas"
+      ],
+      "personal_data_basis": "the operator and uas members are in the residual and nowhere else on this object, because they are personal data or lead to a person",
+      "symbol_basis": "derived from the affiliation; the interface states no symbol",
+      "unknown_keys": [],
+      "valid_from_basis": "the response states no instant; the caller's as-of context: the fixture set's own instant of the request"
+    },
+    "confidence": null,
+    "entity_id": "9e67e841-7405-52a4-869a-354e0dca7e8d",
+    "entity_type": "PLATFORM",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "operator": {
+          "altitude": {},
+          "id": "EXOPR0002",
+          "location": null
+        },
+        "uas": null
+      },
+      "namespace": "InterUSS Remote ID Display Data Observation"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "netrid",
+      "adapter_version": "1.0.0",
+      "format_name": "InterUSS Remote ID Display Data Observation",
+      "format_version": "0.3.0 (interuss/automated_testing_interfaces commit 1d90915b74e6)",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "NETRID",
+      "transformations": [
+        "entity_id: the flight id the caller requested the details with; the response states none",
+        "valid_from: the caller's as-of context: the fixture set's own instant of the request"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "EX-RID-0001",
+        "system": "NETRID"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-12-22T10:00:05.000Z",
+    "valid_to": null
+  }
+]

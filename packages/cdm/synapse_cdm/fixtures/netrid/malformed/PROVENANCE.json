@@ -1,0 +1,276 @@
+{
+  "directory": "netrid/malformed",
+  "fixtures": [
+    {
+      "classification": "PUBLIC",
+      "file": "altitude_as_text.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "an_array.netrid",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "cluster_of_half_a_flight.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "cluster_of_no_flight.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "cluster_with_one_corner.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "cluster_without_area.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "cut_short.netrid",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "duplicate_member.netrid",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "flight_not_an_object.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "flight_with_a_null_id.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "flight_with_an_empty_id.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "flight_without_an_id.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "flights_not_an_array.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "height_without_a_reference.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "latitude_out_of_range.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "lone_surrogate.netrid",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "longitude_out_of_range.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "negative_speed.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "not_a_number.netrid",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "not_utf_8.netrid",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "number_past_a_float.netrid",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "operator_location_without_latitude.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "position_without_longitude.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "speed_as_a_boolean.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "timestamp_as_an_object.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "timestamp_of_no_calendar_day.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "timestamp_without_an_offset.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "track_of_360.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "unknown_accuracy_category.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "unknown_classification.json",
+      "operational_data": false,
+      "origin": "Synthetic response written for the netrid adapter by fixtures/netrid/spec/build_fixtures.py from a literal document in that script, after the members of the InterUSS remote ID display data observation interface 0.3.0; every identifier begins EX, every position lies inside CONTRIBUTING.md's Baltic rectangle, the operators and their locations are invented, and nothing is recorded data.",
+      "personal_data": false,
+      "standard_ref": "netrid/spec/netrid_pin.json",
+      "synthetic": true
+    }
+  ],
+  "schema_id": "synapse.fixture-provenance/v1"
+}

@@ -1,0 +1,149 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "accuracy_basis": "accuracy_m is null: the interface states categories that bound an error and no probability, and the CDM field is one sigma",
+      "affiliation_basis": "UNKNOWN: the interface states no side",
+      "entity_id_basis": "the flight id, which the display provider issues; it need not be the id the remote ID system uses",
+      "entity_type_basis": "a flight is an aircraft, whatever its aircraft_type or without one",
+      "kinematics_basis": "ground speed in m/s, track in degrees east of true north, vertical speed in m/s positive up, as stated; absent, null and a special value are unknown, never zero",
+      "null_fields": [],
+      "position_source_basis": "UNKNOWN: the interface does not say how a position was obtained",
+      "recent_paths_basis": "the paths' positions state no instant, so no Track is made of them; they are in the residual",
+      "reported": {
+        "aircraft_type": "Helicopter",
+        "height_m": 80.0,
+        "height_reference": "TakeoffLocation",
+        "horizontal_accuracy": "HA10m",
+        "msl_altitude_m": 109.9,
+        "msl_reference_datum": "EGM96",
+        "recent_path_count": 2,
+        "recent_position_count": 3,
+        "speed_accuracy": "SA1mps",
+        "timestamp_accuracy_s": 0.5,
+        "vertical_accuracy": "VA3m"
+      },
+      "special_values": [],
+      "symbol_basis": "derived from the affiliation; the interface states no symbol",
+      "unknown_keys": [],
+      "valid_from_basis": "current_state.timestamp, when the display provider generated the message; the position is of that instant to within timestamp_accuracy, where one is stated",
+      "vertical_basis": "alt, metres above the WGS 84 ellipsoid"
+    },
+    "confidence": null,
+    "entity_id": "9e67e841-7405-52a4-869a-354e0dca7e8d",
+    "entity_type": "PLATFORM",
+    "integrity": null,
+    "kinematics": {
+      "climb_mps": -1.5,
+      "course_deg": 47.0,
+      "speed_mps": 11.25
+    },
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": 131.4,
+      "lat": 57.0512,
+      "lon": 21.4033,
+      "position_source": "UNKNOWN",
+      "vertical": {
+        "reference": "HAE",
+        "uncertainty": null,
+        "unit": "m",
+        "value": 131.4
+      }
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "flights": [
+          {
+            "aircraft_type": "Helicopter",
+            "current_state": {
+              "operational_status": "Airborne",
+              "speed": 11.25,
+              "speed_accuracy": "SA1mps",
+              "timestamp": "2026-12-22T11:59:58.250+02:00",
+              "timestamp_accuracy": 0.5,
+              "track": 47.0,
+              "vertical_speed": -1.5
+            },
+            "id": "EX-RID-0001",
+            "most_recent_position": {
+              "accuracy_h": "HA10m",
+              "accuracy_v": "VA3m",
+              "alt": 131.4,
+              "height": {
+                "distance": 80.0,
+                "reference": "TakeoffLocation"
+              },
+              "lat": 57.0512,
+              "lng": 21.4033,
+              "msl_alt": {
+                "meters": 109.9,
+                "reference_datum": "EGM96"
+              }
+            },
+            "recent_paths": [
+              {
+                "positions": [
+                  {
+                    "alt": 134.0,
+                    "lat": 57.05,
+                    "lng": 21.4
+                  },
+                  {
+                    "alt": 132.7,
+                    "lat": 57.0506,
+                    "lng": 21.4017
+                  }
+                ]
+              },
+              {
+                "positions": [
+                  {
+                    "alt": 131.4,
+                    "lat": 57.0512,
+                    "lng": 21.4033
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "namespace": "InterUSS Remote ID Display Data Observation"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "netrid",
+      "adapter_version": "1.0.0",
+      "format_name": "InterUSS Remote ID Display Data Observation",
+      "format_version": "0.3.0 (interuss/automated_testing_interfaces commit 1d90915b74e6)",
+      "observed_at": "2026-12-22T09:59:58.250Z",
+      "original_id": "EX-RID-0001",
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "NETRID",
+      "transformations": [
+        "flights[*].current_state.timestamp: the RFC 3339 date-time is converted to UTC and rendered with three decimals, cutting any further digits"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "EX-RID-0001",
+        "system": "NETRID"
+      }
+    ],
+    "status": {
+      "attributes": {},
+      "namespace": "InterUSS Remote ID Display Data Observation",
+      "since": null,
+      "state": "Airborne"
+    },
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-12-22T09:59:58.250Z",
+    "valid_to": null
+  }
+]

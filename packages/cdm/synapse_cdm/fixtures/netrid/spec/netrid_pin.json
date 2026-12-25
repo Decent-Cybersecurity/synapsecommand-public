@@ -1,0 +1,607 @@
+{
+  "what_this_is": "The pin record of the netrid adapter: the interface definition its reading rests on, by repository, commit and digest, the terms, every member the adapter reads with its line, the places where the definition leaves a reading open and how each was read, and what was not used. It holds no copy of any of the files.",
+  "adapter": {
+    "name": "netrid",
+    "ordinal": 51,
+    "direction": "ingest",
+    "fixture_directory": "netrid"
+  },
+  "format": "InterUSS Remote ID Display Data Observation, version 0.3.0",
+  "definition": {
+    "publisher": "InterUSS, https://github.com/interuss",
+    "repository": "https://github.com/interuss/automated_testing_interfaces",
+    "commit": "1d90915b74e6259299465aba6266db1d84133020",
+    "commit_date": "2026-12-22T10:54:08+01:00",
+    "tags": "the repository has none, so the commit is the edition",
+    "edition": "info.version 0.3.0 in observation.yaml, 0.1.0 in commons.yaml",
+    "retrieved_at": "2026-12-25",
+    "files": [
+      {
+        "path": "rid/v1/observation.yaml",
+        "url": "https://raw.githubusercontent.com/interuss/automated_testing_interfaces/1d90915b74e6259299465aba6266db1d84133020/rid/v1/observation.yaml",
+        "last_changed": "417797f42e8ebd7cc1b71e82ec0fee0fe1e972a1, 2024-11-12",
+        "sha256": "e0a6254ca230a80dea965d08cba584aacdd87ff18d8405262cc2c83a8d6dd5da",
+        "bytes": 9564
+      },
+      {
+        "path": "rid/v1/commons.yaml",
+        "url": "https://raw.githubusercontent.com/interuss/automated_testing_interfaces/1d90915b74e6259299465aba6266db1d84133020/rid/v1/commons.yaml",
+        "last_changed": "ba652dedb6766714ddd10cb54b61d03e5d8f5dbd, 2024-11-07",
+        "sha256": "15e2b164f6955b1b26d46ee4aeeed5460cf20a89ec70f31a045b623ff3f25eb3",
+        "bytes": 7835
+      },
+      {
+        "path": "rid/README.md",
+        "url": "https://raw.githubusercontent.com/interuss/automated_testing_interfaces/1d90915b74e6259299465aba6266db1d84133020/rid/README.md",
+        "sha256": "0d27cd2258fb3b7bac6836ea17db0b6e2fbbfca323072495bcae4ff93929e25b",
+        "bytes": 4571
+      },
+      {
+        "path": "README.md",
+        "url": "https://raw.githubusercontent.com/interuss/automated_testing_interfaces/1d90915b74e6259299465aba6266db1d84133020/README.md",
+        "sha256": "50a0611c8e5d034f1f08371189a233476bf3eabc8c45c50336eb7d6901e91691",
+        "bytes": 1060
+      },
+      {
+        "path": "LICENSE.md",
+        "url": "https://raw.githubusercontent.com/interuss/automated_testing_interfaces/1d90915b74e6259299465aba6266db1d84133020/LICENSE.md",
+        "sha256": "094bedda295c0702807d1027a00e1134f4cb71d523dc49f6d4b3caf589053068",
+        "bytes": 11358
+      }
+    ],
+    "held": "outside this repository, in netrid/ of the directory of external files; no definition file is tracked here. To check the pin, fetch each url and compare its digest"
+  },
+  "terms": "spec/netrid_terms.json",
+  "supporting_evidence": {
+    "note": "read for the numbers that mean no value, which the definition does not name, and for how the publisher's own display provider fills the responses. Both repositories are the publisher's and under the Apache License 2.0",
+    "files": [
+      {
+        "repository": "https://github.com/interuss/monitoring",
+        "commit": "bb06847f86733f9b2a3bdb41cde61eccc3ad9653",
+        "path": "monitoring/uss_qualifier/scenarios/astm/netrid/common_dictionary_evaluator.py",
+        "used": "compares an observed speed, track, vertical speed and height distance with a special value before it compares it with a reading; an observed alt has none",
+        "sha256": "73b7d941654f2dbf3526e40669d6994097e3a3014eded3a64a78b39073665282",
+        "bytes": 59610
+      },
+      {
+        "repository": "https://github.com/interuss/monitoring",
+        "commit": "bb06847f86733f9b2a3bdb41cde61eccc3ad9653",
+        "path": "monitoring/mock_uss/riddp/routes_observation.py",
+        "used": "the publisher's mock display provider: it writes null for an operator location it does not have, and a timestamp with an offset",
+        "sha256": "1497c26c3a8b8f8b802da188aa1b0a342a49c49baf6a10167de0d609b2092a1f",
+        "bytes": 11556
+      },
+      {
+        "repository": "https://github.com/interuss/uas_standards",
+        "commit": "77d62bc751951da468fada86a98a17a439dcbb30",
+        "path": "src/uas_standards/astm/f3411/v22a/constants.py",
+        "used": "the four numbers the evaluator imports: speed 255, vertical speed 63, height -1000, track 361",
+        "sha256": "c3a8e4cada1b905fa2c8190fec3528ef96da7d522267e8a50240c4447ce8bb3d",
+        "bytes": 3009
+      }
+    ]
+  },
+  "row_sets": {
+    "schemas": {
+      "GetDisplayDataResponse": {
+        "locus": "rid/v1/observation.yaml:68",
+        "required": [],
+        "members": {
+          "flights": {
+            "holds": "list",
+            "schema": "Flight",
+            "locus": "rid/v1/observation.yaml:72"
+          },
+          "clusters": {
+            "holds": "list",
+            "schema": "Cluster",
+            "locus": "rid/v1/observation.yaml:78"
+          }
+        }
+      },
+      "GetDetailsResponse": {
+        "locus": "rid/v1/observation.yaml:86",
+        "required": [],
+        "members": {
+          "operator": {
+            "holds": "object",
+            "schema": "Operator",
+            "locus": "rid/v1/observation.yaml:90"
+          },
+          "uas": {
+            "holds": "object",
+            "schema": "UAS",
+            "locus": "rid/v1/observation.yaml:93"
+          }
+        }
+      },
+      "Flight": {
+        "locus": "rid/v1/observation.yaml:96",
+        "required": [
+          "id"
+        ],
+        "members": {
+          "id": {
+            "holds": "string",
+            "locus": "rid/v1/observation.yaml:102"
+          },
+          "aircraft_type": {
+            "holds": "string",
+            "schema": "UAType",
+            "values": [
+              "NotDeclared",
+              "Aeroplane",
+              "Helicopter",
+              "Gyroplane",
+              "VTOL",
+              "HybridLift",
+              "Ornithopter",
+              "Glider",
+              "Kite",
+              "FreeBalloon",
+              "CaptiveBalloon",
+              "Airship",
+              "FreeFallOrParachute",
+              "Rocket",
+              "TetheredPoweredAircraft",
+              "GroundObstacle",
+              "Other"
+            ],
+            "default": "NotDeclared",
+            "locus": "rid/v1/observation.yaml:107"
+          },
+          "current_state": {
+            "holds": "object",
+            "schema": "CurrentState",
+            "locus": "rid/v1/observation.yaml:111"
+          },
+          "most_recent_position": {
+            "holds": "object",
+            "schema": "Position",
+            "locus": "rid/v1/observation.yaml:113"
+          },
+          "recent_paths": {
+            "holds": "list",
+            "schema": "Path",
+            "locus": "rid/v1/observation.yaml:117"
+          }
+        }
+      },
+      "CurrentState": {
+        "locus": "rid/v1/observation.yaml:122",
+        "required": [],
+        "members": {
+          "timestamp": {
+            "holds": "string",
+            "locus": "rid/v1/observation.yaml:126"
+          },
+          "timestamp_accuracy": {
+            "holds": "number",
+            "schema": "TimestampAccuracy",
+            "minimum": 0,
+            "format": "float",
+            "locus": "rid/v1/observation.yaml:129"
+          },
+          "operational_status": {
+            "holds": "string",
+            "schema": "RIDOperationalStatus",
+            "values": [
+              "Undeclared",
+              "Ground",
+              "Airborne",
+              "Emergency",
+              "RemoteIDSystemFailure"
+            ],
+            "locus": "rid/v1/observation.yaml:131"
+          },
+          "track": {
+            "holds": "number",
+            "schema": "RIDTrack",
+            "minimum": 0,
+            "maximum": 360,
+            "exclusiveMaximum": true,
+            "format": "float",
+            "locus": "rid/v1/observation.yaml:133"
+          },
+          "speed": {
+            "holds": "number",
+            "schema": "RIDSpeed",
+            "minimum": 0,
+            "format": "float",
+            "locus": "rid/v1/observation.yaml:135"
+          },
+          "speed_accuracy": {
+            "holds": "string",
+            "schema": "SpeedAccuracy",
+            "values": [
+              "SAUnknown",
+              "SA10mpsPlus",
+              "SA10mps",
+              "SA3mps",
+              "SA1mps",
+              "SA03mps"
+            ],
+            "default": "SAUnknown",
+            "locus": "rid/v1/observation.yaml:137"
+          },
+          "vertical_speed": {
+            "holds": "number",
+            "schema": "VerticalSpeed",
+            "format": "float",
+            "locus": "rid/v1/observation.yaml:141"
+          }
+        }
+      },
+      "Position": {
+        "locus": "rid/v1/observation.yaml:195",
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "members": {
+          "lat": {
+            "holds": "number",
+            "schema": "Latitude",
+            "minimum": -90,
+            "maximum": 90,
+            "format": "double",
+            "locus": "rid/v1/observation.yaml:202"
+          },
+          "lng": {
+            "holds": "number",
+            "schema": "Longitude",
+            "minimum": 180,
+            "maximum": -180,
+            "format": "double",
+            "locus": "rid/v1/observation.yaml:204"
+          },
+          "alt": {
+            "holds": "number",
+            "schema": "Altitude",
+            "format": "float",
+            "locus": "rid/v1/observation.yaml:206"
+          },
+          "accuracy_h": {
+            "holds": "string",
+            "schema": "HorizontalAccuracy",
+            "values": [
+              "HAUnknown",
+              "HA10NMPlus",
+              "HA10NM",
+              "HA4NM",
+              "HA2NM",
+              "HA1NM",
+              "HA05NM",
+              "HA03NM",
+              "HA01NM",
+              "HA005NM",
+              "HA30m",
+              "HA10m",
+              "HA3m",
+              "HA1m"
+            ],
+            "default": "HAUnknown",
+            "locus": "rid/v1/observation.yaml:208"
+          },
+          "accuracy_v": {
+            "holds": "string",
+            "schema": "VerticalAccuracy",
+            "values": [
+              "VAUnknown",
+              "VA150mPlus",
+              "VA150m",
+              "VA45m",
+              "VA25m",
+              "VA10m",
+              "VA3m",
+              "VA1m"
+            ],
+            "default": "VAUnknown",
+            "locus": "rid/v1/observation.yaml:213"
+          },
+          "msl_alt": {
+            "holds": "object",
+            "schema": "MSLAltitude",
+            "locus": "rid/v1/observation.yaml:218"
+          },
+          "height": {
+            "holds": "object",
+            "schema": "RIDHeight",
+            "locus": "rid/v1/observation.yaml:220"
+          }
+        }
+      },
+      "Path": {
+        "locus": "rid/v1/observation.yaml:222",
+        "required": [
+          "positions"
+        ],
+        "members": {
+          "positions": {
+            "holds": "list",
+            "schema": "Position",
+            "locus": "rid/v1/observation.yaml:228"
+          }
+        }
+      },
+      "Cluster": {
+        "locus": "rid/v1/observation.yaml:171",
+        "required": [
+          "corners",
+          "area_sqm",
+          "number_of_flights"
+        ],
+        "members": {
+          "corners": {
+            "holds": "list",
+            "schema": "Position",
+            "minItems": 2,
+            "maxItems": 2,
+            "locus": "rid/v1/observation.yaml:179"
+          },
+          "area_sqm": {
+            "holds": "number",
+            "format": "double",
+            "locus": "rid/v1/observation.yaml:186"
+          },
+          "number_of_flights": {
+            "holds": "number",
+            "minimum": 1,
+            "format": "int32",
+            "locus": "rid/v1/observation.yaml:190"
+          }
+        }
+      },
+      "Operator": {
+        "locus": "rid/v1/observation.yaml:144",
+        "required": [],
+        "members": {
+          "id": {
+            "holds": "string",
+            "locus": "rid/v1/observation.yaml:148"
+          },
+          "location": {
+            "holds": "object",
+            "schema": "LatLngPoint",
+            "locus": "rid/v1/observation.yaml:152"
+          },
+          "altitude": {
+            "holds": "object",
+            "schema": "OperatorAltitude",
+            "locus": "rid/v1/observation.yaml:155"
+          }
+        }
+      },
+      "UAS": {
+        "locus": "rid/v1/observation.yaml:158",
+        "required": [],
+        "members": {
+          "id": {
+            "holds": "string",
+            "locus": "rid/v1/observation.yaml:162"
+          },
+          "eu_classification": {
+            "holds": "object",
+            "schema": "UAClassificationEU",
+            "locus": "rid/v1/observation.yaml:165"
+          }
+        }
+      },
+      "MSLAltitude": {
+        "locus": "rid/v1/commons.yaml:19",
+        "required": [],
+        "members": {
+          "meters": {
+            "holds": "number",
+            "format": "float",
+            "default": 0,
+            "locus": "rid/v1/commons.yaml:22"
+          },
+          "reference_datum": {
+            "holds": "string",
+            "schema": "AltitudeReference",
+            "values": [
+              "W84",
+              "EGM96",
+              "EGM2008",
+              "Other"
+            ],
+            "locus": "rid/v1/commons.yaml:28"
+          }
+        }
+      },
+      "RIDHeight": {
+        "locus": "rid/v1/commons.yaml:78",
+        "required": [
+          "distance",
+          "reference"
+        ],
+        "members": {
+          "distance": {
+            "holds": "number",
+            "format": "float",
+            "locus": "rid/v1/commons.yaml:85"
+          },
+          "reference": {
+            "holds": "string",
+            "values": [
+              "TakeoffLocation",
+              "GroundLevel"
+            ],
+            "locus": "rid/v1/commons.yaml:90"
+          }
+        }
+      },
+      "LatLngPoint": {
+        "locus": "rid/v1/commons.yaml:50",
+        "required": [
+          "lat",
+          "lng"
+        ],
+        "members": {
+          "lng": {
+            "holds": "number",
+            "schema": "Longitude",
+            "minimum": 180,
+            "maximum": -180,
+            "format": "double",
+            "locus": "rid/v1/commons.yaml:57"
+          },
+          "lat": {
+            "holds": "number",
+            "schema": "Latitude",
+            "minimum": -90,
+            "maximum": 90,
+            "format": "double",
+            "locus": "rid/v1/commons.yaml:59"
+          }
+        }
+      },
+      "OperatorAltitude": {
+        "locus": "rid/v1/commons.yaml:65",
+        "required": [],
+        "members": {
+          "altitude": {
+            "holds": "number",
+            "schema": "Altitude",
+            "format": "float",
+            "locus": "rid/v1/commons.yaml:69"
+          },
+          "altitude_type": {
+            "holds": "string",
+            "values": [
+              "Takeoff",
+              "Dynamic",
+              "Fixed"
+            ],
+            "locus": "rid/v1/commons.yaml:71"
+          }
+        }
+      },
+      "UAClassificationEU": {
+        "locus": "rid/v1/commons.yaml:273",
+        "required": [],
+        "members": {
+          "category": {
+            "holds": "string",
+            "values": [
+              "EUCategoryUndefined",
+              "Open",
+              "Specific",
+              "Certified"
+            ],
+            "default": "EUCategoryUndefined",
+            "locus": "rid/v1/commons.yaml:276"
+          },
+          "class": {
+            "holds": "string",
+            "values": [
+              "EUClassUndefined",
+              "Class0",
+              "Class1",
+              "Class2",
+              "Class3",
+              "Class4",
+              "Class5",
+              "Class6"
+            ],
+            "default": "EUClassUndefined",
+            "locus": "rid/v1/commons.yaml:284"
+          }
+        }
+      }
+    },
+    "schema_count": 14,
+    "member_count": 42,
+    "not_read": {
+      "view (query parameter), id (path parameter), 404, RIDAuth": "the request, its failure and its authorisation are the caller's; a payload carries none of them"
+    }
+  },
+  "ambiguity_register": {
+    "A1_longitude_bounds": {
+      "question": "the longitude schema states maximum -180 and minimum 180, which no number meets.",
+      "locus": "rid/v1/commons.yaml:44-46",
+      "reading": "the two are exchanged: a longitude is -180 to 180, both ends included"
+    },
+    "A2_timestamp_grammar": {
+      "question": "timestamp is a string with no format.",
+      "locus": "rid/v1/observation.yaml:126-128",
+      "reading": "an RFC 3339 date-time with seconds and an explicit offset; any other text is refused, and no offset is assumed"
+    },
+    "A3_what_the_timestamp_is": {
+      "question": "the timestamp is the time the message was generated, not the time of the position.",
+      "locus": "rid/v1/observation.yaml:126-130",
+      "reading": "it is valid_from and observed_at, and the basis text on every Entity says which time it is"
+    },
+    "A4_declared_defaults": {
+      "question": "meters, the three accuracy categories, the aircraft type, both EU classification members and both lists declare a default.",
+      "locus": "rid/v1/commons.yaml:27,174,204,228,272,283,295; rid/v1/observation.yaml:77,85",
+      "reading": "a default is never filled in: an absent member is unknown and stays absent"
+    },
+    "A5_mean_sea_level_datum": {
+      "question": "the datum of a mean sea level altitude may be W84, which is an ellipsoid, or Other.",
+      "locus": "rid/v1/commons.yaml:12-18",
+      "reading": "only EGM96 and EGM2008 are read as mean sea level; under any other datum, or none, the number is reported and mapped to no reference"
+    },
+    "A6_details_without_an_id": {
+      "question": "the interface's README speaks of an id in the details response; the schema has none.",
+      "locus": "rid/README.md; rid/v1/observation.yaml:86-95",
+      "reading": "the caller gives the id it asked with; the response is refused without it"
+    },
+    "A7_empty_object": {
+      "question": "no member of either response is required, so an empty object is an instance of both.",
+      "locus": "rid/v1/observation.yaml:68-95",
+      "reading": "refused"
+    },
+    "A8_numbers_that_mean_no_value": {
+      "question": "the definition names no number that stands for unknown, while the publisher's evaluator treats four so.",
+      "locus": "the evaluator and constants files under supporting_evidence",
+      "reading": "speed 255, vertical speed 63, track 361 and height -1000 are no value; 361 is accepted for that although the track's own bound excludes it; an alt is always a reading"
+    },
+    "A9_track_of_360": {
+      "question": "the track's maximum is 360 and excluded, while the publisher's mock provider rounds a track and could state 360.",
+      "locus": "rid/v1/commons.yaml:122-123",
+      "reading": "360 is refused, as the definition says"
+    },
+    "A10_number_of_flights": {
+      "question": "number_of_flights is type number with an integer format.",
+      "locus": "rid/v1/observation.yaml:190-194",
+      "reading": "a whole number of at least 1, 2.0 included"
+    },
+    "A11_null": {
+      "question": "no member is declared nullable, and the publisher's mock provider writes a null operator location.",
+      "locus": "rid/v1/observation.yaml:152",
+      "reading": "a null optional member is read, kept and listed; a null required member is refused"
+    },
+    "A12_accuracy_categories": {
+      "question": "a horizontal or vertical category is described as based on an ADS-B one and a speed category as a containment; each states a bound and none a probability.",
+      "locus": "rid/v1/commons.yaml:127-228",
+      "reading": "carried as a word and never as a one-sigma figure"
+    },
+    "A13_cluster_across_the_antimeridian": {
+      "question": "two opposite corners do not say on which side of the earth the box lies.",
+      "locus": "rid/v1/observation.yaml:179-185",
+      "reading": "the box between the two longitudes is drawn where they are less than 180 degrees apart; 180 degrees or more is refused"
+    },
+    "A14_position_inside_current_state": {
+      "question": "a comment plans to move the position into current_state in a later version.",
+      "locus": "rid/v1/observation.yaml, the comment beside most_recent_position",
+      "reading": "a position there is refused, because this version has no such member and reading it as an unknown one would lose an aircraft's position"
+    },
+    "A15_how_a_position_was_obtained": {
+      "question": "nothing says whether a position is measured, computed or typed in.",
+      "locus": "rid/v1/observation.yaml:195-221",
+      "reading": "position_source is UNKNOWN"
+    }
+  },
+  "not_used": {
+    "ASTM F3411": "sold and not held; no clause was read and nothing is claimed about it",
+    "https://github.com/uastech/standards": "the unofficial API definition that follows ASTM F3411, at commit dd4016b09fc8cb98f30c2a17b5a088fb2995ab54 (2022-11-01): it states no licence. It was read for its terms, and compared with the definition above only to find the text the two share. The terms record holds the reading",
+    "generated types": "the types the publisher's Go and Python packages generate from that definition, for the same reason"
+  },
+  "fixtures_are_synthetic": "Every payload under fixtures/netrid/ and its malformed/ directory is built by spec/build_fixtures.py from a literal in that script. No example of the publisher is copied.",
+  "builder": {
+    "script": "spec/build_fixtures.py",
+    "check": "python -I -B spec/build_fixtures.py --check (prints CURRENT, exits 0, writes nothing)"
+  }
+}

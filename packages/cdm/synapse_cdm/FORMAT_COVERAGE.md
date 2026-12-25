@@ -128,6 +128,8 @@ run is a guess with a table around it.
 | `oldi 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the Event holds the whole message verbatim, field by field (`residual.data.message`), fields neither standard defines included (landed 2026-12-25) |
 | `aidc 1.0.0` | implemented by `adapters/aidc.py`, with an AIDC message fixture as its text, its parsed twin and a golden file each (landed 2026-12-25) |
 | `aidc 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the Event holds the header, the text and its fields verbatim (`residual.data`) (landed 2026-12-25) |
+| `netrid 1.0.0` | implemented by `adapters/netrid.py`, with a response fixture as its octets, its parsed twin and a golden file each (landed 2026-12-25) |
+| `netrid 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: each object holds the response with its own flight or cluster and no other, verbatim (landed 2026-12-25) |
 
 **What `· provisional` qualifies, precisely.** It is a statement about the **XML element name**,
 not about the mapping. The normative XSD is distributed through NATO national representatives
@@ -363,6 +365,7 @@ friendly-force-tracking document to arrive. The next park gets the same treatmen
 | 48 | `adexp` | shipped | `adapters/adexp.py`, whose docstring claims the ordinal, `fixtures/adexp/README.md` and `fixtures/adexp/spec/adexp_pin.json`. One message of EUROCONTROL-SPEC-107 Edition 4.0 about one flight becomes one `PLAN_INJECT` or `STATUS_CHANGE` Event carrying the `adexp-message/1` block, and one ROUTE PlanObject when the message states IFPLID and coordinates for every route point; ingest only, the thirtieth `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 | 49 | `oldi` | shipped | `adapters/oldi.py`, whose docstring claims the ordinal, `fixtures/oldi/README.md` and `fixtures/oldi/spec/oldi_pin.json`. One message of EUROCONTROL-SPEC-106 Edition 6.0 becomes one `STATUS_CHANGE` Event carrying the `oldi-message/1` block, whose role says whether the message notifies, co-ordinates, transfers, cancels, requests, proposes or answers; ingest only, on the reader of `adexp`, the thirty-first `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 | 50 | `aidc` | shipped | `adapters/aidc.py`, whose docstring claims the ordinal, `fixtures/aidc/README.md` and `fixtures/aidc/spec/aidc_pin.json`. One message of the Pan Regional (NAT and APAC) ICD for AIDC, Version 1.0, with its header becomes one Event carrying the `aidc-message/1` block, `PLAN_INJECT` for a current flight plan and `STATUS_CHANGE` for the other twenty; ingest only, the thirty-second `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
+| 51 | `netrid` | shipped | `adapters/netrid.py`, whose docstring claims the ordinal, `fixtures/netrid/README.md` and `fixtures/netrid/spec/netrid_pin.json`, which records it beside the adapter's name. One response of the InterUSS Remote ID Display Data Observation interface 0.3.0 becomes one Entity per flight and one ANNOTATION PlanObject per cluster, or one Entity for a flight's details; ingest only, the thirty-third `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 
 `tests/test_cdm_ordinals.py` treats this table as the authority and checks every other site against
 it: one adapter per ordinal, one ordinal per adapter, and a Phase 1 ordinal permitted to have no
@@ -426,6 +429,8 @@ one change and never at Phase 1 here, so the count still stays at one.
 `oldi` at #49 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 `aidc` at #50 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
+one change and never at Phase 1 here, so the count still stays at one.
+`netrid` at #51 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 
 ## Cursor-on-Target (TAK) — ingest and egress
@@ -16536,6 +16541,70 @@ The document is not in this repository; `fixtures/aidc/spec/aidc_pin.json` recor
 **Which elements two units use is their bilateral agreement.** The adapter reads every element the
 document defines and says nothing about an agreement; `fixtures/aidc/spec/aidc_pin.json` records the
 open readings (`ambiguity_register`).
+
+## InterUSS Remote ID Display Data Observation 0.3.0 — ingest only
+
+`netrid` is #51 in the ordinal table: `adapters/netrid.py`, ingest only, the thirty-third adapter to
+declare `residual: structured`, landed 2026-12-25. It reads one response payload of the interface a
+remote ID display provider answers when an automated test asks what a user of that provider sees. The
+publisher, InterUSS, offers the definition under the Apache License 2.0
+(`interuss/automated_testing_interfaces`, `rid/v1/observation.yaml` and `rid/v1/commons.yaml`).
+`fixtures/netrid/spec/netrid_pin.json` records the commit, the digests and the line of every member
+below, and `fixtures/netrid/spec/netrid_terms.json` the licence readings. Neither file of the
+definition is in this repository.
+
+**Nothing here is a claim about ASTM F3411.** The standard is sold, is not held and was not read, and
+the unofficial API definition that follows it states no licence, so neither was used. What service
+providers and display providers send each other is another interface and is not read.
+
+**Personal data stays in the residual.** An operator's identifier, location and altitude and an
+aircraft's identifier are personal data or lead to a person. They are in the residual of the details
+Entity, verbatim, and in no typed field, no attribute, no source id and no refusal message. Removing
+them before the object is stored or shared is the caller's.
+
+**Height.** One of three is mapped, in this order: `alt` as a height above the ellipsoid, `msl_alt`
+against EGM96 or EGM2008 as a height above mean sea level, `height` above ground level as a height
+above ground. A height above the takeoff location has no CDM reference and is reported as stated,
+never as a height above ground. Nothing is converted.
+
+**No Track.** The recent positions state no instants. A Track sample needs one, and the rule that
+reads a list as a Track (`legion`) rests on each element stating its own.
+
+| Interface member | CDM field | Status | Notes |
+|---|---|---|---|
+| `GetDisplayDataResponse.flights[*]` | `Entity` | `netrid 1.0.0` | One Entity a flight, in list order. A null or empty list is no object |
+| `Flight.id` | `Entity.entity_id`, `Entity.source_ids`, `SourceRef.original_id` | `netrid 1.0.0` | The display provider's own id, which need not be the one the remote ID system uses. Empty is refused `empty-id` |
+| `Flight.aircraft_type` | `Entity.entity_type`, `Entity.attributes` | `netrid 1.0.0` | `GroundObstacle` is a FACILITY, every other value a PLATFORM. The word itself is reported |
+| `CurrentState.timestamp` | `Entity.valid_from`, `SourceRef.observed_at` | `netrid 1.0.0` | When the provider generated the message, not when the position was measured, and the Entity says so. RFC 3339 with an explicit offset, or refused `bad-timestamp`. Absent: the caller's `as_of`, or refused `flight-without-a-timestamp` |
+| `CurrentState.timestamp_accuracy` | `Entity.attributes` | `netrid 1.0.0 · residual` | Seconds, reported and in the residual |
+| `CurrentState.operational_status` | `Entity.status` | `netrid 1.0.0` | The word, under the interface's name as the namespace. `Emergency` raises no Event |
+| `CurrentState.speed`, `CurrentState.track`, `CurrentState.vertical_speed` | `Entity.kinematics` | `netrid 1.0.0` | m/s, degrees from true north and m/s positive up. 255, 361 and 63 are no value, as the publisher's evaluator reads them: the field is absent, the member is listed in the attributes and the number stays in the residual. A track of 360 and a negative speed are refused `out-of-range` |
+| `Flight.most_recent_position` with `lat`, `lng` | `Entity.position` | `netrid 1.0.0` | WGS 84 degrees. `position_source` is `UNKNOWN`, because the interface does not say how a position was obtained. A position inside `current_state` is refused `position-in-current-state` |
+| `Position.alt` | `Position.alt_m`, `Position.vertical` | `netrid 1.0.0` | Metres above the WGS 84 ellipsoid, HAE. No number is special here |
+| `Position.msl_alt` with `meters`, `reference_datum` | `Position.vertical`, `Entity.attributes` | `netrid 1.0.0` | MSL, only without an `alt` and only against EGM96 or EGM2008. `W84` is an ellipsoid and `Other` is unnamed: reported, not mapped |
+| `Position.height` with `distance`, `reference` | `Position.vertical`, `Entity.attributes` | `netrid 1.0.0` | AGL, only for `GroundLevel` and only when neither height above is read. `TakeoffLocation` is reported, not mapped. -1000 is no value |
+| `Position.accuracy_h`, `Position.accuracy_v`, `CurrentState.speed_accuracy` | `Entity.attributes` | `netrid 1.0.0 · residual` | Categories that bound an error at no stated probability. `accuracy_m` is one sigma and stays null |
+| `Flight.recent_paths`, `Path.positions` | `Entity.residual` | `netrid 1.0.0 · residual` | Verbatim; the attributes count the paths and the positions |
+| `GetDisplayDataResponse.clusters[*]` | `PlanObject` | `netrid 1.0.0` | One ANNOTATION a cluster, after the flights. A cluster names no aircraft, so it is no Entity |
+| `Cluster.corners` | `PlanObject.geometry`, `PlanObject.object_id`, `PlanObject.source_ids` | `netrid 1.0.0` | The rectangle two opposite corners bound. The id is derived from the place in the list and the corners, because a cluster states none. A box without area, or 180 degrees wide or more, is refused |
+| `Cluster.area_sqm`, `Cluster.number_of_flights`, a corner's height | `PlanObject.residual` | `netrid 1.0.0 · residual` | Verbatim. The area is not checked against the corners |
+| `GetDetailsResponse` | `Entity.entity_id`, `Entity.valid_from` | `netrid 1.0.0` | One Entity. The response names neither its flight nor an instant, so the caller gives both, or it is refused `details-without-context` |
+| `Operator.id`, `Operator.location`, `Operator.altitude` with `altitude`, `altitude_type` | `Entity.residual` | `netrid 1.0.0 · residual` | Personal data: verbatim, and nowhere else |
+| `UAS.id`, `UAS.eu_classification` with `category`, `class` | `Entity.residual` | `netrid 1.0.0 · residual` | The identifier is free text that can be a serial or registration number, so it is held as personal data is; the classification beside it stays with it |
+| a member stated null | `Entity.attributes`, `Entity.residual` | `netrid 1.0.0` | Listed by path and kept as null. An absent member is neither listed nor added, and a default the interface declares is never filled in |
+| a member the interface does not name, at any depth | `Entity.attributes`, `Entity.residual`, `PlanObject.residual` | `netrid 1.0.0 · residual` | Verbatim at its own path; listed by path for a flight and for its details |
+| a member beside `flights` and `clusters` | `Entity.residual`, `PlanObject.residual` | `netrid 1.0.0 · residual` | On every object of the response. More than 16 777 216 characters of copies are refused `carried-copies-too-large` |
+| a value outside an enumeration, a bound or a type the interface states; a required member absent or null | — | refused | `unknown-enumeration-value`, `out-of-range`, `wrong-type`, `missing-member`, `wrong-corner-count`. The whole response is refused, never a part, and no message quotes a value |
+| a document of both responses, or of neither, an empty object included | — | refused | `mixed-response`, `unrecognised-response` |
+| octets that are not UTF-8 or not one JSON object; a member stated twice; `NaN` | — | refused | `not-utf-8`, `not-json`, `not-an-object`, `duplicate-key`, `non-finite-number`, `not-json-value`, `not-unicode` |
+| the request: `view`, the id in the path, the token; status 404 | — | out of scope | Fetching is the caller's. The adapter makes no call, polls nothing and holds no token |
+| pagination, and correlation across calls or providers | — | out of scope | One payload a call and no state between two. The interface has no pages |
+| operational intents (ASTM F3548) | — | out of scope | Another interface, about planned flights |
+| egress | — | refused | Ingest only: `from_cdm` is the base class's refusal and the manifest advertises no egress |
+
+**Values the interface cannot state** are null or `UNKNOWN` with the reason on the object:
+affiliation, confidence, the end of validity, how the position was obtained and its one-sigma
+accuracy.
 
 ## Gaps, and what each one costs
 

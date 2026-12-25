@@ -1,0 +1,185 @@
+[
+  {
+    "area": null,
+    "expires_at": null,
+    "geometry": {
+      "coordinates": [
+        [
+          [
+            22.6,
+            57.6
+          ],
+          [
+            22.65,
+            57.6
+          ],
+          [
+            22.65,
+            57.62
+          ],
+          [
+            22.6,
+            57.62
+          ],
+          [
+            22.6,
+            57.6
+          ]
+        ]
+      ],
+      "type": "Polygon"
+    },
+    "integrity": null,
+    "label": null,
+    "object_id": "1c63deca-a9c6-535d-b84c-a8b7880876d7",
+    "object_kind": "plan_object",
+    "object_type": "ANNOTATION",
+    "quality": null,
+    "residual": {
+      "data": {
+        "clusters": [
+          {
+            "area_sqm": 6651000.0,
+            "corners": [
+              {
+                "lat": 57.6,
+                "lng": 22.6
+              },
+              {
+                "lat": 57.62,
+                "lng": 22.65
+              }
+            ],
+            "number_of_flights": 4
+          }
+        ],
+        "flights": null
+      },
+      "namespace": "InterUSS Remote ID Display Data Observation"
+    },
+    "route": null,
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "netrid",
+      "adapter_version": "1.0.0",
+      "format_name": "InterUSS Remote ID Display Data Observation",
+      "format_version": "0.3.0 (interuss/automated_testing_interfaces commit 1d90915b74e6)",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "NETRID",
+      "transformations": [
+        "clusters[*].corners: the two opposite corners are drawn as the closed rectangle they bound; a height a corner states stays in the residual",
+        "validity.observed_at: the caller's as-of context: the fixture set's own instant of the request"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "cluster:0:57.6,22.6,57.62,22.65",
+        "system": "NETRID"
+      }
+    ],
+    "status": null,
+    "style": {},
+    "validity": {
+      "effective": null,
+      "observed_at": "2026-12-22T10:00:05.000Z",
+      "valid_from": null,
+      "valid_to": null
+    }
+  },
+  {
+    "area": null,
+    "expires_at": null,
+    "geometry": {
+      "coordinates": [
+        [
+          [
+            22.8,
+            57.7
+          ],
+          [
+            22.83,
+            57.7
+          ],
+          [
+            22.83,
+            57.72
+          ],
+          [
+            22.8,
+            57.72
+          ],
+          [
+            22.8,
+            57.7
+          ]
+        ]
+      ],
+      "type": "Polygon"
+    },
+    "integrity": null,
+    "label": null,
+    "object_id": "bce2cfdc-c445-5b0e-96f6-e1babe8e3726",
+    "object_kind": "plan_object",
+    "object_type": "ANNOTATION",
+    "quality": null,
+    "residual": {
+      "data": {
+        "clusters": [
+          {
+            "area_sqm": 3982000,
+            "corners": [
+              {
+                "alt": 90.0,
+                "lat": 57.72,
+                "lng": 22.8
+              },
+              {
+                "lat": 57.7,
+                "lng": 22.83
+              }
+            ],
+            "number_of_flights": 1
+          }
+        ],
+        "flights": null
+      },
+      "namespace": "InterUSS Remote ID Display Data Observation"
+    },
+    "route": null,
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "netrid",
+      "adapter_version": "1.0.0",
+      "format_name": "InterUSS Remote ID Display Data Observation",
+      "format_version": "0.3.0 (interuss/automated_testing_interfaces commit 1d90915b74e6)",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 1,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "NETRID",
+      "transformations": [
+        "clusters[*].corners: the two opposite corners are drawn as the closed rectangle they bound; a height a corner states stays in the residual",
+        "validity.observed_at: the caller's as-of context: the fixture set's own instant of the request"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "cluster:1:57.72,22.8,57.7,22.83",
+        "system": "NETRID"
+      }
+    ],
+    "status": null,
+    "style": {},
+    "validity": {
+      "effective": null,
+      "observed_at": "2026-12-22T10:00:05.000Z",
+      "valid_from": null,
+      "valid_to": null
+    }
+  }
+]

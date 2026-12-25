@@ -160,7 +160,7 @@ behind it.
    stays a PRE-CHECK and does not become a sixth condition: the workflow checks condition 1
    already, and what a clone changes is only whether the finding arrives before the tag or after
    it.
-2. **All forty-nine harnesses are green**, and at least one of them run against the INSTALLED
+2. **All fifty harnesses are green**, and at least one of them run against the INSTALLED
    wheel rather than the source tree — `gates/wheel_install.py` does both halves and is the gate
    this condition means. The workflow runs it with `--mutation-check`, so the release build also
    proves the gate can still fail. Neither the count nor the roster is written down anywhere that a
@@ -952,7 +952,7 @@ now true of it.
 release tag is `v3.11.0`, and `3.11.0` is what the index serves (read from the index on 2026-12-25);
 the measurement of that upload belongs to `PUBLICATION.md`'s ledger and is not made here.
 
-**What moved inside the distribution: 415 shipped files**: `MIGRATIONS.md`, this section and the
+**What moved inside the distribution: 489 shipped files**: `MIGRATIONS.md`, this section and the
 roster count in the release procedure; and the files below. The rest of the landing ships in
 nothing: `manifests/`, the documentation pages, `gates/` and test modules.
 
@@ -1117,6 +1117,40 @@ section; and the fixture set under `fixtures/aidc/`: at the top level `PROVENANC
 `optional_data_field_1.aidc`, `text_without_a_header.aidc`; under `spec/` `aidc_pin.json`,
 `aidc_terms.json`, `build_fixtures.py`.
 
+For the `netrid` landing of 2026-12-25: the module `netrid.py` under `adapters/`; the roster counts
+and lists in `__init__.py`, `adapter.py`, `lossless.py`, `symbology.py`, `version.py`,
+`pyproject.toml` (comments only) and `README.md`; `NOTICE`, whose list of interface definitions a
+table is derived from gains one; `FORMAT_COVERAGE.md`, with its status rows, ordinal row and
+section; and the fixture set under `fixtures/netrid/`: at the top level `PROVENANCE.json`,
+`README.md`, `clusters_only.netrid`, `clusters_only.parsed.json`,
+`details_every_member_stated.netrid`, `details_every_member_stated.parsed.json`,
+`details_null_and_empty.netrid`, `details_null_and_empty.parsed.json`, `every_member_stated.netrid`,
+`every_member_stated.parsed.json`, `heights_without_alt.netrid`, `heights_without_alt.parsed.json`,
+`null_absent_and_zero.netrid`, `null_absent_and_zero.parsed.json`,
+`special_values_and_emergency.netrid`, `special_values_and_emergency.parsed.json`,
+`unnamed_members_and_no_timestamp.netrid`, `unnamed_members_and_no_timestamp.parsed.json`; under
+`golden/` `clusters_only.cdm.json`, `clusters_only.parsed.cdm.json`,
+`details_every_member_stated.cdm.json`, `details_every_member_stated.parsed.cdm.json`,
+`details_null_and_empty.cdm.json`, `details_null_and_empty.parsed.cdm.json`,
+`every_member_stated.cdm.json`, `every_member_stated.parsed.cdm.json`,
+`heights_without_alt.cdm.json`, `heights_without_alt.parsed.cdm.json`,
+`null_absent_and_zero.cdm.json`, `null_absent_and_zero.parsed.cdm.json`,
+`special_values_and_emergency.cdm.json`, `special_values_and_emergency.parsed.cdm.json`,
+`unnamed_members_and_no_timestamp.cdm.json`, `unnamed_members_and_no_timestamp.parsed.cdm.json`;
+under `malformed/` `PROVENANCE.json`, `altitude_as_text.json`, `an_array.netrid`,
+`cluster_of_half_a_flight.json`, `cluster_of_no_flight.json`, `cluster_with_one_corner.json`,
+`cluster_without_area.json`, `cut_short.netrid`, `duplicate_member.netrid`,
+`flight_not_an_object.json`, `flight_with_a_null_id.json`, `flight_with_an_empty_id.json`,
+`flight_without_an_id.json`, `flights_not_an_array.json`, `height_without_a_reference.json`,
+`latitude_out_of_range.json`, `lone_surrogate.netrid`, `longitude_out_of_range.json`,
+`negative_speed.json`, `not_a_number.netrid`, `not_utf_8.netrid`, `number_past_a_float.netrid`,
+`operator_location_without_latitude.json`, `position_without_longitude.json`,
+`speed_as_a_boolean.json`, `timestamp_as_an_object.json`, `timestamp_of_no_calendar_day.json`,
+`timestamp_without_an_offset.json`, `track_of_360.json`, `unknown_accuracy_category.json`,
+`unknown_classification.json`; under `refusals/` `PROVENANCE.json`, `both_responses.json`,
+`empty_object.json`, `position_in_current_state.json`; under `spec/` `build_fixtures.py`,
+`netrid_pin.json`, `netrid_terms.json`.
+
 **THE AIXM 4.5 ADAPTER LANDS, 2026-12-25: `aixm45` as #47, the roster moves forty-five to forty-six,
 and no wire contract moves.** `aixm45` 1.0.0 reads one `AIXM-Snapshot` or `AIXM-update` document of
 the Aeronautical Information Exchange Model 4.5 (schema release 4.5-r2), as its octets or its parsed
@@ -1237,6 +1271,35 @@ until a release attaches its records. Every fixture is synthetic. Outside the di
 moved, and `PACKAGE_VERSION` still reads `3.11.0`. **The version need is a MINOR**: an `Adapter`
 subclass, a module's public names and a fixture set appear and nothing is removed, so the next
 release is at least 3.12.0. No number is typed here.
+
+**THE NETRID ADAPTER LANDS, 2026-12-25: `netrid` as #51, the roster moves forty-nine to fifty, and
+no wire contract moves.** `netrid` 1.0.0 reads one response of the InterUSS Remote ID Display
+Data Observation interface 0.3.0, as its octets or as a parsed object. A display data response
+becomes one Entity for each flight, with its stated position, height, speed, track, vertical speed
+and operational status, and one ANNOTATION `PlanObject` for each cluster. A details response becomes
+one Entity under the flight id and the instant the caller gives, because the response names neither.
+The interface is the publisher's own, under the Apache License 2.0
+(`interuss/automated_testing_interfaces` at commit `1d90915b74e6`). Nothing is claimed about ASTM
+F3411, which is sold and was not read, and the unofficial API definition that follows it was not
+used, because it states no licence. Operator and aircraft identifiers, and an operator's location
+and altitude, are personal data and stay in the residual. A height is mapped only where the CDM has
+its reference: `alt` above the ellipsoid, else `msl_alt` against EGM96 or EGM2008, else a height
+above ground; a height above the takeoff location is reported and not mapped. Accuracy categories
+are not converted. Recent paths state no instants, so no Track is made. A position's source is
+`UNKNOWN`, a 3.1.0 value, so a projection of such an Entity to 3.0.0 is refused by name and not
+degraded. A flight without a timestamp needs the caller's as-of context or is refused. Decisions D102
+and D103 of `docs/adapter-expansion-implementation.md` record the choices. The binding is
+`standard-encoding` with claim `VERIFIED` and licence `OPEN` on the readings
+`fixtures/netrid/spec/netrid_terms.json` records; maturity L3, ingest only, `evidence.available`
+false until a release attaches its records. Outside the distribution: `manifests/netrid.json`, the
+support matrix, the parser-safety and roster-count pages, CONTRIBUTING.md's rule for synthetic
+remote ID data, `.gitattributes`, `gates/wheel_install.py`'s classification of
+`test_cdm_netrid_adapter.py` (package-only), the roster-pin tests, a test in
+`tests/test_cdm_prose_counts.py` of the number words past a thousand, and the release notes'
+post-3.11.0 row. `SCHEMA_VERSION` stays at 3.2.0: no model, enum, published CDM schema or golden of
+the forty-nine moved, and `PACKAGE_VERSION` still reads `3.11.0`. **The version need is a MINOR**:
+an `Adapter` subclass and a fixture set appear and nothing is removed, so the next release is at
+least 3.12.0. No number is typed here.
 
 ### 3.11.0 — 2026-12-25 — five adapter modules land, `cat063` as #42, `cat065` as #43, `cat001` as #44, `cat002` as #45 and `fixm` as #46, a Release links the known limitations it repeated, the sibling distribution `synapse-swim-bridge` 0.1.0 lands in the tag and not on the index, the roster moves forty to forty-five, and no wire contract moves
 
