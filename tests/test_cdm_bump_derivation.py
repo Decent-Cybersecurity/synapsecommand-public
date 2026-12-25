@@ -781,6 +781,15 @@ UNRULED_HISTORICAL_ARCS = {
         "synapse_cdm/normative_validation.py:BINDINGS",
         "synapse_cdm/release_notes.py:main",
         "synapse_cdm/release_notes.py:render"},
+    # The twenty-first row, written IN the 3.12.0 release commit (2026-12-25) from the gate's own
+    # `derive(snapshot_at("v3.11.0"), snapshot_at(None))` on that tree, the 3.11.0 row's route. One
+    # unit, ruled in MIGRATIONS.md's `### 3.12.0` section by the commit that moved it:
+    # `normative_validation.py`'s `BINDINGS`, which gained `aixm45` and `aixm45-update` (MINOR). The
+    # five adapter modules, `adexp_codec.py` and the five fixture sets are units the arc ADDED, the
+    # release's evidence flips among them. The arc's 451 signals (238 MINOR, 213 PATCH) derive the
+    # MINOR the number types; the schema did not move.
+    ("v3.11.0", "v3.12.0"): {
+        "synapse_cdm/normative_validation.py:BINDINGS"},
 }
 
 

@@ -50,7 +50,7 @@
     "constituents": [],
     "direction": "ingest",
     "evidence": {
-      "available": false
+      "available": true
     },
     "format": {
       "name": "AIDC (ATS Interfacility Data Communications)",
@@ -147,7 +147,7 @@
         "id": "evidence-availability",
         "notes": null,
         "severity": null,
-        "summary": "the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false until a published distribution carries this adapter",
+        "summary": "the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains",
         "unsupported_paths": []
       }
     ],

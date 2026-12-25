@@ -11,7 +11,7 @@ because the section "Adapters that landed with no schema change" is thirteen ent
 every one of them would have been a package release. Both are declared in `version.py`, which is the
 one place the distinction is argued; nothing here restates it. They were both `1.0.0` at first
 release, by coincidence of two first releases, and they parted at the 1.1.0 release below:
-`PACKAGE_VERSION` is `3.11.0` and `SCHEMA_VERSION` is `3.2.0`. (That sentence was typed at the
+`PACKAGE_VERSION` is `3.12.0` and `SCHEMA_VERSION` is `3.2.0`. (That sentence was typed at the
 1.2.1 release and not moved for the eleven tags after it; since 2026-09-16 it is held to
 `version.py` by `tests/test_cdm_packaging.py`, so a release moves it or goes red. Level at the
 3.0.0 release of 2026-09-20 by two majors argued apart, and apart again the same day by the 3.0.1
@@ -40,7 +40,8 @@ MINORs apart at the 3.10.0 release of 2026-12-25, the eighth for the ordinary re
 package took a MINOR for four adapter modules and for `tak` 1.1.0, and the wire contract had no part
 in it; and nine MINORs apart at the 3.11.0 release of the same day, the ninth for the ordinary reason
 once more — the package took a MINOR for five adapter modules, and the wire contract had no part in
-it.)
+it; and ten MINORs apart at the 3.12.0 release of the same day, the tenth for the ordinary reason as
+well — the package took a MINOR for five adapter modules, and the wire contract had no part in it.)
 
 ## What each bump means
 
@@ -232,7 +233,7 @@ behind it.
 ### The sequence
 
 ```bash
-git tag -a v3.11.0 -m "..."                          # annotated, never lightweight
+git tag -a v3.12.0 -m "..."                          # annotated, never lightweight
 python gates/release_ref_rehearsal.py                # MANDATORY, and red means do not push
 git push origin main --follow-tags                   # this is the whole of it
 ```
@@ -697,7 +698,7 @@ pushed to its own remote; `main` moves once, at the release:
 git fetch origin
 git switch main
 git merge --ff-only soif/1.0     # a refusal is a STOP: never a merge commit, never a rebase
-git tag -a v3.11.0 -m "..."      # on main's new tip, after the fast-forward
+git tag -a v3.12.0 -m "..."      # on main's new tip, after the fast-forward
 git push origin main --follow-tags
 ```
 
@@ -999,11 +1000,78 @@ now true of it.
 
 ## History
 
-### Unreleased
+### 3.12.0 — 2026-12-25 — five adapter modules land, `aixm45` as #47, `adexp` as #48, `oldi` as #49, `aidc` as #50 and `netrid` as #51, the roster moves forty-five to fifty, and no wire contract moves
 
-**Nothing in this section is in a release: there is no release that contains it.** The newest
-release tag is `v3.11.0`, and `3.11.0` is what the index serves — `PUBLICATION.md` entry 34 is the
-measurement.
+**This section carried the pending-arc heading and this release absorbed it** — the token itself is elided here, as at every roll since the third one recreated the carrier defect, because prose that spells the heading is read by the citation sweep as a pointer to a section this roll removed.
+
+**This section is a release and no longer the pending arc.** `PACKAGE_VERSION` is `3.12.0` and
+`SCHEMA_VERSION` is `3.2.0` at this commit, in `version.py`, and the tag `v3.12.0` is to name the
+commit that carries this release state. What the index actually serves is a measured fact about an
+upload rather than about this tree, so it is recorded in `PUBLICATION.md`'s ledger by the round that
+watched the upload and is not asserted here before it has happened. The paragraph this replaces
+said that nothing in the section was in a release, that the newest release tag was `v3.11.0` and
+that `3.11.0` was what the index served (`PUBLICATION.md` entry 34) — the first clause stops being
+true at this commit and the other two stay true until an upload changes them.
+
+**THE PACKAGE VERSION MOVED 3.11.0 -> 3.12.0 ON 2026-12-25, AND THE NUMBER IS THE DERIVED FLOOR.**
+On the arc's last commit, before any number was typed, `gates/bump_derivation.py` read "the arc
+since 3.11.0 derives MINOR with 0 unruled, so the next release is at least 3.12.0". The floor comes
+from what the landings below added, and no exported name was removed: the `Adapter` subclasses
+`Aixm45Adapter`, `AdexpAdapter`, `OldiAdapter`, `AidcAdapter` and `NetridAdapter`, the codec module
+`adapters/adexp_codec.py`, the binding names `aixm45` and `aixm45-update` and five fixture sets. Over
+the arc the gate's table decides 451 signals, 238 MINOR and 213 PATCH, and the one
+`**Bump ruling.**` paragraph of this section decides the unit it cannot:
+`normative_validation.py`'s `BINDINGS`, MINOR, ruled by the `aixm45` landing. So the floor and the
+number are one number and no Version ruling is needed or present. Until the tag names this tree the
+gate reads rulings under the pending heading this commit removed and refuses that unit, the
+transitional reading every release commit whose arc carries a ruling records; `--mutation-check`
+reads `1 check, 0 failed` from the tag on. `SCHEMA_VERSION` does not move and stays at `3.2.0`: no
+model, no enum and no published CDM schema moved (`python -m synapse_cdm.schemas --check` reads
+CURRENT at 3.2.0 and `git diff v3.11.0 -- schemas/` is empty), no golden of the forty-five that
+predate the arc moved, and the two axes are ten MINORs apart. `ADAPTER_API_VERSION` stays at
+`3.1.0`, and `MANIFEST_SCHEMA_VERSION` 2.1.0 and `EVIDENCE_SCHEMA_VERSION` 2.0.0 stay where the
+3.0.0 release put them. Of the sibling distributions only three `NOTICE` copies moved, those of
+`synapse-link16-bridge`, `synapse-swim-bridge` and `synapse-tak-bridge`, refreshed after the `netrid`
+landing added a paragraph to `NOTICE`. The copy in `packages/hla` is one paragraph behind, so that
+package's own copy test is red; no workflow runs that suite, and the copy moves with the package's next
+evidence run. `synapse-link16-bridge` 1.1.0, `synapse-hla` 1.0.0, `synapse-tak-bridge` 0.1.0 and
+`synapse-swim-bridge` 0.1.0 keep their versions, are in the tag and not on the index, and
+`.github/workflows/publish.yml` neither builds nor uploads them.
+
+**THE RELEASE TRANSITION ITSELF, 2026-12-25 — the release-state set and nothing else.**
+`version.py`'s constant, its dated comment and the live readings in its docstring; this section's
+heading and its opening paragraphs, the re-tensed sentences of the landing paragraphs below, a dated
+clause on the 3.11.0 witness round's paragraph, the transition's clause in the count paragraph, the
+introduction's two-number sentence and its parting clause, and the two tag-command examples in the
+procedure and in the pipeline section; `RELEASE_NOTES.md`, rewritten for this release with every
+count derived; `README.md`'s tag example (the new adapters' availability sentences landed with them
+and were already written for this number); `VERSIONING.md`'s package-version figure, its tag-command
+example and a dated note under §4; `docs/docs/changelog.mdx`'s live pair of numbers in a dated
+paragraph; `docs/docs/current-contracts.mdx`, regenerated; the readiness report's re-qualification;
+the two version literals `tests/test_cdm_packaging.py` pins; the one retired `RELEASE_NOTES.md`
+exemption row in `tests/test_cdm_prose_counts.py`; the evidence literals of the `aixm45`, `adexp`,
+`oldi` and `aidc` adapter tests; and the twenty-first `UNRULED_HISTORICAL_ARCS` row in
+`tests/test_cdm_bump_derivation.py`, for `("v3.11.0", "v3.12.0")` at the unit this section rules,
+written before the tag exists from the raw derivation. One declaration moves with the release and
+not with the arc: the new adapters landed declaring `evidence.available: false`, and
+`tests/test_cdm_evidence.py` holds the field to the newest tag's tree, so this commit flips it to
+`true` in the five adapter modules, with the sentence the 3.10.0 release wrote beside it, in a
+shorter form in `netrid`, whose limitations are held under 180 characters; the five manifests and the
+support matrix are regenerated. The arc also carries one repair that is not a
+landing: fifteen lines of the `adexp` and `oldi` fixture builders reused the outer quote inside an
+f-string, which Python 3.11, the declared floor, refuses, and the files the builders write do not
+change by a byte.
+
+**What the release does NOT assert, for the reason every section since 2.0.0 gives.** What the
+index serves, the digests of the published files, the run that uploaded them, the approval that
+let it, and whether the pipeline's `witness` job produced a record this time are measured facts
+about an upload and not about this tree. They are recorded in `PUBLICATION.md`'s ledger and in the
+witness record under `releases/witness/` by the witness round that reads them from PyPI and from
+the Release API after the fact. Nothing here is written before it has happened. What the release
+notes say and this section repeats because it is the honest boundary of the arc: every fixture of
+the new adapters is synthetic, written from the pinned document or schema, and no recorded traffic
+was read; `netrid` claims nothing about ASTM F3411; and `adexp`, `oldi` and `aidc` carry as text the
+fields whose syntax is ICAO Doc 4444's, which is not pinned.
 
 **What moved inside the distribution: 489 shipped files**: `MIGRATIONS.md`, this section, the
 roster count in the release procedure, the dated witness paragraphs in that procedure and in the
@@ -1011,6 +1079,14 @@ pipeline section, the release's dated account in the pipeline section and the in
 3.11.0 section; and the files below. The rest of the landings and of the witness round ships in
 nothing: `manifests/`, the documentation pages, `gates/`, the ledger, the witness record and its
 README, and test modules.
+
+For the release transition of 2026-12-25, no file the arc had not moved before it: it moved again,
+within the files already counted, `version.py` (the constant, its dated comment and the live
+readings in its docstring), this file (this section's roll, the re-tensed landing sentences, the
+introduction's two-number sentence and parting clause, and the two tag-command examples) and the
+adapter modules `aixm45.py`, `adexp.py`, `oldi.py`, `aidc.py` and `netrid.py` (the evidence
+declaration and the limitation beside it). What else the transition touched ships in nothing and is
+named in the paragraph that begins THE RELEASE TRANSITION ITSELF.
 
 For the `aixm45` landing of 2026-12-25: the module `aixm45.py` under `adapters/`;
 `normative_validation.py`, whose `BINDINGS` gains `aixm45` and `aixm45-update`; the roster counts
@@ -1224,7 +1300,8 @@ refused unless the caller states the offset and its basis. Each is a limitation 
 Decisions D95 to D98 of `docs/adapter-expansion-implementation.md` record the choices. The binding
 is `standard-encoding` with claim `VERIFIED` and licence `OPEN` on the readings
 `fixtures/aixm45/spec/aixm45_terms.json` records; maturity L3, ingest only, `evidence.available`
-false until a release attaches its records. `normative_validation.py` gains the binding names
+false until a release attaches its records (the
+3.12.0 release commit flipped it; re-tensed at the 3.12.0 roll). `normative_validation.py` gains the binding names
 `aixm45` and `aixm45-update` on one environment variable (`SYNAPSE_CDM_AIXM45_XSD_DIR`), because the
 two documents have an entry schema each: the closures stay outside this repository,
 `fixtures/aixm45/spec/aixm45_pin.json` records them by digest, and every translated fixture was
@@ -1234,9 +1311,10 @@ parser-safety and roster-count pages, CONTRIBUTING.md's rule for synthetic aeron
 (package-only), the roster-pin and normative-validation tests, the number reader of the prose gate,
 which learns one form above a thousand, and the release notes' post-3.11.0 row. `SCHEMA_VERSION`
 stays at 3.2.0: no model, enum, published CDM schema or golden of the forty-five moved, and
-`PACKAGE_VERSION` still reads `3.11.0`. **The version need is a MINOR**: an `Adapter` subclass, a
-fixture set and two binding names appear and nothing is removed, so the next release is at least
-3.12.0. No number is typed here.
+`PACKAGE_VERSION` read `3.11.0` at the landing. **The version need is a MINOR**: an `Adapter` subclass, a
+fixture set and two binding names appear and nothing is removed, so the next release was at least
+3.12.0, and the release commit of
+2026-12-25 typed `3.12.0` (re-tensed at the 3.12.0 roll).
 
 **Bump ruling.** `synapse_cdm/normative_validation.py:BINDINGS` — MINOR: the external validator
 bindings gain the names `aixm45` and `aixm45-update`, with one new environment variable, on
@@ -1263,14 +1341,16 @@ holds the grammar, the field tables and the typed items for a second adapter to 
 is pinned at `fixtures/adexp/spec/adexp_pin.json` and not carried, the licence class is
 `PUBLIC_GOVERNMENT` on the readings of `fixtures/adexp/spec/adexp_terms.json`, the binding is
 `standard-encoding` with claim `VERIFIED`, maturity L3, ingest only, and `evidence.available` false
-until a release attaches its records. Every fixture is synthetic. Outside the distribution:
+until a release attaches its records (the
+3.12.0 release commit flipped it; re-tensed at the 3.12.0 roll). Every fixture is synthetic. Outside the distribution:
 `manifests/adexp.json`, the support matrix, the parser-safety and roster-count pages,
 `.gitattributes`, `gates/wheel_install.py`'s package-only list, the new test module
 `test_cdm_adexp_adapter.py`, the roster-pin tests and the release notes' post-3.11.0 row.
 `SCHEMA_VERSION` stays at 3.2.0: no model, enum, published CDM schema or golden of the forty-six
-moved, and `PACKAGE_VERSION` still reads `3.11.0`. **The version need is a MINOR**: an `Adapter`
+moved, and `PACKAGE_VERSION` read `3.11.0` at the landing. **The version need is a MINOR**: an `Adapter`
 subclass, a module's public names and a fixture set appear and nothing is removed, so the next
-release is at least 3.12.0. No number is typed here.
+release was at least 3.12.0, and the release commit of
+2026-12-25 typed `3.12.0` (re-tensed at the 3.12.0 roll).
 
 **THE OLDI ADAPTER LANDS, 2026-12-25: `oldi` as #49, the roster moves forty-seven to forty-eight,
 and no wire contract moves.** `oldi` 1.0.0 reads one message of EUROCONTROL-SPEC-106, On-Line Data
@@ -1291,15 +1371,17 @@ and eight titles that ADEXP lists and this edition does not define, are refused.
 is pinned at `fixtures/oldi/spec/oldi_pin.json` and not carried, the licence class is
 `PUBLIC_GOVERNMENT` on the readings of `fixtures/oldi/spec/oldi_terms.json`, the binding is
 `standard-encoding` with claim `VERIFIED`, maturity L3, ingest only, and `evidence.available` false
-until a release attaches its records. Every fixture is synthetic. Outside the distribution:
+until a release attaches its records (the
+3.12.0 release commit flipped it; re-tensed at the 3.12.0 roll). Every fixture is synthetic. Outside the distribution:
 `manifests/oldi.json`, the support matrix, the parser-safety and roster-count pages,
 `.gitattributes`, `gates/wheel_install.py`'s package-only list, the new test module
 `test_cdm_oldi_adapter.py`, the roster-pin tests, the number reader of the prose gate, which learns
 the hundreds form above a thousand, and the release notes' post-3.11.0 row. `SCHEMA_VERSION` stays
 at 3.2.0: no model, enum, published CDM schema or golden of the forty-seven moved, and
-`PACKAGE_VERSION` still reads `3.11.0`. **The version need is a MINOR**: an `Adapter` subclass, a
-module's public names and a fixture set appear and nothing is removed, so the next release is at
-least 3.12.0. No number is typed here.
+`PACKAGE_VERSION` read `3.11.0` at the landing. **The version need is a MINOR**: an `Adapter` subclass, a
+module's public names and a fixture set appear and nothing is removed, so the next release was at
+least 3.12.0, and the release commit of
+2026-12-25 typed `3.12.0` (re-tensed at the 3.12.0 roll).
 
 **THE AIDC ADAPTER LANDS, 2026-12-25: `aidc` as #50, the roster moves forty-eight to forty-nine, and
 no wire contract moves.** `aidc` 1.0.0 reads one message of the Pan Regional (NAT and APAC)
@@ -1319,14 +1401,16 @@ Decision D101 of `docs/adapter-expansion-implementation.md` records the choices,
 document is pinned at `fixtures/aidc/spec/aidc_pin.json` and not carried, the licence class is
 `PUBLIC_GOVERNMENT` on the readings of `fixtures/aidc/spec/aidc_terms.json`, the binding is
 `standard-encoding` with claim `VERIFIED`, maturity L3, ingest only, and `evidence.available` false
-until a release attaches its records. Every fixture is synthetic. Outside the distribution:
+until a release attaches its records (the
+3.12.0 release commit flipped it; re-tensed at the 3.12.0 roll). Every fixture is synthetic. Outside the distribution:
 `manifests/aidc.json`, the support matrix, the parser-safety and roster-count pages,
 `.gitattributes`, `gates/wheel_install.py`'s package-only list, the new test module
 `test_cdm_aidc_adapter.py`, the roster-pin tests and the release notes' post-3.11.0 row.
 `SCHEMA_VERSION` stays at 3.2.0: no model, enum, published CDM schema or golden of the forty-eight
-moved, and `PACKAGE_VERSION` still reads `3.11.0`. **The version need is a MINOR**: an `Adapter`
+moved, and `PACKAGE_VERSION` read `3.11.0` at the landing. **The version need is a MINOR**: an `Adapter`
 subclass, a module's public names and a fixture set appear and nothing is removed, so the next
-release is at least 3.12.0. No number is typed here.
+release was at least 3.12.0, and the release commit of
+2026-12-25 typed `3.12.0` (re-tensed at the 3.12.0 roll).
 
 **THE NETRID ADAPTER LANDS, 2026-12-25: `netrid` as #51, the roster moves forty-nine to fifty, and
 no wire contract moves.** `netrid` 1.0.0 reads one response of the InterUSS Remote ID Display
@@ -1347,15 +1431,17 @@ degraded. A flight without a timestamp needs the caller's as-of context or is re
 and D103 of `docs/adapter-expansion-implementation.md` record the choices. The binding is
 `standard-encoding` with claim `VERIFIED` and licence `OPEN` on the readings
 `fixtures/netrid/spec/netrid_terms.json` records; maturity L3, ingest only, `evidence.available`
-false until a release attaches its records. Outside the distribution: `manifests/netrid.json`, the
+false until a release attaches its records (the
+3.12.0 release commit flipped it; re-tensed at the 3.12.0 roll). Outside the distribution: `manifests/netrid.json`, the
 support matrix, the parser-safety and roster-count pages, CONTRIBUTING.md's rule for synthetic
 remote ID data, `.gitattributes`, `gates/wheel_install.py`'s classification of
 `test_cdm_netrid_adapter.py` (package-only), the roster-pin tests, a test in
 `tests/test_cdm_prose_counts.py` of the number words past a thousand, and the release notes'
 post-3.11.0 row. `SCHEMA_VERSION` stays at 3.2.0: no model, enum, published CDM schema or golden of
-the forty-nine moved, and `PACKAGE_VERSION` still reads `3.11.0`. **The version need is a MINOR**:
-an `Adapter` subclass and a fixture set appear and nothing is removed, so the next release is at
-least 3.12.0. No number is typed here.
+the forty-nine moved, and `PACKAGE_VERSION` read `3.11.0` at the landing. **The version need is a MINOR**:
+an `Adapter` subclass and a fixture set appear and nothing is removed, so the next release was at
+least 3.12.0, and the release commit of
+2026-12-25 typed `3.12.0` (re-tensed at the 3.12.0 roll).
 
 **THE 3.11.0 WITNESS ROUND's RECORD, 2026-12-25 — the record is the pipeline's own, for the eleventh
 time.** Run 51774795418's `witness` job built `witness-3.11.0.json`, its verify step read `VERIFIED`
@@ -1371,7 +1457,10 @@ witness paragraphs say what this run did; `tests/test_cdm_witness.py` holds the 
 the pipeline's. This round resolves no `SELF` provenance: 3.11.0 froze no contract — the CDM schema
 stays 3.2.0 — so `tests/frozen/cdm/MANIFEST.json` does not move, and the 3.2.0 row still names
 `da2e197d9c0612322ed9763e29f3ea4e2fa70132`, the commit `v3.5.0` names.
-Nothing in the distribution moved in that round except this file, and `PACKAGE_VERSION` still reads `3.11.0`.
+That witness round changed only this file in the distribution. `PACKAGE_VERSION` still reads
+`3.11.0`. (Dated 2026-12-25, at the 3.12.0 roll: those two sentences cover the witness round alone.
+The landings recorded in this section moved the distribution beside it, the count clause above
+accounts for every file, and `PACKAGE_VERSION` reads `3.12.0` from the release commit on.)
 
 ### 3.11.0 — 2026-12-25 — five adapter modules land, `cat063` as #42, `cat065` as #43, `cat001` as #44, `cat002` as #45 and `fixm` as #46, a Release links the known limitations it repeated, the sibling distribution `synapse-swim-bridge` 0.1.0 lands in the tag and not on the index, the roster moves forty to forty-five, and no wire contract moves
 

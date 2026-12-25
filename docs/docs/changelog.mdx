@@ -406,6 +406,20 @@ paragraphs above are kept as written. **What the index serves is still a separat
 tree says** — at the time of writing it is `3.10.0` — and `PUBLICATION.md`'s ledger is where it is
 measured.
 
+**Updated 2026-12-25, the 3.12.0 release, and the gap is ten MINORs wide — the tenth for the
+ordinary reason again.** On this tree the package is at `3.12.0` and the schema stays at `3.2.0`,
+and the number moved for what the distribution carries: the arc since `v3.11.0` added five adapter
+modules, `aixm45` (AIXM 4.5 documents), `adexp` (ADEXP flight plan messages), `oldi` (OLDI
+co-ordination messages), `aidc` (AIDC interfacility messages) and `netrid` (InterUSS remote ID
+display data), the roster forty-five to fifty, with their fixture sets, all five ingest only. No
+released adapter changed what it reads or writes. `gates/bump_derivation.py` derived MINOR over the
+arc with nothing unruled once the ruling in `MIGRATIONS.md`'s 3.12.0 section is read. No wire field,
+no published CDM schema and no golden of the forty-five that predate the arc moved, so a 3.11.0
+reader parses every 3.12.0 object, with one limit: `netrid` entities and `adexp` routes carry the
+position source `UNKNOWN`, so projecting them to CDM 3.0.0 is refused by name. The paragraphs above
+are kept as written. **What the index serves is still a separate fact from what this tree says** — at
+the time of writing it is `3.11.0` — and `PUBLICATION.md`'s ledger is where it is measured.
+
 **Measured 2026-12-25 after the upload: the index serves `3.11.0`.** `PUBLICATION.md` entry 34 is the
 measurement — the wheel and sdist digests read off the index agree with the gate's, the served bytes
 re-hash to them, and the witness record is committed as `releases/witness/3.11.0.json`, the Release

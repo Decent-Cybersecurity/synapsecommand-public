@@ -50,7 +50,7 @@
     "constituents": [],
     "direction": "ingest",
     "evidence": {
-      "available": false
+      "available": true
     },
     "format": {
       "name": "InterUSS Remote ID Display Data Observation",
@@ -182,7 +182,7 @@
         "id": "evidence-availability",
         "notes": null,
         "severity": null,
-        "summary": "the evidence record for this adapter is not in the distribution, and `evidence.available` is false until a published release carries the adapter",
+        "summary": "the evidence record for this adapter is not in the distribution, and `evidence.available` is true because every published release that carries the adapter attaches it",
         "unsupported_paths": []
       }
     ],

@@ -158,7 +158,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - a field the block does not type is carried in the residual only and is not checked against its syntax; `not_typed` names it
 - the standard does not say where OLDMSG, MSGTXT, ADEXPTXT, IFPDLIST or RFPDLIST ends, so such a field and everything after it are parked as one text
 - every fixture is synthetic, written from the pinned document
-- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false until a published distribution carries this adapter
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains
 
 ### `adsb` — ADS-B 1090ES
 
@@ -202,7 +202,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - no Entity is made and no Event has a geometry: an estimate is no observation, and a FAN position is one the sending unit determined
 - the encoded ADS-C report of an ADS message is carried in the residual only
 - every fixture is synthetic, written from the pinned document
-- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false until a published distribution carries this adapter
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains
 
 ### `airnow_hourly` — EPA AirNow hourly observation file (HourlyData, HourlyAQObs) translator
 
@@ -265,7 +265,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - each document is translated alone: a withdrawal ends its own feature and removes no earlier object, and a correction to pending data is not recognised as one
 - the XML Schema is not run at translation time: only the items this adapter reads are checked
 - every fixture is synthetic, written from the pinned schema; the publisher's examples prove the schema closure outside the repository and are not part of it
-- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false until a published distribution carries this adapter
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains
 
 ### `aixm511` — AIXM 5.1.1
 
@@ -937,7 +937,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - pagination, polling and correlation across calls are the caller's
 - operational intents (ASTM F3548) are another interface and are not read
 - a response with no flight and no cluster yields no object, so nothing else it states is kept
-- the evidence record for this adapter is not in the distribution, and `evidence.available` is false until a published release carries the adapter
+- the evidence record for this adapter is not in the distribution, and `evidence.available` is true because every published release that carries the adapter attaches it
 
 ### `nexrad2` — NEXRAD Level II (Archive II) volume translator
 
@@ -982,7 +982,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - an ADEXP field the block does not type is carried in the residual only and is not checked against its syntax; `not_typed` names it
 - 26 of the edition's 91 examples are refused, because they break the grammar the edition itself requires
 - every fixture is synthetic, written from the pinned document
-- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false until a published distribution carries this adapter
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains
 
 ### `pntmap` — PNTMAP
 

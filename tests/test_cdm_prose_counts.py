@@ -2578,11 +2578,9 @@ TREE_EXEMPT: tuple[tuple[str, str, str], ...] = (
     # 3.11.0 release commit, which rewrote the notes for a roster of forty-five; the three readiness
     # rows are dated readings and stay.
     # ADDED 2026-12-25 (the `aixm45` landing, the first adapter after `v3.11.0`), the same shape:
-    # one row exempts RELEASE_NOTES.md's roster heading while the notes describe the 3.11.0
-    # artefact, and retires with the next release commit; the readiness rows are dated readings and stay.
-    ('RELEASE_NOTES.md',
-     '# Forty-five adapters, all harness-verified',
-     "the 3.11.0 notes describe the 3.11.0 artefact, a roster of forty-five, beside the rows marked post-3.11.0; a reading of the released tree, which the release round that rewrites the notes retires"),
+    # one row exempted RELEASE_NOTES.md's roster heading while the notes described the 3.11.0
+    # artefact, a roster of forty-five. It retired the same day with the 3.12.0 release commit,
+    # which rewrote the notes for a roster of fifty; the readiness rows are dated readings and stay.
     ('docs/soif-part1-release-readiness.md',
      '`manifests --check` for the forty-five shipped adapters, the support-matrix and current-contracts checks',
      "the 3.11.0 readiness report's reading of the release tree it certified, when the roster was forty-five; a dated certification, kept as written"),

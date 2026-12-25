@@ -853,7 +853,8 @@ def test_the_declaration_states_its_caps_its_class_and_an_honest_claim():
         assert f"def {function}(" in (here / pathlib.Path(module).name).read_text()
     assert metadata.license_class is LicenseClass.OPEN
     # Landed unreleased on 2026-12-25; the release commit that ships it flips this declaration.
-    assert metadata.evidence.available is False
+    # The 3.12.0 release commit (2026-12-25) flips the evidence declaration it landed with.
+    assert metadata.evidence.available is True
     assert metadata.claim_status is ClaimStatus.VERIFIED
     assert metadata.capabilities.unknown_fields is UnknownFields.PRESERVED
     assert {

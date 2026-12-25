@@ -1105,6 +1105,25 @@ hash is deliberately not written here, for the reason the section's first paragr
 names 3.11.0 is to be placed on it after `main` is fast-forwarded to it, and contains every commit named
 in this paragraph.
 
+**Re-qualification, 2026-12-25, the 3.12.0 release commit.** `v3.11.0` was placed on **`2be1c92`** and
+published (`PUBLICATION.md` entry 34). `main` then moved by fast-forward through seven commits, the last
+of them the tip of `main` on GitHub at the time of writing: the `aixm45` landing **`a86dba4`**, the
+`adexp` landing **`3a81032`**, the `oldi` landing **`691759f`**, the `aidc` landing **`323b86f`**, the
+`netrid` landing **`0165d65`**, the roster forty-five to fifty; the repair of the `adexp` and `oldi`
+fixture builders for Python 3.11 **`a9bfcf4`**; and the 3.11.0 witness round
+**`e69a1df9b28d21c4c64a3e919d9946b77ee21b04`**. On top of them sits one local commit, not pushed,
+**`5bb4a59`**, which refreshes the `NOTICE` copies of `packages/link16_bridge`, `packages/swim_bridge`
+and `packages/tak_bridge`; the copy in `packages/hla` is one paragraph behind, so that package's own
+copy test is red, and no workflow runs that suite. This report describes all eight. On `e69a1df` `CodeQL` run 51809319526 and `TAK bridge package` run 51809319620 read
+`success`, and `SWIM bridge package` run 51809319493 and `Gateway bridge package` run 51809319581 read
+`failure`, the stale `NOTICE` copies that `5bb4a59` repairs; its `CI` run 51809319519 had not finished
+when this paragraph was written, and no verdict of it is claimed here. No workflow has run on `5bb4a59`.
+The tag-conditional set is the nine tests the 3.10.0 paragraph above names. The release commit sits on
+`5bb4a59`, so `main` can be fast-forwarded to it; its subject begins `Release 3.12.0` and its hash is
+deliberately not written here, for the reason the section's first paragraph gives. The tag that names
+3.12.0 is to be placed on it after `main` is fast-forwarded to it, and contains every commit named in
+this paragraph.
+
 ## 19. Release status
 
 **The verdict is `ready for PR` (corrective 2.1.2)** — §57's own phrase for an empty blocker list,
@@ -1730,6 +1749,25 @@ or 192 near midnight; a reading of a FIXM message without a timestamp unless the
 for `synapse-swim-bridge`, conformance with the profile or interoperability with any broker or SWIM
 service, its tests having used a loopback peer only. No §58 line and no blocker.
 
+**Re-qualification, 2026-12-25, the 3.12.0 release: the verdict is `ready for PR` (3.12.0), read on
+the arc section 18's paragraph of this date and number names.** The release commit types
+`PACKAGE_VERSION` **3.12.0** (MINOR, derived: on `e69a1df`, before the number was typed,
+`gates/bump_derivation.py` read the arc since `v3.11.0` as MINOR, the next release at least 3.12.0,
+with nothing unruled), and the wire contract does not move: `SCHEMA_VERSION` stays **3.2.0**, because
+no model, enum or published CDM schema changed (`schemas --check` CURRENT at 3.2.0; `git diff v3.11.0
+-- schemas/` is empty). `KNOWN_CONTRACTS`, the frozen contracts and the version matrix do not move.
+`ADAPTER_API_VERSION` 3.1.0, the manifest schema 2.1.0 and the evidence schema 2.0.0 stay where they
+were, and no sibling distribution's version moved. No released adapter changes what a consumer reads. What was
+read on the release tree: `schemas --check`, `manifests --check` for the fifty shipped adapters, the
+support-matrix and current-contracts checks CURRENT; and the harness over all fifty, 1257 fixture
+verdicts and 0 failed. The suite's counts at a local annotated `v3.12.0` in a throwaway clone, ruff and
+the wheel gate's reading are taken on the release commit itself, so they are the release round's to
+state. Not read here: `CI` and `CodeQL` on the pushed release commit, and everything about the upload.
+**What is NOT claimed:** that any of the five new modules has met anything but this repository's own
+fixtures and the publishers' examples — every packaged fixture is synthetic and no recorded traffic was
+read; anything about ASTM F3411; and a reading of the text whose syntax is ICAO Doc 4444's, which is
+carried and not checked. No §58 line and no blocker.
+
 ## 20. Blockers
 
 ```text
@@ -1939,6 +1977,13 @@ the two `domutils` exceptions, which expire on 2027-02-22; recorded traffic or a
 for each of the five new modules; a test of `synapse-swim-bridge` against a real broker, for which its
 README holds the procedure; and the index projects for the four sibling distributions. The
 machine-readable statement below is unchanged.
+
+**Re-qualification, 2026-12-25, the 3.12.0 release: none.** On the arc section 18's paragraph of this
+date and number names and on the release tree, the arc's rulings are complete, and nothing in section 15
+or in the arc's own open items rises to a blocker. The open items are listed for the maintainer and not
+argued here: the two `domutils` exceptions, which expire on 2027-02-22; recorded traffic or a second
+implementation for each of the five new modules; and the open items of the 3.11.0 paragraph above that
+this arc did not touch. The machine-readable statement below is unchanged.
 
 ## Appendix — §58's definition of done, line by line
 

@@ -758,14 +758,15 @@ class NetridAdapter(Adapter):
             Limitation(
                 id="evidence-availability",
                 summary="the evidence record for this adapter is not in the distribution, and "
-                "`evidence.available` is false until a published release carries the adapter",
+                "`evidence.available` is true because every published release that carries the "
+                "adapter attaches it",
             ),
         ],
         limitations_empty_reason=None,
         residual=ResidualStance.STRUCTURED,
         payload_adapter=None,
         constituents=[],
-        evidence=Evidence(available=False),
+        evidence=Evidence(available=True),
     )
 
     TRANSFORMS: dict[str, str] = {
