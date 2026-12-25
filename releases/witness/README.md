@@ -15,7 +15,7 @@ python gates/witness_verify.py releases/witness/2.1.2.json            # index + 
 python gates/witness_verify.py releases/witness/2.1.2.json --offline  # no network
 python gates/witness_verify.py releases/witness/2.1.2.json --download # also re-hash the bytes, index and Release
 python gates/witness_verify.py releases/witness/2.1.2.json --offline --assets <dir>  # re-hash a `gh release download`
-python gates/witness_verify.py releases/witness/2.1.2.json releases/witness/2.2.0.json releases/witness/3.0.1.json releases/witness/3.1.1.json releases/witness/3.2.0.json releases/witness/3.3.0.json releases/witness/3.4.0.json releases/witness/3.5.0.json releases/witness/3.6.0.json releases/witness/3.7.0.json releases/witness/3.8.0.json releases/witness/3.9.0.json releases/witness/3.9.1.json releases/witness/3.10.0.json --offline  # every record here
+python gates/witness_verify.py releases/witness/2.1.2.json releases/witness/2.2.0.json releases/witness/3.0.1.json releases/witness/3.1.1.json releases/witness/3.2.0.json releases/witness/3.3.0.json releases/witness/3.4.0.json releases/witness/3.5.0.json releases/witness/3.6.0.json releases/witness/3.7.0.json releases/witness/3.8.0.json releases/witness/3.9.0.json releases/witness/3.9.1.json releases/witness/3.10.0.json releases/witness/3.11.0.json --offline  # every record here
 ```
 
 What each mode re-derives is stated in the verifier's own header, mode by mode, and on the
@@ -316,6 +316,29 @@ after `v3.0.1`'s, `v3.2.0`'s, `v3.3.0`'s, `v3.4.0`'s, `v3.5.0`'s, `v3.6.0`'s, `v
 `v3.8.0`'s, `v3.9.0`'s and `v3.9.1`'s. The directory holds fourteen records: four built by hand and
 ten the pipeline's.
 
+**`3.11.0.json` is the pipeline's own record for the eleventh time, 2026-12-25 — the fourteenth
+execution, and the rule followed again.** On the `v3.11.0` run
+([51774795418](https://github.com/Decent-Cybersecurity/synapsecommand-public/actions/runs/51774795418))
+all six jobs succeeded, the `witness` job included. Its build step read the run's one approval —
+given at 13:40:31Z on 2026-12-25, the day the tag was pushed, by `decentcybersecurity` with a comment
+that states what it rests on, the maintainer's standing instruction of 2026-12-24, and that carries
+the readiness report's URL at the tagged commit, so `review_file` is derived from the comment and
+designated by nobody — and the `pypi` deployment's status history (`waiting` twice at 13:36:21Z,
+`queued` 13:40:31Z, `in_progress` 13:40:45Z, `success` 13:41:03Z), fetched the attestation store by
+the wheel's digest, and wrote `witness-3.11.0.json for v3.11.0 (2 files, 1 approval(s))`. Its verify
+step, `--download --assets assets` with a token, read `VERIFIED witness-3.11.0.json (3.11.0, against
+the index and Release and the assets under assets)`. Its attach step uploaded the file to the
+Release, where it is the ninth asset, 2 275 bytes, sha256
+`b206397949033f0cae0e94d5863d7e064dd3935d141f58aee4620f2489db2947`. `3.11.0.json` here is that
+asset byte for byte — the same digest, which `tests/test_cdm_witness.py` holds — downloaded by the
+witness round and verified again in every mode before it was committed: offline against the Release
+download, online with `--download`, with `--download --assets` and a token, and offline over all
+fifteen records. `PUBLICATION.md` entry 34 is the ledger's account. Its approval is the twelfth to
+follow the rule about the approval comment the release procedure has carried since 2026-09-17,
+after `v3.0.1`'s, `v3.2.0`'s, `v3.3.0`'s, `v3.4.0`'s, `v3.5.0`'s, `v3.6.0`'s, `v3.7.0`'s,
+`v3.8.0`'s, `v3.9.0`'s, `v3.9.1`'s and `v3.10.0`'s. The directory holds fifteen records: four built
+by hand and eleven the pipeline's.
+
 **A workflow does not commit to `main`.** The file lands in this directory in the witness round
 that follows the release, by the runner, alongside `PUBLICATION.md`'s human-readable ledger entry.
 The two are the same facts for two different readers and neither replaces the other: the ledger
@@ -477,6 +500,16 @@ from the approval's own words; `--review-file` was not passed. The approval rest
 the comment names first. It was not given after the maintainer's own reading of the readiness report,
 and a reader of the record should not take `review_file` to say that it was. It is the eleventh record
 in this directory whose `review_file` was derived rather than designated.
+
+**What `review_file` means for 3.11.0 — derived, and it is the document the comment points at, not one
+the maintainer is recorded as having read (2026-12-25).** The `pypi` approval of the `v3.11.0` run
+carried the comment *Approved on the maintainer's standing instruction of 2026-12-24 to release to
+GitHub and PyPI. Readiness report at the release commit:* followed by the report's URL at `2be1c92e`,
+the release commit and the commit the tag names, so the builder lifted that URL into `review_file`
+from the approval's own words. The approval rests on the instruction the comment names first. The
+comment does not say that the maintainer had read the readiness report, and a reader of the record
+should not take `review_file` to say that it does. It is the twelfth record in this directory whose
+`review_file` was derived rather than designated.
 
 ## What the verifier does not do
 

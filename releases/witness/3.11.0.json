@@ -1,0 +1,51 @@
+{
+  "approvals": [
+    {
+      "approved_at": "2026-12-25T13:40:31Z",
+      "approver": "decentcybersecurity",
+      "comment": "Approved on the maintainer's standing instruction of 2026-12-24 to release to GitHub and PyPI. Readiness report at the release commit: https://github.com/Decent-Cybersecurity/synapsecommand-public/blob/2be1c92e28eeae0574888f801dfb02edd8b8007f/docs/soif-part1-release-readiness.md",
+      "environment": "pypi",
+      "review_file": "https://github.com/Decent-Cybersecurity/synapsecommand-public/blob/2be1c92e28eeae0574888f801dfb02edd8b8007f/docs/soif-part1-release-readiness.md"
+    }
+  ],
+  "artifact_sha256": {
+    "synapse_cdm-3.11.0-py3-none-any.whl": "39d0a2b91d24ca31f48658c3c3d9ed33d7c14762ee4ec9087157dce2b9c3e8dd",
+    "synapse_cdm-3.11.0.tar.gz": "dd92918c5765a770febab0d8a0a2282cbb5059957a6041d6c7a40d88e6dd4657"
+  },
+  "attestation": {
+    "bundle_sha256": "61369e023298e6b285604ea5421a8925f4f1af84ffa57d4081070194cbc2a65c",
+    "verified": true,
+    "verified_at": "2026-12-25T13:36:18Z"
+  },
+  "commit": "2be1c92e28eeae0574888f801dfb02edd8b8007f",
+  "conformance_sha256": "37e7980138b46dd95b915911f7ebec7015c98fa8ce088d646d35ae6bf080b4fc",
+  "evidence_sha256": "b07c80f96cfc4e026423afe0d4d9a1a7da33fbbc6228d4ee41d67efac234a8a0",
+  "github_release": {
+    "id": 497363522,
+    "published_at": "2026-12-25T13:41:40Z",
+    "url": "https://github.com/Decent-Cybersecurity/synapsecommand-public/releases/tag/v3.11.0"
+  },
+  "pypi": {
+    "files": [
+      {
+        "filename": "synapse_cdm-3.11.0-py3-none-any.whl",
+        "sha256": "39d0a2b91d24ca31f48658c3c3d9ed33d7c14762ee4ec9087157dce2b9c3e8dd",
+        "upload_time": "2026-12-25T13:40:58.116411Z"
+      },
+      {
+        "filename": "synapse_cdm-3.11.0.tar.gz",
+        "sha256": "dd92918c5765a770febab0d8a0a2282cbb5059957a6041d6c7a40d88e6dd4657",
+        "upload_time": "2026-12-25T13:41:00.223145Z"
+      }
+    ],
+    "version": "3.11.0"
+  },
+  "release": "3.11.0",
+  "released_at": "2026-12-25T13:41:40Z",
+  "sbom_sha256": {
+    "cyclonedx": "56cf9f92927b52a186190b8d2f0b0a4204c811d109bbc42f0c4122c63f38f936",
+    "spdx": "c5a8d91b84aaf6804686be0e6feded7f2e873e78ab33a99f303c9dfffafe0619"
+  },
+  "tag": "v3.11.0",
+  "tag_object": "cec79d4267ee0d9428c26ef975babb631888ab96"
+}
