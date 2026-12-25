@@ -49,6 +49,8 @@ class Endpoint:
     timeout: float = 15.0
     login: tuple[str, str] | None = field(default=None, repr=False)
     heartbeat: float = 15.0
+    # protocol.txt requires a client to wait at least one minute for the answer to its request.
+    negotiation: float = 60.0
 
     def __post_init__(self):
         if self.transport not in ("tls", "tcp", "udp") or self.protocol not in (
@@ -65,11 +67,23 @@ class Endpoint:
             raise ValueError("certificates require TLS")
         if not self.host or not 1 <= self.port <= 65535 or not 0 < self.timeout <= 3600:
             raise ValueError("invalid host, port or timeout")
+        if not 0 < self.negotiation <= 3600:
+            raise ValueError("invalid negotiation timeout")
         if self.transport == "udp":
             ipaddress.IPv4Address(self.host)
             ipaddress.IPv4Address(self.interface)
             if not self.uid or self.bind_port is not None and not 0 <= self.bind_port <= 65535:
                 raise ValueError("invalid mesh UID or bind port")
+
+
+def _event(data):
+    try:
+        root = wire.parse(data)
+    except ValueError as exc:
+        raise wire.BadMessage("malformed CoT event") from exc
+    if not root.get("uid"):
+        raise wire.BadMessage("missing CoT uid")
+    return root
 
 
 class Mesh:
@@ -125,6 +139,8 @@ class Bridge:
         )
         self.connected = asyncio.Event()
         self.pending = None
+        self.discarded = 0
+        self._unproven = False
 
     def close(self):
         if isinstance(self.outbox, Outbox):
@@ -138,13 +154,19 @@ class Bridge:
             wire.encode(data)
         await self.outbox.put(bytes(data))
 
+    def _discard(self):
+        self.discarded += 1
+        LOG.warning("discarded invalid CoT event (%d since start)", self.discarded)
+
     async def _dispatch(self, data):
         try:
             record = incoming(data, synthetic=self.synthetic)
             accepted = self.lifecycle.accept(record, times.utc_now())
         except (ValueError, TypeError, OverflowError, KeyError):
-            LOG.warning("discarded invalid CoT event")
+            self._discard()
             return
+        if "undecoded_extensions" in record:
+            LOG.warning("CoT event incompletely decoded, unknown binary detail extension")
         if accepted:
             # A consumer exception is an application error. Reconnecting to the
             # server cannot repair it and would suppress the failed delivery.
@@ -198,10 +220,14 @@ class Bridge:
         reader, writer = await asyncio.wait_for(
             asyncio.open_connection(ep.host, ep.port, ssl=ctx, limit=wire.MAX_SIZE), ep.timeout
         )
+        # An upgrade is proven by its first v1 message, or settled by a refusal. If the last
+        # connection ended before that, this one stays in XML and the one after it tries again.
+        upgrade = ep.protocol == "v1" or (ep.protocol == "auto" and not self._unproven)
+        self._unproven = False
         binary = False
         offered = False
         waiting = None
-        deadline = time.monotonic() + ep.timeout if ep.protocol == "v1" else None
+        deadline = time.monotonic() + ep.negotiation if ep.protocol == "v1" else None
         rx = tx = None
 
         async def write(data):
@@ -246,15 +272,20 @@ class Bridge:
                 if not done and deadline is not None:
                     raise TimeoutError("TAK negotiation timed out")
                 if rx in done:
-                    data, rx = rx.result(), None
+                    received, rx = rx, None
                     next_ping = time.monotonic() + ep.heartbeat
                     ping_sent = False
+                    try:
+                        data = received.result()
+                        root = None if data is None else _event(data)
+                    except wire.BadMessage:
+                        self._discard()
+                        continue
+                    if binary:
+                        self._unproven = False
                     if data is not None:
-                        root = wire.parse(data)
                         kind = root.get("type")
-                        if not root.get("uid"):
-                            raise ValueError("missing CoT uid")
-                        if kind == "t-x-takp-v" and not offered and ep.protocol != "xml":
+                        if kind == "t-x-takp-v" and not offered and upgrade:
                             offered = True
                             if (
                                 root.find("./detail/TakControl/TakProtocolSupport[@version='1']")
@@ -264,7 +295,8 @@ class Bridge:
                                 req = envelope("t-x-takp-q", waiting, 0, 0, how="m-g")
                                 ctl = ET.SubElement(req.find("detail"), "TakControl")
                                 ET.SubElement(ctl, "TakRequest", version="1")
-                                deadline = time.monotonic() + ep.timeout
+                                deadline = time.monotonic() + ep.negotiation
+                                self._unproven = True
                                 await write(wire.xml(req))
                                 continue
                         elif kind == "t-x-takp-r" and waiting:
@@ -278,6 +310,7 @@ class Bridge:
                             binary = reply.get("status") == "true"
                             if not binary and ep.protocol == "v1":
                                 raise ValueError("server refused required v1")
+                            self._unproven = binary
                             waiting = deadline = None
                             continue
                         elif kind == "t-x-c-t" and ready:

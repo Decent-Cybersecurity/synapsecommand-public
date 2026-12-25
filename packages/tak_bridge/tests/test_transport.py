@@ -11,6 +11,7 @@ import pytest
 from synapse_cdm import times
 
 from synapse_tak_bridge import events, wire
+from synapse_tak_bridge.messages import TakMessage
 from synapse_tak_bridge.transport import Bridge, Endpoint, Mesh
 
 HOST = "127.0.0.1"
@@ -86,6 +87,163 @@ def test_mutual_tls_negotiation_and_reconnect(certificates):
 
 def test_tcp_refusal_resumes_xml():
     asyncio.run(asyncio.wait_for(exercise_stream(None, False), 10))
+
+
+def text(value):
+    return events.chat("one", "Lake", "Test", value, 45, 4)
+
+
+def framed(payload):
+    size = len(payload)
+    assert 128 <= size < 16384
+    return bytes([0xBF, 0x80 | size & 0x7F, size >> 7]) + payload
+
+
+def extended():
+    msg = TakMessage.FromString(wire.encode(text("extended")))
+    msg.cotEvent.detail.extensionDetails.add(extensionId=7, data=b"new")
+    return msg.SerializeToString()
+
+
+async def against(serve, wanted, **options):
+    """Run a bridge against serve(reader, writer, bridge, number) until `wanted` records arrive."""
+    records, writers = asyncio.Queue(), []
+
+    async def peer(reader, writer):
+        writers.append(writer)
+        with contextlib.suppress(EOFError, OSError):
+            await serve(reader, writer, bridge, len(writers))
+
+    server = await asyncio.start_server(peer, HOST, 0)
+    async with server:
+        port = server.sockets[0].getsockname()[1]
+        bridge = Bridge(Endpoint(HOST, port, "tcp", **options), records.put)
+        task = asyncio.create_task(bridge.run())
+        try:
+            got = [await records.get() for _ in range(wanted)]
+            return got, len(writers), bridge
+        finally:
+            await stop(task)
+            for writer in writers:
+                writer.close()
+
+
+async def upgrade(reader, writer):
+    writer.write(handshake("v", "TakProtocolSupport", version="1"))
+    assert wire.parse(await wire.read_frame(reader, False)).get("type") == "t-x-takp-q"
+    writer.write(handshake("r", "TakResponse", status="true"))
+
+
+@pytest.mark.parametrize(
+    "between,discarded",
+    [
+        (b"\r\n", 0),
+        (b"<?xml version='1.0'?>\n<event uid='x'><open></event>", 1),
+        (b"<event>\xff</event>", 1),
+        (b"<event type='a-f-G'></event>", 1),
+        (text("bad").replace(b'lat="45"', b'lat="95"'), 1),
+    ],
+    ids=["newline", "malformed", "not-utf8", "no-uid", "out-of-range"],
+)
+def test_xml_stream_outlives_a_bad_event(between, discarded):
+    async def serve(reader, writer, bridge, number):
+        writer.write(text("before") + between + text("after"))
+
+    got, connections, bridge = asyncio.run(asyncio.wait_for(against(serve, 2), 10))
+    assert [r["text"] for r in got] == ["before", "after"]
+    assert connections == 1 and bridge.discarded == discarded
+
+
+@pytest.mark.parametrize(
+    "between,expected,discarded",
+    [
+        (b"\xff" * 200, ["before", "after"], 1),
+        (extended(), ["before", "extended", "after"], 0),
+    ],
+    ids=["undecodable", "unknown-extension"],
+)
+def test_v1_stream_outlives_a_bad_message(between, expected, discarded):
+    async def serve(reader, writer, bridge, number):
+        await upgrade(reader, writer)
+        for payload in (wire.encode(text("before")), between, wire.encode(text("after"))):
+            writer.write(framed(payload))
+
+    got, connections, bridge = asyncio.run(asyncio.wait_for(against(serve, len(expected)), 10))
+    assert [r["text"] for r in got] == expected
+    assert connections == 1 and bridge.discarded == discarded
+
+
+def test_a_broken_v1_frame_still_ends_the_connection_and_the_next_one_stays_in_xml():
+    # Without a frame boundary there is no next message to resume at.
+    async def serve(reader, writer, bridge, number):
+        if number == 1:
+            await upgrade(reader, writer)
+            writer.write(b"no frame here")
+            await reader.read()
+        writer.write(handshake("v", "TakProtocolSupport", version="1"))
+        try:
+            await asyncio.wait_for(reader.read(1), 0.3)
+        except TimeoutError:
+            writer.write(text("xml"))
+        else:
+            writer.write(text("asked for v1 again"))
+
+    got, connections, _ = asyncio.run(asyncio.wait_for(against(serve, 1), 10))
+    assert got[0]["text"] == "xml" and connections == 2
+
+
+def test_negotiation_waits_the_minute_the_protocol_requires():
+    assert Endpoint(HOST, 8089).negotiation >= 60
+
+    async def serve(reader, writer, bridge, number):
+        writer.write(handshake("v", "TakProtocolSupport", version="1"))
+        await wire.read_frame(reader, False)
+        await asyncio.sleep(0.5)  # longer than the network timeout below
+        writer.write(handshake("r", "TakResponse", status="true"))
+        writer.write(framed(wire.encode(text("late answer"))))
+
+    got, connections, _ = asyncio.run(asyncio.wait_for(against(serve, 1, timeout=0.2), 10))
+    assert got[0]["text"] == "late answer" and connections == 1
+
+
+@pytest.mark.parametrize("protocol", ["auto", "v1"])
+def test_an_unanswered_upgrade_makes_only_the_next_auto_connection_xml(protocol):
+    seen = asyncio.Queue()
+
+    async def serve(reader, writer, bridge, number):
+        writer.write(handshake("v", "TakProtocolSupport", version="1"))
+        if number == 2:
+            writer.write(text("still receiving"))
+            await asyncio.sleep(0.1)
+            await bridge.send(text("outgoing"))
+        seen.put_nowait(wire.parse(await wire.read_frame(reader, False)).get("type"))
+        if number == 2 and protocol == "auto":
+            writer.close()
+            return
+        await reader.read()
+
+    async def exercise():
+        task = asyncio.create_task(against(serve, 2, protocol=protocol, negotiation=0.3))
+        try:
+            return [await seen.get() for _ in range(3)]
+        finally:
+            await stop(task)
+
+    kinds = asyncio.run(asyncio.wait_for(exercise(), 15))
+    middle = "b-t-f" if protocol == "auto" else "t-x-takp-q"
+    assert kinds == ["t-x-takp-q", middle, "t-x-takp-q"]
+
+
+def test_a_failed_connection_attempt_does_not_use_up_the_xml_connection(monkeypatch):
+    async def refuse(*args, **kwargs):
+        raise ConnectionRefusedError
+
+    bridge = Bridge(Endpoint(HOST, 8087, "tcp"), None)
+    bridge._unproven = True
+    monkeypatch.setattr(asyncio, "open_connection", refuse)
+    with pytest.raises(ConnectionRefusedError):
+        asyncio.run(bridge._session(None))
+    assert bridge._unproven
 
 
 def test_untrusted_server_fails_closed(certificates):

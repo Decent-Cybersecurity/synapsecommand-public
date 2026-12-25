@@ -94,7 +94,9 @@ Multicast uses the selected local IPv4 interface and TTL 1. Auto mode advertises
 accepts XML and v1, and falls back to XML for known legacy peers. Explicit `--protocol v1`
 forces binary mesh output for a known v1 network. Streams start as XML. Auto mode upgrades
 after a successful TAK negotiation. Required v1 waits for a successful offer/response before
-sending application data. Use `--protocol xml` to stay in XML.
+sending application data. Each wait is limited to 60 seconds, the minimum the protocol sets.
+If an auto connection ends before the upgrade has worked, the next connection stays in XML
+and the one after it tries again. Use `--protocol xml` to stay in XML.
 
 Use `--live-source` only for real input. Otherwise CDM provenance is synthetic. Each
 accepted record goes to stdout. Diagnostics go to stderr. Use Ctrl-C to stop.
@@ -115,6 +117,7 @@ to their origin. The receiver suppresses duplicate and older marker updates, emi
 `expired` at the end of validity and retains deletion timestamps until the later of the
 old and deletion expiries. It does not delete external application data.
 
+One invalid event is discarded, counted in the log and does not end the connection.
 The default queue holds 128 messages and the local marker cache holds 10,000 UIDs.
 Connections retry after 1–30 seconds. A failed write can be retried, so a recipient
 may see a duplicate. A completed socket write does not prove remote display.
@@ -214,8 +217,10 @@ treats omitted access as Undefined and compares explicit access markings exactly
 The current reference revision is [TAK Product Center atak-civ 9f6893d](https://github.com/TAK-Product-Center/atak-civ/tree/9f6893dd657feacc35ec5de03dad721c2e44170e).
 See [protocol and wire definitions](https://github.com/TAK-Product-Center/atak-civ/tree/9f6893dd657feacc35ec5de03dad721c2e44170e/commoncommo/core/impl/protobuf)
 and [CoT schemas](https://github.com/TAK-Product-Center/atak-civ/tree/9f6893dd657feacc35ec5de03dad721c2e44170e/takcot/mitre).
-The bridge does not negotiate registered binary detail extensions. Unknown XML detail children
-remain XML. Unrepresentable event and point extensions are refused on binary export.
+The bridge does not negotiate registered binary detail extensions. A message that carries one is
+delivered with `undecoded_extensions`, a list of the extension numbers, and part of it is missing.
+Unknown XML detail children remain XML. Unrepresentable event and point extensions are refused on
+binary export.
 
 ### Server and endurance tests
 
