@@ -72,7 +72,12 @@ the server also requires `--login`. Legacy PKCS#12 enrollment and SSO are unsupp
 
 ## Connect
 
-The default is receive-only over TLS. Replace the example names with your own
+The default is receive-only over TLS: without `--send-stdin` the bridge sends no records. It still
+sends what the connection itself needs. On a stream that is the login, the version request, pings
+and their answers. On a mesh, `auto` and `v1` announce the bridge's UID and version about every
+minute, so other participants can see it. Only `--protocol xml` without `--send-stdin` sends no
+datagram on a mesh. For a multicast address the operating system still reports the group membership
+to the local network. Replace the example names with your own
 trusted endpoint and PEM files. A combined client certificate and key can use
 `--cert` alone. Set `TAK_KEY_PASSWORD` in the process environment for an encrypted key.
 The TLS client validates server identity and chain and reloads credentials on reconnect.
@@ -106,7 +111,14 @@ These examples are individual input lines for a private test network.
 ```jsonl
 {"kind":"chat","sender":"demo-1","callsign":"Lake","room":"All Chat Rooms","text":"Test message","lat":45,"lon":4}
 {"kind":"delete","target":"demo-marker","lat":45,"lon":4}
+{"kind":"chat","sender":"demo-1","callsign":"Lake","room":"demo-2","room_name":"Hill","to":["Hill"],"text":"For one device","lat":45,"lon":4}
 ```
+
+Any record can carry `to`, a list of callsigns. A server then delivers it to those clients only. An
+empty or malformed list is refused and never means everyone. `to` asks the server for a delivery and
+hides nothing: anyone who can read the connection can read the message. A server may route a chat by
+its room instead, so for one device also set `room` to the device's UID, as in the last line above.
+A multicast mesh delivers to everyone, so there the bridge refuses a record that names recipients.
 
 Deletion is a standard CoT request. The default omits forced deletion. Use
 `"force":true` only when the client should process the explicit force flag.
@@ -117,12 +129,31 @@ to their origin. The receiver suppresses duplicate and older marker updates, emi
 `expired` at the end of validity and retains deletion timestamps until the later of the
 old and deletion expiries. It does not delete external application data.
 
-One invalid event is discarded, counted in the log and does not end the connection.
+One invalid event is discarded and counted, and does not end the connection.
 The default queue holds 128 messages and the local marker cache holds 10,000 UIDs.
-Connections retry after 1–30 seconds. A failed write can be retried, so a recipient
+Connections retry after 1–30 seconds, with a random part so that many bridges do not return at once.
+Of several waiting reports of one marker for the same recipients, only the newest is sent. Chat,
+deletions, offers and other events are never merged. A failed write can be retried, so a recipient
 may see a duplicate. A completed socket write does not prove remote display.
 The default queue and marker state live in memory. UDP has no delivery acknowledgement.
 The XML and binary limits are 1 MiB per frame and 65,507 bytes per UDP datagram.
+
+### Diagnostics
+
+While `connect` runs, each failure is one JSON line on stderr. A line holds fixed codes and numbers,
+never message text, positions or passwords:
+
+```json
+{"time":"2026-12-25T18:43:11.503Z","event":"rejected_input","reason":"missing_field","count":1,"line":2,"field":"sender"}
+```
+
+`event` is `discarded` (received), `not_sent` (outgoing), `rejected_input` (a line on stdin),
+`incomplete`, `disconnected` or `stopped`. `count` is the total for that `reason` since the start.
+Two reasons are normal traffic and only counted: `not_newer`, an older or repeated report of a known
+marker, and `replaced`, a waiting report that a newer one made obsolete. Programs that embed the
+bridge read all totals from `Bridge.discarded`. If `expired_on_arrival` grows quickly, compare the
+clocks of the sender and this host. An input line that cannot be used is skipped, also when it is
+too long. The [specification](https://github.com/Decent-Cybersecurity/synapsecommand-public/blob/main/docs/atak-integration-specification.md) lists every reason.
 
 ### Restart recovery
 
@@ -225,7 +256,8 @@ binary export.
 ### Server and endurance tests
 
 Set `TAK_TAKY` to an absolute path to a separately installed [taky](https://github.com/tkuester/taky)
-executable to exercise two clients through a local server. The tests use ephemeral
+executable to exercise clients through a local server, including a message that only one of three
+clients may receive. The tests use ephemeral
 loopback ports and temporary identities for TCP and mutual TLS. Use a separate
 environment for each desired version. Versions 0.9 and 0.10 require pkg_resources.
 The v1 endurance test uses a separate mutual TLS echo peer and a queue of eight.

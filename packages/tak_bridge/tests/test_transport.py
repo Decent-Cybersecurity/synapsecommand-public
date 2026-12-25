@@ -2,10 +2,13 @@
 
 import asyncio
 import contextlib
+import json
 import os
+import random
 import socket
 import ssl
 import xml.etree.ElementTree as ET
+from datetime import timedelta
 
 import pytest
 from synapse_cdm import times
@@ -137,11 +140,11 @@ async def upgrade(reader, writer):
 @pytest.mark.parametrize(
     "between,discarded",
     [
-        (b"\r\n", 0),
-        (b"<?xml version='1.0'?>\n<event uid='x'><open></event>", 1),
-        (b"<event>\xff</event>", 1),
-        (b"<event type='a-f-G'></event>", 1),
-        (text("bad").replace(b'lat="45"', b'lat="95"'), 1),
+        (b"\r\n", {}),
+        (b"<?xml version='1.0'?>\n<event uid='x'><open></event>", {"malformed_event": 1}),
+        (b"<event>\xff</event>", {"malformed_event": 1}),
+        (b"<event type='a-f-G'></event>", {"malformed_event": 1}),
+        (text("bad").replace(b'lat="45"', b'lat="95"'), {"invalid_event": 1}),
     ],
     ids=["newline", "malformed", "not-utf8", "no-uid", "out-of-range"],
 )
@@ -157,8 +160,8 @@ def test_xml_stream_outlives_a_bad_event(between, discarded):
 @pytest.mark.parametrize(
     "between,expected,discarded",
     [
-        (b"\xff" * 200, ["before", "after"], 1),
-        (extended(), ["before", "extended", "after"], 0),
+        (b"\xff" * 200, ["before", "after"], {"undecodable_message": 1}),
+        (extended(), ["before", "extended", "after"], {}),
     ],
     ids=["undecodable", "unknown-extension"],
 )
@@ -482,3 +485,202 @@ def test_sustained_v1_loopback(certificates):
                     await writer.wait_closed()
 
     asyncio.run(asyncio.wait_for(run(), duration + 30))
+
+
+def lines(caplog):
+    return [json.loads(r.getMessage()) for r in caplog.records if r.name.startswith("synapse_tak")]
+
+
+def marker(uid="m", **options):
+    return wire.xml(events.envelope("a-f-G", uid, 45, 4, **options))
+
+
+def test_each_received_event_that_is_dropped_has_one_reason(caplog):
+    async def exercise():
+        got = asyncio.Queue()
+        bridge = Bridge(Endpoint(HOST, 8087, "tcp"), got.put)
+        bridge.lifecycle.capacity = 1
+        long_ago = times.parse("2020-01-01T00:00:00Z")
+        try:
+            for data, reason in (
+                (marker("one"), None),
+                (marker("one", now=times.utc_now() - timedelta(seconds=9)), "not_newer"),
+                (marker("two"), "marker_capacity"),
+                (marker("one", now=long_ago), "expired_on_arrival"),
+                (text("private words").replace(b"<remarks", b"<other"), "invalid_event"),
+            ):
+                before = dict(bridge.discarded)
+                await bridge._dispatch(data)
+                changed = {k: n - before.get(k, 0) for k, n in bridge.discarded.items()}
+                assert {k: n for k, n in changed.items() if n} == ({reason: 1} if reason else {})
+            assert got.qsize() == 1
+        finally:
+            bridge.close()
+
+    asyncio.run(asyncio.wait_for(exercise(), 5))
+    written = lines(caplog)
+    # An older report of a known marker is normal traffic: counted, not written.
+    assert [w["reason"] for w in written] == [
+        "marker_capacity",
+        "expired_on_arrival",
+        "invalid_event",
+    ]
+    for line in written:
+        assert set(line) == {"time", "event", "reason", "count"}
+        assert line["event"] == "discarded" and line["count"] == 1 and times.parse(line["time"])
+    assert "private words" not in caplog.text
+
+
+def test_each_message_that_is_not_sent_has_one_reason(caplog, monkeypatch):
+    """The endpoint accepted these, and only sending shows that they cannot go out."""
+
+    async def serve(reader, writer, bridge, number):
+        await upgrade(reader, writer)
+        attribute = text("private words").replace(b"<detail>", b'<detail note="private words">')
+        await bridge.send(attribute)
+        await bridge.send(events.chat("s", "c", "r", "late", 1, 2, lifetime=1))
+        await bridge.send(text("fine"))
+        data = await wire.read_frame(reader, True)
+        writer.write(framed(wire.encode(data)))
+
+    real = Bridge._encode
+
+    def slow(self, *args):
+        if b">late<" in self.pending:
+            later = times.utc_now() + timedelta(seconds=2)
+            monkeypatch.setattr(times, "utc_now", lambda: later)
+        return real(self, *args)
+
+    monkeypatch.setattr(Bridge, "_encode", slow)
+    got, _, bridge = asyncio.run(asyncio.wait_for(against(serve, 1), 10))
+    assert got[0]["text"] == "fine"
+    assert bridge.discarded == {"unrepresentable": 1, "expired": 1}
+    assert [(w["event"], w["reason"]) for w in lines(caplog)] == [
+        ("not_sent", "unrepresentable"),
+        ("not_sent", "expired"),
+    ]
+    assert "private words" not in caplog.text
+
+
+def free_port():
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+        sock.bind((HOST, 0))
+        return sock.getsockname()[1]
+
+
+async def on_mesh(use, protocol="xml"):
+    """Run a mesh bridge against one local UDP socket."""
+    records, own = asyncio.Queue(), free_port()
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as peer:
+        peer.setblocking(False)
+        peer.bind((HOST, 0))
+        ep = Endpoint(
+            HOST, peer.getsockname()[1], "udp", protocol, interface=HOST, bind_port=own, uid="me"
+        )
+        bridge = Bridge(ep, records.put)
+        task = asyncio.create_task(bridge.run())
+        try:
+            await bridge.connected.wait()
+            await use(bridge, records, peer, (HOST, own))
+            return bridge
+        finally:
+            await stop(task)
+            bridge.close()
+
+
+def test_each_dropped_datagram_has_one_reason(caplog, monkeypatch):
+    monkeypatch.setattr("synapse_tak_bridge.transport.MAX_PEERS", 1)
+
+    async def use(bridge, records, peer, address):
+        loop = asyncio.get_running_loop()
+        later = marker("one", now=times.utc_now() + timedelta(seconds=1))
+        for data in (b"private words", b"\xff\xfe", marker("one"), marker("two"), later):
+            await loop.sock_sendto(peer, data, address)
+        assert [(await records.get())["uid"] for _ in range(2)] == ["one", "one"]
+        await bridge.send(text("private words" * 6000))
+        await bridge.send(text("fine"))
+        data, _ = await loop.sock_recvfrom(peer, 65535)
+        assert events.incoming(data)["text"] == "fine"
+
+    bridge = asyncio.run(asyncio.wait_for(on_mesh(use), 10))
+    assert bridge.discarded == {"malformed_datagram": 2, "mesh_peer_capacity": 1, "too_large": 1}
+    assert [w["reason"] for w in lines(caplog)] == [
+        "malformed_datagram",
+        "malformed_datagram",
+        "mesh_peer_capacity",
+        "too_large",
+    ]
+    assert "private words" not in caplog.text
+
+
+def test_a_lost_connection_is_one_json_line(caplog):
+    async def serve(reader, writer, bridge, number):
+        if number == 1:
+            writer.close()
+        else:
+            writer.write(text("back"))
+
+    asyncio.run(asyncio.wait_for(against(serve, 1), 10))
+    (line,) = lines(caplog)
+    assert line["event"] == "disconnected" and line["reason"] == "IncompleteReadError"
+
+
+def test_an_addressed_message_is_never_multicast():
+    addressed = events.address(text("for Hill"), ["Hill"])
+
+    async def exercise():
+        group = Bridge(Endpoint("239.2.3.1", 6969, "udp"), None)
+        with pytest.raises(wire.Rejected) as caught:
+            await group.send(addressed)
+        assert caught.value.reason == "addressed_on_multicast"
+        await group.send(text("for everyone"))
+        group.close()
+        for ep in (Endpoint(HOST, 6969, "udp"), Endpoint(HOST, 8087, "tcp")):
+            single = Bridge(ep, None)
+            await single.send(addressed)
+            single.close()
+
+    asyncio.run(asyncio.wait_for(exercise(), 5))
+
+
+@pytest.mark.parametrize("protocol", ["xml", "auto", "v1"])
+def test_only_an_xml_mesh_bridge_that_sends_no_records_is_silent(protocol):
+    async def use(bridge, records, peer, address):
+        loop = asyncio.get_running_loop()
+        await loop.sock_sendto(peer, marker("other"), address)
+        await loop.sock_sendto(peer, wire.control_frame("other"), address)
+        assert (await records.get())["uid"] == "other"
+        if protocol == "xml":
+            # Longer than one turn of the bridge's loop, which waits for one second.
+            with pytest.raises(TimeoutError):
+                await asyncio.wait_for(loop.sock_recvfrom(peer, 65535), 1.5)
+        else:
+            data, _ = await asyncio.wait_for(loop.sock_recvfrom(peer, 65535), 5)
+            assert wire.decode(data[3:]) == (None, ("me", 1, 1))
+
+    asyncio.run(asyncio.wait_for(on_mesh(use, protocol), 10))
+
+
+@pytest.mark.parametrize("value,factor", [(0.0, 1.0), (0.5, 1.5), (0.999, 1.999)])
+def test_reconnection_waits_vary_from_the_first_and_stay_within_30_seconds(
+    monkeypatch, value, factor
+):
+    waits = []
+
+    async def refuse(self, ctx):
+        raise ConnectionRefusedError
+
+    async def sleep(seconds):
+        waits.append(seconds)
+        if len(waits) == 7:
+            raise asyncio.CancelledError
+
+    monkeypatch.setattr(Bridge, "_session", refuse)
+    monkeypatch.setattr(asyncio, "sleep", sleep)
+    monkeypatch.setattr(random, "random", lambda: value)
+    bridge = Bridge(Endpoint(HOST, 8087, "tcp"), None)
+    with pytest.raises(asyncio.CancelledError):
+        asyncio.run(bridge._reconnect())
+    bridge.close()
+    assert waits == pytest.approx([n * factor for n in (1, 2, 4, 8, 15, 15, 15)])
+    assert all(1 <= n <= 30 for n in waits)

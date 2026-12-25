@@ -3,11 +3,15 @@
 import asyncio
 import contextlib
 import ipaddress
+import json
 import logging
+import random
 import socket
 import ssl
+import threading
 import time
 import xml.etree.ElementTree as ET
+from collections import Counter
 from dataclasses import dataclass, field
 
 from synapse_cdm import times
@@ -17,6 +21,13 @@ from .events import Lifecycle, envelope, incoming
 from .outbox import Outbox
 
 LOG = logging.getLogger(__name__)
+MAX_PEERS = 4096
+
+
+def log(event, reason, **facts):
+    """One JSON line per failure. Pass fixed codes and numbers, never a part of a message."""
+    facts = {"time": times.render(times.utc_now()), "event": event, "reason": reason, **facts}
+    LOG.warning("%s", json.dumps(facts))
 
 
 @dataclass(frozen=True)
@@ -75,14 +86,23 @@ class Endpoint:
             if not self.uid or self.bind_port is not None and not 0 <= self.bind_port <= 65535:
                 raise ValueError("invalid mesh UID or bind port")
 
+    @property
+    def multicast(self):
+        return self.transport == "udp" and ipaddress.IPv4Address(self.host).is_multicast
+
+
+def _reason(exc, default):
+    # Not every `reason` is a fixed code: UnicodeDecodeError has one that describes the input.
+    return exc.reason if isinstance(exc, wire.Rejected) else default
+
 
 def _event(data):
     try:
         root = wire.parse(data)
     except ValueError as exc:
-        raise wire.BadMessage("malformed CoT event") from exc
+        raise wire.BadMessage("malformed CoT event", "malformed_event") from exc
     if not root.get("uid"):
-        raise wire.BadMessage("missing CoT uid")
+        raise wire.BadMessage("missing CoT uid", "malformed_event")
     return root
 
 
@@ -111,8 +131,8 @@ class Mesh:
         return event
 
     def _update(self, uid, now, binary, until, supported=None):
-        if uid not in self.peers and len(self.peers) >= 4096:
-            raise ValueError("mesh peer limit exceeded")
+        if uid not in self.peers and len(self.peers) >= MAX_PEERS:
+            raise wire.Rejected("mesh peer limit exceeded", "mesh_peer_capacity")
         _, expiry, capable, advertised = self.peers.get(uid, (False, 0, False, 0))
         if supported is not None:
             capable, advertised = supported, now + 120
@@ -134,39 +154,53 @@ class Bridge:
             raise ValueError("capacity must be positive")
         self.endpoint, self.receive, self.synthetic = endpoint, receive, synthetic
         self.lifecycle = Lifecycle()
-        self.outbox = (
-            asyncio.Queue(capacity) if outbox is None else Outbox(outbox, endpoint, capacity)
-        )
         self.connected = asyncio.Event()
+        # The message being written, or the last one whose write failed.
         self.pending = None
-        self.discarded = 0
+        # Every message that was received, accepted or read as input and then lost, by reason.
+        self.discarded = Counter()
+        self._lock = threading.Lock()
+        self.outbox = Outbox(outbox, endpoint, capacity, self._unsent)
         self._unproven = False
 
     def close(self):
-        if isinstance(self.outbox, Outbox):
-            self.outbox.close()
+        self.outbox.close()
 
     async def send(self, data):
-        stamps = wire.validate(wire.parse(data))
-        if stamps["stale"] <= times.utc_now():
-            raise ValueError("expired outbound event")
+        root = wire.parse(data)
+        if wire.validate(root)["stale"] <= times.utc_now():
+            raise wire.Rejected("expired outbound event", "expired")
+        if self.endpoint.multicast and root.find("./detail/marti/dest") is not None:
+            raise wire.Rejected(
+                "a multicast mesh delivers to everyone and cannot address recipients",
+                "addressed_on_multicast",
+            )
         if self.endpoint.protocol == "v1":
-            wire.encode(data)
+            self._frame(data, binary=True)
         await self.outbox.put(bytes(data))
 
-    def _discard(self):
-        self.discarded += 1
-        LOG.warning("discarded invalid CoT event (%d since start)", self.discarded)
+    def discard(self, event, reason, *, number=1, quiet=False, **facts):
+        """Count a lost message under exactly one reason. Safe to call from another thread."""
+        with self._lock:
+            self.discarded[reason] += number
+            count = self.discarded[reason]
+        if not quiet:
+            log(event, reason, count=count, **facts)
+
+    def _unsent(self, reason, number):
+        # A replaced report is how the queue works, so it is counted and not logged.
+        self.discard("not_sent", reason, number=number, quiet=reason == "replaced")
 
     async def _dispatch(self, data):
+        now = times.utc_now()
         try:
             record = incoming(data, synthetic=self.synthetic)
-            accepted = self.lifecycle.accept(record, times.utc_now())
-        except (ValueError, TypeError, OverflowError, KeyError):
-            self._discard()
+            accepted = self.lifecycle.accept(record, now)
+        except (ValueError, TypeError, OverflowError, KeyError) as exc:
+            self.discard("discarded", _reason(exc, "invalid_event"))
             return
         if "undecoded_extensions" in record:
-            LOG.warning("CoT event incompletely decoded, unknown binary detail extension")
+            log("incomplete", "unknown_extension")
         if accepted:
             # A consumer exception is an application error. Reconnecting to the
             # server cannot repair it and would suppress the failed delivery.
@@ -174,6 +208,11 @@ class Bridge:
                 await self.receive(record)
             except Exception as exc:
                 raise RuntimeError("TAK record consumer failed") from exc
+        elif times.parse(record["stale"]) <= now:
+            # Often a wrong clock, and then nothing at all arrives.
+            self.discard("discarded", "expired_on_arrival")
+        else:
+            self.discard("discarded", "not_newer", quiet=True)
 
     async def _expire(self):
         while True:
@@ -207,13 +246,14 @@ class Bridge:
             except (ssl.SSLCertVerificationError, FileNotFoundError, PermissionError):
                 raise
             except (OSError, EOFError, asyncio.LimitOverrunError, ValueError) as exc:
-                LOG.warning("TAK stream disconnected (%s)", type(exc).__name__)
+                log("disconnected", type(exc).__name__)
             finally:
                 self.connected.clear()
             if time.monotonic() - started > 30:
                 delay = 1
-            await asyncio.sleep(delay)
-            delay = min(30, delay * 2)
+            # From 1 to 30 seconds. Random, so that many bridges do not return together.
+            await asyncio.sleep(delay * (1 + random.random()))
+            delay = min(15, delay * 2)
 
     async def _session(self, ctx):
         ep = self.endpoint
@@ -246,8 +286,8 @@ class Bridge:
                 if rx is None:
                     rx = asyncio.create_task(wire.read_frame(reader, binary))
                 ready = not waiting and (binary or ep.protocol != "v1")
-                if ready and tx is None and self.pending is None:
-                    tx = asyncio.create_task(self.outbox.get())
+                if ready and tx is None:
+                    tx = asyncio.create_task(self.outbox.wait())
                 tasks = {rx}
                 if ready and tx is not None:
                     tasks.add(tx)
@@ -264,8 +304,6 @@ class Bridge:
                         ping_sent = True
                         next_ping = now + ep.timeout
                     timeout = max(0, next_ping - now)
-                if ready and self.pending is not None:
-                    timeout = 0
                 done, _ = await asyncio.wait(
                     tasks, timeout=timeout, return_when=asyncio.FIRST_COMPLETED
                 )
@@ -278,8 +316,8 @@ class Bridge:
                     try:
                         data = received.result()
                         root = None if data is None else _event(data)
-                    except wire.BadMessage:
-                        self._discard()
+                    except wire.BadMessage as exc:
+                        self.discard("discarded", exc.reason)
                         continue
                     if binary:
                         self._unproven = False
@@ -321,22 +359,22 @@ class Bridge:
                         elif kind not in ("t-x-takp-r", "t-x-takp-v", "t-x-c-t-r", "t-x-c-t"):
                             await self._dispatch(data)
                 if ready and tx in done:
-                    self.pending, tx = tx.result(), None
-                if ready and self.pending is not None:
+                    tx.result()
+                    tx = None
+                    self.pending = await self.outbox.get()
                     try:
                         data = self._encode(binary, False)
-                    except ValueError:
-                        LOG.warning("discarded expired or unrepresentable outbound message")
+                    except wire.Rejected as exc:
+                        self.discard("not_sent", exc.reason)
                     else:
                         await write(data)
                     await self._sent()
         finally:
-            if tx is not None and tx.done() and not tx.cancelled():
-                self.pending = tx.result()
             tasks = [t for t in (rx, tx) if t is not None]
             for task in tasks:
                 task.cancel()
             await asyncio.gather(*tasks, return_exceptions=True)
+            await self.outbox.release()
             writer.close()
             with contextlib.suppress(OSError, TimeoutError):
                 await asyncio.wait_for(writer.wait_closed(), ep.timeout)
@@ -344,14 +382,17 @@ class Bridge:
     def _encode(self, binary, mesh):
         root = wire.parse(self.pending)
         if times.parse(root.get("stale")) <= times.utc_now():
-            raise ValueError("expired outbound event")
-        return wire.frame(self.pending, binary=binary, mesh=mesh)
+            raise wire.Rejected("expired outbound event", "expired")
+        return self._frame(self.pending, binary=binary, mesh=mesh)
+
+    def _frame(self, data, **options):
+        try:
+            return wire.frame(data, **options)
+        except ValueError as exc:
+            raise wire.Rejected(str(exc), "unrepresentable") from exc
 
     async def _sent(self):
-        if isinstance(self.outbox, Outbox):
-            await self.outbox.acknowledge()
-        else:
-            self.outbox.task_done()
+        await self.outbox.acknowledge()
         self.pending = None
 
     async def _udp(self):
@@ -361,7 +402,7 @@ class Bridge:
         mesh = Mesh(ep.uid)
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
             sock.setblocking(False)
-            multicast = ipaddress.IPv4Address(ep.host).is_multicast
+            multicast = ep.multicast
             if multicast:
                 sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
             # The wildcard bind for multicast is deliberate. This one socket also sends, and
@@ -399,7 +440,7 @@ class Bridge:
                     if rx is None:
                         rx = asyncio.create_task(loop.sock_recvfrom(sock, 65535))
                     if tx is None:
-                        tx = asyncio.create_task(self.outbox.get())
+                        tx = asyncio.create_task(self.outbox.wait())
                     done, _ = await asyncio.wait(
                         {rx, tx}, timeout=1, return_when=asyncio.FIRST_COMPLETED
                     )
@@ -408,25 +449,28 @@ class Bridge:
                         rx = None
                         try:
                             data = mesh.observe(packet, time.monotonic())
-                        except (ValueError, OverflowError):
-                            LOG.warning("rejected malformed datagram")
+                        except (ValueError, OverflowError) as exc:
+                            self.discard("discarded", _reason(exc, "malformed_datagram"))
                         else:
                             if data:
                                 await self._dispatch(data)
                     if tx in done:
-                        self.pending, tx = tx.result(), None
+                        tx.result()
+                        tx = None
+                        self.pending = await self.outbox.get()
                         try:
                             if ep.protocol == "auto":
                                 binary = mesh.version(time.monotonic())
                             packet = self._encode(binary, True)
                             if len(packet) > 65507:
-                                raise ValueError("message exceeds UDP payload limit")
+                                raise wire.Rejected("exceeds the UDP payload limit", "too_large")
                             await loop.sock_sendto(sock, packet, dest)
-                        except ValueError:
-                            LOG.warning("rejected outbound datagram")
+                        except wire.Rejected as exc:
+                            self.discard("not_sent", exc.reason)
                         await self._sent()
             finally:
                 tasks = [t for t in (rx, tx) if t is not None]
                 for task in tasks:
                     task.cancel()
                 await asyncio.gather(*tasks, return_exceptions=True)
+                await self.outbox.release()

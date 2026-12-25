@@ -3,7 +3,7 @@
 | | |
 | --- | --- |
 | Date | 25 December 2026 |
-| Describes | `synapse-cdm` 3.11.0 (`2be1c92`), `tak` adapter 1.1.0, and `synapse-tak-bridge` 0.1.0 with the fixes of section 13.1 |
+| Describes | `synapse-cdm` 3.12.0 (`b34276b`), `tak` adapter 1.1.0, and `synapse-tak-bridge` 0.1.0 with the fixes of section 13.1 |
 | Reference | TAK Product Center `atak-civ` at `9f6893d` |
 | Status | Draft for the maintainer's review |
 
@@ -207,7 +207,11 @@ diagnostics to stderr.
 ```jsonl
 {"kind":"chat","sender":"demo-1","callsign":"Lake","room":"All Chat Rooms","text":"Test message","lat":45,"lon":4}
 {"kind":"delete","target":"demo-marker","lat":45,"lon":4}
+{"kind":"chat","sender":"demo-1","callsign":"Lake","room":"demo-2","room_name":"Hill","to":["Hill"],"text":"For one device","lat":45,"lon":4}
 ```
+
+Every kind also accepts `to`, a list of callsigns. It writes one `marti/dest` element per callsign and
+replaces any that a forwarded event already carries.
 
 Chat, delete and offer events live 300 seconds unless `lifetime` says otherwise.
 
@@ -233,10 +237,16 @@ detail element, so the mark survives storage and forwarding.
 | --- | --- | --- |
 | REC-1 | Chat, deletions, offers and receipts MUST NOT appear as tracks. | BUILT: `P::test_special_events_are_not_tracks` |
 | REC-2 | An event of a type the bridge does not model MUST be passed on with its XML, never interpreted or dropped. | CODE |
-| REC-3 | An invalid input line MUST be reported and skipped, and the process continues. The report SHOULD say what was wrong; today it says only `invalid input record`. | OPEN (G-9) |
+| REC-3 | An invalid input line MUST be reported and skipped, and the process continues. The report gives the line number and a reason from section 12.1. | BUILT: `R::test_every_bad_input_line_is_reported_and_the_next_one_is_read`, `P::test_a_refused_record_says_what_is_wrong_without_repeating_it` |
 | REC-4 | CDM objects from the network MUST be marked synthetic unless the operator passes `--live-source`. | BUILT: `P::test_contact_object_replay_and_source` |
 | REC-5 | A chat header's `chatgrp` MUST carry `id`, as ATAK's own capture in S5 does. | BUILT: `P::test_chat_group_carries_the_conversation_id` |
-| REC-6 | A record MUST be able to name its recipients, so that a server delivers it to them and not to everyone. S5 defines this as `marti/dest` elements with a `callsign`. Today a caller has to write that XML by hand and use `kind: xml`. | OPEN (G-8) |
+| REC-6 | A record MUST be able to name its recipients, so that a server delivers it to them and not to everyone. S5 defines this as `marti/dest` elements with a `callsign`. | BUILT: `P::test_every_record_kind_can_name_its_recipients`, `R::test_taky_delivers_an_addressed_message_to_its_recipient_only` |
+| REC-7 | An empty or malformed list of recipients MUST be refused. It MUST NOT become a message to everyone. | BUILT: `P::test_unusable_recipients_never_mean_everyone` |
+| REC-8 | A record that names recipients MUST be refused on a multicast mesh, because everyone there receives it. | BUILT: `T::test_an_addressed_message_is_never_multicast` |
+
+`to` is a request to the server, not a protection: anyone who can read the connection can read the
+message. A server may also route a chat by its room. `taky` does, so a chat for one device names that
+device's uid as `room`.
 
 The `xml` input kind does not filter event types. Whoever can write to the bridge's stdin can send any
 valid CoT event, so access to stdin has to be restricted.
@@ -324,9 +334,9 @@ The connection starts in XML. In `auto` mode the bridge moves to version 1 after
 | STR-2 | After a refusal in `auto` mode, the bridge MUST continue in XML. | BUILT: `T::test_tcp_refusal_resumes_xml` |
 | STR-3 | The bridge MUST wait at least 60 seconds for the answer, as S3 requires. In `v1` mode the wait for the offer has the same limit. | BUILT: `T::test_negotiation_waits_the_minute_the_protocol_requires` |
 | STR-4 | If a connection ends after a request and before the first version 1 message or a refusal, the next connection in `auto` mode MUST stay in XML. The one after it tries again. `v1` mode never falls back. | BUILT: `T::test_an_unanswered_upgrade_makes_only_the_next_auto_connection_xml`, `T::test_a_failed_connection_attempt_does_not_use_up_the_xml_connection` |
-| STR-5 | One event that cannot be used MUST be discarded and counted, and the connection MUST stay up. The count is in the log line and in `Bridge.discarded`. | BUILT: `T::test_xml_stream_outlives_a_bad_event`, `T::test_v1_stream_outlives_a_bad_message` |
+| STR-5 | One event that cannot be used MUST be discarded and counted, and the connection MUST stay up. | BUILT: `T::test_xml_stream_outlives_a_bad_event`, `T::test_v1_stream_outlives_a_bad_message` |
 | STR-6 | After 15 idle seconds the bridge MUST send a ping (`t-x-c-t`), and MUST reconnect if nothing arrives in the next 15. It answers a peer's ping with `t-x-c-t-r`. `--heartbeat 0` stops its own pings. | BUILT for the ping: `T::test_auth_precedes_traffic_and_heartbeats_stay_out_of_records`; the reconnect and the answer are CODE |
-| STR-7 | Reconnection MUST back off from 1 to 30 seconds. It SHOULD add random variation, so that many bridges do not return together. | The back-off is CODE; the variation is OPEN (G-12) |
+| STR-7 | Reconnection MUST back off from 1 to 30 seconds, with random variation from the first attempt, so that many bridges do not return together. | BUILT: `T::test_reconnection_waits_vary_from_the_first_and_stay_within_30_seconds` |
 
 ### 9.2 Mesh
 
@@ -336,8 +346,8 @@ The connection starts in XML. In `auto` mode the bridge moves to version 1 after
 | MSH-2 | The bridge MUST announce its supported version at least every 60 seconds, and at once when the version in use changes. It announces every 55 seconds. | CODE |
 | MSH-3 | In `auto` mode it MUST send version 1 only while every known contact supports it, else XML. A contact's announcement counts for 120 seconds; after that its last message decides. | BUILT: `T::test_mesh_tracks_legacy_and_control_expiration` |
 | MSH-4 | Multicast MUST use the interface the operator names, with a time-to-live of 1. | CODE |
-| MSH-5 | A malformed datagram MUST be discarded without stopping the bridge. | CODE |
-| MSH-6 | The documentation MUST say that a receive-only bridge still transmits announcements on the mesh in `auto` and `v1` modes. Only `--protocol xml` without `--send-stdin` sends no datagram. | OPEN (G-11) |
+| MSH-5 | A malformed datagram MUST be discarded and counted without stopping the bridge. | BUILT: `T::test_each_dropped_datagram_has_one_reason` |
+| MSH-6 | The documentation MUST say that a receive-only bridge still transmits announcements on the mesh in `auto` and `v1` modes. Only `--protocol xml` without `--send-stdin` sends no datagram. | BUILT: the bridge's README, section Connect; `T::test_only_an_xml_mesh_bridge_that_sends_no_records_is_silent` |
 
 UDP has no encryption, no sender authentication and no delivery confirmation.
 
@@ -357,9 +367,12 @@ contact. A producer that wants the node on the map sends an `Entity` for it.
 | DEL-1 | Records MUST NOT be sent unless `--send-stdin` is given. | BUILT for the outbox: `R::test_outbox_requires_explicit_sending`; the rest is CODE |
 | DEL-2 | A full queue MUST slow the producer down, not discard messages. | BUILT: `R::test_backpressure_and_expiration` |
 | DEL-3 | With `--outbox`, an accepted message MUST survive a process exit and be sent after the restart. | BUILT: `R::test_process_exit_and_reconnect` |
-| DEL-4 | A message MUST leave the queue only after a complete write. A failed write MUST be retried. | BUILT: `R::test_failed_drain_replays_the_unacknowledged_head` |
+| DEL-4 | A message MUST leave the queue only after a complete write. A failed write MUST be retried, unless a newer report of the same marker waits (DEL-6). | BUILT: `R::test_failed_drain_replays_the_unacknowledged_head` |
 | DEL-5 | An outbox MUST belong to one process and one endpoint, uid, interface and login name. | BUILT for process, endpoint and uid: `R::test_exclusive_outbox_and_destination`; the rest is CODE |
-| DEL-6 | When several reports of one marker wait in the queue, only the newest SHOULD be sent. Today they are all sent in order, so after an outage old positions replay until they expire. | OPEN (G-10) |
+| DEL-6 | When several reports of one marker for the same recipients wait in the queue, only the newest MUST be sent. It takes the place of the older one, or goes to the end if a deletion of the marker waits in between. | BUILT: `R::test_only_the_newest_waiting_report_of_a_marker_is_sent`, `R::test_an_outage_replays_only_the_newest_position`, `R::test_a_restart_during_a_write_sends_only_the_newest_position` |
+| DEL-7 | Chat, deletions, offers and all other events MUST NOT be merged. | BUILT: `R::test_only_the_newest_waiting_report_of_a_marker_is_sent` |
+| DEL-8 | A report that is being written MUST NOT be changed. | BUILT: `R::test_a_report_being_written_is_not_changed` |
+| DEL-9 | An outbox written before DEL-6 existed MUST still be sent. | BUILT: `R::test_an_outbox_from_the_first_format_is_still_sent` |
 
 Delivery is at least once: a crash between the write and its record can send a message twice.
 Recipients deduplicate by uid and time. Chat, offers and receipts are not deduplicated on receipt, so
@@ -376,7 +389,7 @@ Marker state is held in memory. After a restart, markers seen before can be repo
 | SEC-3 | Passwords MUST come from the environment (`TAK_USERNAME`, `TAK_PASSWORD`, `TAK_KEY_PASSWORD`), never from the command line. | CODE |
 | SEC-4 | A login MUST be refused on a connection without TLS, and MUST be sent before any other data. | BUILT: `T::test_plaintext_login_is_refused`, `T::test_auth_precedes_traffic_and_heartbeats_stay_out_of_records` |
 | SEC-5 | Network input MUST be bounded in size, depth and element count before it is translated. | BUILT: `TA::test_a_deeply_nested_document_is_refused_before_anything_recurses_into_it` |
-| SEC-6 | The logs of `connect` MUST NOT contain message content, coordinates or credentials. | CODE |
+| SEC-6 | The logs of `connect` MUST NOT contain message content, coordinates or credentials. Section 12.1 defines what they contain. | BUILT for message content: `T::test_each_received_event_that_is_dropped_has_one_reason`, `R::test_every_bad_input_line_is_reported_and_the_next_one_is_read`; the rest is CODE |
 | SEC-7 | The outbox and identity directories MUST be readable by their owner only, and symbolic links are refused. | CODE |
 
 The outbox stores CoT as plain text, so it belongs on an encrypted volume. The sender and callsign
@@ -441,12 +454,35 @@ Exit codes: 0 for success, 1 for an error, 2 for wrong command-line arguments, 1
 | Package: compressed, unpacked, files | 32 MiB, 128 MiB, 256 |
 | Enrollment reply | 256 KiB |
 
+### 12.1 Diagnostics of `connect`
+
+Each failure is one JSON object on one line of stderr, with `time`, `event` and `reason`. A lost message
+adds `count`, the total for its reason since the start. Rejected input adds `line`, and `field` where one
+is missing. `Bridge.discarded` holds all totals for programs that embed the bridge.
+
+| `event` | `reason` |
+| --- | --- |
+| `discarded`: a received message was lost | `malformed_event`, `undecodable_message`, `malformed_datagram`, `invalid_event`, `expired_on_arrival`, `marker_capacity`, `mesh_peer_capacity`, `not_newer` |
+| `not_sent`: an outgoing message was lost | `expired`, `unrepresentable`, `too_large`, `replaced` |
+| `rejected_input`: a line on stdin was skipped | `not_json`, `not_an_object`, `input_too_large`, `unsupported_kind`, `unsupported_object`, `missing_field`, `unknown_field`, `invalid_object`, `invalid_recipients`, `invalid_value`, `addressed_on_multicast`, `expired`, `unrepresentable` |
+| `incomplete`: a message was delivered without a part it carried | `unknown_extension` |
+| `disconnected`: the stream ended and will be retried | The error class |
+| `stopped`: the process ends with exit code 1 | The error class, with the error text in `detail` |
+
+| ID | Requirement | Status |
+| --- | --- | --- |
+| DIA-1 | Each lost message MUST increase exactly one total. | BUILT: `T::test_each_received_event_that_is_dropped_has_one_reason`, `T::test_each_message_that_is_not_sent_has_one_reason`, `T::test_each_dropped_datagram_has_one_reason`, `R::test_a_message_that_expires_in_the_queue_is_counted` |
+| DIA-2 | `not_newer` and `replaced` are normal traffic. They MUST be counted and MUST NOT write a line. | BUILT: `T::test_each_received_event_that_is_dropped_has_one_reason` for `not_newer`; `replaced` is CODE |
+| DIA-3 | A lost connection and the end of the process MUST each write one line. | BUILT: `T::test_a_lost_connection_is_one_json_line`, `R::test_a_stopped_connect_command_ends_with_one_json_line` |
+
+The other commands do one task each. They report an error as text and end with exit code 1.
+
 ## 13. Gaps
 
 ### 13.1 Closed on 25 December 2026
 
 Each fix began with a test that failed on the old code. All bridge tests passed afterwards, including
-the five that need external reference files. No device or TAK Server was used.
+those that need external reference files. No ATAK device was used, and no TAK Server other than `taky`.
 
 | Gap | What was wrong | What changed |
 | --- | --- | --- |
@@ -454,6 +490,16 @@ the five that need external reference files. No device or TAK Server was used.
 | G-2 | A newline between events, one malformed event or one unknown binary extension ended the stream connection, and the events behind it were lost. | The next event is read. A bad event is still refused (FRM-3, PB-5, STR-5). |
 | G-3 | The bridge waited 15 seconds for the version answer, not 60, and repeated an unanswered request on every connection. | It waits 60 seconds, then uses one connection in XML (STR-3, STR-4). |
 | G-7 | 999999 in a version 1 payload was read as a measurement. | It is read as unknown (ING-8). |
+| G-8 | No field addressed a message to named recipients. | Every record accepts `to` (REC-6 to REC-8). |
+| G-9 | Failures were short text lines. Nobody could see how much was lost or why. An input line over 1 MiB ended the sender, and a deeply nested one ended the process. | One total per reason and one JSON line per failure. A bad line is skipped (section 12.1, REC-3). |
+| G-10 | Old positions replayed after an outage. | Only the newest waiting report of a marker is sent (DEL-6 to DEL-9). |
+| G-11 | The README called the default receive-only, but a mesh bridge transmits announcements. | The README says what is sent (MSH-6). |
+| G-12 | Reconnection had no random variation. | It has (STR-7). |
+
+Contract changes, for G-8 to G-10. An event that already names recipients was multicast to everyone on a
+mesh and is now refused. The outgoing queue no longer sends every report of a marker, so a recipient does
+not get a complete track across an outage. `Bridge.discarded` was one number and is now a total per
+reason; the two tests that read it check the reason as well. The text lines on stderr became JSON.
 
 Contract change, for G-2: until this date the decoder refused a message with an unknown binary detail
 extension, and `P::test_unrepresentable_extensions_are_refused` asserted that. S3 says a receiver should
@@ -463,22 +509,15 @@ cannot carry, and the original test still asserts that.
 
 ### 13.2 Open
 
-Ordered by effect on a real deployment. G-4, G-5, G-6 and G-11 were reproduced on 25 December 2026 with
-local probes; G-8, G-9, G-10 and G-12 were found by reading the code. No fix has been started.
+All three were reproduced on 25 December 2026 with local probes. No fix has been started.
 
 | Gap | Problem | Fix | Where | Closed when |
 | --- | --- | --- | --- | --- |
-| G-8 | No field addresses a message to named recipients. | Add an optional `to` list of callsigns that writes `marti/dest`. | `events.py` | Unit test, and LA-6 with a second device that must not receive the message |
 | G-4 | `how` values are misread (section 5.3). | Apply the table. | `tak.py` | Table test, one row per value; regenerated goldens reviewed |
 | G-5 | Outgoing `how` always claims GPS when none is held. | Derive it from `position_source`. | `tak.py` | Test per `PositionSource` value |
 | G-6 | An outgoing PLATFORM is always written as air. | Use the neutral dimension unless a type is held. | `tak.py` | Test per entity type |
-| G-9 | Failures appear only as short text lines. A full marker table is logged as an invalid event. The operator cannot see how much was lost or why. | Count each discard by reason; today there is one total, and it leaves out datagrams the mesh cannot decode. Write one JSON log line per failure, without message content. Give the capacity limit its own reason. | All bridge modules | Every discard path increases exactly one counter |
-| G-10 | Old positions replay after an outage. | Keep only the newest waiting report for each marker uid. It replaces the older one, so DEL-3 then applies to the newest. Never merge chat, deletions or offers. | `transport.py`, `outbox.py` | Test with a stopped connection and ten reports of one uid |
-| G-11 | The README calls the default receive-only, but a mesh bridge transmits announcements. | State it, with the `--protocol xml` alternative. | `README.md` | Text present, and a test that XML receive-only sends nothing |
-| G-12 | Reconnection has no random variation. | Add it. | `transport.py` | Test with a fixed random source |
 
-G-8 changes what is exchanged with other products, so it comes before a deployment that addresses single
-devices. G-4 to G-6 change adapter output and goldens, so they land together with one adapter version.
+They change adapter output and goldens, so they land together with one adapter version.
 
 ## 14. Verification
 
@@ -490,8 +529,8 @@ python -m pytest tests/test_cdm_tak_adapter.py
 synapse conformance run --adapter tak
 ```
 
-Five bridge tests are skipped unless external reference files are supplied: the event schema, generated
-bindings, the reference codec, and a `taky` server over TCP and over TLS. The bridge's README explains
+Six bridge tests are skipped unless external reference files are supplied: the event schema, generated
+bindings, the reference codec, and three with a `taky` server. The bridge's README explains
 how to supply them. They MUST pass before a bridge release, and the release record MUST name the
 revisions used.
 
@@ -513,11 +552,11 @@ repository.
 | LA-3 | Repeat LA-1 on the mesh in `auto` and in `xml` mode | Same result. A capture shows the expected encoding |
 | LA-4 | Send a point, a line, a polygon, a rectangle and a route | Each appears with its shape, label and style, and the route can be followed |
 | LA-5 | Exchange chat in both directions in a group room | Text, sender and room are right on both sides, and receipts are recorded |
-| LA-6 | Send a chat message to one device (needs G-8) | Only that device receives it |
+| LA-6 | With `to`, send a chat message and a marker to one of the two devices | Only that device receives them |
 | LA-7 | Move a device | The bridge emits its position with the right position source |
 | LA-8 | Delete a marker from the bridge and from a device | It disappears on the device; the bridge emits `delete` |
 | LA-9 | Upload a small package, offer it, then download it on a device | The content and its SHA-256 value match |
-| LA-10 | Cut the network for two minutes, then restore it | The bridge reconnects. No old position is shown as current |
+| LA-10 | Update a marker every second, cut the network for two minutes, then restore it | The bridge reconnects. The device shows the newest position and does not replay old ones |
 | LA-11 | Stop the bridge with messages in the outbox, then restart it | Every unexpired message arrives |
 | LA-12 | Connect with a wrong trust file | The process stops before it exchanges data |
 
@@ -530,8 +569,8 @@ A test that was not run is recorded as `NOT_RUN`. A test that needs equipment no
 | --- | --- | --- |
 | 1 | G-1, G-2, G-3, G-7: interoperability of the bridge | Done on 25 December 2026 (section 13.1) |
 | 2 | G-4, G-5, G-6: adapter statements about position and type | Adapter tests and the conformance run pass, and the golden changes contain only what section 13 names |
-| 3 | G-8, G-9, G-10: addressing, counters, queue behaviour | Bridge tests pass |
-| 4 | G-11, G-12 | README corrected, test passes |
+| 3 | G-8, G-9, G-10: addressing, counters, queue behaviour | Done on 25 December 2026 (section 13.1) |
+| 4 | G-11, G-12 | Done on 25 December 2026 (section 13.1) |
 | 5 | Live acceptance | LA-1 to LA-12 recorded |
 | 6 | Release | The maintainer decides. Version numbers come from the repository's bump gate |
 
