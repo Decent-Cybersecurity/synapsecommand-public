@@ -359,3 +359,14 @@ symptom, and it is the one this refusal exists for.
   the pipeline's; the rule about the approval comment was followed at the approval, the tenth
   time, after `v3.0.1`'s, `v3.2.0`'s, `v3.3.0`'s, `v3.4.0`'s, `v3.5.0`'s, `v3.6.0`'s, `v3.7.0`'s,
   `v3.8.0`'s and `v3.9.0`'s.
+  On `v3.10.0` — run 51726062332, 2026-12-25 — all six jobs succeeded: the `pypi` approval, given
+  the day the tag was pushed, carried a comment that states what it rests on, the maintainer's
+  standing instruction of 2026-12-24 and not a reading of the readiness report, and that carries the
+  report's URL at the tagged commit; the build step wrote the record with `review_file` derived from
+  that URL, the verify step read `VERIFIED` with `--download --assets assets` and a token, and the
+  attach step put `witness-3.10.0.json` on the Release as its ninth asset;
+  `releases/witness/3.10.0.json` is the fourteenth committed record and the pipeline's own, byte for
+  byte, held by digest, and `PUBLICATION.md` entry 33 is the measurement. Fourteen records, four of
+  them hand-built and ten the pipeline's; the rule about the approval comment was followed at the
+  approval, the eleventh time, after `v3.0.1`'s, `v3.2.0`'s, `v3.3.0`'s, `v3.4.0`'s, `v3.5.0`'s,
+  `v3.6.0`'s, `v3.7.0`'s, `v3.8.0`'s, `v3.9.0`'s and `v3.9.1`'s.
