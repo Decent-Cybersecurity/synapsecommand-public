@@ -1,0 +1,38 @@
+{
+  "message": {
+    "TITLE": "ICHG",
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZIFPS"
+      },
+      "RECVR": {
+        "FAC": "XZZAZQZX"
+      },
+      "SEQNUM": "019"
+    },
+    "MSGREF": {
+      "SENDER": {
+        "FAC": "XZZIFPS"
+      },
+      "RECVR": {
+        "FAC": "XZZAZQZX"
+      },
+      "SEQNUM": "017"
+    },
+    "IFPLID": "XZ00000001",
+    "ARCID": "EXRCS01",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "EOBDOLD": "261228",
+    "EOBTOLD": "0700",
+    "NEWEOBD": "261228",
+    "NEWEOBT": "0745",
+    "ADESOLD": "XZZC",
+    "NEWRTE": "N0440F310 XZZAA DCT XZZAC",
+    "NBARC": "1",
+    "RENAME": {
+      "RENID": "REN01",
+      "PTID": "XZZAA"
+    }
+  }
+}

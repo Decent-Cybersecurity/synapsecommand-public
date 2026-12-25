@@ -8,51 +8,38 @@ description: What the SynapseCommand Canonical Data Model is, why it exists, and
 
 # The Canonical Data Model
 
-Forty-six integration adapters are shipped and harness-verified — PNTMAP
-GNSS alerts, TAK / Cursor-on-Target (bidirectional), AIS / NMEA 0183
-AIVDM (bidirectional), ADS-B 1090ES extended squitter (bidirectional),
-Picogrid Legion Platform API v3, ASTERIX category 021 ADS-B target
-reports (bidirectional), STANAG 4676 / AEDP-12 Edition B NITS tracks
-(bidirectional), STANAG 4607 / AEDP-4607 Edition A GMTI radar
-detections (bidirectional, byte-exact), ASTERIX category 048
-monoradar target reports (bidirectional, byte-exact), and ASTERIX
-category 034 monoradar service messages (bidirectional, byte-exact),
-ASTERIX category 062 SDPS system track messages (bidirectional,
-byte-exact), ASTERIX category 023 CNS/ATM ground station and
-service status reports (bidirectional, byte-exact), ASTERIX category 010
-monosensor surface movement data (bidirectional, byte-exact),
-ASTERIX category 020 multilateration target reports
-(bidirectional, byte-exact),
-ASTERIX category 019 multilateration system status messages
-(bidirectional, byte-exact),
-ASTERIX category 063 sensor status reports
-(bidirectional, byte-exact),
-ASTERIX category 065 processing system service status reports
-(bidirectional, byte-exact),
-ASTERIX category 001 monoradar target reports
-(bidirectional, byte-exact),
-ASTERIX category 002 monoradar service messages
-(bidirectional, byte-exact), and STANAG 4609 /
-MISP-2019.1 UAS Datalink Local Set KLV metadata (bidirectional,
-byte-exact), STANAG 4586 Edition 3 DLI air-vehicle telemetry
-(ingest), GeoJSON / RFC 7946 (bidirectional), OGC GeoPackage 1.4.0
-(ingest), SISO-STD-019/020 C2SIM (bidirectional), AIXM 5.1.1 with the
-Digital NOTAM Event Schema 2.0 (ingest), AIXM 5.2 (ingest), the DIS 7 Entity State PDU subset
-(bidirectional, byte-exact), the TacticalAPI blue-force read side (ingest), the SC Link16
-Gateway report (bidirectional), readsb trace JSON (ingest), NEXRAD Level II weather radar
-volumes (ingest), NDBC standard meteorological text (ingest), NOAA CO-OPS data API responses
-(ingest), EPA AirNow hourly observation files (ingest), GRIB2 messages (ingest), Cloud
-Optimized GeoTIFF headers and VRT indexes (ingest), IEM NEXRAD N0Q radar composites
-(ingest), BarentsWatch Historic AIS tracks (ingest), MET Norway Frost observation
-responses (ingest), SC CESMO Internal Exchanges (ingest), the SC ISR gateway record of the
-STANAG 4559 translation layer in its catalogue, stream and workflow families (ingest; this
-project's internal record contract, not a NATO wire message), IWXXM 2025-2 METAR, SPECI and
-TAF (ingest), FIXM FF-ICE flight messages (ingest), and AIXM 4.5 snapshot and update documents
-(ingest).
+Forty-seven integration adapters are shipped and harness-verified — PNTMAP GNSS alerts, TAK /
+Cursor-on-Target (bidirectional), AIS / NMEA 0183 AIVDM (bidirectional), ADS-B 1090ES extended
+squitter (bidirectional), Picogrid Legion Platform API v3, ASTERIX category 021 ADS-B target reports
+(bidirectional), STANAG 4676 / AEDP-12 Edition B NITS tracks (bidirectional), STANAG 4607 /
+AEDP-4607 Edition A GMTI radar detections (bidirectional, byte-exact), ASTERIX category 048
+monoradar target reports (bidirectional, byte-exact), and ASTERIX category 034 monoradar service
+messages (bidirectional, byte-exact), ASTERIX category 062 SDPS system track messages
+(bidirectional, byte-exact), ASTERIX category 023 CNS/ATM ground station and service status reports
+(bidirectional, byte-exact), ASTERIX category 010 monosensor surface movement data (bidirectional,
+byte-exact), ASTERIX category 020 multilateration target reports (bidirectional, byte-exact),
+ASTERIX category 019 multilateration system status messages (bidirectional, byte-exact), ASTERIX
+category 063 sensor status reports (bidirectional, byte-exact), ASTERIX category 065 processing
+system service status reports (bidirectional, byte-exact), ASTERIX category 001 monoradar target
+reports (bidirectional, byte-exact), ASTERIX category 002 monoradar service messages (bidirectional,
+byte-exact), and STANAG 4609 / MISP-2019.1 UAS Datalink Local Set KLV metadata (bidirectional,
+byte-exact), STANAG 4586 Edition 3 DLI air-vehicle telemetry (ingest), GeoJSON / RFC 7946
+(bidirectional), OGC GeoPackage 1.4.0 (ingest), SISO-STD-019/020 C2SIM (bidirectional), AIXM 5.1.1
+with the Digital NOTAM Event Schema 2.0 (ingest), AIXM 5.2 (ingest), the DIS 7 Entity State PDU
+subset (bidirectional, byte-exact), the TacticalAPI blue-force read side (ingest), the SC Link16
+Gateway report (bidirectional), readsb trace JSON (ingest), NEXRAD Level II weather radar volumes
+(ingest), NDBC standard meteorological text (ingest), NOAA CO-OPS data API responses (ingest), EPA
+AirNow hourly observation files (ingest), GRIB2 messages (ingest), Cloud Optimized GeoTIFF headers
+and VRT indexes (ingest), IEM NEXRAD N0Q radar composites (ingest), BarentsWatch Historic AIS tracks
+(ingest), MET Norway Frost observation responses (ingest), SC CESMO Internal Exchanges (ingest), the
+SC ISR gateway record of the STANAG 4559 translation layer in its catalogue, stream and workflow
+families (ingest; this project's internal record contract, not a NATO wire message), IWXXM 2025-2
+METAR, SPECI and TAF (ingest), FIXM FF-ICE flight messages (ingest), AIXM 4.5 snapshot and update
+documents (ingest), and ADEXP flight plan messages (ingest).
 
 Without a canonical model in the middle, N adapters means N(N−1)/2
 translations and N private notions of what "a contact" is — one thousand
-and thirty-five and forty-six as of today — and the integration layer becomes the place
+and eighty-one and forty-seven as of today — and the integration layer becomes the place
 where meaning is quietly lost. With one, an adapter is a thin
 translator and nothing else.
 
@@ -253,6 +240,8 @@ The `fixm` adapter is part of the distribution built from this tree; no release 
 
 The `aixm45` adapter is part of the distribution built from this tree; no release before 3.12.0 carries it.
 
+The `adexp` adapter is part of the distribution built from this tree; no release before 3.12.0 carries it.
+
 **1.0.0** was published on 2026-08-25 — ledger entry 5 of
 [`PUBLICATION.md`](https://github.com/Decent-Cybersecurity/synapsecommand-public/blob/main/PUBLICATION.md)
 — and every upload since is measured there as an entry of its own; the
@@ -263,7 +252,7 @@ contributor's install and is documented in
 [`CONTRIBUTING.md`](https://github.com/Decent-Cybersecurity/synapsecommand-public/blob/main/CONTRIBUTING.md).
 A consumer never needs a clone.
 
-Everything it needs comes with it. The forty-six shipped adapters' **fixtures are part of the
+Everything it needs comes with it. The forty-seven shipped adapters' **fixtures are part of the
 package**, so the harness runs against the payloads those adapters are verified on without a
 repository anywhere:
 

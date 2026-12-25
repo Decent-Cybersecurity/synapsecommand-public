@@ -2885,6 +2885,36 @@ document with room — the deepest XML nests 15 elements and the deepest JSON tw
 - **Covering tests.** The tests of the sections "coordinates and datum" and "borders and areas".
 
 
+### D99 — `adexp`: ADEXP Edition 4.0, 24 of its 87 titles, on a reader that keeps what it does not know
+
+- **What.** The `adexp` adapter reads one message in the text format of EUROCONTROL-SPEC-107, ATS
+  Data Exchange Presentation, Edition 4.0 of 23 April 2026. D91 to D94 bind it, and four things are
+  its own:
+  - **Scope.** 24 of the 87 titles of Annex B are read: the four that carry a flight plan or a
+    change of one (`PLAN_INJECT`) and twenty about a flight's state, slot or progress
+    (`STATUS_CHANGE`). The other 63 are refused by title: proposals, requests and repetitive plans,
+    airspace and code-assignment messages, and the co-ordination messages between two units, whose
+    composition is EUROCONTROL-SPEC-106's.
+  - **Identity.** `IFPLID` is the flight's own identifier. Without it the message's `REFDATA` is the
+    key, and with neither the message is refused.
+  - **Time.** `observed_at` is `TIMESTAMP`, else the `TXTIME` of `SEQUENCEDATA`, else the caller's
+    `AsOf`. `FILTIM` states a day of an unstated month and never stands in.
+  - **The reader.** `adapters/adexp_codec.py` holds the grammar, the field tables of Annex A and the
+    typed items. A field or list that the standard does not define is kept verbatim as section 4.3
+    delimits it and is named. A field that holds a complete other message (`OLDMSG` and its kind)
+    ends the reading, because the standard does not say where such a text ends.
+- **Why.** The standard leaves the composition of each message to other documents, so the adapter
+  checks what this one defines, the grammar and each typed value, and invents no list of mandatory
+  fields. Section 4.3 tells a receiver to ignore an unknown field; dropping one would lose what the
+  sender stated, so it goes to the residual.
+- **Alternatives.** Reading all 87 titles (refused: an airspace plan or a code assignment is about no
+  flight). Guessing the month of a `FILTIM` or a `HHMM` time (refused: D93). Drawing a route by
+  looking its named points up (refused: D91).
+- **Compatibility evidence.** Two-digit years are read as 20YY, because the standard names no
+  century; the reading is in the pin's `ambiguity_register`. The standard's own examples were read
+  outside this repository, and the pin records which were read and why each other one was refused.
+- **Covering tests.** `tests/test_cdm_adexp_adapter.py`.
+
 ## Progress
 
 ### Phase 0 — Baseline, source pins and normative resources — COMPLETE (2026-09-20)

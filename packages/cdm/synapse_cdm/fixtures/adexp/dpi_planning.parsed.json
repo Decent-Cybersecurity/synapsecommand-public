@@ -1,0 +1,19 @@
+{
+  "message": {
+    "TITLE": "DPI",
+    "DPISTATUS": "TARGET",
+    "IFPLID": "XZ00000007",
+    "ARCID": "EXRCS07",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "EOBD": "261228",
+    "EOBT": "1100",
+    "TAXITIME": "0012",
+    "TTOT": "1114",
+    "SOBD": "261228",
+    "SOBT": "1055",
+    "SID": "XZZAB3C",
+    "RWYDEP": "36R",
+    "TIMESTAMP": "261228101500"
+  }
+}

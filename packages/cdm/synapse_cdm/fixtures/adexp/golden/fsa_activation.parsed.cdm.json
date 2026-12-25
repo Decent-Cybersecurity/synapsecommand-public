@@ -1,0 +1,441 @@
+[
+  {
+    "event_id": "22154b5d-24e8-5381-9419-9392d3b72b3a",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T07:02:10.000Z",
+    "oes": null,
+    "payload": {
+      "adexp": {
+        "aircraft_address": "002905",
+        "aircraft_identification": "EXRCS05",
+        "aircraft_type": "B738",
+        "contract": "adexp-message/1",
+        "departure": {
+          "indicator": "XZZA"
+        },
+        "destination": {
+          "indicator": "XZZB"
+        },
+        "estimate": {
+          "at": "2026-12-28T07:15:00.000Z",
+          "level": "F240",
+          "point": "GEO01",
+          "supplementary_level": "F200A"
+        },
+        "flight_key": "IFPLID",
+        "ifplid": "XZ00000005",
+        "message_reference": {
+          "receiver": "XZZIFPS",
+          "sender": "XZZAZQZX",
+          "sequence_number": "101"
+        },
+        "message_time": "2026-12-28T07:02:10.000Z",
+        "message_time_basis": "TIMESTAMP",
+        "named_points": [
+          {
+            "name": "GEO01",
+            "position": {
+              "lat": 57.1,
+              "lon": 21.4
+            }
+          },
+          {
+            "name": "GEO02",
+            "position": {
+              "lat": 57.7,
+              "lon": 23.4
+            }
+          },
+          {
+            "name": "GEO03",
+            "position": {
+              "lat": 58.2,
+              "lon": 22.35
+            }
+          }
+        ],
+        "plan_object_id": "f35ee1f6-5b69-5a22-b9fe-93bfd920112d",
+        "requested_levels": [
+          {
+            "level": "S1130"
+          }
+        ],
+        "route_points": [
+          {
+            "estimated_time": "2026-12-28T07:15:00.000Z",
+            "index": 0,
+            "kind": "point",
+            "level": "F240",
+            "name": "GEO01",
+            "position": {
+              "lat": 57.1,
+              "lon": 21.4
+            },
+            "requested_level": "F330"
+          },
+          {
+            "estimated_time": "2026-12-28T07:31:05.000Z",
+            "index": 1,
+            "kind": "point",
+            "level": "F330",
+            "name": "GEO02",
+            "position": {
+              "lat": 57.7,
+              "lon": 23.4
+            },
+            "speed": "N0450"
+          },
+          {
+            "estimated_time": "2026-12-28T07:48:30.000Z",
+            "index": 2,
+            "kind": "point",
+            "level": "A080",
+            "mach": "M078",
+            "name": "GEO03",
+            "position": {
+              "lat": 58.2,
+              "lon": 22.35
+            }
+          }
+        ],
+        "speeds": [
+          "K0830"
+        ],
+        "ssr_code": "A1234",
+        "times": [
+          {
+            "at": "2026-12-28T06:50:00.000Z",
+            "date": "2026-12-28",
+            "kind": "actual_off_block",
+            "time": "0650"
+          },
+          {
+            "kind": "actual_take_off",
+            "time": "0701"
+          }
+        ],
+        "title": "FSA"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ADEP": "XZZA",
+          "ADES": "XZZB",
+          "AOBD": "261228",
+          "AOBT": "0650",
+          "ARCADDR": "002905",
+          "ARCID": "EXRCS05",
+          "ARCTYP": "B738",
+          "ATOT": "0701",
+          "ESTDATA": {
+            "ETO": "261228071500",
+            "FL": "F240",
+            "PTID": "GEO01",
+            "SFL": "F200A"
+          },
+          "GEO": [
+            {
+              "GEOID": "GEO01",
+              "LATTD": "570600N",
+              "LONGTD": "0212400E"
+            },
+            {
+              "GEOID": "GEO02",
+              "LATTD": "574200N",
+              "LONGTD": "0232400E"
+            },
+            {
+              "GEOID": "GEO03",
+              "LATTD": "581200N",
+              "LONGTD": "0222100E"
+            }
+          ],
+          "IFPLID": "XZ00000005",
+          "REFDATA": {
+            "RECVR": {
+              "FAC": "XZZIFPS"
+            },
+            "SENDER": {
+              "FAC": "XZZAZQZX"
+            },
+            "SEQNUM": "101"
+          },
+          "RFL": "S1130",
+          "RTEPTS": [
+            {
+              "PT": {
+                "ETO": "261228071500",
+                "FL": "F240",
+                "PTID": "GEO01",
+                "PTRFL": "F330"
+              }
+            },
+            {
+              "PT": {
+                "ETO": "261228073105",
+                "FL": "F330",
+                "PTID": "GEO02",
+                "PTSPEED": "N0450"
+              }
+            },
+            {
+              "PT": {
+                "ETO": "261228074830",
+                "FL": "A080",
+                "PTID": "GEO03",
+                "PTMACH": "M078"
+              }
+            }
+          ],
+          "SPEED": "K0830",
+          "SSRCODE": "A1234",
+          "TIMESTAMP": "261228070210",
+          "TITLE": "FSA"
+        }
+      },
+      "namespace": "ADEXP (ATS Data Exchange Presentation)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "adexp",
+      "adapter_version": "1.0.0",
+      "format_name": "ADEXP (ATS Data Exchange Presentation)",
+      "format_version": "EUROCONTROL-SPEC-107 Edition 4.0",
+      "observed_at": "2026-12-28T07:02:10.000Z",
+      "original_id": "XZ00000005",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ADEXP",
+      "transformations": [
+        "identity: IFPLID, the unique flight plan identifier; the call sign is data",
+        "observed_at is TIMESTAMP, the time at which the event occurred",
+        "a two-digit year is read as 20YY: the edition states no century and was released in 2026"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZ00000005#XZZAZQZX>XZZIFPS#101@2026-12-28T07:02:10.000Z",
+        "system": "ADEXP"
+      },
+      {
+        "external_id": "XZ00000005",
+        "system": "IFPS IFPLID"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "area": null,
+    "expires_at": null,
+    "geometry": {
+      "coordinates": [
+        [
+          21.4,
+          57.1
+        ],
+        [
+          23.4,
+          57.7
+        ],
+        [
+          22.35,
+          58.2
+        ]
+      ],
+      "type": "LineString"
+    },
+    "integrity": null,
+    "label": "EXRCS05 FSA",
+    "object_id": "f35ee1f6-5b69-5a22-b9fe-93bfd920112d",
+    "object_kind": "plan_object",
+    "object_type": "ROUTE",
+    "quality": null,
+    "residual": {
+      "data": {
+        "RTEPTS": [
+          {
+            "PT": {
+              "ETO": "261228071500",
+              "FL": "F240",
+              "PTID": "GEO01",
+              "PTRFL": "F330"
+            }
+          },
+          {
+            "PT": {
+              "ETO": "261228073105",
+              "FL": "F330",
+              "PTID": "GEO02",
+              "PTSPEED": "N0450"
+            }
+          },
+          {
+            "PT": {
+              "ETO": "261228074830",
+              "FL": "A080",
+              "PTID": "GEO03",
+              "PTMACH": "M078"
+            }
+          }
+        ]
+      },
+      "namespace": "ADEXP (ATS Data Exchange Presentation)"
+    },
+    "route": {
+      "legs": [],
+      "metadata": {
+        "adexp": {
+          "aircraft_identification": "EXRCS05",
+          "contract": "adexp-route/1",
+          "departure": {
+            "indicator": "XZZA"
+          },
+          "destination": {
+            "indicator": "XZZB"
+          },
+          "ifplid": "XZ00000005",
+          "route_points": [
+            {
+              "estimated_time": "2026-12-28T07:15:00.000Z",
+              "index": 0,
+              "kind": "point",
+              "level": "F240",
+              "name": "GEO01",
+              "position": {
+                "lat": 57.1,
+                "lon": 21.4
+              },
+              "requested_level": "F330"
+            },
+            {
+              "estimated_time": "2026-12-28T07:31:05.000Z",
+              "index": 1,
+              "kind": "point",
+              "level": "F330",
+              "name": "GEO02",
+              "position": {
+                "lat": 57.7,
+                "lon": 23.4
+              },
+              "speed": "N0450"
+            },
+            {
+              "estimated_time": "2026-12-28T07:48:30.000Z",
+              "index": 2,
+              "kind": "point",
+              "level": "A080",
+              "mach": "M078",
+              "name": "GEO03",
+              "position": {
+                "lat": 58.2,
+                "lon": 22.35
+              }
+            }
+          ],
+          "title": "FSA"
+        }
+      },
+      "waypoints": [
+        {
+          "altitude_constraint": null,
+          "eta": "2026-12-28T07:15:00.000Z",
+          "name": "GEO01",
+          "position": {
+            "accuracy_m": null,
+            "alt_m": null,
+            "lat": 57.1,
+            "lon": 21.4,
+            "position_source": "UNKNOWN",
+            "vertical": {
+              "reference": "FL",
+              "uncertainty": null,
+              "unit": "FL",
+              "value": 240.0
+            }
+          },
+          "sequence": 0
+        },
+        {
+          "altitude_constraint": null,
+          "eta": "2026-12-28T07:31:05.000Z",
+          "name": "GEO02",
+          "position": {
+            "accuracy_m": null,
+            "alt_m": null,
+            "lat": 57.7,
+            "lon": 23.4,
+            "position_source": "UNKNOWN",
+            "vertical": {
+              "reference": "FL",
+              "uncertainty": null,
+              "unit": "FL",
+              "value": 330.0
+            }
+          },
+          "sequence": 1
+        },
+        {
+          "altitude_constraint": null,
+          "eta": "2026-12-28T07:48:30.000Z",
+          "name": "GEO03",
+          "position": {
+            "accuracy_m": null,
+            "alt_m": null,
+            "lat": 58.2,
+            "lon": 22.35,
+            "position_source": "UNKNOWN",
+            "vertical": null
+          },
+          "sequence": 2
+        }
+      ]
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "adexp",
+      "adapter_version": "1.0.0",
+      "format_name": "ADEXP (ATS Data Exchange Presentation)",
+      "format_version": "EUROCONTROL-SPEC-107 Edition 4.0",
+      "observed_at": "2026-12-28T07:02:10.000Z",
+      "original_id": "XZ00000005",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ADEXP",
+      "transformations": [
+        "identity: IFPLID, the unique flight plan identifier; the call sign is data",
+        "observed_at is TIMESTAMP, the time at which the event occurred",
+        "a two-digit year is read as 20YY: the edition states no century and was released in 2026",
+        "route: the points of RTEPTS, each at the coordinates its GEO field states"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZ00000005#route",
+        "system": "ADEXP"
+      },
+      {
+        "external_id": "XZ00000005",
+        "system": "IFPS IFPLID"
+      }
+    ],
+    "status": null,
+    "style": {},
+    "validity": {
+      "effective": null,
+      "observed_at": "2026-12-28T07:02:10.000Z",
+      "valid_from": null,
+      "valid_to": null
+    }
+  }
+]

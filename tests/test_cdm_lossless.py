@@ -251,15 +251,18 @@ def test_the_shipped_adapters_declare_legacy_and_the_sweep_says_so_rather_than_p
     # message and each PlanObject its own route group.
     # `aixm45` (2026-12-25) is the twenty-ninth; fourteen-and-twenty-nine. Each Entity carries its own
     # feature element, the first one the document's attributes too, and each PlanObject its border's key.
-    assert census[ResidualStance.STRUCTURED] == ["airnow_hourly", "aixm45", "aixm511", "aixm52",
-                                                 "barentswatch_hais", "c2sim", "cat001",
-                                                 "cat002", "cat010", "cat019", "cat020",
-                                                 "cat063", "cat065", "cesmo_internal", "cog",
-                                                 "coops_csv", "dis7", "fixm", "frost_observations",
-                                                 "geojson", "geopackage", "grib2", "iem_n0q",
-                                                 "iwxxm", "link16_gateway", "ndbc_stdmet",
-                                                 "nexrad2", "readsb_trace", "tacticalapi"]
-    assert len(roster) == 46
+    # `adexp` (2026-12-25) is the thirtieth; fourteen-and-thirty. Its Event carries the whole
+    # message, field by field.
+    assert census[ResidualStance.STRUCTURED] == ["adexp", "airnow_hourly", "aixm45", "aixm511",
+                                                 "aixm52", "barentswatch_hais", "c2sim",
+                                                 "cat001", "cat002", "cat010", "cat019",
+                                                 "cat020", "cat063", "cat065", "cesmo_internal",
+                                                 "cog", "coops_csv", "dis7", "fixm",
+                                                 "frost_observations", "geojson", "geopackage",
+                                                 "grib2", "iem_n0q", "iwxxm", "link16_gateway",
+                                                 "ndbc_stdmet", "nexrad2", "readsb_trace",
+                                                 "tacticalapi"]
+    assert len(roster) == 47
     swept = 0
     for cls in roster.values():
         adapter = cls.fixture_instance(synthetic=True)

@@ -1,0 +1,19 @@
+{
+  "message": {
+    "TITLE": "FLS",
+    "IFPLID": "XZ00000004",
+    "ARCID": "EXRCS04",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "EOBD": "261228",
+    "EOBT": "0930",
+    "RESPBY": "0900",
+    "NEWCTOT": "1015",
+    "REASON": "VOLCANIC",
+    "DELAY": "0045",
+    "SEQUENCEDATA": {
+      "TXTIME": "261228083000",
+      "NUM": "004"
+    }
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "message": {
+    "TITLE": "FUM",
+    "IFPLID": "XZ00000006",
+    "ARCID": "EXRCS06",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "TIMESTAMP": "261228072000",
+    "EVENTCLASS": "MSG",
+    "EVENT": "TOM",
+    "FLTSTATE": "AA",
+    "MODELTYP": "ACT",
+    "TTOT": "0712",
+    "ELDT": "261228081245",
+    "STAR": "XZZAC1A",
+    "APPTYP": "ILS",
+    "RWYARR": "36",
+    "CDMSTATUS": "ACTUALOFFBLOCK",
+    "IFP": [
+      "MODESASP",
+      "RVSMVIOLATION"
+    ]
+  }
+}

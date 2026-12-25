@@ -118,6 +118,7 @@ after that tag, is in no release and is in no figure above.
 | `tacticalapi` | 10 |
 | `tak` | 12 |
 | `aixm45` | 20 (**post-3.11.0**, in no release) |
+| `adexp` | 26 (**post-3.11.0**, in no release) |
 
 ## Published by CI over OIDC
 

@@ -1,0 +1,85 @@
+[
+  {
+    "event_id": "fa203250-8704-5215-b25c-a6d445ccdd98",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T10:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "adexp": {
+        "aircraft_identification": "EXRCS10",
+        "contract": "adexp-message/1",
+        "departure": {
+          "indicator": "XZZA"
+        },
+        "destination": {
+          "indicator": "XZZB"
+        },
+        "flight_key": "IFPLID",
+        "ifplid": "XZ00000010",
+        "message_time": "2026-12-28T10:00:00.000Z",
+        "message_time_basis": "TIMESTAMP",
+        "times": [
+          {
+            "at": "2026-12-28T13:30:00.000Z",
+            "date": "2026-12-28",
+            "kind": "estimated_off_block",
+            "time": "1330"
+          }
+        ],
+        "title": "ICNL"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ADEP": "XZZA",
+          "ADES": "XZZB",
+          "ARCID": "EXRCS10",
+          "EOBD": "261228",
+          "EOBT": "1330",
+          "IFPLID": "XZ00000010",
+          "TIMESTAMP": "261228100000",
+          "TITLE": "ICNL"
+        }
+      },
+      "namespace": "ADEXP (ATS Data Exchange Presentation)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "adexp",
+      "adapter_version": "1.0.0",
+      "format_name": "ADEXP (ATS Data Exchange Presentation)",
+      "format_version": "EUROCONTROL-SPEC-107 Edition 4.0",
+      "observed_at": "2026-12-28T10:00:00.000Z",
+      "original_id": "XZ00000010",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ADEXP",
+      "transformations": [
+        "identity: IFPLID, the unique flight plan identifier; the call sign is data",
+        "observed_at is TIMESTAMP, the time at which the event occurred",
+        "a two-digit year is read as 20YY: the edition states no century and was released in 2026"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZ00000010#ICNL@2026-12-28T10:00:00.000Z",
+        "system": "ADEXP"
+      },
+      {
+        "external_id": "XZ00000010",
+        "system": "IFPS IFPLID"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

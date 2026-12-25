@@ -222,3 +222,9 @@ packages/cdm/synapse_cdm/fixtures/fixm/** -text
 # `spec/build_fixtures.py --check` compares them byte for byte, so no line ending may be rewritten
 # on checkout. Added 2026-12-25 in the change that lands the adapter.
 packages/cdm/synapse_cdm/fixtures/aixm45/** -text
+
+# ADEXP messages (the `adexp` adapter): each fixture is translated as its octets beside its parsed
+# twin, `fixtures/adexp/spec/adexp_pin.json` records the SHA-256 of every one, and
+# `spec/build_fixtures.py --check` compares them byte for byte, so no line ending may be rewritten
+# on checkout. Added 2026-12-25 in the change that lands the adapter.
+packages/cdm/synapse_cdm/fixtures/adexp/** -text

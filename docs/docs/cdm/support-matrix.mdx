@@ -20,6 +20,7 @@ Every row below is read off one adapter's `metadata` — the same declaration `m
 
 | adapter | format | edition | binding | direction | replayed forms | maturity | licence |
 |---|---|---|---|---|---|---|---|
+| `adexp` | ADEXP (ATS Data Exchange Presentation) | EUROCONTROL-SPEC-107 Edition 4.0 | `standard-encoding` | `ingest` (ingest) | `.adexp`, `.parsed.json` | `L3` | `PUBLIC_GOVERNMENT` |
 | `adsb` | ADS-B 1090ES Extended Squitter (Mode S DF17/DF18) | not stated — see the limitations | `standard-encoding` | `bidirectional` (ingest, egress) | `.adsb`, `.parsed.json` | `L3` | `LICENSED` |
 | `airnow_hourly` | EPA AirNow hourly observation files (HourlyData, HourlyAQObs) | AirNow Hourly Data File fact sheet (last updated August 2025) and Hourly AQ Obs File fact sheet (updated March 2023) | `standard-encoding` | `ingest` (ingest) | `.dat`, `.parsed.json` | `L3` | `PUBLIC_GOVERNMENT` |
 | `ais` | AIS (NMEA 0183 AIVDM/AIVDO) | not stated — see the limitations | `standard-encoding` | `bidirectional` (ingest, egress) | `.nmea`, `.parsed.json` | `L3` | `LICENSED` |
@@ -75,6 +76,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 
 | adapter | `internal_fixture` | `self_round_trip` | `independent_expected` | `normative_schema` | `independent_endpoint` |
 |---|---|---|---|---|---|
+| `adexp` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | NOT_APPLICABLE — ingest only, no egress leg to round-trip | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
 | `adsb` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | internal — check E, this package encoding and decoding on both legs; not independence | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
 | `airnow_hourly` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | NOT_APPLICABLE — ingest only, no egress leg to round-trip | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
 | `ais` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | internal — check E, this package encoding and decoding on both legs; not independence | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
@@ -123,6 +125,34 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 | `tak` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | internal — check E, this package encoding and decoding on both legs; not independence | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
 
 ## Per adapter: message families and exclusions
+
+### `adexp` — ADEXP flight message translator
+
+**Format.** ADEXP (ATS Data Exchange Presentation), EUROCONTROL-SPEC-107 Edition 4.0. **Binding** `standard-encoding`. No profile declared.
+
+**Message families implemented.**
+
+- TITLE IFPL, ICHG, IAPL, IACH: one PLAN_INJECT Event, and one ROUTE PlanObject when the message states IFPLID and the coordinates of every route point
+- TITLE IDLA, ICNL, IDEP, IARR, ACK, MAN, REJ, SAM, SRM, SLC, SMM, FLS, DES, FCM, REA, FSA, FUM, EFD, APR, DPI: one STATUS_CHANGE Event, and the same PlanObject for a route it states
+
+**Exclusions and limitations, as declared.**
+
+- the field tables are those of Edition 4.0; a field another edition or a national use adds is parked and not read
+- 24 of the 87 message titles are read; requests, proposals and their answers, repetitive plans, airspace, code-assignment, error and co-ordination messages are refused by name
+- the standard leaves the composition of each message to other documents, so a message that omits a field is not refused for it
+- a message without TIMESTAMP or SEQUENCEDATA needs `AdexpAdapter(as_of=AsOf(instant, basis))` and is otherwise refused; no off-block, filing or receipt time stands in
+- a year is read as 20YY, because the standard states two digits and no century
+- a time stated without its date stays hours and minutes: no date is supplied from another field
+- a message that states no IFPLID is keyed on its REFDATA, so it does not correlate with others about the flight and its route is not drawn; one that states neither is refused, as some of the standard's own examples would be
+- a route becomes a PlanObject only when the message gives coordinates for every point of RTEPTS; no point, airway or procedure is resolved, no route text expanded and no bearing and distance computed
+- a route across the 180 degree meridian is one line through the stated coordinates and is not split there
+- ROUTE is carried as text: its syntax is defined in ICAO Doc 4444, which is not pinned here
+- no Entity is made and no Event has a geometry, not even for a position report, which names a point and does not state who observed the flight there
+- each message is translated alone: a change states only what it states, and a cancellation removes no PlanObject
+- a field the block does not type is carried in the residual only and is not checked against its syntax; `not_typed` names it
+- the standard does not say where OLDMSG, MSGTXT, ADEXPTXT, IFPDLIST or RFPDLIST ends, so such a field and everything after it are parked as one text
+- every fixture is synthetic, written from the pinned document
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false until a published distribution carries this adapter
 
 ### `adsb` — ADS-B 1090ES
 

@@ -1,0 +1,69 @@
+{
+  "schema_id": "synapse.fixture-provenance/v1",
+  "directory": "adexp/refusals",
+  "fixtures": [
+    {
+      "file": "act_coordination.adexp",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-107 Edition 4.0. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "adexp/spec/adexp_pin.json"
+    },
+    {
+      "file": "aup_airspace_use.adexp",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-107 Edition 4.0. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "adexp/spec/adexp_pin.json"
+    },
+    {
+      "file": "cam_code_assignment.adexp",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-107 Edition 4.0. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "adexp/spec/adexp_pin.json"
+    },
+    {
+      "file": "err_error.adexp",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-107 Edition 4.0. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "adexp/spec/adexp_pin.json"
+    },
+    {
+      "file": "iafp_proposal.adexp",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-107 Edition 4.0. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "adexp/spec/adexp_pin.json"
+    },
+    {
+      "file": "irpl_repetitive_plan.adexp",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-107 Edition 4.0. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "adexp/spec/adexp_pin.json"
+    },
+    {
+      "file": "rrp_rerouting_proposal.adexp",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-107 Edition 4.0. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "adexp/spec/adexp_pin.json"
+    }
+  ]
+}

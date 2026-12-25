@@ -1,0 +1,137 @@
+[
+  {
+    "event_id": "5e948f5c-7c3f-5098-ae2e-32bf072bded4",
+    "event_type": "PLAN_INJECT",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "adexp": {
+        "aircraft_count": 1,
+        "aircraft_identification": "EXRCS01",
+        "contract": "adexp-message/1",
+        "departure": {
+          "indicator": "XZZA"
+        },
+        "destination": {
+          "indicator": "XZZB"
+        },
+        "flight_key": "IFPLID",
+        "ifplid": "XZ00000001",
+        "message_reference": {
+          "receiver": "XZZAZQZX",
+          "sender": "XZZIFPS",
+          "sequence_number": "019"
+        },
+        "message_time_basis": "caller",
+        "named_points": [
+          {
+            "name": "REN01",
+            "reference_point": "XZZAA"
+          }
+        ],
+        "new_route_text": "N0440F310 XZZAA DCT XZZAC",
+        "previous_destination": "XZZC",
+        "referenced_messages": [
+          {
+            "receiver": "XZZAZQZX",
+            "sender": "XZZIFPS",
+            "sequence_number": "017"
+          }
+        ],
+        "times": [
+          {
+            "at": "2026-12-28T07:00:00.000Z",
+            "date": "2026-12-28",
+            "kind": "previous_estimated_off_block",
+            "time": "0700"
+          },
+          {
+            "at": "2026-12-28T07:45:00.000Z",
+            "date": "2026-12-28",
+            "kind": "new_estimated_off_block",
+            "time": "0745"
+          }
+        ],
+        "title": "ICHG"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ADEP": "XZZA",
+          "ADES": "XZZB",
+          "ADESOLD": "XZZC",
+          "ARCID": "EXRCS01",
+          "EOBDOLD": "261228",
+          "EOBTOLD": "0700",
+          "IFPLID": "XZ00000001",
+          "MSGREF": {
+            "RECVR": {
+              "FAC": "XZZAZQZX"
+            },
+            "SENDER": {
+              "FAC": "XZZIFPS"
+            },
+            "SEQNUM": "017"
+          },
+          "NBARC": "1",
+          "NEWEOBD": "261228",
+          "NEWEOBT": "0745",
+          "NEWRTE": "N0440F310 XZZAA DCT XZZAC",
+          "REFDATA": {
+            "RECVR": {
+              "FAC": "XZZAZQZX"
+            },
+            "SENDER": {
+              "FAC": "XZZIFPS"
+            },
+            "SEQNUM": "019"
+          },
+          "RENAME": {
+            "PTID": "XZZAA",
+            "RENID": "REN01"
+          },
+          "TITLE": "ICHG"
+        }
+      },
+      "namespace": "ADEXP (ATS Data Exchange Presentation)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "adexp",
+      "adapter_version": "1.0.0",
+      "format_name": "ADEXP (ATS Data Exchange Presentation)",
+      "format_version": "EUROCONTROL-SPEC-107 Edition 4.0",
+      "observed_at": "2026-12-28T06:00:00.000Z",
+      "original_id": "XZ00000001",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ADEXP",
+      "transformations": [
+        "identity: IFPLID, the unique flight plan identifier; the call sign is data",
+        "observed_at: the message states no time; the caller's as-of context: the hour the synthetic fixtures are set at",
+        "a two-digit year is read as 20YY: the edition states no century and was released in 2026"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZ00000001#XZZIFPS>XZZAZQZX#019@2026-12-28T06:00:00.000Z",
+        "system": "ADEXP"
+      },
+      {
+        "external_id": "XZ00000001",
+        "system": "IFPS IFPLID"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

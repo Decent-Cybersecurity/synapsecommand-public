@@ -160,7 +160,7 @@ behind it.
    stays a PRE-CHECK and does not become a sixth condition: the workflow checks condition 1
    already, and what a clone changes is only whether the finding arrives before the tag or after
    it.
-2. **All forty-six harnesses are green**, and at least one of them run against the INSTALLED
+2. **All forty-seven harnesses are green**, and at least one of them run against the INSTALLED
    wheel rather than the source tree — `gates/wheel_install.py` does both halves and is the gate
    this condition means. The workflow runs it with `--mutation-check`, so the release build also
    proves the gate can still fail. Neither the count nor the roster is written down anywhere that a
@@ -952,7 +952,7 @@ now true of it.
 release tag is `v3.11.0`, and `3.11.0` is what the index serves (read from the index on 2026-12-25);
 the measurement of that upload belongs to `PUBLICATION.md`'s ledger and is not made here.
 
-**What moved inside the distribution: 85 shipped files**: `MIGRATIONS.md`, this section and the
+**What moved inside the distribution: 174 shipped files**: `MIGRATIONS.md`, this section and the
 roster count in the release procedure; and the files below. The rest of the landing ships in
 nothing: `manifests/`, the documentation pages, `gates/` and test modules.
 
@@ -991,6 +991,39 @@ ordinal row and section; and the fixture set under `fixtures/aixm45/`: at the to
 `release_4_0.xml`, `root_spelled_as_in_the_primer.xml`; under `spec/` `aixm45_pin.json`,
 `aixm45_terms.json`, `build_fixtures.py`.
 
+For the `adexp` landing of 2026-12-25: the modules `adexp.py` and `adexp_codec.py` under
+`adapters/`; the roster counts and lists in `__init__.py`, `adapter.py`, `lossless.py`,
+`symbology.py`, `version.py`, `pyproject.toml` (comments only) and `README.md`;
+`FORMAT_COVERAGE.md`, with its status rows, ordinal row and section; and the fixture set under
+`fixtures/adexp/`: at the top level `PROVENANCE.json`, `README.md`, `apr_position.adexp`,
+`apr_position.parsed.json`, `dpi_planning.adexp`, `dpi_planning.parsed.json`,
+`fls_suspension.adexp`, `fls_suspension.parsed.json`, `fsa_activation.adexp`,
+`fsa_activation.parsed.json`, `fum_update.adexp`, `fum_update.parsed.json`, `iarr_arrival.adexp`,
+`iarr_arrival.parsed.json`, `ichg_change.adexp`, `ichg_change.parsed.json`,
+`icnl_cancellation.adexp`, `icnl_cancellation.parsed.json`, `idla_delay.adexp`,
+`idla_delay.parsed.json`, `ifpl_plan.adexp`, `ifpl_plan.parsed.json`, `ifpl_plan_by_names.adexp`,
+`ifpl_plan_by_names.parsed.json`, `rej_answer.adexp`, `rej_answer.parsed.json`, `sam_slot.adexp`,
+`sam_slot.parsed.json`; under `golden/` `apr_position.cdm.json`, `apr_position.parsed.cdm.json`,
+`dpi_planning.cdm.json`, `dpi_planning.parsed.cdm.json`, `fls_suspension.cdm.json`,
+`fls_suspension.parsed.cdm.json`, `fsa_activation.cdm.json`, `fsa_activation.parsed.cdm.json`,
+`fum_update.cdm.json`, `fum_update.parsed.cdm.json`, `iarr_arrival.cdm.json`,
+`iarr_arrival.parsed.cdm.json`, `ichg_change.cdm.json`, `ichg_change.parsed.cdm.json`,
+`icnl_cancellation.cdm.json`, `icnl_cancellation.parsed.cdm.json`, `idla_delay.cdm.json`,
+`idla_delay.parsed.cdm.json`, `ifpl_plan.cdm.json`, `ifpl_plan.parsed.cdm.json`,
+`ifpl_plan_by_names.cdm.json`, `ifpl_plan_by_names.parsed.cdm.json`, `rej_answer.cdm.json`,
+`rej_answer.parsed.cdm.json`, `sam_slot.cdm.json`, `sam_slot.parsed.cdm.json`; under `malformed/`
+`PROVENANCE.json`, `day_that_does_not_exist.adexp`, `end_without_begin.adexp`,
+`estimate_without_a_level.adexp`, `field_stated_twice.adexp`, `hour_twenty_four.adexp`,
+`identifier_too_short.adexp`, `keyword_glued_to_its_value.adexp`, `keyword_in_lower_case.adexp`,
+`latitude_beyond_the_pole.adexp`, `level_without_its_unit.adexp`,
+`list_ended_by_another_name.adexp`, `list_without_end.adexp`, `longitude_with_sixty_minutes.adexp`,
+`no_identity.adexp`, `structured_field_with_text.adexp`, `subfield_stated_twice.adexp`,
+`tab_as_a_separator.adexp`, `text_before_the_first_field.adexp`, `title_not_first.adexp`,
+`two_points_of_one_name.adexp`, `unknown_title.adexp`; under `refusals/` `PROVENANCE.json`,
+`act_coordination.adexp`, `aup_airspace_use.adexp`, `cam_code_assignment.adexp`, `err_error.adexp`,
+`iafp_proposal.adexp`, `irpl_repetitive_plan.adexp`, `rrp_rerouting_proposal.adexp`; under `spec/`
+`adexp_pin.json`, `adexp_terms.json`, `build_fixtures.py`.
+
 **THE AIXM 4.5 ADAPTER LANDS, 2026-12-25: `aixm45` as #47, the roster moves forty-five to forty-six,
 and no wire contract moves.** `aixm45` 1.0.0 reads one `AIXM-Snapshot` or `AIXM-update` document of
 the Aeronautical Information Exchange Model 4.5 (schema release 4.5-r2), as its octets or its parsed
@@ -1025,6 +1058,36 @@ fixture set and two binding names appear and nothing is removed, so the next rel
 **Bump ruling.** `synapse_cdm/normative_validation.py:BINDINGS` — MINOR: the external validator
 bindings gain the names `aixm45` and `aixm45-update`, with one new environment variable, on
 2026-12-25; no entry is removed, none changes, and a name that is not in the table is still refused.
+
+**THE ADEXP ADAPTER LANDS, 2026-12-25: `adexp` as #48, the roster moves forty-six to forty-seven,
+and no wire contract moves.** `adexp` 1.0.0 reads one message in the text format of
+EUROCONTROL-SPEC-107, ATS Data Exchange Presentation, Edition 4.0 of 23 April 2026, as its text or
+its parsed twin, and writes one Event: `PLAN_INJECT` for the four titles that carry a flight plan or
+a change of one, `STATUS_CHANGE` for twenty titles about a flight's state, its slot or its progress.
+Its `payload.adexp` is `adexp-message/1`, a typed model in the adapter's module on the terms of
+decision D32 (a named, versioned payload contract, no schema change). A route becomes a ROUTE
+`PlanObject` as well, and only when the message states an IFPLID and gives every point of its route
+list coordinates; otherwise the route stays in the Event as filed, with the reason. A waypoint's
+position source is `UNKNOWN`, a 3.1.0 value, so a projection of such a PlanObject to 3.0.0 is
+refused by name and not degraded. No named point, airway or procedure is resolved, no route text is
+expanded, no bearing and distance is computed and no aircraft Entity is made. Identity is the
+IFPLID, or the message's own REFDATA, and never the call sign; a message that states neither is
+refused. A message without a time needs the caller's as-of context or is refused. The other 63
+titles of the edition are refused by name. A field the standard does not define is parked verbatim,
+as its section 4.3 delimits it, and named. Decision D99 of
+`docs/adapter-expansion-implementation.md` records the choices, on D90 to D94. `adexp_codec.py`
+holds the grammar, the field tables and the typed items for a second adapter to share. The document
+is pinned at `fixtures/adexp/spec/adexp_pin.json` and not carried, the licence class is
+`PUBLIC_GOVERNMENT` on the readings of `fixtures/adexp/spec/adexp_terms.json`, the binding is
+`standard-encoding` with claim `VERIFIED`, maturity L3, ingest only, and `evidence.available` false
+until a release attaches its records. Every fixture is synthetic. Outside the distribution:
+`manifests/adexp.json`, the support matrix, the parser-safety and roster-count pages,
+`.gitattributes`, `gates/wheel_install.py`'s package-only list, the new test module
+`test_cdm_adexp_adapter.py`, the roster-pin tests and the release notes' post-3.11.0 row.
+`SCHEMA_VERSION` stays at 3.2.0: no model, enum, published CDM schema or golden of the forty-six
+moved, and `PACKAGE_VERSION` still reads `3.11.0`. **The version need is a MINOR**: an `Adapter`
+subclass, a module's public names and a fixture set appear and nothing is removed, so the next
+release is at least 3.12.0. No number is typed here.
 
 ### 3.11.0 — 2026-12-25 — five adapter modules land, `cat063` as #42, `cat065` as #43, `cat001` as #44, `cat002` as #45 and `fixm` as #46, a Release links the known limitations it repeated, the sibling distribution `synapse-swim-bridge` 0.1.0 lands in the tag and not on the index, the roster moves forty to forty-five, and no wire contract moves
 

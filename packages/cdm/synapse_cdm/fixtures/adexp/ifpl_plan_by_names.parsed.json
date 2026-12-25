@@ -1,0 +1,89 @@
+{
+  "message": {
+    "TITLE": "IFPL",
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZIFPS"
+      },
+      "RECVR": {
+        "FAC": "XZZAZQZX"
+      },
+      "SEQNUM": "018"
+    },
+    "IFPLID": "XZ00000002",
+    "ARCID": "EXRCS02",
+    "ADEP": "XZZA",
+    "ADES": "ZZZZ",
+    "DESTZ": {
+      "ADNAME": "FICTIONAL FIELD",
+      "REFID": "REF01"
+    },
+    "EOBD": "261228",
+    "EOBT": "0910",
+    "FLTRUL": "Y",
+    "FLTTYP": "G",
+    "ARCTYP": "ZZZZ",
+    "TYPZ": "FICTIONAL TWIN",
+    "NBARC": "2",
+    "WKTRC": "L",
+    "CEQPT": "N",
+    "SEQPT": "N",
+    "STS": "HUM NONRVSM",
+    "REF": {
+      "REFID": "REF01",
+      "PTID": "XZZAC",
+      "BRNG": "045",
+      "DISTNC": "12"
+    },
+    "CHGRUL": "VFR XZZAB",
+    "RTEPTS": [
+      {
+        "AD": {
+          "ADID": "XZZA",
+          "FL": "A003",
+          "ETO": "261228091000"
+        }
+      },
+      {
+        "PT": {
+          "PTID": "XZZAA",
+          "FLBLOCK": {
+            "FL": [
+              "F090",
+              "F110"
+            ]
+          },
+          "ETO": "261228092000",
+          "PTRULCHG": "VFR"
+        }
+      },
+      {
+        "PT": {
+          "PTID": "REF01",
+          "FL": "F095",
+          "SFL": "F085B",
+          "TO": "0941",
+          "PTSTAY": "0010"
+        }
+      },
+      {
+        "VEC": {
+          "RELDIST": "85",
+          "FL": "F020",
+          "ETO": "261228095500"
+        }
+      }
+    ],
+    "EQCST": [
+      {
+        "EQPT": "W/NO"
+      },
+      {
+        "EQPT": "Y/EQ"
+      },
+      {
+        "SUREQPT": "S/EQ/E"
+      }
+    ]
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "message": {
+    "TITLE": "IFPL",
+    "ADDR": [
+      {
+        "FAC": "XZZAZQZX"
+      },
+      {
+        "FAC": "XZZBZQZX"
+      }
+    ],
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZIFPS"
+      },
+      "RECVR": {
+        "FAC": "XZZAZQZX"
+      },
+      "SEQNUM": "017"
+    },
+    "IFPLID": "XZ00000001",
+    "ARCID": "EXRCS01",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "ALTRNT1": "XZZC",
+    "ALTRNT2": "XZZD",
+    "EOBD": "261228",
+    "EOBT": "0700",
+    "FILTIM": "280530",
+    "ORIGINDT": "2612280531",
+    "ORIGIN": {
+      "NETWORKTYPE": "AFTN",
+      "FAC": "XZZZXZZX"
+    },
+    "SRC": "FPL",
+    "FLTRUL": "I",
+    "FLTTYP": "S",
+    "ARCTYP": "A320",
+    "NBARC": "1",
+    "WKTRC": "M",
+    "CEQPT": "SDE2FGIJ1RWY",
+    "SEQPT": "LB1",
+    "PBN": "A1B1D1S2",
+    "REG": "0000001",
+    "OPR": "XZZ",
+    "RMK": "SYNTHETIC FLIGHT PLAN,\n  NOT FOR OPERATIONAL USE",
+    "SPEED": "N0450 XZZAA",
+    "RFL": [
+      "F330 XZZAA",
+      "F350 XZZAB"
+    ],
+    "ROUTE": "N0450F330 XZZAA X901 XZZAB DCT XZZAC",
+    "ATSRT": "X901 XZZAA XZZAB",
+    "GEO": [
+      {
+        "GEOID": "GEO01",
+        "LATTD": "570600N",
+        "LONGTD": "0212400E"
+      },
+      {
+        "GEOID": "GEO02",
+        "LATTD": "574200N",
+        "LONGTD": "0232400E"
+      },
+      {
+        "GEOID": "GEO03",
+        "LATTD": "581200N",
+        "LONGTD": "0222100E"
+      }
+    ],
+    "RTEPTS": [
+      {
+        "PT": {
+          "PTID": "GEO01",
+          "FL": "F240",
+          "ETO": "261228071500",
+          "PTRFL": "F330"
+        }
+      },
+      {
+        "PT": {
+          "PTID": "GEO02",
+          "FL": "F330",
+          "ETO": "261228073105",
+          "PTSPEED": "N0450"
+        }
+      },
+      {
+        "PT": {
+          "PTID": "GEO03",
+          "FL": "A080",
+          "ETO": "261228074830",
+          "PTMACH": "M078"
+        }
+      }
+    ],
+    "TTLEET": "0055",
+    "unrecognised": [
+      "-XZNATIONAL KEPT AS IT STANDS"
+    ],
+    "SID": "XZZAA1A",
+    "STAR": "XZZAC2B",
+    "RWYDEP": "18L"
+  }
+}

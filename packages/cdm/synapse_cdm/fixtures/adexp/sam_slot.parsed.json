@@ -1,0 +1,29 @@
+{
+  "message": {
+    "TITLE": "SAM",
+    "IFPLID": "XZ00000003",
+    "ARCID": "EXRCS03",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "EOBD": "261228",
+    "EOBT": "0800",
+    "CTOD": "261228",
+    "CTOT": "0842",
+    "REGUL": [
+      "XZZAR28M",
+      "XZZBR28"
+    ],
+    "TTO": {
+      "PTID": "XZZAB",
+      "TO": "0910",
+      "FL": "F330"
+    },
+    "REGCAUSE": "CE 81",
+    "TAXITIME": "0015",
+    "COMMENT": [
+      "SYNTHETIC SLOT",
+      "SECOND COMMENT"
+    ],
+    "TIMESTAMP": "261228061530"
+  }
+}

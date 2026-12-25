@@ -1,0 +1,135 @@
+[
+  {
+    "event_id": "333bb649-5427-5b26-9c69-0a5692a5a757",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T06:45:30.000Z",
+    "oes": null,
+    "payload": {
+      "adexp": {
+        "aircraft_identification": "EXRCS08",
+        "contract": "adexp-message/1",
+        "departure": {
+          "indicator": "XZZA"
+        },
+        "destination": {
+          "indicator": "XZZB"
+        },
+        "flight_key": "REFDATA",
+        "message_reference": {
+          "receiver": "XZZIFPS",
+          "sender": "XZZOPS",
+          "sequence_number": "007"
+        },
+        "message_time": "2026-12-28T06:45:30.000Z",
+        "message_time_basis": "TIMESTAMP",
+        "named_points": [
+          {
+            "name": "GEO01",
+            "position": {
+              "lat": 56.9997222,
+              "lon": 20.5002778
+            }
+          }
+        ],
+        "position": {
+          "level": "F330",
+          "point": "GEO01",
+          "time": "064512"
+        },
+        "registration": "0000008",
+        "times": [
+          {
+            "at": "2026-12-28T06:00:00.000Z",
+            "date": "2026-12-28",
+            "kind": "estimated_off_block",
+            "time": "0600"
+          },
+          {
+            "at": "2026-12-28T06:12:00.000Z",
+            "date": "2026-12-28",
+            "kind": "actual_departure",
+            "time": "0612"
+          },
+          {
+            "at": "2026-12-28T07:35:00.000Z",
+            "date": "2026-12-28",
+            "kind": "estimated_arrival",
+            "time": "0735"
+          }
+        ],
+        "title": "APR"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ADD": "261228",
+          "ADEP": "XZZA",
+          "ADES": "XZZB",
+          "ARCID": "EXRCS08",
+          "ATD": "0612",
+          "EDA": "261228",
+          "EOBD": "261228",
+          "EOBT": "0600",
+          "ETA": "0735",
+          "GEO": {
+            "GEOID": "GEO01",
+            "LATTD": "565959N",
+            "LONGTD": "0203001E"
+          },
+          "POSITION": {
+            "FL": "F330",
+            "PTID": "GEO01",
+            "STO": "064512"
+          },
+          "REFDATA": {
+            "RECVR": {
+              "FAC": "XZZIFPS"
+            },
+            "SENDER": {
+              "FAC": "XZZOPS"
+            },
+            "SEQNUM": "007"
+          },
+          "REG": "0000008",
+          "TIMESTAMP": "261228064530",
+          "TITLE": "APR"
+        }
+      },
+      "namespace": "ADEXP (ATS Data Exchange Presentation)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "adexp",
+      "adapter_version": "1.0.0",
+      "format_name": "ADEXP (ATS Data Exchange Presentation)",
+      "format_version": "EUROCONTROL-SPEC-107 Edition 4.0",
+      "observed_at": "2026-12-28T06:45:30.000Z",
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ADEXP",
+      "transformations": [
+        "identity: the message states no IFPLID and is keyed on its own REFDATA",
+        "observed_at is TIMESTAMP, the time at which the event occurred",
+        "a two-digit year is read as 20YY: the edition states no century and was released in 2026"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "#XZZOPS>XZZIFPS#007@2026-12-28T06:45:30.000Z",
+        "system": "ADEXP"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

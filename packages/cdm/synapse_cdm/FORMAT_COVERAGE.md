@@ -122,6 +122,8 @@ run is a guess with a table around it.
 | `fixm 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the Event holds the whole message verbatim (`residual.data.message`), and each PlanObject its own route group (`residual.data.group`) (landed 2026-12-25) |
 | `aixm45 1.0.0` | implemented by `adapters/aixm45.py`, with an AIXM 4.5 document fixture as its octets, its parsed twin and a golden file each (landed 2026-12-25) |
 | `aixm45 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: each Entity holds its own feature element verbatim (`residual.data.member`), the first one the document's attributes and groups too (`residual.data.document`), and each PlanObject the key of its border (landed 2026-12-25) |
+| `adexp 1.0.0` | implemented by `adapters/adexp.py` on `adapters/adexp_codec.py`, with an ADEXP message fixture as its text, its parsed twin and a golden file each (landed 2026-12-25) |
+| `adexp 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the Event holds the whole message verbatim, field by field (`residual.data.message`), what the standard tells a receiver to ignore included (landed 2026-12-25) |
 
 **What `· provisional` qualifies, precisely.** It is a statement about the **XML element name**,
 not about the mapping. The normative XSD is distributed through NATO national representatives
@@ -354,6 +356,7 @@ friendly-force-tracking document to arrive. The next park gets the same treatmen
 | 45 | `cat002` | shipped | this document's CAT002 section and `fixtures/cat002/spec/cat002_pin.json`, which records it beside the adapter's name. ASTERIX Part 2b Category 002 monoradar service messages |
 | 46 | `fixm` | shipped | `adapters/fixm.py`, whose docstring claims the ordinal, `fixtures/fixm/README.md` and `fixtures/fixm/spec/fixm_pin.json`, which records it beside the adapter's name. One FF-ICE message of FIXM (FF-ICE Message 1.1.0 over FIXM Core 4.3.0) becomes one `PLAN_INJECT` or `STATUS_CHANGE` Event carrying the `fixm-flight/1` block, and one ROUTE PlanObject for each route whose every element states coordinates; ingest only, the twenty-eighth `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 | 47 | `aixm45` | shipped | `adapters/aixm45.py`, whose docstring claims the ordinal, `fixtures/aixm45/README.md` and `fixtures/aixm45/spec/aixm45_pin.json`, which records it beside the adapter's name. One AIXM 4.5 snapshot or update document becomes one Entity per feature carrying the `aixm45-feature/1` block, and one CONTROL_MEASURE PlanObject for each airspace border drawn from straight paths in WGS-84; ingest only, the twenty-ninth `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
+| 48 | `adexp` | shipped | `adapters/adexp.py`, whose docstring claims the ordinal, `fixtures/adexp/README.md` and `fixtures/adexp/spec/adexp_pin.json`. One message of EUROCONTROL-SPEC-107 Edition 4.0 about one flight becomes one `PLAN_INJECT` or `STATUS_CHANGE` Event carrying the `adexp-message/1` block, and one ROUTE PlanObject when the message states IFPLID and coordinates for every route point; ingest only, the thirtieth `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 
 `tests/test_cdm_ordinals.py` treats this table as the authority and checks every other site against
 it: one adapter per ordinal, one ordinal per adapter, and a Phase 1 ordinal permitted to have no
@@ -411,6 +414,8 @@ one change and never at Phase 1 here, so the count still stays at one.
 `fixm` at #46 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 `aixm45` at #47 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
+one change and never at Phase 1 here, so the count still stays at one.
+`adexp` at #48 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 
 ## Cursor-on-Target (TAK) — ingest and egress
@@ -16355,6 +16360,69 @@ element of the features read; what no row types is in the residual.
 | egress | — | refused | Ingest only: `from_cdm` is the base class's refusal and the manifest advertises no egress |
 
 **The XML Schema is not run at translation time.** `fixtures/aixm45/spec/aixm45_pin.json` records the
+open readings (`ambiguity_register`).
+
+## EUROCONTROL ADEXP, ATS Data Exchange Presentation Edition 4.0 (EUROCONTROL-SPEC-107) — ingest only
+
+`adexp` is #48 in the ordinal table: `adapters/adexp.py` on `adapters/adexp_codec.py`, ingest
+only, the thirtieth adapter to declare `residual: structured`, landed 2026-12-25. It reads one message in
+the text format of EUROCONTROL-SPEC-107, as its text or as the parsed twin `adexp_codec.twin_of`
+builds. It writes one Event per message, `PLAN_INJECT` or `STATUS_CHANGE`, whose `payload.adexp` is
+`adexp-message/1`, a typed block in the adapter's module, and one ROUTE `PlanObject` when the message
+names its flight and gives every point of its route coordinates. No CDM field was added for either.
+
+**The route is carried as filed.** No named point, airway or procedure is looked up, no route text is
+expanded and no bearing and distance is computed.
+
+**A plan is not an aircraft.** No Entity is made and no Event has a geometry, not even for an operator's
+position report, which names a point and does not say who observed the flight there.
+
+The document is not in this repository; `fixtures/adexp/spec/adexp_pin.json` records it by digest and
+`fixtures/adexp/spec/adexp_terms.json` the publisher's terms. Fixtures: `fixtures/adexp/`, written by
+its `spec/build_fixtures.py`. The rows below name every primary field of Annex A.3 and every title of
+Annex B; a subfield is named where its field is.
+
+| ADEXP | CDM field | Status | Notes |
+|---|---|---|---|
+| `TITLE` | `Event.event_type`, `Event.payload` | `adexp 1.0.0` | `IFPL`, `ICHG`, `IAPL`, `IACH` are `PLAN_INJECT`; `IDLA`, `ICNL`, `IDEP`, `IARR`, `ACK`, `MAN`, `REJ`, `SAM`, `SRM`, `SLC`, `SMM`, `FLS`, `DES`, `FCM`, `REA`, `FSA`, `FUM`, `EFD`, `APR`, `DPI` are `STATUS_CHANGE`. Every Event is INFO: no title states an alert |
+| `IFPLID` | `Event.source_ids`, `Event.event_id`, `SourceRef.original_id`, `PlanObject.source_ids`, `PlanObject.object_id`, `Event.payload` | `adexp 1.0.0` | The flight. Every object also carries it under the system `IFPS IFPLID`, so the messages about one flight correlate |
+| `REFDATA` with `SENDER`, `RECVR`, `SEQNUM` | `Event.source_ids`, `Event.event_id`, `Event.payload` | `adexp 1.0.0` | Part of the Event's key beside IFPLID, and the key alone without it. A message with neither is refused `no-identity`. The number repeats, so the key has the message time too |
+| `MSGREF` | `Event.payload` | `adexp 1.0.0` | The messages it refers to, never looked up |
+| `TIMESTAMP`, `SEQUENCEDATA` (`TXTIME`) | `Event.observed_at`, `SourceRef.observed_at`, `PlanObject.validity` | `adexp 1.0.0` | Without either the caller states the instant and its basis (`AdexpAdapter(as_of=AsOf(instant, basis))`), or the message is refused `no-message-time` |
+| `FILTIM`, `ORIGINDT`, `SRC`, `ORIGIN` | `Event.payload` | `adexp 1.0.0` | A filing time is a day of a month that is not stated, so it stays text. The receipt time is an instant and never `observed_at` |
+| `ARCID` | `Event.payload`, `PlanObject.label` | `adexp 1.0.0` | The call sign: data, and never a key |
+| `PREVARCID`, `ARCADDR`, `SSRCODE`, `PREVSSRCODE`, `NEXTSSRCODE`, `FLTRUL`, `FLTTYP`, `CHGRUL`, `STS`, `OPR`, `REG`, `RMK` | `Event.payload` | `adexp 1.0.0` | As stated, held to the syntax of Annex A. An address is a filed number and makes no Entity |
+| `ARCTYP`, `TYPZ`, `NBARC`, `WKTRC`, `PER`, `CEQPT`, `SEQPT`, `PBN`, `EQCST`, `FRMGROUP` | `Event.payload` | `adexp 1.0.0` | The aircraft as the message describes it; `EQCST` is a list of codes each with its state (EQ, UN, NO) and `FRMGROUP` one of the aircraft of a formation |
+| `ADEP`, `ADES`, `DEPZ`, `DESTZ`, `ADESOLD`, `ALTRNT1`, `ALTRNT2`, `SID`, `STAR`, `RWYDEP`, `RWYARR`, `APPTYP` | `Event.payload` | `adexp 1.0.0` | An indicator, or `ZZZZ` or `AFIL` with the name or the point beside it. No indicator is looked up |
+| `SOBD`, `SOBT`, `IOBD`, `IOBT`, `EOBD`, `EOBT`, `EOBDOLD`, `EOBTOLD`, `NEWEOBD`, `NEWEOBT`, `COBD`, `COBT`, `AOBD`, `AOBT`, `ETOD`, `ETOT`, `PTOT`, `NEWPTOT`, `TTOT`, `ATTOT`, `AATOT`, `APPTOT`, `CTOD`, `CTOT`, `NEWCTOT`, `REJCTOT`, `ATOT`, `ADD`, `ATD`, `EDA`, `ETA`, `CDA`, `CTA`, `ADA`, `ATA`, `RESPBY`, `ELDT` | `Event.payload` | `adexp 1.0.0` | One `times` entry per time, by kind: scheduled, initial, estimated, calculated, target, approved and actual stay apart. It has an instant only when the message states the date as well |
+| `TTLEET`, `TAXITIME`, `DELAY`, `DLE` | `Event.payload` | `adexp 1.0.0` | Hours and minutes; `DLE` with its point |
+| `RFL`, `SPEED`, `MACH` | `Event.payload` | `adexp 1.0.0` | The text of the standard, with the point it applies from |
+| `ROUTE`, `FILRTE`, `NEWRTE` | `Event.payload`, `PlanObject.route.metadata` | `adexp 1.0.0` | Text, verbatim but for its line breaks. Its syntax is ICAO Doc 4444's, which is not pinned, so it is not decomposed |
+| `RTEPTS` with `PT`, `AD`, `VEC` | `PlanObject.route.waypoints[].name`, `PlanObject.route.waypoints[].position`, `PlanObject.route.waypoints[].eta`, `PlanObject.geometry`, `Event.payload` | `adexp 1.0.0` | Every element in the Event. A PlanObject too when IFPLID is stated, there are at least two elements and each is a `PT` whose name a `GEO` field gives coordinates; else `no_plan_object` says why. `ETO` is the ETA. An `F` level is a vertical in FL; `A`, `S` and `M` levels stay text |
+| `GEO` with `GEOID`, `LATTD`, `LONGTD` | `PlanObject.route.waypoints[].position`, `Event.payload` | `adexp 1.0.0` | Degrees, minutes and seconds to decimal degrees at seven places. `Position.position_source` is `UNKNOWN`: nobody measured a planned point |
+| `REF`, `RENAME` | `Event.payload` | `adexp 1.0.0` | A magnetic bearing and a distance from a named point, and a second name for a point; no position is computed |
+| `ATSRT`, `DCT`, `COP`, `APPLIPT`, `MFX` | `Event.payload` | `adexp 1.0.0` | Names of points and routes, never resolved |
+| `ESTDATA`, `AFILDATA`, `TTO`, `POSITION`, `COORDATA` | `Event.payload` | `adexp 1.0.0` | A place, a time and a level, each its own field. A reported position names its point and makes no Entity |
+| `REGUL`, `REGCAUSE`, `COMMENT`, `ERROR`, `REASON`, `IFP`, `MSGTYP`, `FLTSTATE`, `DPISTATUS`, `CDMSTATUS`, `MODELTYP`, `EVENT`, `EVENTCLASS` | `Event.payload` | `adexp 1.0.0` | The regulation, the state and the reason, in the words of the message |
+| `CFL`, `PROPFL`, `EFL`, `CSTAT`, `RELEASE`, `AHEAD`, `ASPEED`, `SPEEDLIMIT`, `RATE`, `RATELIMIT`, `FREQ`, `SECTOR`, `PNTSECTOR`, `SKSEC`, `SKFREQ`, `TOM`, `TTL`, `TTG`, `AMANTIME`, `ARRSEQNUMBER`, `NBT`, `NLT`, `TIMESEP`, `AF` | `Event.payload` | `adexp 1.0.0` | Co-ordination items: typed when a message in scope states one, and the subject of the co-ordination titles, which are refused here |
+| `AD`, `ADARR`, `ADARRZ`, `ADDR`, `ADEPK`, `ADEPOLD`, `ADESK`, `AFREGULLIST`, `AIRTEMP`, `ALTNZ`, `AOARCID`, `AOOPR`, `ARCIDK`, `ARCIDOLD`, `AREASTS`, `ARRPROC`, `ASPLIST`, `ATFMDELAY`, `ATNLOGON`, `ATNLOGONB2`, `AWR`, `CASSADDR`, `COM`, `CONDID`, `CRSCLIMB`, `DAT`, `DAYS`, `DAYSK`, `DAYSOLD`, `DEPAPTYPE`, `DEPARCTYP`, `DEPPROC`, `DEPREG`, `DEPSTATUS`, `DESC`, `EETFIR`, `EETLAT`, `EETLONG`, `EETPT`, `ENDTIME`, `ENTRYDATA`, `EOBDK`, `EOBTK`, `ERRFIELD`, `EUR`, `EXTADDR`, `FANSLOGON`, `FLBAND`, `FMP`, `FMPLIST`, `FSTDAY`, `FURTHRTE`, `GROUNDSPEED`, `IFPDSLIST`, `IFPSDISCREPANCY`, `IFPSMOD`, `IFPURESP`, `IGNORE`, `IRULES`, `LACDR`, `LATSA`, `LCATSRTE`, `LFIR`, `LRAR`, `LRCA`, `LSTDAY`, `MESVALPERIOD`, `MINLINEUP`, `MODIFNB`, `MSGSUM`, `NAV`, `NBRFPD`, `NEWENDTIME`, `NEWSTARTTIME`, `OBTLIMIT`, `ORGMSG`, `ORGN`, `ORGNID`, `ORGRTE`, `PART`, `PRF1`, `PRF2`, `PRF3`, `PRF4`, `QRORGN`, `RALT`, `RATEPDLST`, `RDYSTATE`, `REGLOC`, `RFP`, `RFPDSLIST`, `RIF`, `RRTEFROM`, `RRTEREF`, `RRTETO`, `RVR`, `RVRCOND`, `RVRPERIOD`, `RWYLIST`, `SECLIST`, `SEL`, `SENDTO`, `SEVERITY`, `SPLA`, `SPLADDR`, `SPLC`, `SPLDCAP`, `SPLDCOL`, `SPLDCOV`, `SPLDNB`, `SPLE`, `SPLJ`, `SPLN`, `SPLP`, `SPLR`, `SPLS`, `STARTTIME`, `STAY`, `STAYINFO`, `SUR`, `TALT`, `TFCVOL`, `TFV`, `TWYARR`, `TWYDEP`, `UNIT`, `VALFROM`, `VALFROMK`, `VALFROMOLD`, `VALIDITYDATE`, `VALUNTIL`, `VALUNTILK`, `VALUNTILOLD`, `VEC`, `WINDDIR`, `WINDSPEED` | `Event.residual` | `adexp 1.0.0 · residual` | Known to the standard, carried verbatim and not checked against a syntax; `not_typed` names each. `SPLC` is the pilot in command, personal data, and is never lifted into the typed block |
+| `PTSTAY`, `PTCRSCLIMB`, `PTDLE` of a route point; `CTO` of a position | `Event.residual` | `adexp 1.0.0 · residual` | `not_typed` names each with its field |
+| `ADEXPTXT`, `IFPDLIST`, `MSGTXT`, `OLDMSG`, `RFPDLIST` | `Event.residual` | `adexp 1.0.0 · residual` | A complete other message. The standard does not say where one ends, so it and everything after it are one text (`residual.data.message.embedded`) and `embedded` names it |
+| a field or list the standard does not define; a known field with an unknown keyword in it | `Event.residual` | `adexp 1.0.0 · residual` | Verbatim, as section 4.3 delimits it (`residual.data.message.unrecognised`); the block names it |
+| a key of a parsed twin that is no keyword | `Event.residual` | `adexp 1.0.0 · residual` | Kept where it stands, or at `residual.data.beside_message`, and never read |
+| `IRQP`, `IAFP`, `SIP`, `SPA`, `SRJ`, `SWM`, `RFI`, `RRP`, `RRN`, `RJT` | — | refused | `out-of-scope`, by title: a request, a proposal or an answer to one, which changes no flight plan |
+| `IRPL`, `RCHG`, `RCNL` | — | refused | `out-of-scope`, by title: a repetitive flight plan, which is a schedule and no flight |
+| `AUP`, `CRAM`, `UUP` | — | refused | `out-of-scope`, by title: an airspace management message |
+| `CAM`, `CCM`, `COR`, `CRE`, `WAR` | — | refused | `out-of-scope`, by title: an SSR code assignment message |
+| `ERR` | — | refused | `out-of-scope`, by title: an error message |
+| `ABI`, `ACP`, `ACT`, `AMA`, `BFD`, `CDN`, `CFD`, `COD`, `COF`, `CRP`, `CRQ`, `HOP`, `INF`, `LAM`, `LOF`, `LRM`, `MAC`, `MAS`, `NAN`, `OCM`, `PAC`, `PNT`, `RAP`, `RCL`, `REV`, `RJC`, `RLS`, `ROF`, `RRQ`, `RRV`, `RTI`, `SBY`, `SCO`, `SDM`, `SKC`, `TIM`, `TIP`, `XAP`, `XCM`, `XIN`, `XRQ` | — | refused | `out-of-scope`, by title: an ATC co-ordination message, which is for the oldi adapter where OLDI defines it |
+| a title the edition does not define, or none | — | refused | `unknown-title`, `no-title`, `not-a-message` |
+| a character outside IA-5 graphics, space, CR and LF; a hyphen without a keyword; a list without its END; text on a structured field; a field stated twice; a value outside its syntax; a day or a place that does not exist; a twin no text gives | — | refused | `bad-character`, `bad-field`, `bad-list`, `bad-structure`, `repeated-field`, `missing-subfield`, `bad-value`, `bad-date`, `bad-position`, `bad-twin` |
+| more than 1 MiB or 50 000 fields | — | refused | `too-large`, `too-many-fields`, before a field is read |
+| egress | — | refused | Ingest only: `from_cdm` is the base class's refusal and the manifest advertises no egress |
+
+**The composition of a message is not checked.** The standard leaves it to other documents, so a
+message that omits a field is read as it stands, and `fixtures/adexp/spec/adexp_pin.json` records the
 open readings (`ambiguity_register`).
 
 ## Gaps, and what each one costs

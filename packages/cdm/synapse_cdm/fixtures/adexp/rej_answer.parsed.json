@@ -1,0 +1,25 @@
+{
+  "message": {
+    "TITLE": "REJ",
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZIFPS"
+      },
+      "RECVR": {
+        "FAC": "XZZOPS"
+      },
+      "SEQNUM": "044"
+    },
+    "MSGTYP": "IFPL",
+    "FILTIM": "280455",
+    "TIMESTAMP": "261228045510",
+    "ERROR": [
+      "EFPM: SYNTHETIC ERROR ONE",
+      "ROUTE: SYNTHETIC ERROR TWO"
+    ],
+    "unrecognised": [
+      "-BEGIN XZLIST -XZITEM 1 -XZITEM 2 -END XZLIST"
+    ],
+    "embedded": "-OLDMSG (FPL-EXRCS12-IS\n-A320/M-SDE2FGIJ1RWY/LB1\n-XZZA0700\n-N0450F330 XZZAA DCT XZZAB\n-XZZB0055)"
+  }
+}

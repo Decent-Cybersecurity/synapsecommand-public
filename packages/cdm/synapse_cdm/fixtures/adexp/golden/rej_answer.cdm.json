@@ -1,0 +1,93 @@
+[
+  {
+    "event_id": "76fbcbc1-103f-50f8-9f72-c4093fa0ac4b",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T04:55:10.000Z",
+    "oes": null,
+    "payload": {
+      "adexp": {
+        "contract": "adexp-message/1",
+        "embedded": "OLDMSG",
+        "errors": [
+          "EFPM: SYNTHETIC ERROR ONE",
+          "ROUTE: SYNTHETIC ERROR TWO"
+        ],
+        "filing_time": "280455",
+        "flight_key": "REFDATA",
+        "message_reference": {
+          "receiver": "XZZOPS",
+          "sender": "XZZIFPS",
+          "sequence_number": "044"
+        },
+        "message_time": "2026-12-28T04:55:10.000Z",
+        "message_time_basis": "TIMESTAMP",
+        "referenced_title": "IFPL",
+        "title": "REJ",
+        "unrecognised": [
+          "XZLIST"
+        ]
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ERROR": [
+            "EFPM: SYNTHETIC ERROR ONE",
+            "ROUTE: SYNTHETIC ERROR TWO"
+          ],
+          "FILTIM": "280455",
+          "MSGTYP": "IFPL",
+          "REFDATA": {
+            "RECVR": {
+              "FAC": "XZZOPS"
+            },
+            "SENDER": {
+              "FAC": "XZZIFPS"
+            },
+            "SEQNUM": "044"
+          },
+          "TIMESTAMP": "261228045510",
+          "TITLE": "REJ",
+          "embedded": "-OLDMSG (FPL-EXRCS12-IS\n-A320/M-SDE2FGIJ1RWY/LB1\n-XZZA0700\n-N0450F330 XZZAA DCT XZZAB\n-XZZB0055)",
+          "unrecognised": [
+            "-BEGIN XZLIST -XZITEM 1 -XZITEM 2 -END XZLIST"
+          ]
+        }
+      },
+      "namespace": "ADEXP (ATS Data Exchange Presentation)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "adexp",
+      "adapter_version": "1.0.0",
+      "format_name": "ADEXP (ATS Data Exchange Presentation)",
+      "format_version": "EUROCONTROL-SPEC-107 Edition 4.0",
+      "observed_at": "2026-12-28T04:55:10.000Z",
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ADEXP",
+      "transformations": [
+        "identity: the message states no IFPLID and is keyed on its own REFDATA",
+        "observed_at is TIMESTAMP, the time at which the event occurred",
+        "a two-digit year is read as 20YY: the edition states no century and was released in 2026"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "#XZZIFPS>XZZOPS#044@2026-12-28T04:55:10.000Z",
+        "system": "ADEXP"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

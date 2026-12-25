@@ -1,0 +1,538 @@
+{
+  "what_this_is": "The pinned identity of the document the ADEXP row set in FORMAT_COVERAGE.md was read from, plus what a later reader needs and cannot get from the row set.",
+  "adapter": {
+    "name": "adexp",
+    "phase": "Document, row set and code landed in one change: adapters/adexp.py on adapters/adexp_codec.py.",
+    "ordinal_is_held_elsewhere": "The table in FORMAT_COVERAGE.md, 'The adapter ordinals, and the reserved-ordinal rule'. Not repeated here, so it cannot disagree.",
+    "fixture_directory": "adexp"
+  },
+  "source": {
+    "document": "EUROCONTROL Specification for ATS Data Exchange Presentation (ADEXP)",
+    "document_identifier": "EUROCONTROL-SPEC-107",
+    "edition": "4.0",
+    "edition_date_as_the_document_states_it": "23/04/2026",
+    "status": "Released Issue",
+    "isbn": "978-2-87497-090-0",
+    "retrieved_at": "2026-12-25T13:46:52Z",
+    "retrieved_from": "https://www.eurocontrol.int/sites/default/files/2026-04/eurocontrol-adexp-specification-4-0.pdf, linked from https://www.eurocontrol.int/publication/eurocontrol-specification-ats-data-exchange-presentation-adexp",
+    "bytes": 1339839,
+    "sha256": "824b2c7d9a6a0dea65b4de6a822f5b3cf12b4cefb2da93e255734f1d3e71409b",
+    "pages": 94,
+    "pdf_version": "1.6",
+    "local_path": "fixtures/adexp/spec/eurocontrol-spec-107-adexp-4.0.pdf",
+    "verification_performed": [
+      "SHA-256 and byte count computed from the file as downloaded.",
+      "Page count read from the page tree: 94.",
+      "Chapters 4 to 6 and Annexes A to F read from this copy."
+    ]
+  },
+  "the_pin_IS_the_current_edition": {
+    "availability_check": {
+      "edition": "4.0",
+      "offered": true,
+      "checked_on": "2026-12-25",
+      "what_was_checked": "EUROCONTROL's publication page for the specification, the second URL in source.retrieved_from.",
+      "result": "Edition 4.0 is the newest file the page offers. It replaces Edition 3.4.",
+      "what_is_NOT_claimed": "That no later edition exists unpublished."
+    }
+  },
+  "licence_terms": {
+    "licence_class": "PUBLIC_GOVERNMENT",
+    "what_the_document_says": "Its last page: published for information; copying in whole or in part is allowed when the publisher is named as the source and the use is not commercial; no change without prior written permission.",
+    "what_the_publisher_offers": "A free download from its public library, with no account and no agreement.",
+    "consequence": "Not redistributed. The record of the terms is spec/adexp_terms.json."
+  },
+  "what_the_document_defines": {
+    "grammar": {
+      "locus": "Section 4.2 and section 5",
+      "read_as": "A field is a hyphen, any separators, a keyword of capitals and digits, at least one separator, then text or subfields. TITLE is first (section 5.2.7); the order of the other fields and of subfields carries nothing (sections 4.2.4 and 5.2.5.3); the order in a list counts (section 5.2.4.3)."
+    },
+    "primary_fields": {
+      "locus": "Annex A.3",
+      "basic": 217,
+      "total": 284
+    },
+    "subfields": {
+      "locus": "Annex A.4, and SECID and TIMEINT from the auxiliary terms of A.2",
+      "basic": 86
+    },
+    "structured_fields": 62,
+    "list_fields": 28,
+    "fields_with_an_embedded_message": [
+      "ADEXPTXT",
+      "IFPDLIST",
+      "MSGTXT",
+      "OLDMSG",
+      "RFPDLIST"
+    ],
+    "message_titles": {
+      "locus": "Annex B",
+      "count": 87,
+      "read_as_plans": [
+        "IFPL",
+        "ICHG",
+        "IAPL",
+        "IACH"
+      ],
+      "read_as_statuses": [
+        "IDLA",
+        "ICNL",
+        "IDEP",
+        "IARR",
+        "ACK",
+        "MAN",
+        "REJ",
+        "SAM",
+        "SRM",
+        "SLC",
+        "SMM",
+        "FLS",
+        "DES",
+        "FCM",
+        "REA",
+        "FSA",
+        "FUM",
+        "EFD",
+        "APR",
+        "DPI"
+      ],
+      "refused": {
+        "a request, a proposal or an answer to one, which changes no flight plan": [
+          "IRQP",
+          "IAFP",
+          "SIP",
+          "SPA",
+          "SRJ",
+          "SWM",
+          "RFI",
+          "RRP",
+          "RRN",
+          "RJT"
+        ],
+        "a repetitive flight plan, which is a schedule and no flight": [
+          "IRPL",
+          "RCHG",
+          "RCNL"
+        ],
+        "an airspace management message": [
+          "AUP",
+          "CRAM",
+          "UUP"
+        ],
+        "an SSR code assignment message": [
+          "CAM",
+          "CCM",
+          "COR",
+          "CRE",
+          "WAR"
+        ],
+        "an error message": [
+          "ERR"
+        ],
+        "an ATC co-ordination message, which is for the oldi adapter where OLDI defines it": [
+          "ABI",
+          "ACP",
+          "ACT",
+          "AMA",
+          "BFD",
+          "CDN",
+          "CFD",
+          "COD",
+          "COF",
+          "CRP",
+          "CRQ",
+          "HOP",
+          "INF",
+          "LAM",
+          "LOF",
+          "LRM",
+          "MAC",
+          "MAS",
+          "NAN",
+          "OCM",
+          "PAC",
+          "PNT",
+          "RAP",
+          "RCL",
+          "REV",
+          "RJC",
+          "RLS",
+          "ROF",
+          "RRQ",
+          "RRV",
+          "RTI",
+          "SBY",
+          "SCO",
+          "SDM",
+          "SKC",
+          "TIM",
+          "TIP",
+          "XAP",
+          "XCM",
+          "XIN",
+          "XRQ"
+        ]
+      }
+    },
+    "deepest_twin": {
+      "containers": 10,
+      "path": "LFIR, a list of areas, a level block of two levels",
+      "cap": 16
+    }
+  },
+  "what_the_document_does_not_define": [
+    "ICAO field 15 (ROUTE, FILRTE, NEWRTE) and the item 18 texts: they refer to ICAO Doc 4444, which is sold and not pinned here. Carried as text.",
+    "The composition of each message, and what a receiver has to do with it.",
+    "A century, a time zone field (every example is UTC, and `datetime` ends its example in Z), and the end of an embedded message."
+  ],
+  "out_of_repository_reading": {
+    "what": "The examples of Annexes E and F, cut from the held copy by a script outside the repository and handed to the adapter with an as-of context, on 2026-12-25. They name real operators and are not copied here.",
+    "result": {
+      "examples_cut": 17,
+      "translated": 4,
+      "refused_out_of_scope": 7,
+      "refused_no_identity": 6
+    },
+    "consequence": "The four are two flight plans, a slot message and an activation; every primary field in them was recognised."
+  },
+  "not_committed": {
+    "the_pdf_is_not_in_git": true,
+    "why": "Same rule as every pin here: .gitignore refuses `*.pdf`, the wheel excludes it, and a clone gets this record."
+  },
+  "ambiguity_register": {
+    "convention": "Numbered from 1 within this row set. A number here is not the same number in another section's register. `disposition` is what the adapter does.",
+    "entries": {
+      "1": {
+        "what": "Section 4.2.2 makes a line break a separator like a space and section 5.1.3.1 gives lines no meaning, while the examples of Annex E are set one field per line.",
+        "disposition": "Lines carry nothing: a run of space, CR and LF is one separator."
+      },
+      "2": {
+        "what": "Section 5.1.1.1 names IA-5 as the character set and sections 5.1.1.3 and 5.1.1.4 list the narrower set of messages for the aeronautical fixed service. A tab is in neither list of separators.",
+        "disposition": "The graphics of IA-5, space, CR and LF are read. A tab and every other control character is refused."
+      },
+      "3": {
+        "what": "Section 4.3 tells a receiver to ignore a field it does not know and section 4.3.3 leaves refusing the message to the interface.",
+        "disposition": "The text section 4.3 delimits is parked verbatim and named, never read. The message is not refused."
+      },
+      "4": {
+        "what": "Section 4.3.2 delimits an unknown field by the next known primary field. It does not say what a known field is worth that holds an unknown keyword.",
+        "disposition": "The known field is parked whole with it, so that no half of a field is read."
+      },
+      "5": {
+        "what": "Section 4.3.7 lets a primary field stand as a subfield in a list only, and the table of A.4 lists ARCID and SSRCODE as subfields of FRMFLI and PTID of several structures.",
+        "disposition": "The tables decide: a keyword is read as a subfield where the table of its parent admits it."
+      },
+      "6": {
+        "what": "A year has two digits and no century (A.2, `year`). The examples write 1993 as 93 and 2017 as 17.",
+        "disposition": "20YY. The edition was released in 2026, so a message written to it is not older."
+      },
+      "7": {
+        "what": "MSGTXT, OLDMSG, ADEXPTXT, IFPDLIST and RFPDLIST hold a complete other message. No rule states where one ends, and its text can hold hyphens and keywords.",
+        "disposition": "Such a field and everything after it are parked as one text and the reading ends there."
+      },
+      "8": {
+        "what": "The composition of a message is in documents section 6.1.3 refers to, such as the IFPS Users Manual, and not in this standard.",
+        "disposition": "No composition is checked and none is claimed."
+      },
+      "9": {
+        "what": "FILTIM is a day of the month, an hour and a minute with no month and no year.",
+        "disposition": "Carried as stated in `filing_time` and never made an instant."
+      },
+      "10": {
+        "what": "Most times of a flight have a date field of their own (EOBD beside EOBT); some have none (TTOT, ATOT, NEWCTOT, RESPBY).",
+        "disposition": "An instant is given only where the message states both. A lone time stays hours and minutes."
+      },
+      "11": {
+        "what": "The row `twydep` prints the keyword VALIDEND.",
+        "disposition": "TWYDEP, as the row and the index write it."
+      },
+      "12": {
+        "what": "The row `tfv` prints the keyword TFCVOL, which is also the basic field `tfcvol`.",
+        "disposition": "TFCVOL is the basic field and TFV the structured one."
+      },
+      "13": {
+        "what": "The row `timesep` has no kind and its subfield `timeint` stands in the table of auxiliary terms without a keyword.",
+        "disposition": "TIMESEP is a structured field with ARCID and TIMEINT, as the co-ordination standard writes it."
+      },
+      "14": {
+        "what": "The auxiliary term `secid` is defined with the keyword SECID and is used as a subfield of ESEC.",
+        "disposition": "SECID is a subfield."
+      },
+      "15": {
+        "what": "EVENT is defined as a field and is also in the list of reserved keywords of Annex C.",
+        "disposition": "A field."
+      },
+      "16": {
+        "what": "The row `sfl` prints its keyword without quotation marks, and several rows mix quotation marks or lose one.",
+        "disposition": "Read as the keyword of the row."
+      },
+      "17": {
+        "what": "The syntax of ARCID prints the lower bound and the upper bound as 2 and 7.",
+        "disposition": "Two to seven letters and digits."
+      },
+      "18": {
+        "what": "The syntax of `geoname` is GEO with two to three digits; the definition of `point` admits the same.",
+        "disposition": "Both lengths."
+      },
+      "19": {
+        "what": "REGCAUSE is a reason, a location category and an IATA code. The example of Annex E writes the first two without a space.",
+        "disposition": "Both spellings are read; the text is kept as stated."
+      },
+      "20": {
+        "what": "The example of the code assignment message writes a TIMESTAMP of six digits where the syntax has twelve.",
+        "disposition": "That title is out of scope; TIMESTAMP needs twelve digits."
+      },
+      "21": {
+        "what": "Two examples of a flight plan, two of an activation and two of a position report state neither IFPLID nor REFDATA.",
+        "disposition": "Such a message is refused (`no-identity`): a call sign with an aerodrome and a time is no identifier. See `out_of_repository_reading`."
+      },
+      "22": {
+        "what": "DEPZ, DESTZ and ALTNZ hold a name with a GEO or REF identifier, or a point.",
+        "disposition": "`Place` carries the name and the one identifier; two of them are refused."
+      },
+      "23": {
+        "what": "The level letters F, A, S and M are defined by unit (hundreds of feet or tens of metres) and not by what they are measured from.",
+        "disposition": "Only F, a flight level, becomes a vertical of a waypoint. The others stay text."
+      },
+      "24": {
+        "what": "BRNG is a magnetic bearing and the message does not state the variation.",
+        "disposition": "Carried as text. No position is computed from REF."
+      },
+      "25": {
+        "what": "A POSITION field may stand in a planned, an updated or a reported message and does not say who observed the flight.",
+        "disposition": "It is an item of the Event and makes no Entity."
+      }
+    }
+  },
+  "files": {
+    "PROVENANCE.json": {
+      "sha256": "a64da4f55d42303300ae62b8ad6e0ef257334e3e9dcf6d7a2c701550c352708c",
+      "bytes": 11719
+    },
+    "apr_position.adexp": {
+      "sha256": "5ce48a4298a35f901e6cec3bbf3394bec8a0625fdd3a79e1983b65cee92787e6",
+      "bytes": 307
+    },
+    "apr_position.parsed.json": {
+      "sha256": "efe9a3b0397991fb47ed4f559d9a3bc5f3f3e4a3914f27a673b086b1ee572d9e",
+      "bytes": 618
+    },
+    "dpi_planning.adexp": {
+      "sha256": "fd750ab4c3473d38e736691c106ba9023bfaf8aee57ed8df7eba1004243bdafa",
+      "bytes": 208
+    },
+    "dpi_planning.parsed.json": {
+      "sha256": "3291b7994f01c8c6b345b97b8562901cf148cff5ec1f3d9f956a5a32d2c38192",
+      "bytes": 365
+    },
+    "fls_suspension.adexp": {
+      "sha256": "dd1497299bd258854816eba8b90a61165e6f2e28eca5afb172842e927ccc47bc",
+      "bytes": 191
+    },
+    "fls_suspension.parsed.json": {
+      "sha256": "65fbab0b5369b3582666eb8b951eb850e9e2659cffc80ad46f5b96e2737aea29",
+      "bytes": 348
+    },
+    "fsa_activation.adexp": {
+      "sha256": "774b95d1968e2c06e1e8532e86d74377560793b0247226d54b371fed480be519",
+      "bytes": 667
+    },
+    "fsa_activation.parsed.json": {
+      "sha256": "3c98f2638315ab8594d7d908cfc598912c261c324eebc1ec2254b8731f339c96",
+      "bytes": 1413
+    },
+    "fum_update.adexp": {
+      "sha256": "d3ecc2326b9c7f143283b14674eb112da1e2468561da3db41358c1f5261e72b0",
+      "bytes": 271
+    },
+    "fum_update.parsed.json": {
+      "sha256": "dff89ede8f631600ebaad73bb4c475527d55d632123c2b5c4d74b608ef86814c",
+      "bytes": 464
+    },
+    "iarr_arrival.adexp": {
+      "sha256": "7b109b49c8fa0a3e8a466362e11eb7e11f40766e00f41e22b26748662756d748",
+      "bytes": 152
+    },
+    "iarr_arrival.parsed.json": {
+      "sha256": "b5badd53758f7e339d6fde2e39b9154fe47607c68999879cd3bd0f94a3223f32",
+      "bytes": 273
+    },
+    "ichg_change.adexp": {
+      "sha256": "8ce5e58e9ab183c321466c250973f9ec34fc47a4514e823474a831f7e27fce4e",
+      "bytes": 343
+    },
+    "ichg_change.parsed.json": {
+      "sha256": "1ac976e247304de3ec9fc3ab8394554c45115ff99f96af27f796b7f8b8cd9964",
+      "bytes": 683
+    },
+    "icnl_cancellation.adexp": {
+      "sha256": "c5362e59c610af7475c6de974bfd4f1e22a1f80e6ed98fd64a9d10278e719b5a",
+      "bytes": 116
+    },
+    "icnl_cancellation.parsed.json": {
+      "sha256": "b91a9df8dd7dc441d697950a747db3be1aca2f736f336851daf6008d2b724915",
+      "bytes": 210
+    },
+    "idla_delay.adexp": {
+      "sha256": "ed039e11925f24b2746a889677439d3d5cf1b3ec3730ec97bc496db3f89ea0a8",
+      "bytes": 113
+    },
+    "idla_delay.parsed.json": {
+      "sha256": "674129374932ea9b28cc3f48811e76b2961daa14566ea5f1be251087fd415029",
+      "bytes": 216
+    },
+    "ifpl_plan.adexp": {
+      "sha256": "19a135cb2c0b83ba9b4a5b237795ea623c7a4f6fe0b43fe398e80c4da75adc0a",
+      "bytes": 1042
+    },
+    "ifpl_plan.parsed.json": {
+      "sha256": "f91187887eccf61583d40d940c720e4cc71ca8eaff6e24cbf2d07a035a3ac899",
+      "bytes": 2031
+    },
+    "ifpl_plan_by_names.adexp": {
+      "sha256": "c54c85114f8f30e6a8b0419cc8f662856f245f4c8b32324bfd824f154c7b3173",
+      "bytes": 683
+    },
+    "ifpl_plan_by_names.parsed.json": {
+      "sha256": "e76a4b0241a107719ae1b6ae38cd69f14f02b90970e3a7d4edaafde2964ec9aa",
+      "bytes": 1566
+    },
+    "malformed/PROVENANCE.json": {
+      "sha256": "b97ba7749db86b790e48a8c6e57dce9beae6d2536452f5c335c65ee96e2309fe",
+      "bytes": 9611
+    },
+    "malformed/day_that_does_not_exist.adexp": {
+      "sha256": "ef3234078b1fea71abbee865664484d29d400b56622c1fca498eb9d97b4d5452",
+      "bytes": 105
+    },
+    "malformed/end_without_begin.adexp": {
+      "sha256": "f94f1c6d6fec65d71a5ea5ecfb88b496c9dd3d916f58c34811568be360dc8b9c",
+      "bytes": 104
+    },
+    "malformed/estimate_without_a_level.adexp": {
+      "sha256": "2aac25f17e9bf17b69cbf6531a727032ecc1ff55d7da7dace90983821b5f9346",
+      "bytes": 130
+    },
+    "malformed/field_stated_twice.adexp": {
+      "sha256": "fe48b97ce1481f7ae4d012794da56eb4d0a48739779126c1d2865d07167b2abc",
+      "bytes": 107
+    },
+    "malformed/hour_twenty_four.adexp": {
+      "sha256": "63aaafa7be4e5180d7680668a51bc80d824848fc8e8517315d69d89327c9d453",
+      "bytes": 103
+    },
+    "malformed/identifier_too_short.adexp": {
+      "sha256": "99ec5cbd47020cc414b12c7f1a992a9b5d6a0b9b8d83c97edcaff1fb94b7a48c",
+      "bytes": 50
+    },
+    "malformed/keyword_glued_to_its_value.adexp": {
+      "sha256": "23d9c55e14ab298ca58f784a977f9cd7b5f5d34214ee25a4470b6933f4336afe",
+      "bytes": 103
+    },
+    "malformed/keyword_in_lower_case.adexp": {
+      "sha256": "c2a76d8921e0c80fad369b3778a7a85823cda9b66c9bacd2a688499e18a04198",
+      "bytes": 110
+    },
+    "malformed/latitude_beyond_the_pole.adexp": {
+      "sha256": "28979a5adc92a415864b1b886d70222344189489df49dda337cd292d386a9e1a",
+      "bytes": 142
+    },
+    "malformed/level_without_its_unit.adexp": {
+      "sha256": "5a2573e31637bf51731501912ae8c391b34c5ace6c2cbfecdbefc6e35ce6da97",
+      "bytes": 138
+    },
+    "malformed/list_ended_by_another_name.adexp": {
+      "sha256": "deeca7bbbcf3b7c419ced3e73b09ebc1779380f55b5bd216c14f96ec46de10c4",
+      "bytes": 132
+    },
+    "malformed/list_without_end.adexp": {
+      "sha256": "ff756dae928f45c90f6ccba24075a8ad99e6ccf911151cc726064de52144193d",
+      "bytes": 122
+    },
+    "malformed/longitude_with_sixty_minutes.adexp": {
+      "sha256": "1b1ed47eade9cdc5df7684b600ea6c6a9e15f28da24075326ae73add4d585866",
+      "bytes": 142
+    },
+    "malformed/no_identity.adexp": {
+      "sha256": "8469b8c57f5d6f4986ae434b04852d09c6b308f01c54a84d737b765e3c826ced",
+      "bytes": 51
+    },
+    "malformed/structured_field_with_text.adexp": {
+      "sha256": "20a9d0016a9af4ad6426b7536c5152130dc029e9a5f09996a9e3fcbac9c3f40f",
+      "bytes": 103
+    },
+    "malformed/subfield_stated_twice.adexp": {
+      "sha256": "0b79d40c8cbd52f7e1b5f2063a104adbe7daae7b15850db841869798f5cb88e7",
+      "bytes": 123
+    },
+    "malformed/tab_as_a_separator.adexp": {
+      "sha256": "9a5d7310c4cc1314282936a4eff6d850356545f8d1f2e6652bb91d592fd436cb",
+      "bytes": 92
+    },
+    "malformed/text_before_the_first_field.adexp": {
+      "sha256": "e4145199dfe3967152d5dbdf8dd514d4d8bc2888636fd4ad122ff3350ca802c3",
+      "bytes": 95
+    },
+    "malformed/title_not_first.adexp": {
+      "sha256": "c0d07672fa2bd3bd5ddeebdade9792453441bbccd0eeede7775e9b79d28f01e2",
+      "bytes": 92
+    },
+    "malformed/two_points_of_one_name.adexp": {
+      "sha256": "dbc7160ce3f72e9b695de26c505666be27a5b2bff971f9b3b69c2af9be6b1966",
+      "bytes": 158
+    },
+    "malformed/unknown_title.adexp": {
+      "sha256": "67f0b6bd5b56892d7eae9debe6428ec0831b30a72893a72641cc54afeed273fa",
+      "bytes": 95
+    },
+    "refusals/PROVENANCE.json": {
+      "sha256": "ef53ab35bd53bac73c9e09fd913f77b41ca05a7fc146908891afa99ab84691a2",
+      "bytes": 3243
+    },
+    "refusals/act_coordination.adexp": {
+      "sha256": "69250f859aedad1e70cd1682bfb5e1e3e324fe541e3526263786aee43d8d66a1",
+      "bytes": 112
+    },
+    "refusals/aup_airspace_use.adexp": {
+      "sha256": "59d21c4d9c4966a665a82c1b1475141e49316f22a9b0339f70502116f325ee34",
+      "bytes": 116
+    },
+    "refusals/cam_code_assignment.adexp": {
+      "sha256": "3914ce422f11c0e3732341f3f9d77bd17b4e7c7154304f365544398d076ae86b",
+      "bytes": 105
+    },
+    "refusals/err_error.adexp": {
+      "sha256": "950c7bcaf8e506290cb0298f3e188c7e0d1d737cd66c89bfe6ba6869aef32963",
+      "bytes": 93
+    },
+    "refusals/iafp_proposal.adexp": {
+      "sha256": "e59ac9f44dc73e051b52d68fa420c52a97449b4f02e33375fa027c05cce1d92c",
+      "bytes": 92
+    },
+    "refusals/irpl_repetitive_plan.adexp": {
+      "sha256": "e5981fe282db7367b5d3ec88592fd28d4f7fb0ac578f6d568f40e61f650e77d7",
+      "bytes": 105
+    },
+    "refusals/rrp_rerouting_proposal.adexp": {
+      "sha256": "61d65fad82b3ff52182c8b1c28e8e2ed39819c11b128666cfaa8ebcae4aafa44",
+      "bytes": 91
+    },
+    "rej_answer.adexp": {
+      "sha256": "68dba7ac4416e5adb09deb6d25ff895161c63f26ce17cdb9058c83677df54d59",
+      "bytes": 334
+    },
+    "rej_answer.parsed.json": {
+      "sha256": "d5a133e931f0237771ae77642bad674f91f4c5e494fca1c16fa0734ef0f78ea4",
+      "bytes": 564
+    },
+    "sam_slot.adexp": {
+      "sha256": "0e51c6001069413c38e13df44ed757a5fa7119f43c60633a2b6edda517936cdc",
+      "bytes": 284
+    },
+    "sam_slot.parsed.json": {
+      "sha256": "ae64cfe511147bedbb6e8be681505e22dee9cf579c624c5a36614545bec3194e",
+      "bytes": 509
+    }
+  },
+  "file_count": 57
+}

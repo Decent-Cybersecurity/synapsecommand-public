@@ -1,0 +1,35 @@
+{
+  "message": {
+    "TITLE": "APR",
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZOPS"
+      },
+      "RECVR": {
+        "FAC": "XZZIFPS"
+      },
+      "SEQNUM": "007"
+    },
+    "ARCID": "EXRCS08",
+    "REG": "0000008",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "EOBD": "261228",
+    "EOBT": "0600",
+    "ADD": "261228",
+    "ATD": "0612",
+    "EDA": "261228",
+    "ETA": "0735",
+    "TIMESTAMP": "261228064530",
+    "POSITION": {
+      "PTID": "GEO01",
+      "STO": "064512",
+      "FL": "F330"
+    },
+    "GEO": {
+      "GEOID": "GEO01",
+      "LATTD": "565959N",
+      "LONGTD": "0203001E"
+    }
+  }
+}
