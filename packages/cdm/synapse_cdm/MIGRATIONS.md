@@ -591,6 +591,27 @@ and committed it as `releases/witness/3.11.0.json` — the same bytes, sha256 `b
 digest in `tests/test_cdm_witness.py`; `PUBLICATION.md` entry 34 is the ledger's account. The
 directory holds fifteen records: four built by hand and eleven the pipeline's.
 
+**And on 2026-12-25 the fifteenth execution succeeded end to end: the `v3.12.0` push, run
+51826310471.** All six of the run's jobs read `success` — gate, build, attest, publish, release and
+witness. Its build step, under the same grants, read the run's one approval — given at 20:54:52Z on
+2026-12-25, the day the tag was pushed, by `decentcybersecurity` with the comment *Approved on the
+maintainer's standing instruction of 2026-12-24 to release to GitHub and PyPI. Readiness report at
+the release commit:* and the report's URL at `b34276bb`, the release commit and the commit the tag
+names, so `review_file` is derived from the approval's own words and designated by nobody — and the
+`pypi` deployment's status history, fetched the attestation store by the wheel's digest, was handed
+`--attestation-bundles`, and wrote `witness-3.12.0.json for v3.12.0 (2 files, 1 approval(s))`; its
+verify step, `--download --assets assets` with a token, read `VERIFIED`; its attach step put the
+record on the Release as its ninth asset. **The approval rests on the standing instruction the
+comment names, and no record says that the maintainer had read the readiness report**; `review_file`
+names the document the comment points at. The rule this procedure states for the approval — a
+non-empty comment naming what the approval was taken on — was followed, the thirteenth time, after
+`v3.0.1`'s, `v3.2.0`'s, `v3.3.0`'s, `v3.4.0`'s, `v3.5.0`'s, `v3.6.0`'s, `v3.7.0`'s, `v3.8.0`'s,
+`v3.9.0`'s, `v3.9.1`'s, `v3.10.0`'s and `v3.11.0`'s. The witness round downloaded that asset,
+verified it again offline against the Release download, online with `--download` and over all sixteen
+records, and committed it as `releases/witness/3.12.0.json` — the same bytes, sha256 `4a24d936…`,
+held by digest in `tests/test_cdm_witness.py`; `PUBLICATION.md` entry 35 is the ledger's account. The
+directory holds sixteen records: four built by hand and twelve the pipeline's.
+
 The tag is **annotated** because a release is a statement by a person: an annotated tag carries a
 tagger, a date and a message, and `git describe` prefers it. A lightweight tag is a branch name
 that does not move, and it records nobody — and the workflow now refuses one outright rather than
@@ -988,6 +1009,36 @@ leaves no `SELF` provenance to resolve. No sibling distribution is on the index:
 `synapse-swim-bridge` 0.1.0 are in the tag and not on the index. `PUBLICATION.md` entry 34 is the
 measurement.
 
+**Also 2026-12-25: the fifteenth execution succeeded, on a non-empty comment again.** The `v3.12.0`
+push, run 51826310471, built, verified and attached `witness-3.12.0.json`, its approval comment
+naming the maintainer's standing instruction of 2026-12-24 and carrying the readiness report's URL at
+the commit the tag names, and `releases/witness/3.12.0.json` is that asset byte for byte. The
+directory holds sixteen records: four built by hand and twelve by the pipeline. `PUBLICATION.md`
+entry 35 is the measurement.
+
+**Also 2026-12-25: the 3.12.0 release's account.** The release commit
+`b34276bb4cbe96e6e00aa57e5faf8c66a19c6884`, on the five adapter landings `a86dba4`, `3a81032`,
+`691759f`, `323b86f` and `0165d65`, the fixture-builder repair `a9bfcf4`, the 3.11.0 witness commit
+`e69a1df` and the bridge `NOTICE` commit `5bb4a59`, was pushed to `main` on GitHub. On that push, at
+17:03:01Z, `CI` run 51818818949 read its four suite, gates and manifests jobs red **in exactly the
+nine tag-conditional tests**, nine failed in each and each of the nine named in every leg's log, and
+its other seven jobs `success`; the nine read the newest release tag and the tag was pushed an hour
+and one minute later, after the four legs had finished. `CodeQL` run 51818819025, `Gateway bridge
+package` run 51818818769, `TAK bridge package` run 51818818784 and `SWIM bridge package` run
+51818818794 read `success`. The annotated tag `v3.12.0` (tag object
+`8b4c8e0134115988f41d10e087e536a4bbe7c8bc`) names that commit, and the Release run 51826310471 on its
+push, at 18:04:20Z, read all six jobs `success`, the gate job's condition 1 `17887 passed, 285
+skipped` with none failed and its conformance sweep `50 of 50 CONFORMANT`. The `pypi` hold began at
+20:51:14Z and was released at 20:54:52Z, on the maintainer's standing instruction of 2026-12-24; the
+index took the wheel at 20:55:17Z and the sdist at 20:55:20Z, and Release 497717532 was published at
+20:55:56Z with nine assets, its body the release-notes asset, 26,109 characters with the known
+limitations linked and not repeated, and its evidence bundle carrying an `evidence.json` for each of
+the fifty adapter modules, five of them new. No wire contract moved: `SCHEMA_VERSION` stays 3.2.0 and
+no contract was frozen, so this release leaves no `SELF` provenance to resolve. No sibling
+distribution is on the index: `synapse-link16-bridge` 1.1.0, `synapse-hla` 1.0.0,
+`synapse-tak-bridge` 0.1.0 and `synapse-swim-bridge` 0.1.0 are in the tag and not on the index.
+`PUBLICATION.md` entry 35 is the measurement.
+
 **Corrected 2026-09-16: "re-derives every digest in it" was not what the command did.** Until this
 date the verifier compared the Release's id and instant, checked the SBOM, evidence and
 conformance digests for shape, and read no Release asset at all; only the PyPI digests were
@@ -1000,6 +1051,36 @@ now true of it.
 
 ## History
 
+### Unreleased
+
+**Nothing in this section is in a release: there is no release that contains it.** The newest
+release tag is `v3.12.0`, and `3.12.0` is what the index serves — `PUBLICATION.md` entry 35 is the
+measurement.
+
+**What moved inside the distribution: one shipped document** — `MIGRATIONS.md`, this section, the
+dated witness paragraphs in the release procedure and the pipeline section, the release's dated
+account in the pipeline section, and the index note in the 3.12.0 section being what moved in it.
+Everything else the round touched ships in nothing: the ledger, the witness record and its README,
+the release-pipeline and changelog pages, and two test modules. `main` also carries `00f9c43`, a
+change after the tag to the sibling distribution `synapse-tak-bridge` and a document beside it; it
+is in no release of `synapse-cdm` and ships nothing in this distribution.
+
+**THE 3.12.0 WITNESS ROUND's RECORD, 2026-12-25 — the record is the pipeline's own, for the twelfth
+time.** Run 51826310471's `witness` job built `witness-3.12.0.json`, its verify step read `VERIFIED`
+with `--download --assets assets` and a token, and its attach step put it on the Release, because
+the `pypi` approval carried a non-empty comment. That comment names the maintainer's standing
+instruction of 2026-12-24 as what the approval rests on and carries the readiness report's URL at the
+commit the tag names; it does not say that the maintainer had read that report, and every page that
+describes it says so. `releases/witness/3.12.0.json` is that Release asset byte for byte, verified by
+`gates/witness_verify.py` offline against the Release download, online with `--download`, and over all
+sixteen records, before it was committed. Ledger entry 35 records the upload and the readings behind
+it, the nine tag-conditional tests that were red on `main` at the release commit among them; the dated
+witness paragraphs say what this run did; `tests/test_cdm_witness.py` holds the record by digest among
+the pipeline's. This round resolves no `SELF` provenance: 3.12.0 froze no contract — the CDM schema
+stays 3.2.0 — so `tests/frozen/cdm/MANIFEST.json` does not move, and the 3.2.0 row still names
+`da2e197d9c0612322ed9763e29f3ea4e2fa70132`, the commit `v3.5.0` names.
+Nothing in the distribution moved except this file, and `PACKAGE_VERSION` still reads `3.12.0`.
+
 ### 3.12.0 — 2026-12-25 — five adapter modules land, `aixm45` as #47, `adexp` as #48, `oldi` as #49, `aidc` as #50 and `netrid` as #51, the roster moves forty-five to fifty, and no wire contract moves
 
 **This section carried the pending-arc heading and this release absorbed it** — the token itself is elided here, as at every roll since the third one recreated the carrier defect, because prose that spells the heading is read by the citation sweep as a pointer to a section this roll removed.
@@ -1011,7 +1092,9 @@ upload rather than about this tree, so it is recorded in `PUBLICATION.md`'s ledg
 watched the upload and is not asserted here before it has happened. The paragraph this replaces
 said that nothing in the section was in a release, that the newest release tag was `v3.11.0` and
 that `3.11.0` was what the index served (`PUBLICATION.md` entry 34) — the first clause stops being
-true at this commit and the other two stay true until an upload changes them.
+true at this commit and the other two stay true until an upload changes them. **Measured after the
+upload, 2026-12-25:** `3.12.0` is what the index serves since 20:55:17Z, and `PUBLICATION.md` entry
+35 is the measurement.
 
 **THE PACKAGE VERSION MOVED 3.11.0 -> 3.12.0 ON 2026-12-25, AND THE NUMBER IS THE DERIVED FLOOR.**
 On the arc's last commit, before any number was typed, `gates/bump_derivation.py` read "the arc
