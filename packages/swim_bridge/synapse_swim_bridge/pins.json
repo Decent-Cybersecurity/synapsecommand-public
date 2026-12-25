@@ -1,0 +1,50 @@
+{
+  "what_this_is": "The published documents this package was written from, by digest. This repository holds none of them; download each from its source and compare the digest.",
+  "retrieved_on": "2026-12-25",
+  "specification": {
+    "reference": "EUROCONTROL-SPEC-170",
+    "title": "EUROCONTROL Specification for SWIM Technical Infrastructure (TI) Yellow Profile",
+    "edition": "1.1",
+    "edition_date": "2020-07-05",
+    "publication_page": "https://www.eurocontrol.int/publication/eurocontrol-spec-170-eurocontrol-specification-swim-technical-infrastructure-ti-yellow",
+    "source": "https://www.eurocontrol.int/sites/default/files/2025-12/eurocontrol-swim-tiyp-1-1-released.pdf",
+    "bytes": 1109554,
+    "sha256": "b1794187efe5fdf70690af28b869bbb2517b4a006a9214eea1a76703efedd609",
+    "pages": 78,
+    "why_this_edition": "The publication page lists Edition 2.0 as the current edition and states that the supporting material to the SESAR Deployment Programme update 2025 refers to Edition 1.1 as the edition to conform to.",
+    "terms": "The last page allows a copy in whole or in part when EUROCONTROL is named as the source and the use is not commercial, and allows no change without prior written permission."
+  },
+  "requirements": [
+    {"id": "SWIM-TIYP-0008", "title": "TLS", "pdf_page": 35},
+    {"id": "SWIM-TIYP-0036", "title": "AMQP", "pdf_page": 45},
+    {"id": "SWIM-TIYP-0037", "title": "AMQP Transport Security Authentication", "pdf_page": 45},
+    {"id": "SWIM-TIYP-0048", "title": "AMQP Content Type Header", "pdf_page": 49},
+    {"id": "SWIM-TIYP-0049", "title": "AMQP Content Encoding Header", "pdf_page": 49},
+    {"id": "SWIM-TIYP-0051", "title": "SASL", "pdf_page": 50},
+    {"id": "SWIM-TIYP-0052", "title": "AMQP over TLS", "pdf_page": 50},
+    {"id": "SWIM-TIYP-0064", "title": "Validation of X.509 Certificates", "pdf_page": 54}
+  ],
+  "also_read": [
+    {
+      "title": "OASIS Advanced Message Queuing Protocol (AMQP) Version 1.0, OASIS Standard, 29 October 2012",
+      "source": "https://docs.oasis-open.org/amqp/core/v1.0/os/amqp-core-complete-v1.0-os.pdf",
+      "bytes": 755621,
+      "sha256": "4416561abae7664efa45a70a81cd59488c71cb4b03321e9e73dffdcba4a7cba4",
+      "used_for": "the message sections, the delivery outcomes, the settlement modes, the largest message and the SASL frames"
+    },
+    {
+      "title": "Yellow Profile implementation guidance, AMQP Messaging service binding, updated 2 July 2019",
+      "source": "https://reference.swim.aero/technical-infrastructure/yellow-profile-implementation-guidance-AMQP-messaging-service-binding.html",
+      "bytes": 68648,
+      "sha256": "aaa2f8f6f949ed5da54beedec3eb585123e08088f2cc73839d70b9640326ced5",
+      "used_for": "a comparison with Edition 1.1: it names the same mandatory requirements, and adds data compression (SWIM-TIYP-0041, optional), which the AMQP Messaging binding of Edition 1.1 does not list. Where the two differ, Edition 1.1 is followed."
+    },
+    {
+      "title": "EUROCONTROL-SPEC-170, Edition 2.0, 14 July 2025",
+      "source": "https://www.eurocontrol.int/sites/default/files/2025-07/eurocontrol-spec-swim-tiyp-ed-2-0.pdf",
+      "bytes": 1156318,
+      "sha256": "17b69e57b1d51750a3a994480a035dd46505876c074ed606ac9c3c4782a33e34",
+      "used_for": "nothing in the code: this package is written against Edition 1.1 and makes no statement about Edition 2.0"
+    }
+  ]
+}

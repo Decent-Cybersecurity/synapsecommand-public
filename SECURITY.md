@@ -81,6 +81,9 @@ Guidance, not a requirement — a report missing any of it is still worth making
   is outside this policy's package scope, and it has no security policy of its own in this
   release.) (2026-10-25: the separate distribution `synapse-hla` under `packages/hla/` is outside
   this policy's package scope as well, and it has no security policy of its own in this release.)
+  (2026-12-25: the separate distribution `synapse-swim-bridge` under `packages/swim_bridge/` is
+  outside this policy's package scope too, and it has no security policy of its own in this
+  release.)
 - The adapters: a payload that makes one crash, hang, consume unbounded memory, or emit a CDM
   object that misrepresents its source.
 - The bounds and refusals this repository publishes as active — an input larger than a declared

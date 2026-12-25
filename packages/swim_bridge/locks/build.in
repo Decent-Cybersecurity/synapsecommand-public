@@ -1,0 +1,2 @@
+# The build backend that built the wheel, locked.
+setuptools==84.2.1

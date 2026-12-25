@@ -1394,6 +1394,27 @@ fixture set and a binding name appear and nothing is removed, so the next releas
 bindings gain the name `fixm`, with its own environment variable, on 2026-12-25; no entry is
 removed, none changes, and a name that is not in the table is still refused.
 
+**THE `synapse-swim-bridge` LANDING, 2026-12-25 — a receiver of SWIM messages, as a sibling
+distribution.** `packages/swim_bridge/` holds `synapse-swim-bridge` 0.1.0 (import
+`synapse_swim_bridge`, command `synapse-swim-bridge`). It receives messages from an AMQP 1.0 broker
+as the AMQP Messaging binding of EUROCONTROL-SPEC-170 Edition 1.1 describes, over TLS with a
+certificate on both sides and SASL, and hands each payload, unchanged, to the adapter its
+configuration names: `aixm511` for AIXM 5.1.1 and Digital NOTAM, `iwxxm` for IWXXM. A message whose
+content type has no configured adapter is refused by name. It publishes nothing. Its runtime
+dependencies are `synapse-cdm` 3.10.0 or later and below 4, and `python-qpid-proton` 0.41.1
+(Apache-2.0), pinned exactly.
+
+No wire contract moves: no model, schema, adapter, fixture or manifest changes, `SCHEMA_VERSION`
+stays 3.2.0, and a consumer of `synapse-cdm` has nothing to do. Nothing of the bridge ships in the
+`synapse-cdm` wheel, and it is outside the adapter registry. It is in the tag and not on the index.
+Its tests use a loopback peer only. No real broker and no SWIM service was used, so nothing in the
+tree attests to conformance or interoperability; its README holds the procedure for that test and
+calls it BLOCKED_EXTERNAL_EVIDENCE. The count clause above is unchanged: inside `packages/cdm/` the
+landing moves this file only, which the clause already counts. Everything else it touches ships in
+nothing: `packages/swim_bridge/`, its workflow, the roots it adds to
+`tests/test_cdm_version_floor.py`, a paragraph and the workflow inventory of `ARCHITECTURE.md`, a
+scope note in `SECURITY.md`, a paragraph of the boundary page and a section of the root `README.md`.
+
 ### 3.10.0 — 2026-12-25 — four adapter modules land, `cat010` as #38, `cat020` as #39, `cat019` as #40 and `iwxxm` as #41, `tak` 1.1.0 reads drawings and routes as plans, the GeoPackage reader reads a conforming package under SQLite 3.54, the roster moves thirty-six to forty, and no wire contract moves
 
 **This section carried the pending-arc heading and this release absorbed it** — the token itself is elided here, as at every roll since the third one recreated the carrier defect, because prose that spells the heading is read by the citation sweep as a pointer to a section this roll removed.

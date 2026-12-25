@@ -256,7 +256,9 @@ ROOTS = (PKG, REPO / "tests", REPO / "gates", REPO / ".github" / "scripts", REPO
          REPO / "packages" / "tak_bridge" / "synapse_tak_bridge",
          REPO / "packages" / "tak_bridge" / "tests",
          REPO / "packages" / "hla" / "src" / "synapse_hla",
-         REPO / "packages" / "hla" / "tests")
+         REPO / "packages" / "hla" / "tests",
+         REPO / "packages" / "swim_bridge" / "synapse_swim_bridge",
+         REPO / "packages" / "swim_bridge" / "tests")
 
 
 def discover() -> list[pathlib.Path]:
@@ -299,6 +301,10 @@ def discover() -> list[pathlib.Path]:
     and its tests run on the interpreters it declares. The two directories are named rather than
     `packages/hla` itself, for the same reason as the Link 16 bridge's: a virtualenv or a build
     directory created in the distribution root must not put the walk and the size check out of step.
+
+    `packages/swim_bridge/synapse_swim_bridge` and `packages/swim_bridge/tests` joined on 2026-12-25
+    with the separate `synapse-swim-bridge` distribution, in scope for the same reason: it declares
+    the same 3.11 floor and its workflow runs its tests on it.
     """
     out = []
     for root in ROOTS:

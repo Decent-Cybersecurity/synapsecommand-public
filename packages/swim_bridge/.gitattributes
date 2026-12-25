@@ -1,0 +1,3 @@
+# Compared byte for byte by tests: the locks and the SBOM made from them, and the pin record.
+locks/* -text
+synapse_swim_bridge/pins.json -text

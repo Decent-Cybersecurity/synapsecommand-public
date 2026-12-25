@@ -73,6 +73,12 @@ pinned OpenRTI, captures what the RTI delivers and projects it into the CDM, and
 and controls no simulation; the boundary tests below, which read the `synapse-cdm` package, do not
 apply to it, and it has its own tests.
 
+Another runtime, added 2026-12-25, is the separate distribution `synapse-swim-bridge` under
+`packages/swim_bridge/`: it receives aeronautical and weather messages from an AMQP 1.0 broker and
+hands each payload, unchanged, to the adapter its configuration names, and it publishes nothing; the
+boundary tests below, which read the `synapse-cdm` package, do not apply to it, and it has its own
+tests.
+
 The principle in one line: **open the language, own the intelligence.** A third-party developer
 must be able to implement SC-OES correctly using only this repository, without access to any
 proprietary code — and that is the property the rest of this page is about keeping true.

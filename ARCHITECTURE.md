@@ -475,6 +475,15 @@ subclass and registers nothing, so it is outside the adapter registry and outsid
 test above, and it is judged by its own tests under `packages/hla/tests` (the handoff's R03: not a
 registered CDM adapter). It observes and never controls a simulation.
 
+**The SWIM transport lives outside the registry too (2026-12-25).** Which broker to trust, which
+address to read, when to acknowledge a message and what happens to a refused one are runtime
+concerns, and no message broker enters the contract layer. They live in the separate distribution
+`synapse-swim-bridge` (`packages/swim_bridge/`), which receives messages over AMQP 1.0 and hands
+each payload, unchanged, to the adapter its configuration names: `aixm511` or `iwxxm`. It is not an
+`Adapter` subclass and registers nothing, so it is outside the adapter registry and outside the
+boundary test above, and it is judged by its own tests under `packages/swim_bridge/tests`. It
+publishes nothing.
+
 ### 4.7 SKIP, once, for all six
 
 A check that does not apply to an adapter reports **SKIP**, never PASS, and the report states which
@@ -585,7 +594,8 @@ diffs and chain hashes compare.
 ## 7. CI layout
 
 **What exists today — rewritten 2026-09-16, because the paragraph it replaces said "exactly one
-workflow" and five exist (six since 2026-10-11, with gateway-bridge.yml; seven since 2026-12-24, with tak-bridge.yml).** `.github/workflows/` holds `publish.yml`, the release pipeline, on
+workflow" and five exist (six since 2026-10-11, with gateway-bridge.yml; seven since 2026-12-24, with tak-bridge.yml; eight
+since 2026-12-25, with swim-bridge.yml).** `.github/workflows/` holds `publish.yml`, the release pipeline, on
 `push:` of a tag matching `v*` and on `workflow_dispatch` (the dispatch trigger exists so the
 gate-and-build half is runnable against any branch without publishing anything; the irreversible
 jobs are guarded on the ref being a tag); `ci.yml`, the workflow that can fail on a branch, on
@@ -595,7 +605,9 @@ same pushes, on pull requests against `main` and `soif/**` only, and on a weekly
 (added 2026-10-11), the `synapse-link16-bridge` package's offline tests on each Python version it
 supports, on `push` to `main` and to `soif/**` only; `tak-bridge.yml` (added 2026-12-24), the
 `synapse-tak-bridge` package's loopback tests on each Python version it supports, on `push` to
-`main` and to `soif/**` only; and `rc-build.yml`, a `workflow_dispatch`
+`main` and to `soif/**` only; `swim-bridge.yml` (added 2026-12-25), the `synapse-swim-bridge`
+package's offline tests on each Python version it supports, on `push` to `main` and to `soif/**`
+only; and `rc-build.yml`, a `workflow_dispatch`
 release-candidate build that publishes nothing.
 
 **Why `ci.yml` exists, and it was a design constraint rather than a complaint.** Before it, a push

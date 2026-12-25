@@ -1,0 +1,74 @@
+# Packaging for synapse-swim-bridge, which receives SWIM messages from an AMQP 1.0 broker and hands
+# each payload, unchanged, to the synapse-cdm adapter that reads it. It is a separate distribution
+# beside synapse-cdm and outside the adapter registry: a transport is not a payload, and the
+# contract layer imports no message broker (ARCHITECTURE.md 4.6). The adapters it calls are
+# `aixm511` and `iwxxm`.
+
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "synapse-swim-bridge"
+dynamic = ["version"]
+description = "Receives AIXM 5.1.1, Digital NOTAM and IWXXM messages over AMQP 1.0 with mutual TLS and hands them to the SynapseCommand Canonical Data Model (consumes only; no publishing)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+# Byte copies of the repository-root files: a wheel is a redistribution and has to carry them.
+license-files = ["LICENSE", "NOTICE"]
+authors = [{ name = "Decent Cybersecurity s.r.o." }]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = [
+    # 3.10.0 is the first release that carries the `iwxxm` adapter.
+    "synapse-cdm>=3.10.0,<4",
+    # Pinned exactly: the bridge relies on the engine's behaviour at this release, and the tests
+    # were taken with it. Its licence and why it was chosen: licences/README.md.
+    "python-qpid-proton==0.41.1",
+]
+
+[project.optional-dependencies]
+# `cryptography` makes the certificates of each test run. Nothing at runtime imports it.
+test = ["pytest>=8.0", "cryptography>=46"]
+
+[project.scripts]
+synapse-swim-bridge = "synapse_swim_bridge.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/Decent-Cybersecurity/synapsecommand-public"
+Source = "https://github.com/Decent-Cybersecurity/synapsecommand-public"
+Issues = "https://github.com/Decent-Cybersecurity/synapsecommand-public/issues"
+
+[tool.setuptools.dynamic]
+version = { attr = "synapse_swim_bridge.__version__" }
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["synapse_swim_bridge*"]
+
+[tool.setuptools.package-data]
+synapse_swim_bridge = ["pins.json"]
+
+[tool.pytest.ini_options]
+# This table is what makes `packages/swim_bridge` the rootdir; without it pytest climbs to the
+# repository's pytest.ini, which neither collects these tests nor puts the package on the path.
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = ["-p", "no:cacheprovider", "--strict-markers", "--strict-config"]
+filterwarnings = ["error"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E9", "F", "E7", "W"]

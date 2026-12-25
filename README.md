@@ -47,6 +47,7 @@ consumer        ──▶ Adapter.from_cdm() ─▶ external format          (eg
 
 ```
 packages/tak_bridge/  standalone TAK Server and mesh client, CoT XML and TAK Protocol v1
+packages/swim_bridge/ standalone receiver of SWIM messages over AMQP 1.0, for aixm511 and iwxxm
 packages/cdm/       the synapse-cdm distribution — models, adapter SDK, harness, fixtures
 schemas/            published JSON Schema, GENERATED from the models — never hand-edited
 spec/               SC-OES and its governance — normative prose, human-readable, DRAFT
@@ -352,6 +353,13 @@ It supports TCP, mutual TLS, UDP, TAK Protocol v1, GeoChat, deletion, expiry and
 Optional features include certificate enrollment, renewal and a persistent outbound queue.
 The [offline adapter](packages/cdm/synapse_cdm/adapters/tak.py) translates contact reports,
 drawings and routes. Install the two packages together from this checkout.
+
+## SWIM over AMQP 1.0
+
+The [SWIM bridge](packages/swim_bridge/README.md) runs as a separate Python process. It receives
+AIXM 5.1.1, Digital NOTAM and IWXXM messages from an AMQP 1.0 broker over mutual TLS and hands each
+one, unchanged, to the adapter that reads it. It publishes nothing, and no real broker or SWIM service
+has been used with it. It ships in the release tag and is not on the package index.
 
 ## Dependencies, and what is deliberately absent
 
