@@ -937,9 +937,15 @@ and package version remain unchanged in this working tree.
 
 Consumers of `TakAdapter.to_cdm` should dispatch on the first object's kind. A contact
 still produces an Entity and a TRACK_UPDATE. Drawings and routes now produce a PlanObject
-and a PLAN_INJECT. Keep the companion event to retain source extensions. Every other
-CoT type still produces a generic Entity and a TRACK_UPDATE, so no input 3.9.1
-accepts is refused. One reading is corrected: affiliation and battle dimension are taken
+and a PLAN_INJECT, and so do the point markers `b-m-p-s-m`, `b-m-p-w`, `b-m-p-c` and
+`b-m-p-i`. Keep the companion event to retain source extensions. Every other CoT type,
+among them circles (`u-d-c-c`), range and bearing lines (`u-rb-a`), chat (`b-t-f`) and
+`b-a-o-tbl`, still produces a generic Entity and a TRACK_UPDATE and is not refused.
+(Corrected 2026-12-25: this paragraph said that no input 3.9.1 accepts is refused. That
+was false for the types now read as plans. Adapter 1.0.0 accepted any of them as a
+generic Entity whatever its content; a `u-d-f` or `b-m-r` message with no link points, a
+`u-d-r` without four distinct corners, a route that closes on itself and a marker with no
+position are now refused, with a message naming the defect.) One reading is corrected: affiliation and battle dimension are taken
 from the type string only when its first field is `a`. Adapter 1.0.0 read them by position
 from any type, so a `t-h-A` message came out HOSTILE and a PLATFORM; every type that is not
 an atom now reads UNKNOWN in both, with its type string kept in `attributes.cot_type`.
@@ -968,6 +974,78 @@ the TAK Protocol field numbers that `synapse-tak-bridge` carries is allowed. A l
 against ATAK was carried out; its record is not in this repository and no test here
 reproduces it, so nothing in the tree attests to interoperability with a particular ATAK
 or TAK Server release.
+
+The fifteen units of this update that the derivation table cannot classify are ruled here, by the
+session that landed it, on 2026-12-25. Thirteen are in `adapters/tak.py` and two in `lossless.py`.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:TakAdapter` — MINOR: the class gains the public method
+`to_wire`, which completes one live CoT message from CDM objects and refuses one with no known
+position or no expiry, and a `MAPPINGS` declaration, so its preservation basis is the path-bound
+ledger; its `version` reads `1.1.0`. `to_cdm` returns a PlanObject and a PLAN_INJECT for a drawing
+(`u-d-f`, `u-d-r`), a route (`b-m-r`) or a point marker (`b-m-p-s-m`, `b-m-p-w`, `b-m-p-c`,
+`b-m-p-i`), where 1.0.0 returned a generic Entity and a TRACK_UPDATE. A contact still returns an
+Entity and a TRACK_UPDATE, and every other type still returns the generic pair, now reading UNKNOWN
+affiliation and type unless its first field is `a`. `to_cdm` also REFUSES messages 1.0.0 accepted:
+one of those seven types that cannot be read as a plan — a drawing or route with no link points, a
+rectangle without four distinct corners, a route that closes on itself, a closed drawing with fewer
+than three distinct positions, a marker with no position, link points that do not parse — and any
+message whose translation would exceed two objects or two seconds. No member is removed and no
+signature a caller of 1.0.0 used changes. This is ruled MINOR and not MAJOR on the released
+adapter's own declaration of scope: its `limitations` read "contact atoms only on ingest; CoT types
+outside `a-.-...` are out of scope". Its module docstring did describe what an incoming `u-d-f` got
+— the generic pair, the type resolving "to UNKNOWN affiliation and UNKNOWN entity type" — and for
+the seven types that described reading is what changes; it is also the reading every remaining
+generic type now gets, `t-h-A` among them. Contact atoms are unchanged. A consumer that relied on the generic Entity for one of the seven types must dispatch on
+the first object's kind, as this section says above, and must expect a refusal for a malformed one.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:_parse_cot` — MINOR: one refusal is added. A document
+of more than 32768 elements (`COT_MAX_NODES`) is refused with `CoT element count limit exceeded`,
+where 1.0.0 held only the depth bound; every document at or under the bound parses as before. It is
+ruled above PATCH because an input 1.0.0 accepted can now be refused, which a message or a
+translation fix would not do.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:_render_number` — PATCH: a translation fix on egress.
+A number is written in plain decimal notation, never with an exponent, so a small value such as
+`1e-05` is written `0.00001`; a non-finite number is refused, where 1.0.0 wrote `nan` or `inf` into
+the message. Every finite value 1.0.0 wrote without an exponent is written the same.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:_element_to_dict` — PATCH: a repeated child element is
+appended to the list already held instead of copied into a new one. The parsed twin is the same
+value for every document; only the work done for many repeated elements changes.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:_graft_extras` — PATCH: a translation fix on egress. A
+residual value that is a list is written as that many elements and no longer merged into an element
+of the same name that egress had already written, so a repeated source element comes back out
+repeated. A value that is not a list is grafted as before.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:<statement 2>` — PATCH: an `import` statement, renamed
+by position when four imports (`math`, `time`, `datetime.timedelta` and `decimal.Decimal`) were
+inserted above it. No importable name of this module is added, removed or changed in meaning by an
+import's index.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:<statement 3>` — PATCH: the same.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:<statement 4>` — PATCH: the same.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:<statement 5>` — PATCH: the same.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:<statement 6>` — PATCH: the same.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:<statement 7>` — PATCH: the same.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:<statement 8>` — PATCH: the same.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:<statement 9>` — PATCH: the same.
+
+**Bump ruling.** `synapse_cdm/lossless.py:_rule_numeric_text` — MINOR: the rule reads one new
+optional parameter, `modulus`, and reduces the source number by it before the comparison, so a
+course of `360` in the source agrees with `0` in the CDM. A mapping that does not name the parameter
+is judged exactly as before.
+
+**Bump ruling.** `synapse_cdm/lossless.py:_rule_absent_if` — MINOR: the rule reads one new optional
+parameter, `numeric_sentinel`, and with it compares a source text as a number against the sentinel,
+answering `invalid numeric sentinel` for a text that is not a number. A mapping that does not name
+the parameter is judged exactly as before.
 
 **THE ASTERIX CATEGORY 010 ADAPTER LANDS, 2026-12-24: `cat010` as #38, on the codec `cat010_codec`,
 the roster moves to thirty-seven, and no wire contract moves.** It reads and writes EUROCONTROL
