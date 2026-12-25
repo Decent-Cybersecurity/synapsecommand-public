@@ -1,0 +1,99 @@
+{
+  "block": {
+    "category": 63,
+    "length": 41,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "fff6",
+      "index": 0,
+      "item_octets": {
+        "I063/010": "2525",
+        "I063/015": "01",
+        "I063/030": "2a3000",
+        "I063/050": "2526",
+        "I063/060": "0101a0",
+        "I063/070": "ffe7",
+        "I063/080": "00320008",
+        "I063/081": "ffec",
+        "I063/090": "ffecfffc",
+        "I063/091": "0008",
+        "I063/092": "0004",
+        "RE": "0680deadbeef",
+        "SP": "030102"
+      },
+      "items": {
+        "I063/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I063/015": {
+          "service_identification": 1
+        },
+        "I063/030": {
+          "time_of_day_raw": 2764800
+        },
+        "I063/050": {
+          "sac": 37,
+          "sic": 38
+        },
+        "I063/060": {
+          "first_extension": {
+            "msc": 0,
+            "npw": 0,
+            "odp": 0,
+            "ops": 0,
+            "oxt": 0,
+            "spare_2": 0,
+            "tsv": 0
+          },
+          "first_part": {
+            "ads": 0,
+            "con": 0,
+            "mds": 0,
+            "mlt": 0,
+            "psr": 0,
+            "ssr": 0
+          },
+          "second_extension": {
+            "spare_4_2": 0,
+            "spo_populated": 1,
+            "spo_value": 0,
+            "ttf_populated": 1,
+            "ttf_value": 0
+          }
+        },
+        "I063/070": {
+          "time_stamping_bias_raw": 65511
+        },
+        "I063/080": {
+          "ssr_range_bias_raw": 8,
+          "ssr_range_gain_raw": 50
+        },
+        "I063/081": {
+          "ssr_azimuth_bias_raw": 65516
+        },
+        "I063/090": {
+          "psr_range_bias_raw": 65532,
+          "psr_range_gain_raw": 65516
+        },
+        "I063/091": {
+          "psr_azimuth_bias_raw": 8
+        },
+        "I063/092": {
+          "psr_elevation_bias_raw": 4
+        },
+        "RE": {
+          "contents": "80deadbeef",
+          "length": 6
+        },
+        "SP": {
+          "contents": "0102",
+          "length": 3
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

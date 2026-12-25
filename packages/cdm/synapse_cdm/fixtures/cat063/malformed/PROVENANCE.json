@@ -1,0 +1,24 @@
+{
+  "directory": "cat063/malformed",
+  "fixtures": [
+    {
+      "classification": "PUBLIC",
+      "file": "declared_length_longer_than_the_block.cat063",
+      "operational_data": false,
+      "origin": "Synthetic malformed payloads for the Conformance Suite's check H, built by `cat063/spec/build_fixtures.py`'s `malformed()`.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "truncated_payload.cat063",
+      "operational_data": false,
+      "origin": "Synthetic malformed payloads for the Conformance Suite's check H, built by `cat063/spec/build_fixtures.py`'s `malformed()`.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    }
+  ],
+  "schema_id": "synapse.fixture-provenance/v1"
+}

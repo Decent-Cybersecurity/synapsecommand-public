@@ -27,8 +27,8 @@ pattern that stops matching is a FAILURE with the path and the pattern quoted, a
 re-anchor it deliberately rather than to delete the row.
 
 The double-count sites are the ones this exists for most. `symbology.py` and
-`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that forty adapters
-cannot grow forty slightly different opinions" — and that is exactly the shape that half-edited
+`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that forty-one adapters
+cannot grow forty-one slightly different opinions" — and that is exactly the shape that half-edited
 last time: commit 94c000a had to repair "seven adapters cannot grow six slightly different
 opinions", a sentence that had been half-updated and read as prose either way.
 """
@@ -1646,6 +1646,7 @@ def test_the_reference_adapter_the_readme_calls_the_shortest_is_the_shortest():
     shared_reader_of = {
         "stanag4559_common.py": ("isr_record.py",),
         "asterix_cat019.py": ("adapters/cat019_codec.py", "adapters/asterix_frame.py"),
+        "asterix_cat063.py": ("adapters/cat063_codec.py", "adapters/asterix_frame.py"),
     }
     for base_file, readers in shared_reader_of.items():
         base_source = (PKG / "adapters" / base_file).read_text()
@@ -2547,6 +2548,22 @@ TREE_EXEMPT: tuple[tuple[str, str, str], ...] = (
     ('PUBLICATION.md',
      'printed `wrote release-notes-3.9.0.md (133865 bytes, 36 adapters in the sweep)`',
      "ledger entry 31's record of what the release pipeline printed when it built the 3.9.0 notes, when the roster was thirty-six; a dated reading, kept as written"),
+    # ADDED 2026-12-25 (the ASTERIX category 063 landing, the first adapter after `v3.10.0`), the
+    # shape of the landings above again: one row exempts RELEASE_NOTES.md's roster heading while
+    # the notes describe the 3.10.0 artefact, and retires with the next release commit; the three
+    # readiness rows are dated readings and stay.
+    ('RELEASE_NOTES.md',
+     '# Forty adapters, all harness-verified',
+     "the 3.10.0 notes describe the 3.10.0 artefact, a roster of forty, beside the rows marked post-3.10.0; a reading of the released tree, which the release round that rewrites the notes retires"),
+    ('docs/soif-part1-release-readiness.md',
+     '`manifests --check` for the forty shipped adapters, the support-matrix and current-contracts checks',
+     "the 3.10.0 readiness report's reading of the release tree it certified, when the roster was forty; a dated certification, kept as written"),
+    ('docs/soif-part1-release-readiness.md',
+     'readings are `40 adapters, 971 fixture files` and `40 adapters x 2 schema modes, 1862 fixture verdicts, 0 failed`',
+     "the 3.10.0 readiness report's reading of the release tree it certified, when the roster was forty; a dated certification, kept as written"),
+    ('docs/soif-part1-release-readiness.md',
+     "leaves a few thousand characters under GitHub's limit at forty adapters, so the release job needs a bounded body",
+     "the 3.10.0 readiness report's reading of the release tree it certified, when the roster was forty; a dated certification, kept as written"),
     ('docs/adapter-expansion-implementation.md',
      'reworded as the named subset ("fourteen of the nineteen adapters … keep `residual: legacy`"; `ARCHITECTURE.md`',
      "a dated reading in the adapter expansion's implementation record: what a named command, gate or release run printed on its day, when the roster was nineteen; the record annotates rather than tidies"),

@@ -54,7 +54,8 @@ refused every conforming package there. It now admits these for the statement th
 ## Forty adapters, all harness-verified
 
 `python -m synapse_cdm.harness --adapter <name> --schemas schemas` over the roster: **931 fixture
-verdicts, 0 failed**, against the published 3.2.0 schemas.
+verdicts, 0 failed**, against the published 3.2.0 schemas. A row marked **post-3.10.0** landed in the tree
+after that tag, is in no release and is in no figure above.
 
 | Adapter | Verdicts |
 |---|---|
@@ -73,6 +74,7 @@ verdicts, 0 failed**, against the published 3.2.0 schemas.
 | `cat034` | 34 |
 | `cat048` | 82 |
 | `cat062` | 56 |
+| `cat063` | 36 (**post-3.10.0**, in no release) |
 | `cesmo_internal` | 12 |
 | `cog` | 20 |
 | `coops_csv` | 7 |

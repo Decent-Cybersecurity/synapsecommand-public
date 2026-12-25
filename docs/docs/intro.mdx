@@ -8,7 +8,7 @@ description: What the SynapseCommand Canonical Data Model is, why it exists, and
 
 # The Canonical Data Model
 
-Forty integration adapters are shipped and harness-verified — PNTMAP
+Forty-one integration adapters are shipped and harness-verified — PNTMAP
 GNSS alerts, TAK / Cursor-on-Target (bidirectional), AIS / NMEA 0183
 AIVDM (bidirectional), ADS-B 1090ES extended squitter (bidirectional),
 Picogrid Legion Platform API v3, ASTERIX category 021 ADS-B target
@@ -24,6 +24,8 @@ monosensor surface movement data (bidirectional, byte-exact),
 ASTERIX category 020 multilateration target reports
 (bidirectional, byte-exact),
 ASTERIX category 019 multilateration system status messages
+(bidirectional, byte-exact),
+ASTERIX category 063 sensor status reports
 (bidirectional, byte-exact), and STANAG 4609 /
 MISP-2019.1 UAS Datalink Local Set KLV metadata (bidirectional,
 byte-exact), STANAG 4586 Edition 3 DLI air-vehicle telemetry
@@ -42,8 +44,8 @@ project's internal record contract, not a NATO wire message), and IWXXM 2025-2 M
 TAF (ingest).
 
 Without a canonical model in the middle, N adapters means N(N−1)/2
-translations and N private notions of what "a contact" is — seven hundred
-and eighty and forty as of today — and the integration layer becomes the place
+translations and N private notions of what "a contact" is — eight hundred
+and twenty and forty-one as of today — and the integration layer becomes the place
 where meaning is quietly lost. With one, an adapter is a thin
 translator and nothing else.
 
@@ -232,6 +234,8 @@ The `cat019` adapter is part of the distribution built from this tree; no releas
 
 The `iwxxm` adapter is part of the distribution built from this tree; no release before 3.10.0 carries it.
 
+The `cat063` adapter is part of the distribution built from this tree; no release before 3.11.0 carries it.
+
 **1.0.0** was published on 2026-08-25 — ledger entry 5 of
 [`PUBLICATION.md`](https://github.com/Decent-Cybersecurity/synapsecommand-public/blob/main/PUBLICATION.md)
 — and every upload since is measured there as an entry of its own; the
@@ -242,7 +246,7 @@ contributor's install and is documented in
 [`CONTRIBUTING.md`](https://github.com/Decent-Cybersecurity/synapsecommand-public/blob/main/CONTRIBUTING.md).
 A consumer never needs a clone.
 
-Everything it needs comes with it. The forty shipped adapters' **fixtures are part of the
+Everything it needs comes with it. The forty-one shipped adapters' **fixtures are part of the
 package**, so the harness runs against the payloads those adapters are verified on without a
 repository anywhere:
 

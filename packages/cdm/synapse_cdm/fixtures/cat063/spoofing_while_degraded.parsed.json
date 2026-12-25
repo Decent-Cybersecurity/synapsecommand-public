@@ -1,0 +1,59 @@
+{
+  "block": {
+    "category": 63,
+    "length": 14,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "b8",
+      "index": 0,
+      "item_octets": {
+        "I063/010": "2525",
+        "I063/030": "2a3000",
+        "I063/050": "2526",
+        "I063/060": "4101b0"
+      },
+      "items": {
+        "I063/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I063/030": {
+          "time_of_day_raw": 2764800
+        },
+        "I063/050": {
+          "sac": 37,
+          "sic": 38
+        },
+        "I063/060": {
+          "first_extension": {
+            "msc": 0,
+            "npw": 0,
+            "odp": 0,
+            "ops": 0,
+            "oxt": 0,
+            "spare_2": 0,
+            "tsv": 0
+          },
+          "first_part": {
+            "ads": 0,
+            "con": 1,
+            "mds": 0,
+            "mlt": 0,
+            "psr": 0,
+            "ssr": 0
+          },
+          "second_extension": {
+            "spare_4_2": 0,
+            "spo_populated": 1,
+            "spo_value": 1,
+            "ttf_populated": 1,
+            "ttf_value": 0
+          }
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

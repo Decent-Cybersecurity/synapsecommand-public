@@ -75,8 +75,10 @@ SELF = "tests/test_cdm_landing_next.py"
 
 #: The roster as it stood, and it is kept for the closure below rather than for a promise: these
 #: are the two categories whose deferral rows must NOT still say "deferred", because both shipped.
-#: A member here is now a former member.
-LANDED = {"062": "cat062", "023": "cat023"}
+#: A member here is now a former member. The categories below the first line were never on the
+#: published roadmap: a declines table deferred each of them, and each has shipped since.
+LANDED = {"062": "cat062", "023": "cat023",
+          "019": "cat019", "020": "cat020", "063": "cat063"}
 
 #: One per site, kept verbatim from when they matched. They must now match ZERO times each.
 CLAUSES = {
@@ -167,10 +169,11 @@ def test_a_landed_category_no_longer_reads_as_deferred(number, name):
 def test_the_deferred_check_can_fail():
     """A reader that found nothing deferred anywhere would pass a roster of anything.
 
-    Asserted against categories this repository HAS deferred and has not shipped — 063 and 065 are
-    named in the CAT062 declines table as an SDPS's other two output categories, and 065's REF is
-    where `I062/100`'s reference point lives — so a mutation that stopped reading the document, or
-    that narrowed the phrase past matching, shows up here rather than as a clean run.
+    Asserted against a category this repository HAS deferred and has not shipped — 025, which the
+    CAT023 declines table names as another category of the CNS/ATM domain — so a mutation that
+    stopped reading the document, or that narrowed the phrase past matching, shows up here rather
+    than as a clean run. The control was categories 063 and 065 until 2026-12-25, when `cat063`
+    shipped; 063 is in LANDED since.
     """
     deferred = [line for line in _table_lines() if DEFERRAL_PHRASE in line.lower()]
     assert deferred, (
@@ -178,11 +181,12 @@ def test_the_deferred_check_can_fail():
         "looking at a document it can no longer find a deferral in — and would report every landed "
         "category clean whether or not it was"
     )
-    assert any("063" in line and "065" in line for line in deferred), (
-        "categories 063 and 065 are no longer deferred in a row this reader can see. If they "
-        "shipped, they belong in LANDED; if the row was reworded, pick another deferred category "
-        "for this control — an unbacked control is a control that proves nothing"
+    assert any("Category 025" in line for line in deferred), (
+        "category 025 is no longer deferred in a row this reader can see. If it shipped, it "
+        "belongs in LANDED; if the row was reworded, pick another deferred category for this "
+        "control — an unbacked control is a control that proves nothing"
     )
+    assert "025" not in LANDED
 
 
 def test_the_retired_claim_does_not_come_back_anywhere_in_the_tree():

@@ -1,0 +1,32 @@
+{
+  "block": {
+    "category": 63,
+    "length": 12,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "b100",
+      "index": 0,
+      "item_octets": {
+        "I063/010": "2525",
+        "I063/030": "2a3000",
+        "I063/050": "2526"
+      },
+      "items": {
+        "I063/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I063/030": {
+          "time_of_day_raw": 2764800
+        },
+        "I063/050": {
+          "sac": 37,
+          "sic": 38
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

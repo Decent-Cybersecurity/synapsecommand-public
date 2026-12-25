@@ -1,0 +1,128 @@
+{
+  "what_this_is": "The pinned identity of the document the CAT063 row set in FORMAT_COVERAGE.md was read from, and every value taken from it that a ruling cites, each with its locus. A quotation with no pin behind it is a recollection.",
+  "adapter": {
+    "name": "cat063",
+    "ordinal": 42,
+    "phase": "shipped: adapters/asterix_cat063.py on the item catalogue in adapters/cat063_codec.py and the shared block and FSPEC rules in adapters/asterix_frame.py, bidirectional, octet-exact.",
+    "fixture_directory": "cat063",
+    "name_ruling": "The category number and nothing else, for the adapter and its fixture directory, as the other ASTERIX adapters are named. The module carries the family prefix, asterix_cat063, as theirs do."
+  },
+  "source": {
+    "document": "EUROCONTROL Specification for Surveillance Data Exchange, ASTERIX Part 10: Category 063, Sensor Status Reports",
+    "document_identifier": "EUROCONTROL-SPEC-0149-10",
+    "edition": "1.7",
+    "edition_date_as_the_document_states_it": "05/06/2025",
+    "edition_date_where": "The cover and the document characteristics sheet on PDF page 2 both state 05/06/2025. The change record on PDF page 5 dates the edition June 2025.",
+    "edition_date_on_the_publication_page": "5 June 2025",
+    "status_on_the_cover": "Released Edition",
+    "class_on_the_cover": "General Public",
+    "retrieved_at": "2026-12-25",
+    "retrieved_from": "https://www.eurocontrol.int/sites/default/files/2025-06/eurocontrol-asterix-cat063-p10-ed1-7.pdf, linked from https://www.eurocontrol.int/publication/cat063-eurocontrol-specification-surveillance-data-exchange-part-10-category-63",
+    "bytes": 609383,
+    "sha256": "db78179ddf945828df3d8c3cf2d716b7c7db1d995f768f60573498401ee1b7ad",
+    "pages": 25,
+    "pdf_version": "1.7",
+    "local_path": "fixtures/cat063/spec/eurocontrol-asterix-cat063-pt10-ed17.pdf",
+    "verification_performed": [
+      "SHA-256 and byte count computed from the file on disk at the path above.",
+      "Pages: the page objects reachable from the catalog's /Pages tree, walked in /Kids order, are 25, and the declared /Count is 25.",
+      "Identity read from the document and not from the filename: the cover and the characteristics sheet both state Edition 1.7 and EUROCONTROL-SPEC-0149-10.",
+      "Every item of section 5.2 and Table 1 of section 5.3 read from this copy, and the three correction formulas of sections 5.2.7 to 5.2.10 read from the rendered pages because they are pictures."
+    ]
+  },
+  "licence": {
+    "class": "PUBLIC_GOVERNMENT",
+    "where": "PDF page 25, the last page",
+    "terms_in_substance": "Published for information purposes. It may be copied in whole or in part if EUROCONTROL is mentioned as the source and the copy is not used for commercial purposes, and it may not be modified without prior written permission from EUROCONTROL.",
+    "consequence": "The document is not redistributed here: the PDF is untracked and this record reproduces its identity. No EUROCONTROL text is carried beyond the short quotations a ruling needs."
+  },
+  "the_pin_IS_the_current_edition": {
+    "availability_check": {
+      "edition": "1.7",
+      "offered": true,
+      "checked_on": "2026-12-25",
+      "what_was_checked": "EUROCONTROL's publication page for the document, named in source.retrieved_from, and its list of ASTERIX categories and their statuses dated 22 October 2025.",
+      "result": "Edition 1.7 is the newest file on the page and the edition the list names.",
+      "what_is_NOT_claimed": "That no later edition exists unpublished."
+    }
+  },
+  "what_the_document_defines": {
+    "data_items": [
+      "I063/010",
+      "I063/015",
+      "I063/030",
+      "I063/050",
+      "I063/060",
+      "I063/070",
+      "I063/080",
+      "I063/081",
+      "I063/090",
+      "I063/091",
+      "I063/092"
+    ],
+    "count": 11,
+    "locus": "sections 5.2.1 to 5.2.11",
+    "mandatory": "I063/010, I063/030 and I063/050 'shall be present in every ASTERIX record' (sections 5.2.1, 5.2.3 and 5.2.4). The other eight are optional. No exception is stated for the time of message."
+  },
+  "the_uap": {
+    "locus": "section 5.3, Table 1",
+    "single": true,
+    "order_by_frn": [
+      "I063/010",
+      "I063/015",
+      "I063/030",
+      "I063/050",
+      "I063/060",
+      "I063/070",
+      "I063/080",
+      "I063/081",
+      "I063/090",
+      "I063/091",
+      "I063/092",
+      "spare",
+      "RE",
+      "SP"
+    ],
+    "frn_count": 14,
+    "spare_frns": [
+      12
+    ],
+    "fspec_octets_maximum": 2,
+    "how_the_maximum_is_derived": "Table 1 prints an FX row after FRN 7 and after FRN 14. No FRN 15 exists, so an FX bit set in the second octet leads nowhere and the block is refused."
+  },
+  "the_two_systems_of_a_record": {
+    "sender": "I063/010, section 5.2.1: 'Identification of the SDPS sending the data'.",
+    "subject": "I063/050, section 5.2.4: 'Identification of the Sensor to which the provided information are related'.",
+    "ruling": "The Entity is the subject. The sender is carried beside it and is part of the Event's identity."
+  },
+  "whose_status_it_is": {
+    "locus": "section 5.2.5, NOTES 1 and 2",
+    "con": "CON 'is derived by the SDPS, is implementation dependent and shall be described in the ICD'.",
+    "the_other_bits": "derived from the sensor's own service messages, 'and are only relevant for operational sensors (i.e. CON = 0)'.",
+    "ruling": "With any other CON the bits are carried and marked as not relevant. Only a populated spoofing indication from a sensor with CON = 0 raises severity."
+  },
+  "the_scales": {
+    "time_of_message": "I063/030, section 5.2.3: 24 bits, 1/128 s.",
+    "time_stamping_bias": "I063/070, section 5.2.6: 16 bits, two's complement, 1 ms.",
+    "range_gain": "I063/080 and I063/090, sections 5.2.7 and 5.2.9: 16 bits, two's complement, 10^-5.",
+    "range_bias": "the same items: 16 bits, two's complement, 1/128 NM.",
+    "azimuth_and_elevation_bias": "I063/081, I063/091 and I063/092, sections 5.2.8, 5.2.10 and 5.2.11: 16 bits, two's complement, 360/2^16 degrees."
+  },
+  "the_time_of_day": "I063/030, section 5.2.3: UTC, reset to zero at every midnight. No date and no printed range. The date comes from the injected clock by the nearest-midnight rule; a value of 86400 s or more is refused.",
+  "not_committed": {
+    "the_pdf_is_not_in_git": true,
+    "why": "No PDF is tracked in this repository. An edition, a byte count and a SHA-256 let any reader fetch the same file and check it."
+  },
+  "ambiguity_register": {
+    "convention": "Numbered from 1 within this row set.",
+    "entries": {
+      "1": "Section 5.2.5 prints 'Extension into next extension' beside the FX bit of the second extension and lays out no third. An FX bit set there is refused.",
+      "2": "Section 4.1 lets a record report on another SDPS and says the Reserved Expansion Field 'needs to be included' then, and section 5.2.4 names the pair a Sensor Identifier either way. Without the field's own specification the two cases are not told apart, and the Entity is a SENSOR in both.",
+      "3": "Section 5.2.5 NOTE 2 lists the GO bits, the system bits, SPO and TTF as relevant only while CON is 0 and leaves out NPW. NOTE 4 says NPW 'might be either sensor or SDPS derived'. It is carried with the others and raises nothing.",
+      "4": "Section 5.2.5 prints a value beside a clear populated bit for TTF and SPO without saying what it means then. It is kept in the record and read as not stated.",
+      "5": "The bit diagram of I063/080 in section 5.2.7 numbers its first two octets 16 to 1 and its text numbers them 32 to 17. The text is followed; the octets are the same.",
+      "6": "Section 4.4 says the category octet indicates 'SDPS status messages', which is category 065's subject. The title, the scope and every item are sensor status.",
+      "7": "The document's title is 'Sensor Status Reports' and Table 1 is headed 'Sensor Status Messages UAP'. The title is used."
+    }
+  }
+}

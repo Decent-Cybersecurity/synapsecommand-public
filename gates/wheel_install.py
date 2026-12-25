@@ -321,6 +321,11 @@ PACKAGE_ONLY_TESTS = (
     "test_cdm_cesmo_internal_adapter.py",
     "test_cdm_cesmo_internal_contract.py",
     "test_cdm_cesmo_internal_fuzz.py",
+    # `test_cdm_asterix_cat063_adapter.py` is package-only (2026-12-25, the `cat063` landing): it
+    # reads the adapter, its codec, its packaged fixtures, twins and goldens under `fixtures/cat063/`
+    # and one packaged `cat062` fixture, and loads the packaged builder in memory, all through
+    # `synapse_cdm.__file__`, writing nothing.
+    "test_cdm_asterix_cat063_adapter.py",
     # `test_cdm_asterix_cat019_adapter.py` is package-only (2026-12-24, the `cat019` landing): it
     # reads the adapter, its codec, its packaged fixtures, twins and goldens under `fixtures/cat019/`
     # and loads the packaged builder in memory, all through `synapse_cdm.__file__`, writing nothing.

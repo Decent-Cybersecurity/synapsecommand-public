@@ -1,0 +1,330 @@
+{
+  "directory": "cat063",
+  "fixtures": [
+    {
+      "classification": "PUBLIC",
+      "file": "biases_at_the_field_limits.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "biases_at_the_field_limits.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "degraded_with_ssr_nogo.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "degraded_with_ssr_nogo.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "every_item_in_one_record.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "every_item_in_one_record.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "every_status_bit.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "every_status_bit.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "fspec_longer_than_necessary.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "fspec_longer_than_necessary.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "initialization.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "initialization.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "mandatory_items_only.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "mandatory_items_only.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "not_currently_connected.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "not_currently_connected.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "one_sensor_reported_by_two_systems.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "one_sensor_reported_by_two_systems.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "reserved_and_special_fields_carried.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "reserved_and_special_fields_carried.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "sensor_in_service.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "sensor_in_service.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "spare_bits_nonzero.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "spare_bits_nonzero.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "spoofing_from_an_operational_sensor.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "spoofing_from_an_operational_sensor.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "spoofing_while_degraded.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "spoofing_while_degraded.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "stamped_before_midnight.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "stamped_before_midnight.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "status_of_one_octet.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "status_of_one_octet.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "two_sensors_one_block.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "two_sensors_one_block.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "values_that_are_not_populated.cat063",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "values_that_are_not_populated.parsed.json",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT063 data blocks built from field values by `cat063/spec/build_fixtures.py`, the only thing that writes these files; `fixtures/cat063/README.md` states that every one is synthetic.",
+      "personal_data": false,
+      "standard_ref": "cat063/spec/cat063_pin.json",
+      "synthetic": true
+    }
+  ],
+  "schema_id": "synapse.fixture-provenance/v1"
+}

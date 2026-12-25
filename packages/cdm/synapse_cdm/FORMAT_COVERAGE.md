@@ -106,6 +106,9 @@ run is a guess with a table around it.
 | `cat019 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: each Entity holds its record as parsed, every spare bit and octet included (`residual.data.record`), with the block's envelope (`residual.data.block`); each Event holds the envelope and which record it is |
 | `iwxxm 1.0.0` | implemented by `adapters/iwxxm.py`, with an IWXXM 2025-2 document fixture as its octets, its parsed twin and a golden file each (landed 2026-12-24) |
 | `iwxxm 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the first Event of a report holds the whole report verbatim (`residual.data.report`, with the bulletin's own properties at `residual.data.bulletin`), every other Event of it holds its own forecast group (`residual.data.group`), and the Entity holds the aerodrome as each report states it (`residual.data.aerodromes`) (landed 2026-12-24) |
+| `cat063 1.0.0` | implemented by `adapters/asterix_cat063.py` on the item catalogue in `adapters/cat063_codec.py` and the shared `adapters/asterix_frame.py`, with a binary fixture, its parsed twin and a golden file each (landed 2026-12-25) |
+| `cat063 1.0.0 · parked` | implemented, but the value lands in `attributes`/`payload` because the CDM has no field that means it |
+| `cat063 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual, in the shape of `cat019`'s |
 
 **What `· provisional` qualifies, precisely.** It is a statement about the **XML element name**,
 not about the mapping. The normative XSD is distributed through NATO national representatives
@@ -332,6 +335,7 @@ friendly-force-tracking document to arrive. The next park gets the same treatmen
 | 39 | `cat020` | shipped | this document's CAT020 section and `fixtures/cat020/spec/cat020_pin.json`, which records it beside the adapter's name. ASTERIX Part 14 Category 020 multilateration target reports |
 | 40 | `cat019` | shipped | this document's CAT019 section and `fixtures/cat019/spec/cat019_pin.json`, which records it beside the adapter's name. ASTERIX Part 18 Category 019 multilateration system status messages |
 | 41 | `iwxxm` | shipped | `adapters/iwxxm.py`, whose docstring claims the ordinal, `fixtures/iwxxm/README.md` and `fixtures/iwxxm/spec/iwxxm_pin.json`, which records it beside the adapter's name. One IWXXM 2025-2 METAR, SPECI or TAF, or a bulletin of them, becomes `ENVIRONMENTAL_OBSERVATION` Events carrying the `point-observation/1` contract and the `iwxxm-report/1` block, one for the observation or base forecast and one per trend or change group, and one `FACILITY` Entity per aerodrome; ingest only, the twenty-third `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-24, so the row had no Phase 1 in this table |
+| 42 | `cat063` | shipped | this document's CAT063 section and `fixtures/cat063/spec/cat063_pin.json`, which records it beside the adapter's name. ASTERIX Part 10 Category 063 sensor status reports |
 
 `tests/test_cdm_ordinals.py` treats this table as the authority and checks every other site against
 it: one adapter per ordinal, one ordinal per adapter, and a Phase 1 ordinal permitted to have no
@@ -377,6 +381,8 @@ one change and never at Phase 1 here, so the count still stays at one.
 `cat019` at #40 landed on 2026-12-24 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 `iwxxm` at #41 landed on 2026-12-24 the same way, with its class, fixtures, goldens and tests in
+one change and never at Phase 1 here, so the count still stays at one.
+`cat063` at #42 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 
 ## Cursor-on-Target (TAK) — ingest and egress
@@ -13754,7 +13760,8 @@ the declines table names them individually.
 | **`EventType.GNSS_INTERFERENCE` from `PFT`** | Gap 29's argument reached a second time. That enum is paired with `GnssInterferencePayload`, whose fields exist for the PNTMAP adapter; a possibly-spoofed radar track is not a GNSS interference event, and putting it in the field a consumer filters on to find GNSS threats is a wrong answer that reads as a right one |
 | **ADS-B Version 3 beyond what the REF defines** | ED-102B and DO-260C are §2.2 references 5 and 6 and neither is in hand. What is implemented is what Appendix A Edition 1.3 states, which is what the core specification says it relocated there. The MOPS themselves define far more |
 | **ASTERIX Part 1** | Not pinned, and this document cites it at edition 3.1 without reproducing it. The RE and SP length convention is inherited from the shipped siblings and the inheritance is named at its site |
-| **Categories 063 and 065** | An SDPS emits all three and 065's REF is where `I062/100`'s reference point lives. Deferred, not rejected; a category is an adapter, and this one is bounded by its `CAT` octet |
+| **Category 065** | An SDPS emits it beside this one, and its REF is where `I062/100`'s reference point lives. Deferred, not rejected; a category is an adapter, and this one is bounded by its `CAT` octet |
+| **Category 063** | An SDPS emits it beside this one. This table deferred it until 2026-12-25, when the adapter `cat063` landed. This adapter still reads its own `CAT` octet only |
 | **Any other ASTERIX category** | A category is an adapter. `cat021`, `cat048`, `cat034`, `cat062` and `cat023` are five of them, and each reads only its own `CAT` octet. The property is stated rather than the siblings enumerated — settlement 3's last paragraph is why |
 
 ### What Phase 2 changed in the Phase 1 row set
@@ -14392,7 +14399,8 @@ Ten entries, numbered from 1 within this row set. `fixtures/cat023/spec/cat023_p
 | **Acting on `NOGO`** | It governs what a consumer does with the station's target reports, which this adapter never sees. Parked prominently; raising an alert would be this translator judging data it has never been shown |
 | **`EventType.GNSS_INTERFERENCE` from `SPO`** | Gap 29's argument reached a third time. That member is paired with `GnssInterferencePayload`, whose fields exist for the PNTMAP adapter; a spoofing indication on an ADS-B ground station is not a GNSS event, and putting it in the field a consumer filters on to find GNSS threats is a wrong answer that reads as a right one. `SPO` raises `severity` and does not touch `event_type` |
 | **Computing rates from the counters** | `I023/120` counts messages and `I023/101` states a reporting period. Dividing one by the other would compute a figure the source did not state |
-| **Categories 019, 020 and 025** | The CNS/ATM domain contains several categories and this one is bounded by its `CAT` octet. Deferred, not rejected; a category is an adapter |
+| **Category 025** | The CNS/ATM domain contains several categories and this one is bounded by its `CAT` octet. Deferred, not rejected; a category is an adapter |
+| **Categories 019 and 020** | The same domain. This table deferred them until 2026-12-24, when the adapters `cat019` and `cat020` landed. This adapter still reads its own `CAT` octet only |
 | **Any other ASTERIX category** | A category is an adapter. `cat021`, `cat048`, `cat034`, `cat062` and now `cat023` are five of them, and each reads only its own `CAT` octet |
 
 ### The fixtures — twenty-seven of them, built by a generator
@@ -15929,6 +15937,62 @@ declares for the three reports.
 a report misread are refused by the rows above; `fixtures/iwxxm/spec/iwxxm_pin.json` records the
 open readings (`ambiguity_register`), including three published rules that test names the 2025-2
 schema does not declare and so never fire.
+
+## ASTERIX Category 063 — Sensor Status Reports (Part 10, Edition 1.7) — ingest and egress
+
+Implemented by `adapters/asterix_cat063.py` on the item catalogue in `adapters/cat063_codec.py` and
+the block, FSPEC and round-trip rules in `adapters/asterix_frame.py`. A surveillance data processing
+system (SDPS) states in each record what it knows of one sensor. One data block becomes one `Entity`
+and one `Event` per record, every Entity first.
+
+| | |
+|---|---|
+| Category | **063** — Sensor Status Reports |
+| Specification | EUROCONTROL-SPEC-0149-10, ASTERIX Part 10 Category 063, **Edition 1.7**, 05/06/2025, Released Edition |
+| SHA-256 | `db78179ddf945828df3d8c3cf2d716b7c7db1d995f768f60573498401ee1b7ad`, 609 383 bytes, 25 pages, `fixtures/cat063/spec/eurocontrol-asterix-cat063-pt10-ed17.pdf` |
+
+Edition 1.7 is the newest file on the publisher's page for the category and the edition its status
+list names, checked 2026-12-25. The pin record, `fixtures/cat063/spec/cat063_pin.json`, holds the UAP,
+the loci and a seven-entry ambiguity register.
+
+**Three rulings decide the rows below.**
+
+1. **The Entity is the sensor reported on.** I063/050 names it and I063/010 names the SDPS that
+   sends the report. The sensor's pair is its `SourceId`, in the namespace the station itself has
+   when it reports in category 034, 023 or 019. The SDPS is carried beside it and is part of the
+   Event's identity.
+2. **The sensor's own bits count only while CON is 0.** §5.2.5 NOTE 2 says so. With another CON they
+   are carried, marked as not relevant, and acted on by nothing.
+3. **One statement raises severity.** A populated "Potential spoofing attack" from a sensor with
+   CON 0 is a `WARNING`, as `cat023` grades the same statement. CON is not graded, because §5.2.5
+   NOTE 1 leaves its meaning to an interface document this repository does not have.
+
+| CAT063 | CDM field | Status | Notes |
+|---|---|---|---|
+| CAT, LEN and the FSPEC | `Entity.residual` | `cat063 1.0.0 · residual` | §4.4. LEN must equal the buffer. The FSPEC octets are kept as read. FRN 12 is spare in Table 1: a record that sets it is refused, because a spare FRN has no length |
+| I063/010 Data Source Identifier | `Entity.attributes`, `Event.payload`, `Event.event_id` | `cat063 1.0.0 · parked` | The SDPS. Ruling 1. Mandatory: absent is refused |
+| I063/015 Service Identification | `Entity.attributes`, `Event.payload`, `Event.event_id` | `cat063 1.0.0 · parked` | A number the SDPS allocates |
+| I063/030 Time of Message | `Event.observed_at`, `Entity.valid_from` | `cat063 1.0.0` | 1/128 s since midnight and never a date. The date is the injected clock's by the nearest-midnight rule. 86 400 s or more is refused. Mandatory without exception: absent is refused |
+| I063/050 Sensor Identifier | `Entity.entity_id`, `Entity.source_ids` | `cat063 1.0.0` | `ASTERIX_SAC_SIC`. Mandatory: absent is refused. §4.1 lets it name another SDPS, which only the Reserved Expansion Field tells apart |
+| I063/060 Sensor Configuration and Status, CON | `Entity.attributes`, `Event.payload` | `cat063 1.0.0 · parked` | Four states in the document's words. Rulings 2 and 3 |
+| I063/060, the GO bits and the system bits | `Entity.attributes`, `Event.payload` | `cat063 1.0.0 · parked` | PSR, SSR, Mode S, ADS-B, MLAT; OPS, ODP, OXT, MSC, TSV, NPW. Each set bit is named in `severity_basis` and raises nothing. TSV is the sensor's time source and not the SDPS's stamp |
+| I063/060, TTF and SPO | `Entity.attributes`, `Event.severity` | `cat063 1.0.0` | Read only when the subfield's populated bit is set. Ruling 3 for SPO; TTF raises nothing |
+| I063/070 Time Stamping Bias | `Entity.attributes` | `cat063 1.0.0 · parked` | 1 ms, two's complement |
+| I063/080, 081, 090, 091 and 092 Biases | `Entity.attributes` | `cat063 1.0.0 · parked` | Gain in 10^-5, range in 1/128 NM, angles in 360/2^16 degrees, two's complement. The document's correction formulas are quoted and applied to nothing |
+| RE and SP | `Entity.attributes` | `cat063 1.0.0 · parked` | Octets carried verbatim and never interpreted: the pinned document defines the contents of neither |
+| Every spare bit | `Entity.residual` | `cat063 1.0.0 · residual` | Kept as read and written back as read. §4.3: a decoder shall never rely on its value |
+| Every item as decoded, and its octets | `Entity.residual` | `cat063 1.0.0 · residual` | `residual.data.record` on the record's Entity and `residual.data.block` beside it. Each octet string is compared with its re-encoding on egress |
+
+**Values the format cannot state** are null or `UNKNOWN` with the reason on the object: position,
+motion, affiliation, confidence and the end of validity.
+
+**Egress** turns Entities this adapter made back into one data block, octet for octet, from the
+record in the residual. An Entity from another adapter, one whose residual is gone and one that was
+given a position are each refused with the reason.
+
+**Out of scope, each with its reason.** Correcting another category's plots by these biases
+(cross-payload state). Telling a sensor from an SDPS used as an input (ruling 1's exception, and the
+field that states it is not in the pinned document). The Reserved Expansion Field's contents.
 
 ## Gaps, and what each one costs
 

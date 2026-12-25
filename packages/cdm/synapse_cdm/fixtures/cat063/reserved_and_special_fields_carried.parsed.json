@@ -1,0 +1,42 @@
+{
+  "block": {
+    "category": 63,
+    "length": 19,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "b106",
+      "index": 0,
+      "item_octets": {
+        "I063/010": "2525",
+        "I063/030": "2a3000",
+        "I063/050": "2535",
+        "RE": "0680deadbeef",
+        "SP": "01"
+      },
+      "items": {
+        "I063/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I063/030": {
+          "time_of_day_raw": 2764800
+        },
+        "I063/050": {
+          "sac": 37,
+          "sic": 53
+        },
+        "RE": {
+          "contents": "80deadbeef",
+          "length": 6
+        },
+        "SP": {
+          "contents": "",
+          "length": 1
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

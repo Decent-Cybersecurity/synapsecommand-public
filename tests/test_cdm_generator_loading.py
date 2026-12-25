@@ -81,6 +81,7 @@ TESTS = REPO / "tests"
 #: The modules that load a generator, and the loader each exposes. Hand-written, and the closure
 #: below re-derives it from the tree so that a new loader cannot arrive unlisted.
 LOADERS = {
+    "test_cdm_asterix_cat063_adapter": "_build_fixtures_module",
     "test_cdm_asterix_cat019_adapter": "_build_fixtures_module",
     "test_cdm_asterix_cat020_adapter": "_build_fixtures_module",
     "test_cdm_asterix_cat010_adapter": "_build_fixtures_module",

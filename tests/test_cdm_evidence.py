@@ -244,12 +244,13 @@ def test_the_shipped_fixture_counts_are_unchanged_by_the_new_exclusion():
     With `cat020` (2026-12-24: twenty-nine data blocks and their twenty-nine parsed twins at the top
     level) it is 869. With `cat019` (2026-12-24: twenty-three data blocks and their twenty-three
     parsed twins at the top level) it is 915. With `iwxxm` (2026-12-24: eight IWXXM documents and their
-    eight parsed twins at the top level) it is 931.
+    eight parsed twins at the top level) it is 931. With `cat063` (2026-12-25: eighteen data blocks
+    and their eighteen parsed twins at the top level) it is 967.
     """
     total = sum(len(harness_paths) for harness_paths in
                 (evidence.harness_selects(ROOT / name) for name in sorted(
                     p.name for p in ROOT.iterdir() if p.is_dir())))
-    assert total == 931, f"the harness now selects {total} top-level fixtures, not 931"
+    assert total == 967, f"the harness now selects {total} top-level fixtures, not 967"
 
 
 # ================================================================= §34: the six categories
@@ -553,8 +554,8 @@ def test_evidence_available_is_true_on_every_shipped_adapter():
     `true`, every adapter it does not carry declares `false`, and the roster is the registry's.
     """
     declared = {name: cls.metadata.evidence.available for name, cls in shipped().items()}
-    assert len(declared) == len(shipped()) == 40, \
-        f"the shipped roster is {sorted(declared)}, not the forty"
+    assert len(declared) == len(shipped()) == 41, \
+        f"the shipped roster is {sorted(declared)}, not the forty-one"
     released = _released_adapter_modules()
     if released is None:
         pytest.skip("no git or no release tag here, so which adapters a Release has carried "
@@ -792,7 +793,7 @@ def test_the_generator_names_itself_and_the_package_version(record):
 def test_generating_the_whole_roster_writes_one_record_per_adapter(tmp_path):
     assert evidence.main(["generate", "--all", "--out", str(tmp_path)]) == 0
     written = sorted(p.relative_to(tmp_path).as_posix() for p in tmp_path.rglob("evidence.json"))
-    assert len(written) == len(shipped()) == 40
+    assert len(written) == len(shipped()) == 41
     for name, cls in shipped().items():
         assert f"{name}/{cls.metadata.adapter_version}/evidence.json" in written
 
