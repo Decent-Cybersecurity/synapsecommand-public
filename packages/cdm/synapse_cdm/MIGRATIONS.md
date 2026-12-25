@@ -161,7 +161,7 @@ behind it.
    stays a PRE-CHECK and does not become a sixth condition: the workflow checks condition 1
    already, and what a clone changes is only whether the finding arrives before the tag or after
    it.
-2. **All fifty harnesses are green**, and at least one of them run against the INSTALLED
+2. **All fifty-one harnesses are green**, and at least one of them run against the INSTALLED
    wheel rather than the source tree — `gates/wheel_install.py` does both halves and is the gate
    this condition means. The workflow runs it with `--mutation-check`, so the release build also
    proves the gate can still fail. Neither the count nor the roster is written down anywhere that a
@@ -1057,29 +1057,145 @@ now true of it.
 release tag is `v3.12.0`, and `3.12.0` is what the index serves — `PUBLICATION.md` entry 35 is the
 measurement.
 
-**What moved inside the distribution: one shipped document** — `MIGRATIONS.md`, this section, the
-dated witness paragraphs in the release procedure and the pipeline section, the release's dated
-account in the pipeline section, and the index note in the 3.12.0 section being what moved in it.
-Everything else the round touched ships in nothing: the ledger, the witness record and its README,
-the release-pipeline and changelog pages, and two test modules. `main` also carries `00f9c43`, a
-change after the tag to the sibling distribution `synapse-tak-bridge` and a document beside it; it
-is in no release of `synapse-cdm` and ships nothing in this distribution.
+**What moved inside the distribution: 170 shipped files**: `MIGRATIONS.md`, this section, the roster
+count in the release procedure, the dated witness paragraphs in the release procedure and the
+pipeline section, the release's dated account in the pipeline section, and the index note in the
+3.12.0 section being what moved in it; and the files below, named landing by landing. Everything
+else the witness round touched ships in nothing: the ledger, the witness record and its README, the
+release-pipeline and changelog pages, and two test modules. `main` also carries `00f9c43`, a change
+after the tag to the sibling distribution `synapse-tak-bridge` and a document beside it; it is in no
+release of `synapse-cdm` and ships nothing in this distribution.
+
+For the `gmdss_dsc` landing of 2026-12-25: the module `gmdss_dsc.py` under `adapters/`; the roster
+counts and lists in `__init__.py`, `adapter.py`, `lossless.py`, `symbology.py`, `version.py`,
+`pyproject.toml` (comments only) and `README.md`; `FORMAT_COVERAGE.md`, with its status rows,
+ordinal row and section; and the fixture set under `fixtures/gmdss_dsc/`: at the top level
+`PROVENANCE.json`, `README.md`, `automatic_connection_call.dsc`,
+`automatic_connection_call.parsed.json`, `distress_acknowledgement.dsc`,
+`distress_acknowledgement.parsed.json`, `distress_acknowledgement_radio_beacon.dsc`,
+`distress_acknowledgement_radio_beacon.parsed.json`, `distress_alert_expanded.dsc`,
+`distress_alert_expanded.parsed.json`, `distress_alert_expansion_failed_check.dsc`,
+`distress_alert_expansion_failed_check.parsed.json`, `distress_alert_expansion_half_a_position.dsc`,
+`distress_alert_expansion_half_a_position.parsed.json`,
+`distress_alert_expansion_without_a_specifier.dsc`,
+`distress_alert_expansion_without_a_specifier.parsed.json`,
+`distress_alert_expansion_without_its_end.dsc`,
+`distress_alert_expansion_without_its_end.parsed.json`, `distress_alert_man_overboard.dsc`,
+`distress_alert_man_overboard.parsed.json`, `distress_alert_position_not_included.dsc`,
+`distress_alert_position_not_included.parsed.json`, `distress_alert_unassigned_nature.dsc`,
+`distress_alert_unassigned_nature.parsed.json`, `distress_alert_undefined_position.dsc`,
+`distress_alert_undefined_position.parsed.json`, `distress_alert_vhf.dsc`,
+`distress_alert_vhf.parsed.json`, `distress_relay_acknowledgement.dsc`,
+`distress_relay_acknowledgement.parsed.json`, `distress_relay_all_ships.dsc`,
+`distress_relay_all_ships.parsed.json`, `distress_relay_area_unknown_ship.dsc`,
+`distress_relay_area_unknown_ship.parsed.json`, `distress_relay_individual.dsc`,
+`distress_relay_individual.parsed.json`, `distress_self_cancel.dsc`,
+`distress_self_cancel.parsed.json`, `polling_call.dsc`, `polling_call.parsed.json`,
+`position_acknowledgement.dsc`, `position_acknowledgement.parsed.json`, `position_not_agreed.dsc`,
+`position_not_agreed.parsed.json`, `position_request.dsc`, `position_request.parsed.json`,
+`routine_group.dsc`, `routine_group.parsed.json`, `routine_with_position.dsc`,
+`routine_with_position.parsed.json`, `safety_area_ten_hertz.dsc`,
+`safety_area_ten_hertz.parsed.json`, `safety_group_departs_from_its_table.dsc`,
+`safety_group_departs_from_its_table.parsed.json`, `safety_individual.dsc`,
+`safety_individual.parsed.json`, `safety_unable_to_comply.dsc`,
+`safety_unable_to_comply.parsed.json`, `test_acknowledgement.dsc`,
+`test_acknowledgement.parsed.json`, `test_call.dsc`, `test_call.parsed.json`,
+`urgency_all_ships.dsc`, `urgency_all_ships.parsed.json`, `urgency_medical_transport.dsc`,
+`urgency_medical_transport.parsed.json`; under `golden/` `automatic_connection_call.cdm.json`,
+`automatic_connection_call.parsed.cdm.json`, `distress_acknowledgement.cdm.json`,
+`distress_acknowledgement.parsed.cdm.json`, `distress_acknowledgement_radio_beacon.cdm.json`,
+`distress_acknowledgement_radio_beacon.parsed.cdm.json`, `distress_alert_expanded.cdm.json`,
+`distress_alert_expanded.parsed.cdm.json`, `distress_alert_expansion_failed_check.cdm.json`,
+`distress_alert_expansion_failed_check.parsed.cdm.json`,
+`distress_alert_expansion_half_a_position.cdm.json`,
+`distress_alert_expansion_half_a_position.parsed.cdm.json`,
+`distress_alert_expansion_without_a_specifier.cdm.json`,
+`distress_alert_expansion_without_a_specifier.parsed.cdm.json`,
+`distress_alert_expansion_without_its_end.cdm.json`,
+`distress_alert_expansion_without_its_end.parsed.cdm.json`, `distress_alert_man_overboard.cdm.json`,
+`distress_alert_man_overboard.parsed.cdm.json`, `distress_alert_position_not_included.cdm.json`,
+`distress_alert_position_not_included.parsed.cdm.json`, `distress_alert_unassigned_nature.cdm.json`,
+`distress_alert_unassigned_nature.parsed.cdm.json`, `distress_alert_undefined_position.cdm.json`,
+`distress_alert_undefined_position.parsed.cdm.json`, `distress_alert_vhf.cdm.json`,
+`distress_alert_vhf.parsed.cdm.json`, `distress_relay_acknowledgement.cdm.json`,
+`distress_relay_acknowledgement.parsed.cdm.json`, `distress_relay_all_ships.cdm.json`,
+`distress_relay_all_ships.parsed.cdm.json`, `distress_relay_area_unknown_ship.cdm.json`,
+`distress_relay_area_unknown_ship.parsed.cdm.json`, `distress_relay_individual.cdm.json`,
+`distress_relay_individual.parsed.cdm.json`, `distress_self_cancel.cdm.json`,
+`distress_self_cancel.parsed.cdm.json`, `polling_call.cdm.json`, `polling_call.parsed.cdm.json`,
+`position_acknowledgement.cdm.json`, `position_acknowledgement.parsed.cdm.json`,
+`position_not_agreed.cdm.json`, `position_not_agreed.parsed.cdm.json`, `position_request.cdm.json`,
+`position_request.parsed.cdm.json`, `routine_group.cdm.json`, `routine_group.parsed.cdm.json`,
+`routine_with_position.cdm.json`, `routine_with_position.parsed.cdm.json`,
+`safety_area_ten_hertz.cdm.json`, `safety_area_ten_hertz.parsed.cdm.json`,
+`safety_group_departs_from_its_table.cdm.json`,
+`safety_group_departs_from_its_table.parsed.cdm.json`, `safety_individual.cdm.json`,
+`safety_individual.parsed.cdm.json`, `safety_unable_to_comply.cdm.json`,
+`safety_unable_to_comply.parsed.cdm.json`, `test_acknowledgement.cdm.json`,
+`test_acknowledgement.parsed.cdm.json`, `test_call.cdm.json`, `test_call.parsed.cdm.json`,
+`urgency_all_ships.cdm.json`, `urgency_all_ships.parsed.cdm.json`,
+`urgency_medical_transport.cdm.json`, `urgency_medical_transport.parsed.cdm.json`; under
+`malformed/` `PROVENANCE.json`, `call_changed_before_a_whole_expansion.dsc`,
+`caller_with_a_command_symbol.dsc`, `check_character_changed.dsc`, `cut_after_the_position.dsc`,
+`ends_before_its_telecommand.dsc`, `format_specifier_once.dsc`, `format_specifiers_that_differ.dsc`,
+`no_closing_end_of_sequence.dsc`, `one_character_missing.dsc`, `one_character_too_many.dsc`,
+`one_symbol_changed.dsc`, `position_request_with_a_time.dsc`, `position_with_a_command_symbol.dsc`,
+`position_without_its_last_symbol.dsc`, `symbol_number_128.dsc`, `symbol_number_of_one_digit.dsc`,
+`symbols_without_spaces.dsc`, `two_calls.dsc`, `two_calls_and_an_expansion_between.dsc`; under
+`refusals/` `PROVENANCE.json`, `automatic_service.dsc`, `distress_category_with_telephony.dsc`,
+`national_format_specifier.dsc`, `sentence_form.dsc`, `ten_element_characters.dsc`,
+`vessel_traffic_area.dsc`; under `spec/` `build_fixtures.py`, `gmdss_dsc_pin.json`,
+`gmdss_dsc_terms.json`.
 
 **THE 3.12.0 WITNESS ROUND's RECORD, 2026-12-25 — the record is the pipeline's own, for the twelfth
 time.** Run 51826310471's `witness` job built `witness-3.12.0.json`, its verify step read `VERIFIED`
 with `--download --assets assets` and a token, and its attach step put it on the Release, because
 the `pypi` approval carried a non-empty comment. That comment names the maintainer's standing
-instruction of 2026-12-24 as what the approval rests on and carries the readiness report's URL at the
-commit the tag names; it does not say that the maintainer had read that report, and every page that
-describes it says so. `releases/witness/3.12.0.json` is that Release asset byte for byte, verified by
-`gates/witness_verify.py` offline against the Release download, online with `--download`, and over all
-sixteen records, before it was committed. Ledger entry 35 records the upload and the readings behind
-it, the nine tag-conditional tests that were red on `main` at the release commit among them; the dated
-witness paragraphs say what this run did; `tests/test_cdm_witness.py` holds the record by digest among
-the pipeline's. This round resolves no `SELF` provenance: 3.12.0 froze no contract — the CDM schema
-stays 3.2.0 — so `tests/frozen/cdm/MANIFEST.json` does not move, and the 3.2.0 row still names
-`da2e197d9c0612322ed9763e29f3ea4e2fa70132`, the commit `v3.5.0` names.
-Nothing in the distribution moved except this file, and `PACKAGE_VERSION` still reads `3.12.0`.
+instruction of 2026-12-24 as what the approval rests on and carries the readiness report's URL at
+the commit the tag names; it does not say that the maintainer had read that report, and every page
+that describes it says so. `releases/witness/3.12.0.json` is that Release asset byte for byte,
+verified by `gates/witness_verify.py` offline against the Release download, online with
+`--download`, and over all sixteen records, before it was committed. Ledger entry 35 records the
+upload and the readings behind it, the nine tag-conditional tests that were red on `main` at the
+release commit among them; the dated witness paragraphs say what this run did;
+`tests/test_cdm_witness.py` holds the record by digest among the pipeline's. This round resolves no
+`SELF` provenance: 3.12.0 froze no contract — the CDM schema stays 3.2.0 — so
+`tests/frozen/cdm/MANIFEST.json` does not move, and the 3.2.0 row still names
+`da2e197d9c0612322ed9763e29f3ea4e2fa70132`, the commit `v3.5.0` names. That round moved nothing in
+the distribution except this file.
+
+**THE DIGITAL SELECTIVE CALLING ADAPTER LANDS, 2026-12-25: `gmdss_dsc` as #52, the roster moves
+fifty to fifty-one, and no wire contract moves.** `gmdss_dsc` 1.0.0 reads one call of Recommendation
+ITU-R M.493-16 (12/2023), the digital selective calling of the maritime mobile service, and writes
+one Event. Its `payload.gmdss_dsc` is `gmdss-dsc-call/1`, a typed model in the adapter's module on
+the terms of decision D32 (a named, versioned payload contract, no schema change). The input is the
+call as the document itself writes one, its symbol numbers in the order of Tables A1-4.1 to A1-4.9.2
+with a space between two of them, or the parsed twin of that text; an expansion sequence of
+Recommendation ITU-R M.821-1 may follow. The document defines no other written form, and the
+sentence that carries a call between devices is in a standard that is sold and not held, so a
+sentence is refused by name. The error-check character is verified before any field is read, and a
+call that fails it is refused and never corrected. A damaged expansion sequence never costs the call
+before it: the call is read as if it stood alone, the block names the damage, and nothing of the
+sequence is read. A distress alert and a distress alert relay are an `ALERT`; an acknowledgement, a
+self-cancel, a test and every other call are a `STATUS_CHANGE`, and no severity is above the
+category the call states. A position is drawn only where the call states one, as WGS 84 with that
+recorded as an assumption, and not where the call states another datum; ten nines, no information
+and digits that name no place are three answers of their own. The time in a call has no date and
+gets none, so a call is read with an as-of context or refused. A symbol to which the document gives
+no meaning is carried by its number and named. No Entity is made, and no call is paired with
+another. Decisions D104 to D107 of `docs/adapter-expansion-implementation.md` record the choices, on
+D32 and D93. Both documents are pinned at `fixtures/gmdss_dsc/spec/gmdss_dsc_pin.json` and not
+carried, the licence class is `PUBLIC_GOVERNMENT` on the readings of
+`fixtures/gmdss_dsc/spec/gmdss_dsc_terms.json`, the binding is `standard-encoding` with claim
+`VERIFIED`, maturity L3, ingest only, and `evidence.available` false until a release attaches its
+records. Every fixture is synthetic. Outside the distribution: `manifests/gmdss_dsc.json`, the
+support matrix, the parser-safety and roster-count pages, `.gitattributes`,
+`gates/wheel_install.py`'s package-only list, the identifier convention of `CONTRIBUTING.md`, the
+new test module `test_cdm_gmdss_dsc_adapter.py`, the roster-pin tests, and the release notes'
+post-3.12.0 row. `SCHEMA_VERSION` stays at 3.2.0: no model, enum, published CDM schema or golden of
+the fifty moved, and `PACKAGE_VERSION` still reads `3.12.0`. **The version need is a MINOR**: an
+`Adapter` subclass, a module's public names and a fixture set appear and nothing is removed, so the
+next release is at least 3.13.0. No number is typed here.
 
 ### 3.12.0 — 2026-12-25 — five adapter modules land, `aixm45` as #47, `adexp` as #48, `oldi` as #49, `aidc` as #50 and `netrid` as #51, the roster moves forty-five to fifty, and no wire contract moves
 

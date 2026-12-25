@@ -1,0 +1,203 @@
+{
+  "adapter": {
+    "adapter_version": "1.0.0",
+    "binding": "standard-encoding",
+    "capabilities": {
+      "directions_exercised": [
+        "ingest"
+      ],
+      "limits": {
+        "absent_because": {
+          "max_decompressed_bytes": "this adapter inflates nothing",
+          "max_parse_seconds": "no wall-clock bound is enforced by this adapter; the conformance suite's parser worker kills a decode that overruns its deadline, and the byte bound makes every walk linear in a bounded input"
+        },
+        "declared_because": {
+          "max_depth": {
+            "enforced_at": "a parsed twin (a dict) is held to it by the base class's `enforce_depth_bound` before `to_cdm` runs; the text has no nesting",
+            "kind": "implementation_cap",
+            "source": "The deepest twin nests 5 containers (`expansion.fields[].data`), and 8 (`gmdss_dsc.MAX_DEPTH`) leaves room above it. This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_gmdss_dsc_adapter.py::test_a_twin_past_the_depth_bound_is_refused"
+          },
+          "max_input_bytes": {
+            "enforced_at": "`Adapter.__init_subclass__` wraps this class's own `to_cdm` with `enforce_input_bound` at class-definition time, and `gmdss_dsc._symbols` reads the same bound off the text",
+            "kind": "implementation_cap",
+            "source": "The document states no size for a written call. The longest call and expansion sequence it lays out are 51 characters, about 200 octets, so 4 KiB (`gmdss_dsc.MAX_INPUT_BYTES`) is about twenty times that. This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_input_bounds.py::test_every_adapter_refuses_one_octet_over_its_declared_bound"
+          },
+          "max_objects": {
+            "enforced_at": "`GmdssDscAdapter.to_cdm` builds one Event and nothing else",
+            "kind": "implementation_cap",
+            "source": "One call is one Event. This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_gmdss_dsc_adapter.py::test_every_call_is_one_event_of_its_own_kind"
+          }
+        },
+        "max_decompressed_bytes": null,
+        "max_depth": 8,
+        "max_input_bytes": 4096,
+        "max_objects": 1,
+        "max_parse_seconds": null
+      },
+      "message_types": [
+        "distress alert and distress alert relay: one ALERT Event",
+        "distress acknowledgement, distress self-cancel and distress alert relay acknowledgement: one STATUS_CHANGE Event",
+        "urgency, safety, routine and automatic connection calls, position requests, tests, polling and their acknowledgements: one STATUS_CHANGE Event"
+      ],
+      "unknown_fields": "preserved",
+      "unknown_fields_basis": "a call has no unknown field: its parts are the ones its table lays out, and a symbol without a meaning is carried by its number and named unassigned or reserved. A key a parsed twin holds that this adapter does not know is kept in the Event's structured residual and never read",
+      "wire": true
+    },
+    "claim_external_system": null,
+    "claim_status": "VERIFIED",
+    "constituents": [],
+    "direction": "ingest",
+    "evidence": {
+      "available": false
+    },
+    "format": {
+      "name": "Maritime digital selective calling (Recommendation ITU-R M.493)",
+      "version": "Recommendation ITU-R M.493-16 (12/2023)"
+    },
+    "id": "gmdss_dsc",
+    "license_class": "PUBLIC_GOVERNMENT",
+    "limitations": [
+      {
+        "id": "one-edition",
+        "notes": null,
+        "severity": null,
+        "summary": "calls are read as M.493-16 lays them out; an earlier edition's call with another layout is refused",
+        "unsupported_paths": []
+      },
+      {
+        "id": "sentence-form-not-read",
+        "notes": null,
+        "severity": null,
+        "summary": "the sentence that carries a call between devices is refused, because the standard that defines it is sold and not held; the input is the call's symbol numbers",
+        "unsupported_paths": []
+      },
+      {
+        "id": "characters-already-received",
+        "notes": null,
+        "severity": null,
+        "summary": "the ten-element characters, their check elements and the time diversity are the receiver's; only the error-check character is verified here, and that parity does not see two characters that changed places",
+        "unsupported_paths": []
+      },
+      {
+        "id": "as-of-context-required",
+        "notes": null,
+        "severity": null,
+        "summary": "a call states no time of its own, so it needs `GmdssDscAdapter(as_of=AsOf(instant, basis))`, and the time of a position stays hours and minutes without a date",
+        "unsupported_paths": []
+      },
+      {
+        "id": "datum-assumed",
+        "notes": null,
+        "severity": null,
+        "summary": "M.493 names no datum: a position is drawn as WGS 84 unless the call states another one, and then it is not drawn",
+        "unsupported_paths": []
+      },
+      {
+        "id": "position-is-the-callers",
+        "notes": null,
+        "severity": null,
+        "summary": "a position is what the caller stated, in whole minutes unless an expansion sequence refines it, and it may be up to 23.5 hours old",
+        "unsupported_paths": []
+      },
+      {
+        "id": "calls-not-paired",
+        "notes": null,
+        "severity": null,
+        "summary": "each call is translated alone: an acknowledgement or a self-cancel changes no earlier Event, and nothing says whether a distress is over",
+        "unsupported_paths": []
+      },
+      {
+        "id": "repeats-not-merged",
+        "notes": null,
+        "severity": null,
+        "summary": "a call sent again, or received by two stations, is another Event unless the symbols and the supplied instant are the same",
+        "unsupported_paths": []
+      },
+      {
+        "id": "caller-not-authenticated",
+        "notes": null,
+        "severity": null,
+        "summary": "the format has no authentication, and an identity is carried as digits: what kind of station it is, or whether it exists, is not checked",
+        "unsupported_paths": []
+      },
+      {
+        "id": "no-vessel-entity",
+        "notes": null,
+        "severity": null,
+        "summary": "no Entity is made for the caller or for the vessel in distress",
+        "unsupported_paths": []
+      },
+      {
+        "id": "area-not-drawn",
+        "notes": null,
+        "severity": null,
+        "summary": "the area a call is addressed to is typed and never a geometry",
+        "unsupported_paths": []
+      },
+      {
+        "id": "automatic-service-not-read",
+        "notes": null,
+        "severity": null,
+        "summary": "calls of the automatic telephone service (format specifier 123) and calls laid out in other Recommendations are refused",
+        "unsupported_paths": []
+      },
+      {
+        "id": "expansion-read-in-part",
+        "notes": null,
+        "severity": null,
+        "summary": "of an expansion sequence only the finer coordinates, their source and their datum are read; its other fields are carried as symbols",
+        "unsupported_paths": []
+      },
+      {
+        "id": "damaged-expansion-not-read",
+        "notes": null,
+        "severity": null,
+        "summary": "behind a damaged expansion sequence the call is read as if it stood alone; the sequence is named damaged and its symbols are carried, but nothing of it is read",
+        "unsupported_paths": []
+      },
+      {
+        "id": "other-gmdss-services-not-read",
+        "notes": null,
+        "severity": null,
+        "summary": "NAVTEX and the satellite safety services are not read",
+        "unsupported_paths": []
+      },
+      {
+        "id": "synthetic-fixtures-only",
+        "notes": null,
+        "severity": null,
+        "summary": "every fixture is synthetic, written from the pinned documents",
+        "unsupported_paths": []
+      },
+      {
+        "id": "evidence-availability",
+        "notes": null,
+        "severity": null,
+        "summary": "the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false because no published distribution carries this adapter yet, and it says nothing about what the wheel contains",
+        "unsupported_paths": []
+      }
+    ],
+    "limitations_empty_reason": null,
+    "maturity": {
+      "basis": "L3 PROVENANCE VERIFIED, from evidence that runs today: `python -m synapse_cdm.harness --adapter gmdss_dsc` reports translate, schema, provenance, lossless (basis: ledger, MAPPINGS declared, no LOST leaf) and golden PASS on every fixture. Every fixture is synthetic, and the document has no machine-readable form to validate one against. L4 is NOT declared: the adapter is ingest-only, so the roundtrip check is inapplicable rather than passed.",
+      "external_exercise": null,
+      "level": "L3"
+    },
+    "name": "Maritime digital selective calling translator",
+    "payload_adapter": null,
+    "profiles": [],
+    "residual": "structured"
+  },
+  "api": {
+    "version": "3"
+  },
+  "cdm": {
+    "schema_version": "3.2.0",
+    "supported": "3.x"
+  },
+  "manifest_schema_version": "2.1.0",
+  "schema_id": "synapse.adapter-manifest/v1"
+}

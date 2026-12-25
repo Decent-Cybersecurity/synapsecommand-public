@@ -50,6 +50,7 @@ Every row below is read off one adapter's `metadata` — the same declaration `m
 | `frost_observations` | MET Norway Frost ObservationResponse (GET /observations/v0.jsonld) | Frost API v0 (apiVersion "v0"), as documented at https://frost.met.no/concepts2.html | `standard-encoding` | `ingest` (ingest) | `.jsonld`, `.parsed.json` | `L3` | `PUBLIC_GOVERNMENT` |
 | `geojson` | GeoJSON | RFC 7946 (August 2016) | `standard-encoding` | `bidirectional` (ingest, egress) | `.json` | `L4` | `OPEN` |
 | `geopackage` | GeoPackage | 1.4.0 (OGC 12-128r19) | `standard-encoding` | `ingest` (ingest) | `.gpkg`, `.parsed.json` | `L3` | `OPEN` |
+| `gmdss_dsc` | Maritime digital selective calling (Recommendation ITU-R M.493) | Recommendation ITU-R M.493-16 (12/2023) | `standard-encoding` | `ingest` (ingest) | `.dsc`, `.parsed.json` | `L3` | `PUBLIC_GOVERNMENT` |
 | `gmti` | STANAG 4607 / AEDP-4607 — NATO Ground Moving Target Indicator Format (GMTIF) | AEDP-4607 Edition A Version 1 | `standard-encoding` | `bidirectional` (ingest, egress) | `.gmti`, `.parsed.json` | `L3` | `PUBLIC_GOVERNMENT` |
 | `grib2` | GRIB2 (WMO FM 92 GRIB edition 2) | GRIB edition 2, read against NCEP's WMO GRIB2 Documentation version 37.0.0 (2026-06-01) | `standard-encoding` | `ingest` (ingest) | `.grb2`, `.parsed.json` | `L3` | `PUBLIC_GOVERNMENT` |
 | `iem_n0q` | IEM NEXRAD N0Q composite PNG (W3C PNG, IEM product composite_n0q) | Portable Network Graphics (PNG) Specification (Third Edition), W3C Recommendation 24 June 2025; IEM composite_n0q at 12200 x 5400 cells, the grid IEM has published since 2014-08-08 | `standard-encoding` | `ingest` (ingest) | `.parsed.json`, `.png` | `L3` | `OPEN` |
@@ -109,6 +110,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 | `frost_observations` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | NOT_APPLICABLE — ingest only, no egress leg to round-trip | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
 | `geojson` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | internal — check E, this package encoding and decoding on both legs; not independence | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
 | `geopackage` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | NOT_APPLICABLE — ingest only, no egress leg to round-trip | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
+| `gmdss_dsc` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | NOT_APPLICABLE — ingest only, no egress leg to round-trip | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
 | `gmti` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | internal — check E, this package encoding and decoding on both legs; not independence | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
 | `grib2` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | NOT_APPLICABLE — ingest only, no egress leg to round-trip | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
 | `iem_n0q` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | NOT_APPLICABLE — ingest only, no egress leg to round-trip | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
@@ -764,6 +766,36 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - ingest only: `from_cdm` is the base class's refusal (`NotImplementedError`), the manifest advertises no egress, and no GeoPackage is ever written. The cross-format path is the GeoJSON adapter's export (examples/geopackage_to_geojson)
 - the evidence RECORD for this adapter is not IN the distribution: `evidence/` is untracked and unpackaged. `evidence.available` is true because 3.1.0 is the first release carrying this adapter and its pipeline generates the records for every shipped adapter and attaches them to the `v3.1.0` Release as `evidence-3.1.0.tar.gz`, retrievable by a third party; it says nothing about what the wheel contains, and a tag that released nothing carries this sentence to nobody
 - of §3.5's five resource limits this adapter enforces THREE — `max_input_bytes` and `max_depth` by the base class before decode, and `max_objects` (the row count) in this module before any row is fetched — plus a per-value size, a coordinate count and an output estimate the manifest schema has no field for. The other two are absent with their reasons in `capabilities.limits.absent_because`
+
+### `gmdss_dsc` — Maritime digital selective calling translator
+
+**Format.** Maritime digital selective calling (Recommendation ITU-R M.493), Recommendation ITU-R M.493-16 (12/2023). **Binding** `standard-encoding`. No profile declared.
+
+**Message families implemented.**
+
+- distress alert and distress alert relay: one ALERT Event
+- distress acknowledgement, distress self-cancel and distress alert relay acknowledgement: one STATUS_CHANGE Event
+- urgency, safety, routine and automatic connection calls, position requests, tests, polling and their acknowledgements: one STATUS_CHANGE Event
+
+**Exclusions and limitations, as declared.**
+
+- calls are read as M.493-16 lays them out; an earlier edition's call with another layout is refused
+- the sentence that carries a call between devices is refused, because the standard that defines it is sold and not held; the input is the call's symbol numbers
+- the ten-element characters, their check elements and the time diversity are the receiver's; only the error-check character is verified here, and that parity does not see two characters that changed places
+- a call states no time of its own, so it needs `GmdssDscAdapter(as_of=AsOf(instant, basis))`, and the time of a position stays hours and minutes without a date
+- M.493 names no datum: a position is drawn as WGS 84 unless the call states another one, and then it is not drawn
+- a position is what the caller stated, in whole minutes unless an expansion sequence refines it, and it may be up to 23.5 hours old
+- each call is translated alone: an acknowledgement or a self-cancel changes no earlier Event, and nothing says whether a distress is over
+- a call sent again, or received by two stations, is another Event unless the symbols and the supplied instant are the same
+- the format has no authentication, and an identity is carried as digits: what kind of station it is, or whether it exists, is not checked
+- no Entity is made for the caller or for the vessel in distress
+- the area a call is addressed to is typed and never a geometry
+- calls of the automatic telephone service (format specifier 123) and calls laid out in other Recommendations are refused
+- of an expansion sequence only the finer coordinates, their source and their datum are read; its other fields are carried as symbols
+- behind a damaged expansion sequence the call is read as if it stood alone; the sequence is named damaged and its symbols are carried, but nothing of it is read
+- NAVTEX and the satellite safety services are not read
+- every fixture is synthetic, written from the pinned documents
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false because no published distribution carries this adapter yet, and it says nothing about what the wheel contains
 
 ### `gmti` — STANAG 4607 GMTIF
 

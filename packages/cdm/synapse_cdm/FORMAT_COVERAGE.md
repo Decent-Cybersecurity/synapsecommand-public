@@ -130,6 +130,8 @@ run is a guess with a table around it.
 | `aidc 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the Event holds the header, the text and its fields verbatim (`residual.data`) (landed 2026-12-25) |
 | `netrid 1.0.0` | implemented by `adapters/netrid.py`, with a response fixture as its octets, its parsed twin and a golden file each (landed 2026-12-25) |
 | `netrid 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: each object holds the response with its own flight or cluster and no other, verbatim (landed 2026-12-25) |
+| `gmdss_dsc 1.0.0` | implemented by `adapters/gmdss_dsc.py`, with a digital selective call fixture as its symbol numbers, its parsed twin and a golden file each (landed 2026-12-25) |
+| `gmdss_dsc 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the Event holds every symbol of the call verbatim, under the names of the document (`residual.data.call`, `residual.data.expansion`, `residual.data.damaged_expansion`) (landed 2026-12-25) |
 
 **What `· provisional` qualifies, precisely.** It is a statement about the **XML element name**,
 not about the mapping. The normative XSD is distributed through NATO national representatives
@@ -366,6 +368,7 @@ friendly-force-tracking document to arrive. The next park gets the same treatmen
 | 49 | `oldi` | shipped | `adapters/oldi.py`, whose docstring claims the ordinal, `fixtures/oldi/README.md` and `fixtures/oldi/spec/oldi_pin.json`. One message of EUROCONTROL-SPEC-106 Edition 6.0 becomes one `STATUS_CHANGE` Event carrying the `oldi-message/1` block, whose role says whether the message notifies, co-ordinates, transfers, cancels, requests, proposes or answers; ingest only, on the reader of `adexp`, the thirty-first `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 | 50 | `aidc` | shipped | `adapters/aidc.py`, whose docstring claims the ordinal, `fixtures/aidc/README.md` and `fixtures/aidc/spec/aidc_pin.json`. One message of the Pan Regional (NAT and APAC) ICD for AIDC, Version 1.0, with its header becomes one Event carrying the `aidc-message/1` block, `PLAN_INJECT` for a current flight plan and `STATUS_CHANGE` for the other twenty; ingest only, the thirty-second `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 | 51 | `netrid` | shipped | `adapters/netrid.py`, whose docstring claims the ordinal, `fixtures/netrid/README.md` and `fixtures/netrid/spec/netrid_pin.json`, which records it beside the adapter's name. One response of the InterUSS Remote ID Display Data Observation interface 0.3.0 becomes one Entity per flight and one ANNOTATION PlanObject per cluster, or one Entity for a flight's details; ingest only, the thirty-third `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
+| 52 | `gmdss_dsc` | shipped | `adapters/gmdss_dsc.py`, whose docstring claims the ordinal, `fixtures/gmdss_dsc/README.md` and `fixtures/gmdss_dsc/spec/gmdss_dsc_pin.json`. One call of Recommendation ITU-R M.493-16 becomes one Event carrying the `gmdss-dsc-call/1` block: an `ALERT` for a distress alert or its relay and a `STATUS_CHANGE` for every other call, never more severe than the category it states; ingest only, the thirty-fourth `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 
 `tests/test_cdm_ordinals.py` treats this table as the authority and checks every other site against
 it: one adapter per ordinal, one ordinal per adapter, and a Phase 1 ordinal permitted to have no
@@ -431,6 +434,8 @@ one change and never at Phase 1 here, so the count still stays at one.
 `aidc` at #50 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 `netrid` at #51 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
+one change and never at Phase 1 here, so the count still stays at one.
+`gmdss_dsc` at #52 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 
 ## Cursor-on-Target (TAK) — ingest and egress
@@ -16605,6 +16610,56 @@ reads a list as a Track (`legion`) rests on each element stating its own.
 **Values the interface cannot state** are null or `UNKNOWN` with the reason on the object:
 affiliation, confidence, the end of validity, how the position was obtained and its one-sigma
 accuracy.
+
+## Maritime digital selective calling, Recommendation ITU-R M.493-16 (12/2023) — ingest only
+
+`gmdss_dsc` is #52 in the ordinal table: `adapters/gmdss_dsc.py`, ingest only, the thirty-fourth adapter
+to declare `residual: structured`, landed 2026-12-25. It reads one call, as the symbol numbers of Table A1-1
+or as the parsed twin `gmdss_dsc.twin_of` builds, and writes one Event whose `payload.gmdss_dsc` is
+`gmdss-dsc-call/1`, a typed block in the adapter's module. No CDM field was added for it.
+
+**An alert, a relay and an acknowledgement stay apart.** Only a distress alert and a distress alert
+relay are an `ALERT`. A test is never one, whatever category it carries, and no severity is above the
+one the category states.
+
+**What is not stated is not made up.** Ten nines, symbol 126 and digits that name no place are three
+answers beside a position, and none of them is 0 N 0 E. The time in a call is hours and minutes, and it
+gets no date.
+
+**A call that fails its check is refused, and a damaged expansion sequence costs no call.** The
+error-check character is computed over the call, and no symbol is corrected. The expansion sequence is
+optional and has a check of its own. Behind a damaged one the call is read as if it stood alone, the
+block says `damaged` with the reason, and nothing of the sequence is read.
+
+The documents are not in this repository; `fixtures/gmdss_dsc/spec/gmdss_dsc_pin.json` records them by
+digest and `fixtures/gmdss_dsc/spec/gmdss_dsc_terms.json` the publisher's terms. Fixtures:
+`fixtures/gmdss_dsc/`, written by its `spec/build_fixtures.py`.
+
+| M.493 | CDM field | Status | Notes |
+|---|---|---|---|
+| the kind of the call, read from the format specifier, the category, the first telecommand and the end of sequence | `Event.event_type`, `Event.payload` | `gmdss_dsc 1.0.0` | Tables A1-4.1 to A1-4.9.2. `ALERT` for a distress alert and a distress alert relay, `STATUS_CHANGE` for every other. `table` names the table, and `departures` what no row of it has |
+| category (section 6) | `Event.severity`, `Event.payload` | `gmdss_dsc 1.0.0` | distress CRITICAL, urgency WARNING, safety ADVISORY, routine and the automatic connection system INFO, and INFO for a symbol without a meaning. A test, a position call, a polling call and a self-cancel are INFO |
+| the as-of context given to the adapter | `Event.observed_at`, `SourceRef.transformations` | `gmdss_dsc 1.0.0` | A call states no time of its own: `GmdssDscAdapter(as_of=AsOf(instant, basis))`, or it is refused `no-call-time` |
+| self-identification, the instant and the symbols | `Event.source_ids`, `Event.event_id` | `gmdss_dsc 1.0.0` | M.493 gives a call no identifier. The same call at the same instant is the same Event |
+| distress coordinates, message 2 with the prefix 55, the position of an acknowledgement (sections 8.1.2 and 8.3.2) | `Event.geometry`, `Event.payload` | `gmdss_dsc 1.0.0` | A point where the position is stated and no other datum than WGS 84 is; `no_geometry` gives the reason otherwise. Whole minutes, and `resolution_minutes` says so |
+| time (section 8.1.3) | `Event.payload` | `gmdss_dsc 1.0.0` | UTC hours and minutes at which the position was valid. 8888 is `not-included` |
+| address, self-identification, distress identification (sections 5 and 8.4) | `Event.payload` | `gmdss_dsc 1.0.0` | Nine digits as text, and the tenth where it is not zero. Symbol 126 five times is `no-information`. No Entity is made |
+| the address of a call to an area (section 5.3) | `Event.payload` | `gmdss_dsc 1.0.0` | `addressed_area`: the north-west corner and the two sides in degrees. Never a geometry |
+| nature of distress, telecommands, subsequent communications (Table A1-3) | `Event.payload` | `gmdss_dsc 1.0.0` | The symbol, its meaning, and `assigned`, `unassigned` or `reserved`. A reason to be unable to comply is read only after telecommand 104 |
+| channel or frequency (Table A1-5) | `Event.payload` | `gmdss_dsc 1.0.0` | Hertz, in steps of 100 or of 10, or the channel. What the called station receives comes first |
+| end of sequence, error-check character (sections 9 and 10) | `Event.payload` | `gmdss_dsc 1.0.0` | Whether an answer is asked for or given, and the check, which was verified |
+| expansion specifiers 100 and 101 (Rec. ITU-R M.821-1) | `Event.geometry`, `Event.payload` | `gmdss_dsc 1.0.0` | Ten thousandths of a minute, the source of the position and its datum |
+| expansion specifiers 102 to 106 | `Event.payload` | `gmdss_dsc 1.0.0` | Named, and carried as symbols: the speed, the course, a further identification, a finer area, the persons on board |
+| an expansion sequence that has no proper end, fails its check, opens with no specifier, or states its position data in another length or twice | `Event.payload`, `SourceRef.transformations` | `gmdss_dsc 1.0.0` | `expansion.status` is `damaged` and `expansion.damage` the reason; `none` and `read` are the other two answers. The position stays in whole minutes, on no stated datum |
+| every symbol of the call and of its expansion sequence, damaged or not | `Event.residual` | `gmdss_dsc 1.0.0 · residual` | The whole twin, under the names of the document |
+| a key of a parsed twin that is not one of those names | `Event.residual` | `gmdss_dsc 1.0.0 · residual` | Kept where it stands, and never read |
+| a symbol without a meaning where no layout depends on it | `Event.payload` | `gmdss_dsc 1.0.0` | `unassigned` or `reserved`, with its number |
+| format specifiers 103, 110, 121 and 124, or one without a meaning | — | refused | `undefined-format-specifier`: no table of this edition lays the call out |
+| format specifier 123 | — | refused | `automatic-service`: Tables A1-4.10.1 and A1-4.10.2 are not read |
+| a call that fails its check, is cut or has another length | — | refused | `ecc-mismatch`, `no-end-of-sequence`, `format-specifier-not-twice`, `bad-length` |
+| the category distress without an acknowledgement or a relay; a symbol above 99 in a number | — | refused | `undefined-distress-call`, `undefined-message-2`, `not-decimal` |
+| the sentence that carries a call between devices, the ten-element characters, a second call | — | refused | `sentence-form`, `bad-symbol`, `more-than-one-call` |
+| egress | — | refused | Ingest only: `from_cdm` is the base class's refusal and the manifest advertises no egress |
 
 ## Gaps, and what each one costs
 

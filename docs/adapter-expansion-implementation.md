@@ -3002,6 +3002,83 @@ document with room — the deepest XML nests 15 elements and the deepest JSON tw
 - **Covering tests.** The personal data, cluster and recent path tests of
   `tests/test_cdm_netrid_adapter.py`.
 
+### D104 — `gmdss_dsc`: the call as its own symbol numbers, and not the sentence that carries it
+
+- **What.** The `gmdss_dsc` adapter reads one digital selective call of Recommendation ITU-R M.493-16
+  as the numbers of its characters, `00` to `127`, in the order of Tables A1-4.1 to A1-4.9.2, with a
+  space or a line break between two of them, or as the parsed twin of that text. An expansion sequence
+  of Recommendation ITU-R M.821-1 may follow. `fixtures/gmdss_dsc/spec/gmdss_dsc_pin.json` states both
+  documents and every open reading.
+- **Why.** The document defines a sequence of numbered characters and writes one that way itself
+  (section 8.3.3); it defines no file and no message that holds a call. The sentence between a receiver
+  and other equipment is in standards that are sold and not held, so it is refused by name. The dot
+  pattern, the phasing, the three check elements of each character and the time diversity are over
+  once a character has a number, so the only check left to make here is the error-check character.
+- **Alternatives.** The sentence, from public descriptions of it (no source to pin). The ten elements of
+  each character (the receiver's work, and no equipment hands them on).
+- **Covering tests.** `tests/test_cdm_gmdss_dsc_adapter.py`: one alert worked out by hand from the
+  tables, element by element, and the tables against the pin.
+
+### D105 — A test is never an alert, and no severity is above the category a call states
+
+- **What.** An Event is an `ALERT` for a distress alert and for a distress alert relay, and a
+  `STATUS_CHANGE` for every other call. Severity follows the category: distress CRITICAL, urgency
+  WARNING, safety ADVISORY, routine and the automatic connection system INFO. A test, a position call,
+  a polling call and a self-cancel are INFO. The block's `kind` keeps all of them apart.
+- **Why.** An acknowledgement says that somebody has the alert, so a second alert would be a second
+  distress; section 12.1.2 still counts it as a distress call, and it keeps that severity. A test is
+  sent in the category safety and announces nothing. Section 8.6 makes a self-cancel out of an
+  acknowledgement whose two identities are equal, and says nothing about whether the distress is over.
+- **Alternatives.** Refusing a combination that no table lists (a call that is whole and readable would
+  be lost). It is read, and `departures` names it. Pairing an acknowledgement with its alert (state
+  between calls, which no adapter holds).
+- **Covering tests.** `test_no_call_is_an_alert_or_more_severe_than_it_states`, over every address,
+  category, telecommand and end of sequence that has a layout.
+
+### D106 — A position is the caller's statement, on a datum the document does not name
+
+- **What.** The coordinates of a call are a geometry, written as WGS 84, and `source.transformations`
+  records that the call names no datum. Where an expansion sequence states another datum, or an invalid
+  source, nothing is drawn. Ten nines, symbol 126, a refusal to give the position and digits that name no
+  place are four answers beside `stated`, without coordinates. The time of a position stays hours and
+  minutes, and whoever hands the call over states the instant (`AsOf`, decision D93).
+- **Why.** A distress position is what a call is sent for, and M.493 gives it in whole minutes: a minute
+  is up to 1.9 km, and an unnamed datum moves a point by some hundreds of metres. Decision D98 draws nothing
+  for AIXM 4.5 without WGS-84; that format has a field for the datum, so a document that names another
+  one, or none, has told its reader so. A call has no such field.
+- **Alternatives.** No geometry without a stated datum (every alert without an expansion sequence would
+  have no place). A date for the position's time taken from the as-of instant (the position may be
+  23.5 hours old, so the day would be a guess).
+- **Covering tests.** The position, datum and time tests of the same module.
+
+### D107 — A symbol without a meaning is carried by its number, and only the call's own check refuses it
+
+- **What.** A nature of distress, a category or a telecommand to which Table A1-3 gives no meaning is
+  carried with its number as `unassigned` or `reserved`. A format specifier or an end of sequence that
+  gives no layout refuses the call, and so does an error-check character of the call that does not
+  match. A damaged expansion sequence refuses nothing: the call is read as if it stood alone, with its
+  position in whole minutes, `expansion.status` is `damaged` with the reason, `source.transformations`
+  says it in words, and the symbols are in the residual as received. Of such a sequence nothing is read,
+  not even a field before the damage. It is damaged when it has no proper end, fails its check, opens
+  with no specifier, or states its position data in another length or twice. A second call behind the
+  first is still refused.
+- **Why.** Note 1 of the table tells the radio to reject an unassigned symbol. A translator that did so
+  would drop a distress alert for one symbol, and one that chose the nearest meaning would invent the
+  distress. The check finds any one wrong character and misses two that changed places, so nothing is
+  repaired on its strength. Section 11.4 sends an expansion sequence right behind a distress alert, so an
+  alert with one is the normal case and damage to it is to be expected. M.821-1 makes the sequence
+  optional, gives it a check of its own and considers that it need not derogate the normal functioning of
+  calls.
+- **Alternatives.** Refusing the whole input with a text that says the call before it is whole (one wrong
+  symbol in an optional part would cost an intact distress alert). Reading the fields before the damage
+  (the check covers the sequence as a whole, so it vouches for none of them). Calling whatever opens with
+  one number twice a second call: 102 is the format specifier of an area and also the specifier of the
+  speed, so there a second call has to be as long as the shortest call, 20 characters, and an expansion
+  sequence has at most 19.
+- **Covering tests.** The symbol test over 100 to 127, `test_one_wrong_symbol_of_a_call_is_always_refused`,
+  `test_no_single_change_or_cut_of_an_expansion_costs_the_call_or_is_read`, and the damage test over
+  several thousand calls.
+
 ## Progress
 
 ### Phase 0 — Baseline, source pins and normative resources — COMPLETE (2026-09-20)

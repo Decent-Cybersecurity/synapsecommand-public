@@ -1,0 +1,63 @@
+{
+  "call": {
+    "format_specifier": [
+      120,
+      120
+    ],
+    "address": [
+      0,
+      29,
+      90,
+      0,
+      10
+    ],
+    "category": 108,
+    "self_identification": [
+      29,
+      90,
+      0,
+      10,
+      10
+    ],
+    "telecommands": [
+      121,
+      126
+    ],
+    "message_2": [
+      5,
+      71,
+      20,
+      22,
+      45,
+      126
+    ],
+    "time": [
+      8,
+      15
+    ],
+    "end_of_sequence": 122,
+    "error_check_character": 119,
+    "closing_end_of_sequence": [
+      122,
+      122
+    ]
+  },
+  "expansion": {
+    "fields": [
+      {
+        "specifier": 101,
+        "data": [
+          3,
+          25,
+          1
+        ]
+      }
+    ],
+    "end_of_sequence": 122,
+    "error_check_character": 4,
+    "closing_end_of_sequence": [
+      122,
+      122
+    ]
+  }
+}

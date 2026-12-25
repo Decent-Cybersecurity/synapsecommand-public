@@ -1,0 +1,124 @@
+[
+  {
+    "event_id": "8a7225db-876f-5d80-8cd5-53ed50bdf980",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T08:20:00.000Z",
+    "oes": null,
+    "payload": {
+      "gmdss_dsc": {
+        "called_station_receives": {
+          "channel": 16,
+          "channel_use": "Radio Regulations Appendix 18",
+          "digits": "900016",
+          "kind": "vhf-channel"
+        },
+        "caller": {
+          "mmsi": "299000101",
+          "status": "stated"
+        },
+        "category": {
+          "meaning": "urgency",
+          "status": "assigned",
+          "symbol": 110
+        },
+        "contract": "gmdss-dsc-call/1",
+        "end_of_sequence": {
+          "meaning": "end of sequence",
+          "status": "assigned",
+          "symbol": 127
+        },
+        "error_check_character": 12,
+        "expansion": {
+          "status": "none"
+        },
+        "first_telecommand": {
+          "meaning": "F3E/G3E all modes telephony",
+          "status": "assigned",
+          "symbol": 100
+        },
+        "format_specifier": {
+          "meaning": "all ships",
+          "status": "assigned",
+          "symbol": 116
+        },
+        "kind": "urgency-call",
+        "no_geometry": "no-position-in-the-call",
+        "second_telecommand": {
+          "meaning": "no information",
+          "status": "assigned",
+          "symbol": 126
+        },
+        "table": "A1-4.5"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "call": {
+          "category": 110,
+          "closing_end_of_sequence": [
+            127,
+            127
+          ],
+          "end_of_sequence": 127,
+          "error_check_character": 12,
+          "format_specifier": [
+            116,
+            116
+          ],
+          "message_2": [
+            90,
+            0,
+            16,
+            126,
+            126,
+            126
+          ],
+          "self_identification": [
+            29,
+            90,
+            0,
+            10,
+            10
+          ],
+          "telecommands": [
+            100,
+            126
+          ]
+        }
+      },
+      "namespace": "Maritime digital selective calling (Recommendation ITU-R M.493)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "WARNING",
+    "source": {
+      "adapter": "gmdss_dsc",
+      "adapter_version": "1.0.0",
+      "format_name": "Maritime digital selective calling (Recommendation ITU-R M.493)",
+      "format_version": "Recommendation ITU-R M.493-16 (12/2023)",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "GMDSS_DSC",
+      "transformations": [
+        "event_id: the self-identification, the as-of instant and the whole symbol sequence; M.493 gives a call no identifier",
+        "observed_at: a call states no time of its own; the as-of context given to the adapter: the hour the synthetic fixtures are set at"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "299000101@2026-12-28T08:20:00.000Z#116-116-110-29-90-00-10-10-100-126-90-00-16-126-126-126-127-12-127-127",
+        "system": "GMDSS_DSC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

@@ -1,0 +1,626 @@
+{
+  "what_this_is": "The pinned identity of the two documents the digital selective calling row set in FORMAT_COVERAGE.md was read from, plus what a later reader needs and cannot get from the row set.",
+  "adapter": {
+    "name": "gmdss_dsc",
+    "phase": "Documents, row set and code landed in one change: adapters/gmdss_dsc.py.",
+    "ordinal_is_held_elsewhere": "The table in FORMAT_COVERAGE.md, 'The adapter ordinals, and the reserved-ordinal rule'. Not repeated here, so it cannot disagree.",
+    "fixture_directory": "gmdss_dsc"
+  },
+  "source": {
+    "document": "Digital selective-calling system for use in the maritime mobile service",
+    "document_identifier": "ITU-R M.493-16 (12/2023)",
+    "edition": "M.493-16",
+    "edition_date_as_the_document_states_it": "12/2023",
+    "status": "In force (Main), on the page of the series",
+    "retrieved_at": "2026-12-25T21:00:06Z",
+    "retrieved_from": "https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.493-16-202312-I!!PDF-E.pdf, linked from https://www.itu.int/rec/R-REC-M.493/en",
+    "bytes": 2256797,
+    "sha256": "b4e6013f038ca900491c1fb1a82edbc57739adb949100cbd4841d25cb48196f7",
+    "pages": 68,
+    "local_path": "fixtures/gmdss_dsc/spec/itu-r-m.493-16.pdf",
+    "verification_performed": [
+      "SHA-256 and byte count computed from the file as downloaded.",
+      "Page count read from the page tree: 68.",
+      "Annex 1, sections 1 to 12 and Tables A1-1 to A1-7, read from this copy.",
+      "Table A1-1 cut from this copy by a script: all 128 rows follow the rule section 1.1.1 gives for the three check elements."
+    ]
+  },
+  "the_pin_IS_the_current_edition": {
+    "availability_check": {
+      "edition": "M.493-16",
+      "offered": true,
+      "checked_on": "2026-12-25",
+      "what_was_checked": "The page of the series M.493, the second URL in source.retrieved_from.",
+      "result": "Edition M.493-16 is the only one the page lists as in force; every earlier one is listed as superseded.",
+      "what_is_NOT_claimed": "That no revision is in preparation."
+    }
+  },
+  "a_second_document_is_needed_to_read_an_expansion_sequence": {
+    "document": "Optional expansion of the digital selective-calling system for use in the maritime mobile service",
+    "document_identifier": "ITU-R M.821-1 (02/97)",
+    "status": "In force (Main), on the page of the series",
+    "retrieved_at": "2026-12-25T21:05:03Z",
+    "retrieved_from": "https://www.itu.int/dms_pubrec/itu-r/rec/m/R-REC-M.821-1-199702-I!!PDF-E.pdf, linked from https://www.itu.int/rec/R-REC-M.821/en",
+    "bytes": 123496,
+    "sha256": "c76e61f2e66386b23893ecb0732ef5a23a28787de1da0dec6416473ad92f7322",
+    "pages": 7,
+    "read": "Sections 2 and 3 and Tables 1 to 5."
+  },
+  "licence_terms": {
+    "licence_class": "PUBLIC_GOVERNMENT",
+    "what_the_document_says": "M.493-16: its second page reserves all rights to the International Telecommunication Union and lets no part be reproduced without the Union's written permission. M.821-1 states no terms of its own.",
+    "what_the_publisher_offers": "A free download of both documents from its public site, with no account and no agreement.",
+    "consequence": "Neither is redistributed, and no table of either is copied: the symbol list below is numbers and this package's short words. The record of the terms is spec/gmdss_dsc_terms.json."
+  },
+  "what_the_document_defines": {
+    "symbols": {
+      "locus": "Table A1-3, and section 6.3 for the category 106. Written from the held copy, apart from the adapter; `tests/test_cdm_gmdss_dsc_adapter.py` holds the adapter to it over 100 to 127. A symbol in neither list is unassigned.",
+      "reserved_is": "A cell that holds a note and no meaning.",
+      "columns": {
+        "category": {
+          "meanings": {
+            "100": "routine",
+            "106": "automatic connection system",
+            "108": "safety",
+            "110": "urgency",
+            "112": "distress"
+          },
+          "reserved": [
+            103
+          ]
+        },
+        "nature_of_distress": {
+          "meanings": {
+            "100": "fire, explosion",
+            "101": "flooding",
+            "102": "collision",
+            "103": "grounding",
+            "104": "listing, in danger of capsizing",
+            "105": "sinking",
+            "106": "disabled and adrift",
+            "107": "undesignated distress",
+            "108": "abandoning ship",
+            "109": "piracy/armed robbery attack",
+            "110": "man overboard",
+            "126": "no information"
+          },
+          "reserved": []
+        },
+        "first_telecommand": {
+          "meanings": {
+            "100": "F3E/G3E all modes telephony",
+            "101": "F3E/G3E duplex telephony",
+            "103": "polling",
+            "104": "unable to comply",
+            "105": "end of call",
+            "106": "data",
+            "109": "J3E telephony",
+            "110": "distress acknowledgement",
+            "112": "distress alert relay",
+            "113": "F1B/J2B direct printing, FEC",
+            "115": "F1B/J2B direct printing, ARQ",
+            "118": "test",
+            "121": "ship position or location registration updating",
+            "126": "no information"
+          },
+          "reserved": [
+            111,
+            116,
+            117,
+            119,
+            120,
+            122,
+            123,
+            124,
+            125,
+            127
+          ]
+        },
+        "second_telecommand": {
+          "meanings": {
+            "101": "congestion at maritime switching centre",
+            "110": "ships and aircraft of States not parties to an armed conflict",
+            "111": "medical transports",
+            "112": "pay-phone/public call office",
+            "113": "facsimile/data according to Rec. ITU-R M.1081",
+            "120": "no remaining ACS sequential transmission",
+            "121": "1 time remaining ACS sequential transmission",
+            "122": "2 times remaining ACS sequential transmission",
+            "123": "3 times remaining ACS sequential transmission",
+            "124": "4 times remaining ACS sequential transmission",
+            "125": "5 times remaining ACS sequential transmission",
+            "126": "no information"
+          },
+          "reserved": [
+            115,
+            116,
+            117,
+            118,
+            119,
+            127
+          ]
+        },
+        "second_telecommand_after_104": {
+          "meanings": {
+            "100": "no reason given",
+            "101": "congestion at maritime switching centre",
+            "102": "busy",
+            "103": "queue indication",
+            "104": "station barred",
+            "105": "no operator available",
+            "106": "operator temporarily unavailable",
+            "107": "equipment disabled",
+            "108": "unable to use proposed channel",
+            "109": "unable to use proposed mode",
+            "110": "ships and aircraft of States not parties to an armed conflict",
+            "111": "medical transports",
+            "112": "pay-phone/public call office",
+            "113": "facsimile/data according to Rec. ITU-R M.1081",
+            "120": "no remaining ACS sequential transmission",
+            "121": "1 time remaining ACS sequential transmission",
+            "122": "2 times remaining ACS sequential transmission",
+            "123": "3 times remaining ACS sequential transmission",
+            "124": "4 times remaining ACS sequential transmission",
+            "125": "5 times remaining ACS sequential transmission",
+            "126": "no information"
+          },
+          "reserved": [
+            115,
+            116,
+            117,
+            118,
+            119,
+            127
+          ]
+        }
+      }
+    },
+    "written_form": {
+      "locus": "Table A1-1 and section 8.3.3",
+      "read_as": "A call is a sequence of symbol numbers, 00 to 127. The document writes one as numbers with a space between them, and defines no file and no message that holds one."
+    },
+    "error_check": {
+      "locus": "Section 10.2, and section 2.2.2 of M.821-1",
+      "read_as": "Even vertical parity over the information characters, with one format specifier and one end of sequence. The expansion sequence has its own, over its fields and one end."
+    },
+    "layouts": {
+      "locus": "Tables A1-4.1 to A1-4.9.2 (Tables A1-4.10.1 and A1-4.10.2 are the automatic service, not read)",
+      "read_as": "The order of the parts in `gmdss_dsc.PARTS`. A frequency or position message is six characters, eight where it holds two frequencies in multiples of 10 Hz."
+    },
+    "position_and_time": {
+      "locus": "Sections 8.1.2, 8.1.3 and 5.3",
+      "read_as": "A quadrant, degrees and whole minutes; the time is UTC hours and minutes at which the position was valid."
+    }
+  },
+  "what_the_document_does_not_define": [
+    "A day, for any time in a call, and an identifier of the call.",
+    "A datum for a position.",
+    "The sentence that carries a call between devices: section 12.6 names the standard series, which is sold and not pinned here.",
+    "What kind of station an identity belongs to: Rec. ITU-R M.585 does, and it is not read.",
+    "The kinds and severities of this package."
+  ],
+  "not_committed": {
+    "the_pdfs_are_not_in_git": true,
+    "why": "Same rule as every pin here: .gitignore refuses `*.pdf`, the wheel excludes it, and a clone gets this record."
+  },
+  "ambiguity_register": {
+    "convention": "Numbered from 1 within this row set. A number here is not the same number in another section's register. `disposition` is what the adapter does.",
+    "entries": {
+      "1": {
+        "what": "Note 1 of Table A1-3 says that unassigned symbols should be rejected and that the equipment should take no action. It is a rule for the radio, and a translator that drops a distress alert for one symbol without a meaning loses the alert.",
+        "disposition": "A symbol without a meaning is carried by its number and named `unassigned` or `reserved`; it never becomes another meaning. Only a format specifier or an end of sequence, which decide the layout, refuse the call."
+      },
+      "2": {
+        "what": "The column `category` holds note 6 for symbol 106. Section 6.3 and Table A1-4.9.2 use 106 as the category of the automatic connection system.",
+        "disposition": "Assigned: the automatic connection system."
+      },
+      "3": {
+        "what": "The nature of distress 112 is in the row for a radio beacon of Table A1-4.2 and in no cell of Table A1-3.",
+        "disposition": "Read as EPIRB in a distress acknowledgement, and unassigned in every other call."
+      },
+      "4": {
+        "what": "The document names no datum for a position.",
+        "disposition": "The block says `not-stated`, the geometry is written as WGS 84 and `source.transformations` says so. Where an expansion sequence states another datum, nothing is drawn."
+      },
+      "5": {
+        "what": "Section 6 gives four priorities and the automatic connection system, and none to a test, a position request or a polling call, which carry the category safety or routine.",
+        "disposition": "Severity INFO: they announce nothing. No severity is above the one the category gives."
+      },
+      "6": {
+        "what": "Section 12.1.2 counts distress acknowledgements among the distress calls, and section 8.6 sends a self-cancel as one whose two identities are equal.",
+        "disposition": "An acknowledgement keeps the severity of the category distress and is a STATUS_CHANGE. A self-cancel is one too, at INFO, and changes no earlier Event."
+      },
+      "7": {
+        "what": "Telecommand 121 means a ship position or a location registration. Table A1-4.7 uses it for a position, in the category safety only.",
+        "disposition": "A position request or its acknowledgement in the category safety. In any other category the call keeps the kind of its category."
+      },
+      "8": {
+        "what": "The tables list the combinations in use. They do not say that a call with another combination is to be refused.",
+        "disposition": "Read where its layout is not in doubt, with `table` absent or `departures` naming what no row has."
+      },
+      "9": {
+        "what": "Section 8.1.2 sends ten nines where the position is not included, and says nothing about other digits that name no place.",
+        "disposition": "`undefined`: the digits are kept, and there are no coordinates and no geometry."
+      },
+      "10": {
+        "what": "M.821-1 does not say what a receiver does with a call whose expansion sequence fails its own check.",
+        "disposition": "The call is read as if it stood alone, and the block says `damaged` with the reason. Nothing of the sequence is read, and its symbols are in the residual."
+      },
+      "11": {
+        "what": "The specifiers 101 to 104 of M.821-1 are also category, distress and format numbers of M.493.",
+        "disposition": "They are read as specifiers only behind the end of a call that passed its check. Where 102 stands there twice, it opens a second call if 20 characters or more follow from there, and a damaged sequence otherwise: a call has at least 20, and an expansion sequence at most 19 (section 3.7)."
+      }
+    }
+  },
+  "files": {
+    "PROVENANCE.json": {
+      "sha256": "7fadfb46e9bfababbfc19b5f4736735644eec1fa1c852526dc66b9b407faacbc",
+      "bytes": 29195
+    },
+    "automatic_connection_call.dsc": {
+      "sha256": "686463bc9cb16e500ec5666bfefbe6577a6c692831b7058693122ae8526e9e10",
+      "bytes": 84
+    },
+    "automatic_connection_call.parsed.json": {
+      "sha256": "0b451cd59a0ed6d4f5436b4deff834dc49eebfa8390b73d6b4c3f125ec0d119c",
+      "bytes": 506
+    },
+    "distress_acknowledgement.dsc": {
+      "sha256": "0fc525c46a3cf2bb588d1ae02200132010f9772334570827682573b746675b4a",
+      "bytes": 91
+    },
+    "distress_acknowledgement.parsed.json": {
+      "sha256": "8b16e2bd4f26a10154a81b8b7ced045a126bc144f59b4eb556ee764ff8a32e07",
+      "bytes": 620
+    },
+    "distress_acknowledgement_radio_beacon.dsc": {
+      "sha256": "febbbc24feb5f87cd4cefa3cd5066efccf47f51183efb23425b14ff2c28b8fc9",
+      "bytes": 90
+    },
+    "distress_acknowledgement_radio_beacon.parsed.json": {
+      "sha256": "213a284eb145caf49ec236165fdc8cc154bccabb447950f9788113feb9dd4efd",
+      "bytes": 618
+    },
+    "distress_alert_expanded.dsc": {
+      "sha256": "dd04b0829a942ffa2d7a846e08e5c20c002398248d6bd3588a192e604eb3f60c",
+      "bytes": 112
+    },
+    "distress_alert_expanded.parsed.json": {
+      "sha256": "981415210182b5289743b066fc1bd6155065a27a6beb9118cac352d36c958522",
+      "bytes": 874
+    },
+    "distress_alert_expansion_failed_check.dsc": {
+      "sha256": "5f858439e241c8643666785720c48815cffa208037e6dd7077e00140fdaa3b00",
+      "bytes": 112
+    },
+    "distress_alert_expansion_failed_check.parsed.json": {
+      "sha256": "7b37ce9e3cbb8473edafddd9b27c9ffa6e85ce2c39f74109376c2fb25db6ca9c",
+      "bytes": 609
+    },
+    "distress_alert_expansion_half_a_position.dsc": {
+      "sha256": "dc1399b7b96001da979514eceb0cf4b5e2866a98444956e63bde01fc7b08f1ec",
+      "bytes": 106
+    },
+    "distress_alert_expansion_half_a_position.parsed.json": {
+      "sha256": "4c707b57854415d04899faba92fb5d4690164efcaf9ffd79dfe7e1ebb4c9be07",
+      "bytes": 593
+    },
+    "distress_alert_expansion_without_a_specifier.dsc": {
+      "sha256": "e52a54ec1eb3585ad5f17bd801a08e7006e76c06a695f62235a464aa9fd139ef",
+      "bytes": 95
+    },
+    "distress_alert_expansion_without_a_specifier.parsed.json": {
+      "sha256": "68bf99f864a071eed1661f034da71d1a236ba7ad8ca4e4ddc47db82304bdb75d",
+      "bytes": 569
+    },
+    "distress_alert_expansion_without_its_end.dsc": {
+      "sha256": "5d52971bc2bc40aa0e42cacce6c0bc93da7e3c86fb6cf28cdb7b07c8a60c6cfd",
+      "bytes": 108
+    },
+    "distress_alert_expansion_without_its_end.parsed.json": {
+      "sha256": "0baa9395ab0cb186b398f5df5ddf852774cd35bf1803b2df16ab7f68e4e6ae29",
+      "bytes": 600
+    },
+    "distress_alert_man_overboard.dsc": {
+      "sha256": "db4b21d55e4b7a51acfb285278b77146d91b5e9335425e52149ed6e5ff7c4a4b",
+      "bytes": 67
+    },
+    "distress_alert_man_overboard.parsed.json": {
+      "sha256": "3ba25bf762c19f02fb5c4f1c004336d056f6a0403a159ba891a6d89684a8d58c",
+      "bytes": 474
+    },
+    "distress_alert_position_not_included.dsc": {
+      "sha256": "5d04f5cf831c601c924e245cdaa12e274c74ccff4a4fcdb952cc0393290b1fca",
+      "bytes": 67
+    },
+    "distress_alert_position_not_included.parsed.json": {
+      "sha256": "940bb05ff221fccf5eba32bd1ebe9fffabca540fb843dfbea76859fa1f743439",
+      "bytes": 474
+    },
+    "distress_alert_unassigned_nature.dsc": {
+      "sha256": "e0645f6263d991908cc644142fb00fee25cd0626397f8abf95c2111ccab58a74",
+      "bytes": 67
+    },
+    "distress_alert_unassigned_nature.parsed.json": {
+      "sha256": "e25dfa2b36fbe72c90d27ea1a5838fe79646d94d21710a9e74c2812ba9d7fff8",
+      "bytes": 472
+    },
+    "distress_alert_undefined_position.dsc": {
+      "sha256": "a2495243317fe610f5c517a3f3c96fb62c003630b7bb01644328bb1934cd76f8",
+      "bytes": 67
+    },
+    "distress_alert_undefined_position.parsed.json": {
+      "sha256": "1c3a731514b67ef313dd0963736bfde82ef9522aeb1874931cf8d7e767c39531",
+      "bytes": 474
+    },
+    "distress_alert_vhf.dsc": {
+      "sha256": "0f8789b2afd7b44a41f9e437d69cce564ba4ef97bd838155137c19deb759132f",
+      "bytes": 67
+    },
+    "distress_alert_vhf.parsed.json": {
+      "sha256": "4de8ed5fedbc65b0fa42c17f202c48341c65f888d1726927fda1384a500236b8",
+      "bytes": 472
+    },
+    "distress_relay_acknowledgement.dsc": {
+      "sha256": "c313eec404fe4a04d760fdab60baae652705abde2cd0d4f2c5449fe11f4e3d49",
+      "bytes": 105
+    },
+    "distress_relay_acknowledgement.parsed.json": {
+      "sha256": "2898a57f718ceb369eb496f096a69a8476c8bf47687aea2cdd7841a79d939d7a",
+      "bytes": 691
+    },
+    "distress_relay_all_ships.dsc": {
+      "sha256": "6ee42eb1a04d36d1b120cd735936f114229e62d67b146bff07bf52a966a7d937",
+      "bytes": 90
+    },
+    "distress_relay_all_ships.parsed.json": {
+      "sha256": "50296fdbcc29de0115416c538c52a9e87df976f488df884e05ca13b2a4e819f8",
+      "bytes": 619
+    },
+    "distress_relay_area_unknown_ship.dsc": {
+      "sha256": "67e52a938242ec4e48df2d5458716966b126e956b75bc877a0b12798dd99040b",
+      "bytes": 110
+    },
+    "distress_relay_area_unknown_ship.parsed.json": {
+      "sha256": "0f235860183fcc1e1e0a1317ac57d5e9f19c2f7e3c2678053a291ca44ab1e048",
+      "bytes": 694
+    },
+    "distress_relay_individual.dsc": {
+      "sha256": "18a92c39965992522b4ab7453eacc701fe9ee1a59bf2d95bb76da899ef859f2d",
+      "bytes": 105
+    },
+    "distress_relay_individual.parsed.json": {
+      "sha256": "abdf4377c8310cda77f37aa5c2f4f220f81a602da7d93ec03f5eb35239d990c5",
+      "bytes": 691
+    },
+    "distress_self_cancel.dsc": {
+      "sha256": "f785c427e2b1ef79cf34c04d07276cc3902d558aa2188e0fd0b39d1eac908bf4",
+      "bytes": 91
+    },
+    "distress_self_cancel.parsed.json": {
+      "sha256": "e64752b2e7019fb9d24b8b0199c7d4bc9316c0c151dc62b1bbb8f85d2143f966",
+      "bytes": 621
+    },
+    "malformed/PROVENANCE.json": {
+      "sha256": "f5df9caa1ccadfc944ce31ae9073138a02720e252e8f96abdc1310bd0968a0cb",
+      "bytes": 8656
+    },
+    "malformed/call_changed_before_a_whole_expansion.dsc": {
+      "sha256": "1304d0feff194dff95f8ccddd95dbc6b45066a87b6da76e40efa25aed637a4ac",
+      "bytes": 112
+    },
+    "malformed/caller_with_a_command_symbol.dsc": {
+      "sha256": "0af0621d436e5c893bd2a803605be8d70353d69c4e0cde89ef648d9f95c86e55",
+      "bytes": 68
+    },
+    "malformed/check_character_changed.dsc": {
+      "sha256": "8bbc45dfb0fd700137b0bd951c271b3e5216c488697769069390751fa8b28735",
+      "bytes": 67
+    },
+    "malformed/cut_after_the_position.dsc": {
+      "sha256": "111fea89158efb965729cf9ba4fd9f9fa96642efaa629e3090121d32b5b84b90",
+      "bytes": 42
+    },
+    "malformed/ends_before_its_telecommand.dsc": {
+      "sha256": "8b2da071fd885626d199aaf6fbf8db51f36a88b86cc59184c38d5db294c8dbc8",
+      "bytes": 42
+    },
+    "malformed/format_specifier_once.dsc": {
+      "sha256": "45e3be87f52640c25f0607f7d49466b03a9065959bf8b619f063b4ed42bcb028",
+      "bytes": 63
+    },
+    "malformed/format_specifiers_that_differ.dsc": {
+      "sha256": "97100765b9794dc1f2b281da9227d2fb7d9bef10d7ae2af8a33872c72f91fbf9",
+      "bytes": 67
+    },
+    "malformed/no_closing_end_of_sequence.dsc": {
+      "sha256": "d75740938d6475e8f72587105fd5c4a5aba45ba07980ff4e14653393a365b897",
+      "bytes": 63
+    },
+    "malformed/one_character_missing.dsc": {
+      "sha256": "ce1018432eb728faefee058b6280ddcc907f1517c8b309937c6ab9df5fcab583",
+      "bytes": 64
+    },
+    "malformed/one_character_too_many.dsc": {
+      "sha256": "28e7f139223e87958f9871086e67a2a96ecb4b365aff35e8d66331e7afa24f27",
+      "bytes": 70
+    },
+    "malformed/one_symbol_changed.dsc": {
+      "sha256": "fc32b88be0b97cf08f5475dbbf1d903bd3edf48d0e75165b42d2241dedc500b2",
+      "bytes": 67
+    },
+    "malformed/position_request_with_a_time.dsc": {
+      "sha256": "a9f81531af0977f0253b1dddfb0db4a336d20847de744360d31d954e282c865d",
+      "bytes": 96
+    },
+    "malformed/position_with_a_command_symbol.dsc": {
+      "sha256": "0061c565dc09b7a3e4fb73438252628ff56cde207d5d2710196fee1d07d884ce",
+      "bytes": 69
+    },
+    "malformed/position_without_its_last_symbol.dsc": {
+      "sha256": "6cae545d21c61986c1b2698c6306def02feb567f4eee1301396d1551e09f637d",
+      "bytes": 89
+    },
+    "malformed/symbol_number_128.dsc": {
+      "sha256": "f28a53448419be1595eec84d24ee1d17f425e0b50e43b4f53fa46cd997b3adf9",
+      "bytes": 67
+    },
+    "malformed/symbol_number_of_one_digit.dsc": {
+      "sha256": "9359360e1e6d7c059595d73361d62e9ae3fd99e3524489c910c215a38dd45464",
+      "bytes": 66
+    },
+    "malformed/symbols_without_spaces.dsc": {
+      "sha256": "943073b240c8e1915b1ebdec7e3cb282ae10de132e7aee88695960f838c95c71",
+      "bytes": 48
+    },
+    "malformed/two_calls.dsc": {
+      "sha256": "fb5433cf8416f08793002a6de0b507ab5fba4b1b53a0d5965fc1acdf73740482",
+      "bytes": 134
+    },
+    "malformed/two_calls_and_an_expansion_between.dsc": {
+      "sha256": "d3925cc59ae450472788dbcd97fb3624040649314c29265b157dc57c26c41706",
+      "bytes": 179
+    },
+    "polling_call.dsc": {
+      "sha256": "73e3c3cc26d0416ba074845551c2c22dd328da522d347995dc8810d31d32b9b4",
+      "bytes": 90
+    },
+    "polling_call.parsed.json": {
+      "sha256": "37a861616722fa1c2597a0b8d7debc7de986b8eba5a4f6c7da56138ccf5994f8",
+      "bytes": 513
+    },
+    "position_acknowledgement.dsc": {
+      "sha256": "aef3980ef1456e88137bd2a543446cd2c56e9be9c79d1996881d1c88c8142ce1",
+      "bytes": 119
+    },
+    "position_acknowledgement.parsed.json": {
+      "sha256": "9e864f0500f48b3ac86a17de0154dba5963193ad88810ba11952ab7302d88b2e",
+      "bytes": 820
+    },
+    "position_not_agreed.dsc": {
+      "sha256": "0bb7074f1bf4956a5d53e8ed6e413d998f51a82007f2e01de9024311b2ce697e",
+      "bytes": 96
+    },
+    "position_not_agreed.parsed.json": {
+      "sha256": "39cc81baf3b9df1866b9f9990898a4fff7fd5a95e2c48295fc3b3923f3b51882",
+      "bytes": 553
+    },
+    "position_request.dsc": {
+      "sha256": "9890904ec4e9ed14517b54f09120ce14cb8bbcf20396865ba250aa6dd0194507",
+      "bytes": 90
+    },
+    "position_request.parsed.json": {
+      "sha256": "236768606a7ae7c9b897bdde5f7a0c4ac17a6757b111936257cb6f1c8dc80efe",
+      "bytes": 513
+    },
+    "refusals/PROVENANCE.json": {
+      "sha256": "a0c3eca7810388a66e9ba95cf8d7f5fddcb5645bb793203895c3246563026f32",
+      "bytes": 2786
+    },
+    "refusals/automatic_service.dsc": {
+      "sha256": "dfb6ffb8423f6234355a175ab959cfba41f28f92a4c98f191dcb0f8a0179ae26",
+      "bytes": 87
+    },
+    "refusals/distress_category_with_telephony.dsc": {
+      "sha256": "821ed721ea2a5d9e719298256513d91782a3887e4df66c7106d80cc936efc52a",
+      "bytes": 91
+    },
+    "refusals/national_format_specifier.dsc": {
+      "sha256": "56c7f59d6b34f175b0a08dad1e0463376d916faf0be4bb39c66556b6dad3a47c",
+      "bytes": 89
+    },
+    "refusals/sentence_form.dsc": {
+      "sha256": "ba0d4bcbc2085516277fe8d07a1d6c8e375f2a63e09bb6b926ec6615ccab05da",
+      "bytes": 22
+    },
+    "refusals/ten_element_characters.dsc": {
+      "sha256": "17842f17a3b62812b63b74f7700d6bcb3a8169d90a21ee3f93b391a3f0c32c7c",
+      "bytes": 33
+    },
+    "refusals/vessel_traffic_area.dsc": {
+      "sha256": "c0c2f7be8ef3c9ae6c76cbcad8685ebab4c9cce8d0f74b959df5b95bb9909a8d",
+      "bytes": 90
+    },
+    "routine_group.dsc": {
+      "sha256": "f55f1e41627512f21ea4935a3c9e72a0557926cda81009bd32cdde75c196cffe",
+      "bytes": 83
+    },
+    "routine_group.parsed.json": {
+      "sha256": "8b19c29146827584b635fadc8ce7df56bfb7c53a39f6c9a70fa6eddca2d51dc4",
+      "bytes": 502
+    },
+    "routine_with_position.dsc": {
+      "sha256": "8056d9ecd1491d3d7e101190e715538699be6ba8dc11972b8f671b4ff1caf05c",
+      "bytes": 83
+    },
+    "routine_with_position.parsed.json": {
+      "sha256": "9b2bbc7dd6ecb9ac260a317aa9bca144c919e90d537e4df89d9cd910c90f2116",
+      "bytes": 504
+    },
+    "safety_area_ten_hertz.dsc": {
+      "sha256": "044407a7d65ed8c421b7268916b1fc295ceb107d035964ae3fac55966485c1d2",
+      "bytes": 94
+    },
+    "safety_area_ten_hertz.parsed.json": {
+      "sha256": "21eb5e2ce83b26a3406e657be1e02ba9a1fa7560b6de4e3f6a5e278692c5dbb5",
+      "bytes": 529
+    },
+    "safety_group_departs_from_its_table.dsc": {
+      "sha256": "eecd04bcc8807a7a8496961c4967997b7c1768b1b0c80789c2e21f7a0710d4a2",
+      "bytes": 86
+    },
+    "safety_group_departs_from_its_table.parsed.json": {
+      "sha256": "7ff3c3085173246297f40b6dc5dce049675aa7ef2c096d726e540099295224da",
+      "bytes": 505
+    },
+    "safety_individual.dsc": {
+      "sha256": "4c80e7af9c50f3e0c98ad0c94e27eccb82f2902fa8238b6db8e49f6d53205807",
+      "bytes": 86
+    },
+    "safety_individual.parsed.json": {
+      "sha256": "bf119562db53146bb019b6053c888c00998a19b2984384d35bce573f42795354",
+      "bytes": 509
+    },
+    "safety_unable_to_comply.dsc": {
+      "sha256": "d5519fe2e4aeb9b6c2badb65bdd32d4d82f83fc3d2795883dc350d0f31b478d5",
+      "bytes": 86
+    },
+    "safety_unable_to_comply.parsed.json": {
+      "sha256": "6695fcc76b4952e6569f8451617cd743592fd715dde48c068a78d8e48d8ee914",
+      "bytes": 509
+    },
+    "test_acknowledgement.dsc": {
+      "sha256": "cbfa0c5230677e091c85f8d01f0d0acee276aab5a56bf7b630f4d30918142896",
+      "bytes": 90
+    },
+    "test_acknowledgement.parsed.json": {
+      "sha256": "918eb525ed8f3b6028a6237b5c605be4af4ec9940188c641b7577d59d88a7832",
+      "bytes": 513
+    },
+    "test_call.dsc": {
+      "sha256": "2a371659ae77e24903a75e4e30fef45904a983ff4c6493390e7d78983f301a65",
+      "bytes": 89
+    },
+    "test_call.parsed.json": {
+      "sha256": "2fb47d16ccbeee582f6295a105752f75b5451c478e60e02ba2713b2d9babbcae",
+      "bytes": 512
+    },
+    "urgency_all_ships.dsc": {
+      "sha256": "e66bb2f8f54625ab2f0020e8049773640a632c9819f47a24c9f2cf5674668d8c",
+      "bytes": 71
+    },
+    "urgency_all_ships.parsed.json": {
+      "sha256": "8058a8b8ba17930447fdf62b405452d9b8d82346a1c02e95614ae8d3d3faef3c",
+      "bytes": 437
+    },
+    "urgency_medical_transport.dsc": {
+      "sha256": "52580228e53c271874b196bbc4c8c6076d56b2db4f7b51c194325c8cfb9aef67",
+      "bytes": 84
+    },
+    "urgency_medical_transport.parsed.json": {
+      "sha256": "9a7dce9b6a7f012153a02fcf530901790327bdeae8bbc8a0ea2aa3ba278fafa0",
+      "bytes": 504
+    }
+  },
+  "file_count": 92
+}

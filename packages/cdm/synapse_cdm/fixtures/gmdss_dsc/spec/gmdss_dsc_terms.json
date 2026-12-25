@@ -1,0 +1,31 @@
+{
+  "adapter": "gmdss_dsc",
+  "license_class_supported_by_these_readings": "PUBLIC_GOVERNMENT",
+  "mapping_rule_applied": "The mapping rule the ais terms record quotes (fixtures/ais/spec/ais_terms.json): a standard or data service that a public body offers the public free of charge -> PUBLIC_GOVERNMENT; an open licence released by its author -> OPEN. Applied: an agency of the United Nations offers both Recommendations on its public site with no account. It releases neither under an open licence, so the class is not OPEN.",
+  "not_committed": "This record is a reading of the publisher's pages and documents, not a pin and not legal advice. No page, table or example of either document is redistributed here.",
+  "read_at": "2026-12-25",
+  "standards": [
+    {
+      "fetched_at": "2026-12-25",
+      "http_status": 200,
+      "publisher": "International Telecommunication Union",
+      "availability": "free_public_download",
+      "identifier": "ITU-R M.493-16",
+      "name": "Digital selective-calling system for use in the maritime mobile service (12/2023)",
+      "page_url": "https://www.itu.int/rec/R-REC-M.493/en",
+      "summary": "No sign-in and no click-through; the page offers the English PDF as a free download. The document reserves all rights and lets no part be reproduced without the written permission of the Union.",
+      "notes": "Held outside the repository; its digest is in gmdss_dsc_pin.json."
+    },
+    {
+      "fetched_at": "2026-12-25",
+      "http_status": 200,
+      "publisher": "International Telecommunication Union",
+      "availability": "free_public_download",
+      "identifier": "ITU-R M.821-1",
+      "name": "Optional expansion of the digital selective-calling system for use in the maritime mobile service (02/97)",
+      "page_url": "https://www.itu.int/rec/R-REC-M.821/en",
+      "summary": "No sign-in and no click-through; the page offers the English PDF as a free download. The document states no terms of its own.",
+      "notes": "Held outside the repository; its digest is in gmdss_dsc_pin.json."
+    }
+  ]
+}

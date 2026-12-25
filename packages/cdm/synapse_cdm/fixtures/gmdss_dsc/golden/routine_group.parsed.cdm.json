@@ -1,0 +1,139 @@
+[
+  {
+    "event_id": "b0fae86a-6201-520e-9451-c398a12e475a",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T08:20:00.000Z",
+    "oes": null,
+    "payload": {
+      "gmdss_dsc": {
+        "addressee": {
+          "mmsi": "029900010",
+          "status": "stated"
+        },
+        "called_station_receives": {
+          "digits": "082910",
+          "frequency_hz": 8291000,
+          "kind": "frequency"
+        },
+        "called_station_transmits": {
+          "digits": "082910",
+          "frequency_hz": 8291000,
+          "kind": "frequency"
+        },
+        "caller": {
+          "mmsi": "299000101",
+          "status": "stated"
+        },
+        "category": {
+          "meaning": "routine",
+          "status": "assigned",
+          "symbol": 100
+        },
+        "contract": "gmdss-dsc-call/1",
+        "end_of_sequence": {
+          "meaning": "end of sequence",
+          "status": "assigned",
+          "symbol": 127
+        },
+        "error_check_character": 93,
+        "expansion": {
+          "status": "none"
+        },
+        "first_telecommand": {
+          "meaning": "J3E telephony",
+          "status": "assigned",
+          "symbol": 109
+        },
+        "format_specifier": {
+          "meaning": "ships having common interest",
+          "status": "assigned",
+          "symbol": 114
+        },
+        "kind": "routine-call",
+        "no_geometry": "no-position-in-the-call",
+        "second_telecommand": {
+          "meaning": "no information",
+          "status": "assigned",
+          "symbol": 126
+        },
+        "table": "A1-4.8"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "call": {
+          "address": [
+            2,
+            99,
+            0,
+            1,
+            0
+          ],
+          "category": 100,
+          "closing_end_of_sequence": [
+            127,
+            127
+          ],
+          "end_of_sequence": 127,
+          "error_check_character": 93,
+          "format_specifier": [
+            114,
+            114
+          ],
+          "message_2": [
+            8,
+            29,
+            10,
+            8,
+            29,
+            10
+          ],
+          "self_identification": [
+            29,
+            90,
+            0,
+            10,
+            10
+          ],
+          "telecommands": [
+            109,
+            126
+          ]
+        }
+      },
+      "namespace": "Maritime digital selective calling (Recommendation ITU-R M.493)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "gmdss_dsc",
+      "adapter_version": "1.0.0",
+      "format_name": "Maritime digital selective calling (Recommendation ITU-R M.493)",
+      "format_version": "Recommendation ITU-R M.493-16 (12/2023)",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "GMDSS_DSC",
+      "transformations": [
+        "event_id: the self-identification, the as-of instant and the whole symbol sequence; M.493 gives a call no identifier",
+        "observed_at: a call states no time of its own; the as-of context given to the adapter: the hour the synthetic fixtures are set at"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "299000101@2026-12-28T08:20:00.000Z#114-114-02-99-00-01-00-100-29-90-00-10-10-109-126-08-29-10-08-29-10-127-93-127-127",
+        "system": "GMDSS_DSC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

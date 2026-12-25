@@ -1,0 +1,127 @@
+[
+  {
+    "event_id": "78668db6-6e99-5fbd-9b3b-d6e9b0baf2c9",
+    "event_type": "ALERT",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T08:20:00.000Z",
+    "oes": null,
+    "payload": {
+      "gmdss_dsc": {
+        "caller": {
+          "mmsi": "299000101",
+          "status": "stated"
+        },
+        "contract": "gmdss-dsc-call/1",
+        "distress": {
+          "nature": {
+            "meaning": "undesignated distress",
+            "status": "assigned",
+            "symbol": 107
+          },
+          "position": {
+            "digits": "9999999999",
+            "status": "not-included"
+          },
+          "position_time": {
+            "digits": "8888",
+            "status": "not-included"
+          },
+          "station": {
+            "mmsi": "299000101",
+            "status": "stated"
+          },
+          "subsequent_communications": {
+            "meaning": "F3E/G3E all modes telephony",
+            "status": "assigned",
+            "symbol": 100
+          }
+        },
+        "end_of_sequence": {
+          "meaning": "end of sequence",
+          "status": "assigned",
+          "symbol": 127
+        },
+        "error_check_character": 36,
+        "expansion": {
+          "status": "none"
+        },
+        "format_specifier": {
+          "meaning": "distress",
+          "status": "assigned",
+          "symbol": 112
+        },
+        "kind": "distress-alert",
+        "no_geometry": "position-not-stated",
+        "table": "A1-4.1"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "call": {
+          "closing_end_of_sequence": [
+            127,
+            127
+          ],
+          "distress_coordinates": [
+            99,
+            99,
+            99,
+            99,
+            99
+          ],
+          "end_of_sequence": 127,
+          "error_check_character": 36,
+          "format_specifier": [
+            112,
+            112
+          ],
+          "nature_of_distress": 107,
+          "self_identification": [
+            29,
+            90,
+            0,
+            10,
+            10
+          ],
+          "subsequent_communications": 100,
+          "time": [
+            88,
+            88
+          ]
+        }
+      },
+      "namespace": "Maritime digital selective calling (Recommendation ITU-R M.493)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "CRITICAL",
+    "source": {
+      "adapter": "gmdss_dsc",
+      "adapter_version": "1.0.0",
+      "format_name": "Maritime digital selective calling (Recommendation ITU-R M.493)",
+      "format_version": "Recommendation ITU-R M.493-16 (12/2023)",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "GMDSS_DSC",
+      "transformations": [
+        "event_id: the self-identification, the as-of instant and the whole symbol sequence; M.493 gives a call no identifier",
+        "observed_at: a call states no time of its own; the as-of context given to the adapter: the hour the synthetic fixtures are set at"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "299000101@2026-12-28T08:20:00.000Z#112-112-29-90-00-10-10-107-99-99-99-99-99-88-88-100-127-36-127-127",
+        "system": "GMDSS_DSC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

@@ -49,7 +49,8 @@ release's tag. **Read them before you rely on an adapter.**
 ## Fifty adapters, all harness-verified
 
 `python -m synapse_cdm.harness --adapter <name> --schemas schemas` over the roster: **1257 fixture
-verdicts, 0 failed**, against the published 3.2.0 schemas.
+verdicts, 0 failed**, against the published 3.2.0 schemas. A row marked **post-3.12.0** landed in the tree
+after that tag, is in no release and is in no figure above.
 
 | Adapter | Verdicts |
 |---|---|
@@ -103,6 +104,7 @@ verdicts, 0 failed**, against the published 3.2.0 schemas.
 | `stanag4676` | 34 |
 | `tacticalapi` | 10 |
 | `tak` | 12 |
+| `gmdss_dsc` | 64 (**post-3.12.0**, in no release) |
 
 ## Published by CI over OIDC
 

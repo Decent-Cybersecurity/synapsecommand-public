@@ -1,0 +1,61 @@
+{
+  "call": {
+    "format_specifier": [
+      112,
+      112
+    ],
+    "self_identification": [
+      29,
+      90,
+      0,
+      10,
+      10
+    ],
+    "nature_of_distress": 100,
+    "distress_coordinates": [
+      5,
+      71,
+      20,
+      22,
+      45
+    ],
+    "time": [
+      8,
+      15
+    ],
+    "subsequent_communications": 109,
+    "end_of_sequence": 127,
+    "error_check_character": 43,
+    "closing_end_of_sequence": [
+      127,
+      127
+    ]
+  },
+  "expansion": {
+    "fields": [
+      {
+        "specifier": 100,
+        "data": [
+          34,
+          56,
+          67,
+          89
+        ]
+      },
+      {
+        "specifier": 101,
+        "data": [
+          1,
+          12,
+          0
+        ]
+      }
+    ],
+    "end_of_sequence": 127,
+    "error_check_character": 115,
+    "closing_end_of_sequence": [
+      127,
+      127
+    ]
+  }
+}

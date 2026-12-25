@@ -247,3 +247,9 @@ packages/cdm/synapse_cdm/fixtures/aidc/** -text
 # 2026-12-25 in the change that lands the adapter.
 packages/cdm/synapse_cdm/fixtures/netrid/** -text
 *.netrid -text -diff
+
+# Digital selective calls (the `gmdss_dsc` adapter): each fixture is translated as its octets beside
+# its parsed twin, `fixtures/gmdss_dsc/spec/gmdss_dsc_pin.json` records the SHA-256 of every one, and
+# `spec/build_fixtures.py --check` compares them byte for byte, so no line ending may be rewritten
+# on checkout. Added 2026-12-25 in the change that lands the adapter.
+packages/cdm/synapse_cdm/fixtures/gmdss_dsc/** -text

@@ -1,7 +1,7 @@
 # Contributing
 
 This repository holds the SynapseCommand **Canonical Data Model** — the contract layer that
-fifty integration adapters translate into. A contract is the wrong place for a surprise, so the
+fifty-one integration adapters translate into. A contract is the wrong place for a surprise, so the
 rules below are short and they are enforced by something that fails a build rather than by
 review alone.
 
@@ -215,6 +215,8 @@ copied wrongly the first time it is inconvenient.
   `00|299|xxxx` — for the reason `fixtures/ais/README.md` gives against the `999xxxxxx` test
   range: `99` is the aid-to-navigation prefix, so a vessel under it contradicts itself. A
   BarentsWatch track fixture follows the same rule (added 2026-10-22).
+  A digital selective call follows it too, with two more forms: a group of ships `0|299|xxxxx` and a man
+  overboard device `972|299|xxx` (added 2026-12-25).
 - **Radar site identifiers: `ZZZZ`, then `XZZA` to `XZZZ`.** A weather radar names itself with a
   four-letter location indicator. A synthetic radar takes `ZZZZ`, and a fixture that needs a
   second site takes `XZZA`, `XZZB` and so on, so every synthetic site is spelled from one visibly

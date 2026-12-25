@@ -27,8 +27,8 @@ pattern that stops matching is a FAILURE with the path and the pattern quoted, a
 re-anchor it deliberately rather than to delete the row.
 
 The double-count sites are the ones this exists for most. `symbology.py` and
-`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that fifty adapters
-cannot grow fifty slightly different opinions" — and that is exactly the shape that half-edited
+`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that fifty-one adapters
+cannot grow fifty-one slightly different opinions" — and that is exactly the shape that half-edited
 last time: commit 94c000a had to repair "seven adapters cannot grow six slightly different
 opinions", a sentence that had been half-updated and read as prose either way.
 """
@@ -2581,6 +2581,15 @@ TREE_EXEMPT: tuple[tuple[str, str, str], ...] = (
     # one row exempted RELEASE_NOTES.md's roster heading while the notes described the 3.11.0
     # artefact, a roster of forty-five. It retired the same day with the 3.12.0 release commit,
     # which rewrote the notes for a roster of fifty; the readiness rows are dated readings and stay.
+    # ADDED 2026-12-25 (the `gmdss_dsc` landing, the first adapter after `v3.12.0`), the same shape:
+    # one row exempts RELEASE_NOTES.md's roster heading while the notes describe the 3.12.0
+    # artefact, and retires with the next release commit; the readiness row is a dated reading and stays.
+    ('RELEASE_NOTES.md',
+     '# Fifty adapters, all harness-verified',
+     "the 3.12.0 notes describe the 3.12.0 artefact, a roster of fifty, beside the rows marked post-3.12.0; a reading of the released tree, which the release round that rewrites the notes retires"),
+    ('docs/soif-part1-release-readiness.md',
+     '`manifests --check` for the fifty shipped adapters, the support-matrix and current-contracts checks',
+     "the 3.12.0 readiness report's reading of the release tree it certified, when the roster was fifty; a dated certification, kept as written"),
     ('docs/soif-part1-release-readiness.md',
      '`manifests --check` for the forty-five shipped adapters, the support-matrix and current-contracts checks',
      "the 3.11.0 readiness report's reading of the release tree it certified, when the roster was forty-five; a dated certification, kept as written"),

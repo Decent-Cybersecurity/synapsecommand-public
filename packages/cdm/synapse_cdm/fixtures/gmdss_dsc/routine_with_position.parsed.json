@@ -1,0 +1,41 @@
+{
+  "call": {
+    "format_specifier": [
+      120,
+      120
+    ],
+    "address": [
+      0,
+      29,
+      90,
+      0,
+      10
+    ],
+    "category": 100,
+    "self_identification": [
+      29,
+      90,
+      0,
+      10,
+      10
+    ],
+    "telecommands": [
+      109,
+      126
+    ],
+    "message_2": [
+      55,
+      5,
+      74,
+      50,
+      22,
+      5
+    ],
+    "end_of_sequence": 117,
+    "error_check_character": 41,
+    "closing_end_of_sequence": [
+      117,
+      117
+    ]
+  }
+}

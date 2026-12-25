@@ -1,0 +1,582 @@
+{
+  "schema_id": "synapse.fixture-provenance/v1",
+  "directory": "gmdss_dsc",
+  "fixtures": [
+    {
+      "file": "automatic_connection_call.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "automatic_connection_call.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_acknowledgement.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_acknowledgement.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_acknowledgement_radio_beacon.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_acknowledgement_radio_beacon.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_expanded.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_expanded.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_expansion_failed_check.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_expansion_failed_check.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_expansion_half_a_position.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_expansion_half_a_position.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_expansion_without_a_specifier.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_expansion_without_a_specifier.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_expansion_without_its_end.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_expansion_without_its_end.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_man_overboard.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_man_overboard.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_position_not_included.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_position_not_included.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_unassigned_nature.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_unassigned_nature.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_undefined_position.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_undefined_position.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_vhf.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_alert_vhf.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_relay_acknowledgement.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_relay_acknowledgement.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_relay_all_ships.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_relay_all_ships.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_relay_area_unknown_ship.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_relay_area_unknown_ship.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_relay_individual.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_relay_individual.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_self_cancel.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "distress_self_cancel.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "polling_call.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "polling_call.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "position_acknowledgement.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "position_acknowledgement.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "position_not_agreed.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "position_not_agreed.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "position_request.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "position_request.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "routine_group.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "routine_group.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "routine_with_position.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "routine_with_position.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "safety_area_ten_hertz.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "safety_area_ten_hertz.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "safety_group_departs_from_its_table.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "safety_group_departs_from_its_table.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "safety_individual.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "safety_individual.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "safety_unable_to_comply.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "safety_unable_to_comply.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "test_acknowledgement.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "test_acknowledgement.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "test_call.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "test_call.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "urgency_all_ships.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "urgency_all_ships.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "urgency_medical_transport.dsc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    },
+    {
+      "file": "urgency_medical_transport.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned Recommendations ITU-R M.493-16 and M.821-1. No recorded call, no real vessel, station or casualty is copied.",
+      "standard_ref": "gmdss_dsc/spec/gmdss_dsc_pin.json"
+    }
+  ]
+}

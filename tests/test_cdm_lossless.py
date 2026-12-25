@@ -259,16 +259,19 @@ def test_the_shipped_adapters_declare_legacy_and_the_sweep_says_so_rather_than_p
     # header, the text and the fields of the message.
     # `netrid` (2026-12-25) is the thirty-third; fourteen-and-thirty-three. Each object carries the
     # response with its own flight or cluster and no other.
+    # `gmdss_dsc` (2026-12-25) is the thirty-fourth; fourteen-and-thirty-four. Its Event carries
+    # every symbol of the call.
     assert census[ResidualStance.STRUCTURED] == ["adexp", "aidc", "airnow_hourly", "aixm45",
                                                  "aixm511", "aixm52", "barentswatch_hais",
                                                  "c2sim", "cat001", "cat002", "cat010", "cat019",
                                                  "cat020", "cat063", "cat065", "cesmo_internal",
                                                  "cog", "coops_csv", "dis7", "fixm",
                                                  "frost_observations", "geojson", "geopackage",
-                                                 "grib2", "iem_n0q", "iwxxm", "link16_gateway",
-                                                 "ndbc_stdmet", "netrid", "nexrad2", "oldi",
-                                                 "readsb_trace", "tacticalapi"]
-    assert len(roster) == 50
+                                                 "gmdss_dsc", "grib2", "iem_n0q", "iwxxm",
+                                                 "link16_gateway", "ndbc_stdmet", "netrid",
+                                                 "nexrad2", "oldi", "readsb_trace",
+                                                 "tacticalapi"]
+    assert len(roster) == 51
     swept = 0
     for cls in roster.values():
         adapter = cls.fixture_instance(synthetic=True)
