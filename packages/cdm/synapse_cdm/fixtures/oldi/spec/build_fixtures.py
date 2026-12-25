@@ -84,10 +84,10 @@ MESSAGES = {
 -COORDATA -PTID XZZAB -TO 0830 -TFL F310 -ARCTYP A321 -XZLOCAL KEPT AS IT STANDS
 """,
     # The time and the level have changed.
-    "rev_revision": f"""-TITLE REV {party(4)} {party(2, "MSGREF")} -ARCID EXRCS22 {ENDS}
+    "rev_revision": f"""-TITLE REV {party(4)} {party(2, 'MSGREF')} -ARCID EXRCS22 {ENDS}
 -COORDATA -GID GATE1 -TO 0826 -TFL F270 -SSRCODE A2346
 """,
-    "mac_abrogation": f"""-TITLE MAC {party(5)} {party(3, "MSGREF")} -ARCID EXRCS23 {ENDS}
+    "mac_abrogation": f"""-TITLE MAC {party(5)} {party(3, 'MSGREF')} -ARCID EXRCS23 {ENDS}
 -CSTAT -STATID INI -STATREASON CAN
 """,
     # Before departure, asking the next unit for a code.
@@ -108,7 +108,7 @@ MESSAGES = {
 -DCT XZZAA REF01 -RFL F350 -SPEED N0460 -SECTOR XZE1
 """,
     # The landing, stated with its day, and with a time of the message itself.
-    "tfd_termination": f"""-TITLE TFD {party(8)} {party(7, "MSGREF")} -ARCID EXRCS25 {ENDS}
+    "tfd_termination": f"""-TITLE TFD {party(8)} {party(7, 'MSGREF')} -ARCID EXRCS25 {ENDS}
 -EOBD 261228 -EOBT 0655 -ADA 261228 -ATA 0912 -TIMESTAMP 261228091230
 """,
     # The change of frequency, with what the flight is cleared to do.
@@ -119,11 +119,11 @@ MESSAGES = {
     "lof_logon": f"""-TITLE LOF {party(10)} -ARCID EXRCS26 {ENDS} -AF ATN -ARCADDR 002921
 -ATNLOGON -CMLTSP {CMLTSP}
   -ADSQVLTSP -AGAPPQUALIFIER 0 -AGAPPVERSION 00
-  -CPCQVLTSP -AGAPPQUALIFIER 22 -AGAPPVERSION 01 -CPDLCADDRESS {"0" * 34 + "22"}
+  -CPCQVLTSP -AGAPPQUALIFIER 22 -AGAPPVERSION 01 -CPDLCADDRESS {'0' * 34 + '22'}
   -ATIQV -AGAPPQUALIFIER 3 -AGAPPVERSION 00
 -ATNLOGONB2
-  -ADSQVLTSP -AGAPPQUALIFIER 0 -AGAPPVERSION 01 -ADSADDRESS {"0" * 36 + "33"}
-  -CPCQVLTSP -AGAPPQUALIFIER 22 -AGAPPVERSION 02 -CPDLCADDRESS {"0" * 36 + "44"}
+  -ADSQVLTSP -AGAPPQUALIFIER 0 -AGAPPVERSION 01 -ADSADDRESS {'0' * 36 + '33'}
+  -CPCQVLTSP -AGAPPQUALIFIER 22 -AGAPPVERSION 02 -CPDLCADDRESS {'0' * 36 + '44'}
 """,
     # A flight pointed out at its position.
     "pnt_point": f"""-TITLE PNT {party(11)} -ARCID EXRCS27 {ENDS} -SECTOR XZE1 -PNTSECTOR XZW1
@@ -159,7 +159,7 @@ MESSAGES = {
     "acp_acceptance": f"""-TITLE ACP {back(4, 14)}
 """,
     # A release for descent, down to a limit.
-    "rls_release": f"""-TITLE RLS {party(15)} {party(5, "MSGREF", "XZZU2", "XZZU1")} -ARCID EXRCS30
+    "rls_release": f"""-TITLE RLS {party(15)} {party(5, 'MSGREF', 'XZZU2', 'XZZU1')} -ARCID EXRCS30
 -RELEASE D -CRFL1 F290
 """,
     # The oceanic conditions, with a separation in time.
@@ -168,7 +168,7 @@ MESSAGES = {
 -TIMESEP -ARCID EXRCS32 -TIMEINT 10
 """,
     # The unit in the middle is skipped.
-    "skn_skip": f"""-TITLE SKN {party(1, sender="XZZU2", receiver="XZZU3")} -ARCID EXRCS33 {ENDS}
+    "skn_skip": f"""-TITLE SKN {party(1, sender='XZZU2', receiver='XZZU3')} -ARCID EXRCS33 {ENDS}
 -FREQ 118015 -SKFREQ 118020 -SECTOR XZE1 -SKSEC XZM1 -UNITID XZZU1
 """,
 }  # fmt: skip

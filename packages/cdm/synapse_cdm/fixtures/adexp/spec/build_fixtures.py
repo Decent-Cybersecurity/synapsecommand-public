@@ -56,7 +56,7 @@ MESSAGES = {
     # The individual flight plan with every kind of item, one national field and no time of its own.
     "ifpl_plan": f"""-TITLE IFPL
 -BEGIN ADDR -FAC XZZAZQZX -FAC XZZBZQZX -END ADDR
-{party("XZZIFPS", "XZZAZQZX", 17)}
+{party('XZZIFPS', 'XZZAZQZX', 17)}
 -IFPLID XZ00000001
 -ARCID EXRCS01
 -ADEP XZZA
@@ -97,7 +97,7 @@ MESSAGES = {
     # The same kind of message by names: nothing gives them a position. Line breaks fall anywhere.
     "ifpl_plan_by_names": f"""- TITLE
 IFPL
-{party("XZZIFPS", "XZZAZQZX", 18)}
+{party('XZZIFPS', 'XZZAZQZX', 18)}
 -IFPLID XZ00000002 -ARCID EXRCS02 -ADEP XZZA -ADES ZZZZ
 -DESTZ -ADNAME FICTIONAL FIELD -REFID REF01
 -EOBD 261228 -EOBT 0910 -FLTRUL Y -FLTTYP G
@@ -116,8 +116,8 @@ IFPL
 """,
     # A change that states only what changed, and the message it answers.
     "ichg_change": f"""-TITLE ICHG
-{party("XZZIFPS", "XZZAZQZX", 19)}
-{party("XZZIFPS", "XZZAZQZX", 17, "MSGREF")}
+{party('XZZIFPS', 'XZZAZQZX', 19)}
+{party('XZZIFPS', 'XZZAZQZX', 17, 'MSGREF')}
 -IFPLID XZ00000001 -ARCID EXRCS01 -ADEP XZZA -ADES XZZB
 -EOBDOLD 261228 -EOBTOLD 0700 -NEWEOBD 261228 -NEWEOBT 0745
 -ADESOLD XZZC -NEWRTE N0440F310 XZZAA DCT XZZAC -NBARC 1
@@ -136,7 +136,7 @@ IFPL
 """,
     # An activation by a control unit, with a drawn route and its estimate.
     "fsa_activation": f"""-TITLE FSA
-{party("XZZAZQZX", "XZZIFPS", 101)}
+{party('XZZAZQZX', 'XZZIFPS', 101)}
 -IFPLID XZ00000005 -ARCID EXRCS05 -ARCADDR 002905 -SSRCODE A1234
 -ADEP XZZA -ADES XZZB -ARCTYP B738 -TIMESTAMP 261228070210
 -ATOT 0701 -AOBD 261228 -AOBT 0650 -SPEED K0830 -RFL S1130
@@ -157,7 +157,7 @@ IFPL
 """,
     # An operator's position report: no flight plan identifier, so its own reference is the key.
     "apr_position": f"""-TITLE APR
-{party("XZZOPS", "XZZIFPS", 7)}
+{party('XZZOPS', 'XZZIFPS', 7)}
 -ARCID EXRCS08 -REG 0000008 -ADEP XZZA -ADES XZZB -EOBD 261228 -EOBT 0600
 -ADD 261228 -ATD 0612 -EDA 261228 -ETA 0735 -TIMESTAMP 261228064530
 -POSITION -PTID GEO01 -STO 064512 -FL F330
@@ -175,7 +175,7 @@ IFPL
 """,
     # A refused plan returned with its errors and the message itself, which has hyphens of its own.
     "rej_answer": f"""-TITLE REJ
-{party("XZZIFPS", "XZZOPS", 44)}
+{party('XZZIFPS', 'XZZOPS', 44)}
 -MSGTYP IFPL -FILTIM 280455 -TIMESTAMP 261228045510
 -ERROR EFPM: SYNTHETIC ERROR ONE -ERROR ROUTE: SYNTHETIC ERROR TWO
 -BEGIN XZLIST -XZITEM 1 -XZITEM 2 -END XZLIST
