@@ -551,6 +551,15 @@ _IWXXM_EVENTS = {
     "taf_with_changes": 5,
 }
 
+#: The `fixm` fixtures (2026-12-25) whose route is drawn: a message does not say how a planned point
+#: was measured, so each waypoint's position source is the 3.1.0 value `UNKNOWN`.
+_FIXM_DRAWN_ROUTES = (
+    "filed_flight_plan",
+    "filing_status_agreed_route",
+    "flight_data_response_emergency",
+    "preliminary_flight_plan",
+)
+
 _IEM_N0Q_EVENTS = (
     "all_missing_no_gentime",
     "corner_cells_paeth_average",
@@ -574,7 +583,7 @@ _CAT010_SENSOR_POSITIONS = {
 
 
 def test_the_golden_census_is_what_the_tree_holds():
-    """1109 golden files (631 at R0, the 26 `readsb_trace` wrote on 2026-10-15, the 10 `nexrad2`
+    """1131 golden files (631 at R0, the 26 `readsb_trace` wrote on 2026-10-15, the 10 `nexrad2`
     wrote the same day, the 23 of the three station-text adapters the same day: 8 `ndbc_stdmet`,
     7 `coops_csv`, 8 `airnow_hourly`, the 26 `grib2` wrote on 2026-10-17, the 20 `cog` wrote the
     same day, the 8 `iem_n0q` wrote the same day, the 10 `barentswatch_hais` and the 10
@@ -583,7 +592,7 @@ def test_the_golden_census_is_what_the_tree_holds():
     translators, 3 each, wrote on 2026-10-24, whose Events state no 3.2.0 member and so reach no
     refusal, and the 46 `cat010` wrote on
     2026-12-24, which state no 3.2.0 member; the 58 `cat020` wrote on 2026-12-24; the 46 `cat019` wrote on 2026-12-24, whose positions are all `MANUAL` and so reach no refusal,
-    and the 16 `iwxxm` wrote on 2026-12-24; the 36 `cat063` wrote on 2026-12-25, which hold no position and so reach no refusal; the 38 `cat065` wrote on 2026-12-25, which hold no position and so reach no refusal; the 48 `cat001` wrote on 2026-12-25, which hold no position without an injected site and so reach no refusal; the 36 `cat002` wrote on 2026-12-25, which hold no position and so reach no refusal); the refusal branch
+    and the 16 `iwxxm` wrote on 2026-12-24; the 36 `cat063` wrote on 2026-12-25, which hold no position and so reach no refusal; the 38 `cat065` wrote on 2026-12-25, which hold no position and so reach no refusal; the 48 `cat001` wrote on 2026-12-25, which hold no position without an injected site and so reach no refusal; the 36 `cat002` wrote on 2026-12-25, which hold no position and so reach no refusal; the 22 `fixm` wrote on 2026-12-25); the refusal branch
     below is reached by six objects at a 3.1.0
     position source, an Entity and its Track in each of three `link16_gateway` goldens (counted
     with grep when this was written), by the 26 `readsb_trace` Tracks at their populated 3.2.0
@@ -598,8 +607,10 @@ def test_the_golden_census_is_what_the_tree_holds():
     and by the 52 `cat020` Entities at a 3.1.0 position source, one for each record with a
     WGS-84 position it does not call smoothed or coasted, and by the 30 `iwxxm`
     Events at their 3.2.0 `validity`, and by the one Event of its cancelling TAF, which states no
-    `validity`, at its `event_type`, in both of that TAF's goldens."""
-    assert len(GOLDENS) == 1109
+    `validity`, at its `event_type`, in both of that TAF's goldens, and by the 8 `fixm` PlanObjects
+    at the 3.1.0 position source `UNKNOWN` of their first waypoint, one in each golden of the four
+    messages whose route states coordinates at every element."""
+    assert len(GOLDENS) == 1131
     refused = []
     for path in GOLDENS:
         doc = json.loads(path.read_text(encoding="utf-8"))
@@ -684,6 +695,13 @@ def test_the_golden_census_is_what_the_tree_holds():
         (f"iwxxm/golden/taf_cancelled{suffix}", "event", ("event_type", "3.2.0"))
         for suffix in (".cdm.json", ".parsed.cdm.json")
     ]
+    fixm = [
+        (f"fixm/golden/{name}{suffix}", "plan_object",
+         ("route.waypoints[0].position.position_source", "3.1.0"))
+        for name in _FIXM_DRAWN_ROUTES
+        for suffix in (".cdm.json", ".parsed.cdm.json")
+    ]
+    assert len(fixm) == 8
     assert sorted(refused) == sorted(
         [
             (
@@ -726,6 +744,7 @@ def test_the_golden_census_is_what_the_tree_holds():
         + barentswatch_hais
         + frost_observations
         + iwxxm
+        + fixm
         + cat010
         + cat020
     )

@@ -1,0 +1,328 @@
+{
+  "ffice:FficeMessage": {
+    "@xsi:type": "ffice:FficeFS_FficeMessageType",
+    "ffice:filingStatus": {
+      "ffice:explanation": [
+        "LEVEL CAPPED AT FL200",
+        "EXERCISE"
+      ],
+      "ffice:trajectoryPurpose": "ATC_CHANGE",
+      "ffice:value": "ACCEPTABLE"
+    },
+    "ffice:flight": {
+      "fx:flightIdentification": {
+        "fx:aircraftIdentification": "EXRCS01",
+        "fx:gufi": {
+          "@creationTime": "2026-03-09T18:00:00Z",
+          "@namespaceDomain": "FULLY_QUALIFIED_DOMAIN_NAME",
+          "@namespaceIdentifier": "flights.example",
+          "@codeSpace": "urn:uuid",
+          "#text": "00000000-0000-4000-8000-000000000001"
+        }
+      },
+      "fx:routeTrajectoryGroup": {
+        "fx:agreed": {
+          "fx:element": [
+            {
+              "fx:alongRouteDistance": {
+                "@uom": "NM",
+                "#text": "0"
+              },
+              "fx:elementStartPoint": {
+                "fb:aerodromeReferencePoint": {
+                  "fb:locationIndicator": "XZZA"
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:altitude": {
+                    "@uom": "FT",
+                    "#text": "40"
+                  }
+                },
+                "fx:pointProperty": [
+                  {
+                    "fx:propertyType": "WHEELS_OFF"
+                  }
+                ],
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "57.1 21.4"
+                },
+                "fx:time": {
+                  "fx:absoluteTime": "2026-03-10T09:10:00Z"
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:standardInstrumentDeparture": {
+                  "fb:designator": "XZA1A"
+                }
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:designatedPoint": {
+                  "fb:designator": "XZZAA",
+                  "fb:position": {
+                    "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                    "fb:pos": "57.25 21.9"
+                  }
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:flightLevel": {
+                    "@uom": "FL",
+                    "#text": "180"
+                  }
+                },
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "57.25 21.9"
+                },
+                "fx:time": {
+                  "fx:absoluteTime": "2026-03-10T09:19:00Z"
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:routeDesignator": "X901"
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:navaid": {
+                  "fb:designator": "XZN",
+                  "fb:navaidServiceType": "VOR_DME",
+                  "fb:position": {
+                    "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                    "fb:pos": "57.55 22.9"
+                  }
+                }
+              },
+              "fx:extension": [
+                {
+                  "@xsi:type": "fficebugfix:FficeMessageBugFixRouteTrajectoryElementExtensionType",
+                  "fficebugfix:modifiedRouteItemReference": "4"
+                }
+              ],
+              "fx:modified": "MODIFIED_ROUTE_ITEM",
+              "fx:routeDesignatorToNextElement": {
+                "fx:standardInstrumentArrival": {
+                  "fb:designator": "XZB1B"
+                }
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:aerodromeReferencePoint": {
+                  "fb:locationIndicator": "XZZB"
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:altitude": {
+                    "@uom": "FT",
+                    "#text": "35"
+                  }
+                },
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "57.7 23.4"
+                },
+                "fx:time": {
+                  "fx:absoluteTime": "2026-03-10T09:52:00Z"
+                }
+              }
+            }
+          ],
+          "fx:routeInformation": {
+            "fx:cruisingLevel": {
+              "fb:flightLevel": {
+                "@uom": "FL",
+                "#text": "200"
+              }
+            },
+            "fx:cruisingSpeed": {
+              "@uom": "KT",
+              "#text": "310"
+            }
+          }
+        },
+        "fx:negotiating": {
+          "fx:element": [
+            {
+              "fx:alongRouteDistance": {
+                "@uom": "NM",
+                "#text": "0"
+              },
+              "fx:elementStartPoint": {
+                "fb:aerodromeReferencePoint": {
+                  "fb:locationIndicator": "XZZA"
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:altitude": {
+                    "@uom": "FT",
+                    "#text": "40"
+                  }
+                },
+                "fx:pointProperty": [
+                  {
+                    "fx:propertyType": "WHEELS_OFF"
+                  }
+                ],
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "57.1 21.4"
+                },
+                "fx:time": {
+                  "fx:absoluteTime": "2026-03-10T09:10:00Z"
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:standardInstrumentDeparture": {
+                  "fb:designator": "XZA1A"
+                }
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:designatedPoint": {
+                  "fb:designator": "XZZAA",
+                  "fb:position": {
+                    "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                    "fb:pos": "57.25 21.9"
+                  }
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:flightLevel": {
+                    "@uom": "FL",
+                    "#text": "180"
+                  }
+                },
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "57.25 21.9"
+                },
+                "fx:time": {
+                  "fx:absoluteTime": "2026-03-10T09:19:00Z"
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:routeDesignator": "X901"
+              }
+            },
+            {
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:flightLevel": {
+                    "@uom": "FL",
+                    "#text": "240"
+                  }
+                },
+                "fx:pointProperty": [
+                  {
+                    "fx:propertyType": "TOP_OF_CLIMB"
+                  }
+                ],
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "57.32 22.15"
+                },
+                "fx:time": {
+                  "fx:absoluteTime": "2026-03-10T09:23:30Z"
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:routeDesignator": "X901"
+              }
+            },
+            {
+              "fx:constraint": [
+                {
+                  "fx:level": {
+                    "fx:activation": "PLAN_TO_ATTAIN",
+                    "fx:level": {
+                      "fb:flightLevel": {
+                        "@uom": "FL",
+                        "#text": "200"
+                      }
+                    }
+                  }
+                }
+              ],
+              "fx:elementStartPoint": {
+                "fb:navaid": {
+                  "fb:designator": "XZN",
+                  "fb:navaidServiceType": "VOR_DME",
+                  "fb:position": {
+                    "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                    "fb:pos": "57.55 22.9"
+                  }
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:standardInstrumentArrival": {
+                  "fb:designator": "XZB1B"
+                }
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:aerodromeReferencePoint": {
+                  "fb:locationIndicator": "XZZB"
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:altitude": {
+                    "@uom": "FT",
+                    "#text": "35"
+                  }
+                },
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "57.7 23.4"
+                },
+                "fx:time": {
+                  "fx:absoluteTime": "2026-03-10T09:52:00Z"
+                }
+              }
+            }
+          ],
+          "fx:routeInformation": {
+            "fx:cruisingLevel": {
+              "fb:flightLevel": {
+                "@uom": "FL",
+                "#text": "200"
+              }
+            },
+            "fx:cruisingSpeed": {
+              "@uom": "KT",
+              "#text": "310"
+            }
+          }
+        }
+      }
+    },
+    "ffice:operatorFlightPlanVersion": "2",
+    "ffice:originator": {
+      "fb:identifier": "XZZA",
+      "fb:identifierDomain": "FF-ICE"
+    },
+    "ffice:referencedMessageIdentifier": {
+      "@codeSpace": "urn:uuid",
+      "#text": "00000000-0000-4000-8000-000000000104"
+    },
+    "ffice:respondByLimit": "2026-03-10T08:30:00Z",
+    "ffice:timestamp": "2026-03-10T08:12:00Z",
+    "ffice:type": "FILING_STATUS",
+    "ffice:uniqueMessageIdentifier": {
+      "@codeSpace": "urn:uuid",
+      "#text": "00000000-0000-4000-8000-000000000105"
+    }
+  }
+}

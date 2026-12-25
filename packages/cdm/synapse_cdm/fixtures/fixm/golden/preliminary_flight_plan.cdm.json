@@ -1,0 +1,550 @@
+[
+  {
+    "event_id": "e16ca4fb-43f0-57fd-aee5-54e36f323b52",
+    "event_type": "PLAN_INJECT",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-03-10T16:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "fixm": {
+        "aircraft_identification": "EXRCS03",
+        "arrival": {
+          "alternates": [],
+          "destination": {
+            "location_indicator": "XZZD"
+          }
+        },
+        "contract": "fixm-flight/1",
+        "departure": {
+          "airfile": true,
+          "estimated_route_start_time": "2026-03-11T12:00:00.000Z",
+          "point": {
+            "designator": "XZZAD",
+            "kind": "designated_point"
+          },
+          "takeoff_alternates": []
+        },
+        "en_route_alternates": [],
+        "flight_key": "gufiLegacy",
+        "flight_rules": "I",
+        "flight_rules_basis": "fx:flightRulesCategory",
+        "gufi": {
+          "legacy": true,
+          "value": "00000000-0000-4000-8000-000000000003"
+        },
+        "message_time": "2026-03-10T16:00:00.000Z",
+        "message_type": "PRELIMINARY_FLIGHT_PLAN",
+        "message_type_basis": "ffice:type",
+        "nil_items": [],
+        "operator_flight_plan_version": 1,
+        "routes": [
+          {
+            "cruising_level": {
+              "kind": "flight_level",
+              "uom": "SM",
+              "value": 1130.0
+            },
+            "cruising_speed": {
+              "uom": "KM_H",
+              "value": 740.0
+            },
+            "group": "desired",
+            "plan_object_id": "a5cd355e-efbe-546b-851b-9712422385cc",
+            "points": [
+              {
+                "index": 0,
+                "level": {
+                  "kind": "flight_level",
+                  "uom": "SM",
+                  "value": 1130.0
+                },
+                "position": {
+                  "lat": 56.6,
+                  "lon": 21.1
+                },
+                "relative_time": "PT0S",
+                "seq_num": 0,
+                "start": {
+                  "designator": "XZZAD",
+                  "kind": "designated_point"
+                },
+                "to_next": {
+                  "designator": "DIRECT",
+                  "kind": "other"
+                }
+              },
+              {
+                "index": 1,
+                "level": {
+                  "kind": "flight_level",
+                  "uom": "SM",
+                  "value": 1130.0
+                },
+                "position": {
+                  "lat": 56.9,
+                  "lon": 21.6
+                },
+                "relative_time": "PT8M",
+                "seq_num": 10,
+                "start": {
+                  "designator": "XZZAE",
+                  "kind": "designated_point"
+                },
+                "to_next": {
+                  "designator": "DIRECT",
+                  "kind": "other"
+                }
+              },
+              {
+                "index": 2,
+                "level": {
+                  "kind": "flight_level",
+                  "uom": "SM",
+                  "value": 1130.0
+                },
+                "position": {
+                  "lat": 56.6,
+                  "lon": 22.9
+                },
+                "relative_time": "PT21M30S",
+                "seq_num": 20,
+                "start": {
+                  "designator": "XZZAF",
+                  "kind": "designated_point"
+                }
+              }
+            ]
+          }
+        ],
+        "special_handling": [],
+        "statuses": [],
+        "unique_message_identifier": "00000000-0000-4000-8000-000000000103"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "@xsi:type": "ffice:FficePFP_FficeMessageType",
+          "ffice:flight": {
+            "fx:arrival": {
+              "fx:destinationAerodrome": {
+                "fb:locationIndicator": "XZZD"
+              }
+            },
+            "fx:departure": {
+              "fx:airfileIndicator": "AIRFILE",
+              "fx:departurePoint": {
+                "fx:designatedPoint": {
+                  "fb:designator": "XZZAD"
+                }
+              },
+              "fx:estimatedRouteStartTime": "2026-03-11T12:00:00Z"
+            },
+            "fx:flightIdentification": {
+              "fx:aircraftIdentification": "EXRCS03",
+              "fx:gufiLegacy": {
+                "#text": "00000000-0000-4000-8000-000000000003",
+                "@codeSpace": "urn:uuid"
+              }
+            },
+            "fx:flightRulesCategory": "I",
+            "fx:routeTrajectoryGroup": {
+              "fx:desired": {
+                "fx:element": [
+                  {
+                    "@seqNum": "0",
+                    "fx:elementStartPoint": {
+                      "fb:designatedPoint": {
+                        "fb:designator": "XZZAD"
+                      }
+                    },
+                    "fx:point4D": {
+                      "fx:level": {
+                        "fb:flightLevel": {
+                          "#text": "1130",
+                          "@uom": "SM"
+                        }
+                      },
+                      "fx:position": {
+                        "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                        "fb:pos": "56.6 21.1"
+                      },
+                      "fx:time": {
+                        "fx:relativeTimeFromInitialPredictionPoint": "PT0S"
+                      }
+                    },
+                    "fx:routeDesignatorToNextElement": {
+                      "fx:otherRouteDesignator": "DIRECT"
+                    }
+                  },
+                  {
+                    "@seqNum": "10",
+                    "fx:elementStartPoint": {
+                      "fb:designatedPoint": {
+                        "fb:designator": "XZZAE"
+                      }
+                    },
+                    "fx:point4D": {
+                      "fx:level": {
+                        "fb:flightLevel": {
+                          "#text": "1130",
+                          "@uom": "SM"
+                        }
+                      },
+                      "fx:position": {
+                        "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                        "fb:pos": "56.9 21.6"
+                      },
+                      "fx:time": {
+                        "fx:relativeTimeFromInitialPredictionPoint": "PT8M"
+                      }
+                    },
+                    "fx:routeDesignatorToNextElement": {
+                      "fx:otherRouteDesignator": "DIRECT"
+                    }
+                  },
+                  {
+                    "@seqNum": "20",
+                    "fx:elementStartPoint": {
+                      "fb:designatedPoint": {
+                        "fb:designator": "XZZAF"
+                      }
+                    },
+                    "fx:point4D": {
+                      "fx:level": {
+                        "fb:flightLevel": {
+                          "#text": "1130",
+                          "@uom": "SM"
+                        }
+                      },
+                      "fx:position": {
+                        "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                        "fb:pos": "56.6 22.9"
+                      },
+                      "fx:time": {
+                        "fx:relativeTimeFromInitialPredictionPoint": "PT21M30S"
+                      }
+                    }
+                  }
+                ],
+                "fx:routeInformation": {
+                  "fx:cruisingLevel": {
+                    "fb:flightLevel": {
+                      "#text": "1130",
+                      "@uom": "SM"
+                    }
+                  },
+                  "fx:cruisingSpeed": {
+                    "#text": "740",
+                    "@uom": "KM_H"
+                  }
+                }
+              }
+            }
+          },
+          "ffice:operatorFlightPlanVersion": "1",
+          "ffice:relevantAtmServiceProvider": [
+            {
+              "ffice:provider": {
+                "fb:identifier": "XZZA",
+                "fb:identifierDomain": "FF-ICE"
+              },
+              "ffice:providerType": "FFICE_PARTICIPANT"
+            }
+          ],
+          "ffice:timestamp": "2026-03-10T16:00:00Z",
+          "ffice:type": "PRELIMINARY_FLIGHT_PLAN",
+          "ffice:uniqueMessageIdentifier": {
+            "#text": "00000000-0000-4000-8000-000000000103",
+            "@codeSpace": "urn:uuid"
+          }
+        }
+      },
+      "namespace": "FIXM (Flight Information Exchange Model), FF-ICE Message"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "fixm",
+      "adapter_version": "1.0.0",
+      "format_name": "FIXM (Flight Information Exchange Model), FF-ICE Message",
+      "format_version": "FF-ICE Message 1.1.0 with Bug Fix 2024.04.30, over FIXM Core 4.3.0",
+      "observed_at": "2026-03-10T16:00:00.000Z",
+      "original_id": "00000000-0000-4000-8000-000000000103",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "FIXM",
+      "transformations": [
+        "ids are derived from the flight's legacy GUFI, never from the call sign",
+        "observed_at is the message's own timestamp"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "00000000-0000-4000-8000-000000000003#00000000-0000-4000-8000-000000000103",
+        "system": "FIXM"
+      },
+      {
+        "external_id": "00000000-0000-4000-8000-000000000003",
+        "system": "FIXM GUFI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "area": null,
+    "expires_at": null,
+    "geometry": {
+      "coordinates": [
+        [
+          21.1,
+          56.6
+        ],
+        [
+          21.6,
+          56.9
+        ],
+        [
+          22.9,
+          56.6
+        ]
+      ],
+      "type": "LineString"
+    },
+    "integrity": null,
+    "label": "EXRCS03 desired (preliminary)",
+    "object_id": "a5cd355e-efbe-546b-851b-9712422385cc",
+    "object_kind": "plan_object",
+    "object_type": "ROUTE",
+    "quality": null,
+    "residual": {
+      "data": {
+        "group": {
+          "fx:element": [
+            {
+              "@seqNum": "0",
+              "fx:elementStartPoint": {
+                "fb:designatedPoint": {
+                  "fb:designator": "XZZAD"
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:flightLevel": {
+                    "#text": "1130",
+                    "@uom": "SM"
+                  }
+                },
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "56.6 21.1"
+                },
+                "fx:time": {
+                  "fx:relativeTimeFromInitialPredictionPoint": "PT0S"
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:otherRouteDesignator": "DIRECT"
+              }
+            },
+            {
+              "@seqNum": "10",
+              "fx:elementStartPoint": {
+                "fb:designatedPoint": {
+                  "fb:designator": "XZZAE"
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:flightLevel": {
+                    "#text": "1130",
+                    "@uom": "SM"
+                  }
+                },
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "56.9 21.6"
+                },
+                "fx:time": {
+                  "fx:relativeTimeFromInitialPredictionPoint": "PT8M"
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:otherRouteDesignator": "DIRECT"
+              }
+            },
+            {
+              "@seqNum": "20",
+              "fx:elementStartPoint": {
+                "fb:designatedPoint": {
+                  "fb:designator": "XZZAF"
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:flightLevel": {
+                    "#text": "1130",
+                    "@uom": "SM"
+                  }
+                },
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "56.6 22.9"
+                },
+                "fx:time": {
+                  "fx:relativeTimeFromInitialPredictionPoint": "PT21M30S"
+                }
+              }
+            }
+          ],
+          "fx:routeInformation": {
+            "fx:cruisingLevel": {
+              "fb:flightLevel": {
+                "#text": "1130",
+                "@uom": "SM"
+              }
+            },
+            "fx:cruisingSpeed": {
+              "#text": "740",
+              "@uom": "KM_H"
+            }
+          }
+        }
+      },
+      "namespace": "FIXM (Flight Information Exchange Model), FF-ICE Message"
+    },
+    "route": {
+      "legs": [
+        {
+          "attributes": {
+            "designator": "DIRECT",
+            "kind": "other"
+          },
+          "course_deg": null,
+          "distance_m": null,
+          "from_seq": 0,
+          "to_seq": 10
+        },
+        {
+          "attributes": {
+            "designator": "DIRECT",
+            "kind": "other"
+          },
+          "course_deg": null,
+          "distance_m": null,
+          "from_seq": 10,
+          "to_seq": 20
+        }
+      ],
+      "metadata": {
+        "fixm": {
+          "aircraft_identification": "EXRCS03",
+          "contract": "fixm-route/1",
+          "cruising_level": {
+            "kind": "flight_level",
+            "uom": "SM",
+            "value": 1130.0
+          },
+          "cruising_speed": {
+            "uom": "KM_H",
+            "value": 740.0
+          },
+          "flight_rules": "I",
+          "group": "desired",
+          "gufi": "00000000-0000-4000-8000-000000000003",
+          "message_type": "PRELIMINARY_FLIGHT_PLAN",
+          "operator_flight_plan_version": 1,
+          "unique_message_identifier": "00000000-0000-4000-8000-000000000103"
+        }
+      },
+      "waypoints": [
+        {
+          "altitude_constraint": null,
+          "eta": null,
+          "name": "XZZAD",
+          "position": {
+            "accuracy_m": null,
+            "alt_m": null,
+            "lat": 56.6,
+            "lon": 21.1,
+            "position_source": "UNKNOWN",
+            "vertical": null
+          },
+          "sequence": 0
+        },
+        {
+          "altitude_constraint": null,
+          "eta": null,
+          "name": "XZZAE",
+          "position": {
+            "accuracy_m": null,
+            "alt_m": null,
+            "lat": 56.9,
+            "lon": 21.6,
+            "position_source": "UNKNOWN",
+            "vertical": null
+          },
+          "sequence": 10
+        },
+        {
+          "altitude_constraint": null,
+          "eta": null,
+          "name": "XZZAF",
+          "position": {
+            "accuracy_m": null,
+            "alt_m": null,
+            "lat": 56.6,
+            "lon": 22.9,
+            "position_source": "UNKNOWN",
+            "vertical": null
+          },
+          "sequence": 20
+        }
+      ]
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "fixm",
+      "adapter_version": "1.0.0",
+      "format_name": "FIXM (Flight Information Exchange Model), FF-ICE Message",
+      "format_version": "FF-ICE Message 1.1.0 with Bug Fix 2024.04.30, over FIXM Core 4.3.0",
+      "observed_at": "2026-03-10T16:00:00.000Z",
+      "original_id": "00000000-0000-4000-8000-000000000103",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "FIXM",
+      "transformations": [
+        "ids are derived from the flight's legacy GUFI, never from the call sign",
+        "observed_at is the message's own timestamp",
+        "geometry is the line through the coordinates the elements state, in document order; no point, airway or procedure was looked up and no route text expanded",
+        "a waypoint's vertical is the level stated at it: a flight level as FL, an altitude as MSL"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "00000000-0000-4000-8000-000000000003#desired",
+        "system": "FIXM"
+      },
+      {
+        "external_id": "00000000-0000-4000-8000-000000000003",
+        "system": "FIXM GUFI"
+      }
+    ],
+    "status": null,
+    "style": {},
+    "validity": {
+      "effective": null,
+      "observed_at": "2026-03-10T16:00:00.000Z",
+      "valid_from": null,
+      "valid_to": null
+    }
+  }
+]

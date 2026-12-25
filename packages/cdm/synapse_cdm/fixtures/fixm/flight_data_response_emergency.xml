@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: a flight data response with an emergency phase and a current route. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fx="http://www.fixm.aero/flight/4.3" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fficebugfix="http://www.fixm.aero/ffice/1.1/bugfix/2024.04.30" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ffice:FficeFDRP_FficeMessageType">
+  <ffice:flight>
+    <fx:aircraft xsi:nil="true"/>
+    <fx:emergency>
+      <fx:emergencyDescription>EXERCISE: NO CONTACT SINCE 0940</fx:emergencyDescription>
+      <fx:phase>ALERFA</fx:phase>
+    </fx:emergency>
+    <fx:extension xsi:type="fficebugfix:FficeMessageBugFixFlightExtensionType">
+      <fficebugfix:flightRulesCategory>Z</fficebugfix:flightRulesCategory>
+    </fx:extension>
+    <fx:flightIdentification>
+      <fx:aircraftIdentification>EXRCS04</fx:aircraftIdentification>
+      <fx:gufi creationTime="2026-03-09T18:00:00Z" namespaceDomain="FULLY_QUALIFIED_DOMAIN_NAME" namespaceIdentifier="flights.example" codeSpace="urn:uuid">00000000-0000-4000-8000-000000000004</fx:gufi>
+    </fx:flightIdentification>
+    <fx:radioCommunicationFailure>
+      <fx:radioFailureRemarks>EXERCISE</fx:radioFailureRemarks>
+    </fx:radioCommunicationFailure>
+    <fx:routeTrajectoryGroup>
+      <fx:current>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:designatedPoint>
+              <fb:designator>XZZAA</fb:designator>
+              <fb:position srsName="urn:ogc:def:crs:EPSG::4326">
+                <fb:pos>57.25 21.9</fb:pos>
+              </fb:position>
+            </fb:designatedPoint>
+          </fx:elementStartPoint>
+          <fx:routeDesignatorToNextElement>
+            <fx:routeDesignator>X901</fx:routeDesignator>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:navaid>
+              <fb:designator>XZN</fb:designator>
+              <fb:navaidServiceType>VOR_DME</fb:navaidServiceType>
+              <fb:position srsName="urn:ogc:def:crs:EPSG::4326">
+                <fb:pos>57.55 22.9</fb:pos>
+              </fb:position>
+            </fb:navaid>
+          </fx:elementStartPoint>
+        </fx:element>
+        <fx:routeInformation>
+          <fx:cruisingLevel>
+            <fb:flightLevel uom="FL">120</fb:flightLevel>
+          </fx:cruisingLevel>
+          <fx:cruisingSpeed uom="KT">180</fx:cruisingSpeed>
+          <fx:routeText>DCT XZZAA/N0180F120 IFR X901 XZN DCT XZZAF</fx:routeText>
+        </fx:routeInformation>
+      </fx:current>
+    </fx:routeTrajectoryGroup>
+  </ffice:flight>
+  <ffice:referencedMessageIdentifier codeSpace="urn:uuid">00000000-0000-4000-8000-000000000198</ffice:referencedMessageIdentifier>
+  <ffice:timestamp>2026-03-10T10:05:00Z</ffice:timestamp>
+  <ffice:type>FLIGHT_DATA_RESPONSE</ffice:type>
+  <ffice:uniqueMessageIdentifier codeSpace="urn:uuid">00000000-0000-4000-8000-000000000111</ffice:uniqueMessageIdentifier>
+</ffice:FficeMessage>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: a submission response that rejects a message and names no flight. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fx="http://www.fixm.aero/flight/4.3" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fficebugfix="http://www.fixm.aero/ffice/1.1/bugfix/2024.04.30" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ffice:FficeSR_FficeMessageType">
+  <ffice:originator>
+    <fb:identifier>XZZA</fb:identifier>
+    <fb:identifierDomain>FF-ICE</fb:identifierDomain>
+  </ffice:originator>
+  <ffice:referencedMessageIdentifier codeSpace="urn:uuid">00000000-0000-4000-8000-000000000199</ffice:referencedMessageIdentifier>
+  <ffice:submissionStatus>
+    <ffice:explanation>SYNTAX</ffice:explanation>
+    <ffice:value>REJ</ffice:value>
+  </ffice:submissionStatus>
+  <ffice:timestamp>2026-03-10T06:59:00Z</ffice:timestamp>
+  <ffice:type>SUBMISSION_RESPONSE</ffice:type>
+  <ffice:uniqueMessageIdentifier codeSpace="urn:uuid">00000000-0000-4000-8000-000000000107</ffice:uniqueMessageIdentifier>
+</ffice:FficeMessage>

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: a planning status that proposes a route by names. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fx="http://www.fixm.aero/flight/4.3" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fficebugfix="http://www.fixm.aero/ffice/1.1/bugfix/2024.04.30" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ffice:FficePS_FficeMessageType">
+  <ffice:flight>
+    <fx:flightIdentification>
+      <fx:aircraftIdentification>EXRCS03</fx:aircraftIdentification>
+      <fx:gufiLegacy codeSpace="urn:uuid">00000000-0000-4000-8000-000000000003</fx:gufiLegacy>
+    </fx:flightIdentification>
+    <fx:routeTrajectoryGroup>
+      <fx:negotiating>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:aerodromeReferencePoint>
+              <fb:locationIndicator>XZZA</fb:locationIndicator>
+            </fb:aerodromeReferencePoint>
+          </fx:elementStartPoint>
+          <fx:routeDesignatorToNextElement>
+            <fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:designatedPoint>
+              <fb:designator>XZZAC</fb:designator>
+            </fb:designatedPoint>
+          </fx:elementStartPoint>
+          <fx:flightRulesChange>VFR</fx:flightRulesChange>
+          <fx:routeDesignatorToNextElement>
+            <fx:routeDesignator>X901</fx:routeDesignator>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:relativePoint>
+              <fb:bearing uom="DEG" zeroBearingType="MAGNETIC_NORTH">45</fb:bearing>
+              <fb:distance uom="NM">12</fb:distance>
+              <fb:referencePoint>
+                <fb:designator>XZN</fb:designator>
+              </fb:referencePoint>
+            </fb:relativePoint>
+          </fx:elementStartPoint>
+          <fx:routeDesignatorToNextElement>
+            <fx:otherRouteDesignator>UNSPECIFIED</fx:otherRouteDesignator>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:aerodromeReferencePoint>
+              <fb:locationIndicator>XZZC</fb:locationIndicator>
+            </fb:aerodromeReferencePoint>
+          </fx:elementStartPoint>
+        </fx:element>
+        <fx:routeInformation>
+          <fx:cruisingLevel>
+            <fb:flightLevel uom="FL">240</fb:flightLevel>
+          </fx:cruisingLevel>
+          <fx:cruisingSpeed uom="MACH">0.72</fx:cruisingSpeed>
+        </fx:routeInformation>
+      </fx:negotiating>
+    </fx:routeTrajectoryGroup>
+  </ffice:flight>
+  <ffice:operatorFlightPlanVersion>1</ffice:operatorFlightPlanVersion>
+  <ffice:originator>
+    <fb:identifier>XZZC</fb:identifier>
+    <fb:identifierDomain>FF-ICE</fb:identifierDomain>
+  </ffice:originator>
+  <ffice:planningStatus>
+    <ffice:explanation>RUNWAY IN USE CHANGED</ffice:explanation>
+    <ffice:value>NEGOTIATE</ffice:value>
+  </ffice:planningStatus>
+  <ffice:referencedMessageIdentifier codeSpace="urn:uuid">00000000-0000-4000-8000-000000000103</ffice:referencedMessageIdentifier>
+  <ffice:timestamp>2026-03-10T16:03:00Z</ffice:timestamp>
+  <ffice:type>PLANNING_STATUS</ffice:type>
+  <ffice:uniqueMessageIdentifier codeSpace="urn:uuid">00000000-0000-4000-8000-000000000106</ffice:uniqueMessageIdentifier>
+</ffice:FficeMessage>

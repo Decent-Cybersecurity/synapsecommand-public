@@ -1,0 +1,128 @@
+{
+  "ffice:FficeMessage": {
+    "@xsi:type": "ffice:FficeFFP_FficeMessageType",
+    "ffice:flight": {
+      "fx:aircraft": {
+        "fx:aircraftAddress": "002901",
+        "fx:aircraftApproachCategory": "B",
+        "fx:aircraftType": [
+          {
+            "fx:aircraftCount": "1",
+            "fx:otherAircraftType": "SYNTHETIC EXERCISE TYPE"
+          }
+        ],
+        "fx:capabilities": {
+          "fx:standardCapabilities": "STANDARD",
+          "fx:surveillance": {
+            "fx:surveillanceCapabilityCode": "S"
+          }
+        },
+        "fx:registration": "0000002",
+        "fx:wakeTurbulence": "M"
+      },
+      "fx:arrival": {
+        "fx:destinationAerodrome": {
+          "fb:locationIndicator": "XZZC"
+        }
+      },
+      "fx:departure": {
+        "fx:departureAerodrome": {
+          "fb:locationIndicator": "XZZA"
+        },
+        "fx:estimatedOffBlockTime": "2026-03-10T23:30:00Z"
+      },
+      "fx:flightIdentification": {
+        "fx:aircraftIdentification": "EXRCS02",
+        "fx:gufi": {
+          "@creationTime": "2026-03-09T18:00:00Z",
+          "@namespaceDomain": "FULLY_QUALIFIED_DOMAIN_NAME",
+          "@namespaceIdentifier": "flights.example",
+          "@codeSpace": "urn:uuid",
+          "#text": "00000000-0000-4000-8000-000000000002"
+        }
+      },
+      "fx:flightRulesCategory": "Y",
+      "fx:routeTrajectoryGroup": {
+        "fx:desired": {
+          "fx:element": [
+            {
+              "fx:elementStartPoint": {
+                "fb:aerodromeReferencePoint": {
+                  "fb:locationIndicator": "XZZA"
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:otherRouteDesignator": "DIRECT"
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:designatedPoint": {
+                  "fb:designator": "XZZAC"
+                }
+              },
+              "fx:flightRulesChange": "VFR",
+              "fx:routeDesignatorToNextElement": {
+                "fx:routeDesignator": "X901"
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:relativePoint": {
+                  "fb:bearing": {
+                    "@uom": "DEG",
+                    "@zeroBearingType": "MAGNETIC_NORTH",
+                    "#text": "45"
+                  },
+                  "fb:distance": {
+                    "@uom": "NM",
+                    "#text": "12"
+                  },
+                  "fb:referencePoint": {
+                    "fb:designator": "XZN"
+                  }
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:otherRouteDesignator": "UNSPECIFIED"
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:aerodromeReferencePoint": {
+                  "fb:locationIndicator": "XZZC"
+                }
+              },
+              "fx:routeTruncationIndicator": "ROUTE_TRUNCATION"
+            }
+          ],
+          "fx:routeInformation": {
+            "fx:cruisingLevel": {
+              "fb:visualFlightRules": "VFR"
+            },
+            "fx:cruisingSpeed": {
+              "@uom": "KT",
+              "#text": "120"
+            }
+          }
+        }
+      }
+    },
+    "ffice:operatorFlightPlanVersion": "1",
+    "ffice:relevantAtmServiceProvider": [
+      {
+        "ffice:provider": {
+          "fb:identifier": "XZZA",
+          "fb:identifierDomain": "FF-ICE"
+        },
+        "ffice:providerType": "FFICE_PARTICIPANT"
+      }
+    ],
+    "ffice:timestamp": "2026-03-10T07:05:00Z",
+    "ffice:type": "FILED_FLIGHT_PLAN",
+    "ffice:uniqueMessageIdentifier": {
+      "@codeSpace": "urn:uuid",
+      "#text": "00000000-0000-4000-8000-000000000102"
+    }
+  }
+}

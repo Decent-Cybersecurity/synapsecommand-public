@@ -1,0 +1,126 @@
+[
+  {
+    "event_id": "2f7d5124-2954-5ce4-95dc-c42b0de690b9",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-03-10T21:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "fixm": {
+        "aircraft_identification": "EXRCS02",
+        "arrival": {
+          "alternates": [],
+          "destination": {
+            "location_indicator": "XZZC"
+          }
+        },
+        "contract": "fixm-flight/1",
+        "departure": {
+          "aerodrome": {
+            "location_indicator": "XZZA"
+          },
+          "estimated_off_block_time": "2026-03-10T23:30:00.000Z",
+          "takeoff_alternates": []
+        },
+        "en_route_alternates": [],
+        "flight_key": "gufi",
+        "gufi": {
+          "creation_time": "2026-03-09T18:00:00.000Z",
+          "legacy": false,
+          "namespace_domain": "FULLY_QUALIFIED_DOMAIN_NAME",
+          "namespace_identifier": "flights.example",
+          "value": "00000000-0000-4000-8000-000000000002"
+        },
+        "message_time": "2026-03-10T21:00:00.000Z",
+        "message_type": "FLIGHT_CANCELLATION",
+        "message_type_basis": "ffice:type",
+        "nil_items": [],
+        "routes": [],
+        "special_handling": [],
+        "statuses": [],
+        "unique_message_identifier": "00000000-0000-4000-8000-000000000110"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "@xsi:type": "ffice:FficeFC_FficeMessageType",
+          "ffice:flight": {
+            "fx:arrival": {
+              "fx:destinationAerodrome": {
+                "fb:locationIndicator": "XZZC"
+              }
+            },
+            "fx:departure": {
+              "fx:departureAerodrome": {
+                "fb:locationIndicator": "XZZA"
+              },
+              "fx:estimatedOffBlockTime": "2026-03-10T23:30:00Z"
+            },
+            "fx:flightIdentification": {
+              "fx:aircraftIdentification": "EXRCS02",
+              "fx:gufi": {
+                "#text": "00000000-0000-4000-8000-000000000002",
+                "@codeSpace": "urn:uuid",
+                "@creationTime": "2026-03-09T18:00:00Z",
+                "@namespaceDomain": "FULLY_QUALIFIED_DOMAIN_NAME",
+                "@namespaceIdentifier": "flights.example"
+              }
+            }
+          },
+          "ffice:relevantAtmServiceProvider": [
+            {
+              "ffice:provider": {
+                "fb:identifier": "XZZA",
+                "fb:identifierDomain": "FF-ICE"
+              },
+              "ffice:providerType": "FFICE_PARTICIPANT"
+            }
+          ],
+          "ffice:timestamp": "2026-03-10T21:00:00Z",
+          "ffice:type": "FLIGHT_CANCELLATION",
+          "ffice:uniqueMessageIdentifier": {
+            "#text": "00000000-0000-4000-8000-000000000110",
+            "@codeSpace": "urn:uuid"
+          }
+        }
+      },
+      "namespace": "FIXM (Flight Information Exchange Model), FF-ICE Message"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "fixm",
+      "adapter_version": "1.0.0",
+      "format_name": "FIXM (Flight Information Exchange Model), FF-ICE Message",
+      "format_version": "FF-ICE Message 1.1.0 with Bug Fix 2024.04.30, over FIXM Core 4.3.0",
+      "observed_at": "2026-03-10T21:00:00.000Z",
+      "original_id": "00000000-0000-4000-8000-000000000110",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "FIXM",
+      "transformations": [
+        "ids are derived from the flight's GUFI, never from the call sign",
+        "observed_at is the message's own timestamp"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "00000000-0000-4000-8000-000000000002#00000000-0000-4000-8000-000000000110",
+        "system": "FIXM"
+      },
+      {
+        "external_id": "00000000-0000-4000-8000-000000000002",
+        "system": "FIXM GUFI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

@@ -1,0 +1,88 @@
+{
+  "ffice:FficeMessage": {
+    "@xsi:type": "ffice:FficeFDRP_FficeMessageType",
+    "ffice:flight": {
+      "fx:aircraft": {
+        "@xsi:nil": "true"
+      },
+      "fx:emergency": {
+        "fx:emergencyDescription": "EXERCISE: NO CONTACT SINCE 0940",
+        "fx:phase": "ALERFA"
+      },
+      "fx:extension": [
+        {
+          "@xsi:type": "fficebugfix:FficeMessageBugFixFlightExtensionType",
+          "fficebugfix:flightRulesCategory": "Z"
+        }
+      ],
+      "fx:flightIdentification": {
+        "fx:aircraftIdentification": "EXRCS04",
+        "fx:gufi": {
+          "@creationTime": "2026-03-09T18:00:00Z",
+          "@namespaceDomain": "FULLY_QUALIFIED_DOMAIN_NAME",
+          "@namespaceIdentifier": "flights.example",
+          "@codeSpace": "urn:uuid",
+          "#text": "00000000-0000-4000-8000-000000000004"
+        }
+      },
+      "fx:radioCommunicationFailure": {
+        "fx:radioFailureRemarks": "EXERCISE"
+      },
+      "fx:routeTrajectoryGroup": {
+        "fx:current": {
+          "fx:element": [
+            {
+              "fx:elementStartPoint": {
+                "fb:designatedPoint": {
+                  "fb:designator": "XZZAA",
+                  "fb:position": {
+                    "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                    "fb:pos": "57.25 21.9"
+                  }
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:routeDesignator": "X901"
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:navaid": {
+                  "fb:designator": "XZN",
+                  "fb:navaidServiceType": "VOR_DME",
+                  "fb:position": {
+                    "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                    "fb:pos": "57.55 22.9"
+                  }
+                }
+              }
+            }
+          ],
+          "fx:routeInformation": {
+            "fx:cruisingLevel": {
+              "fb:flightLevel": {
+                "@uom": "FL",
+                "#text": "120"
+              }
+            },
+            "fx:cruisingSpeed": {
+              "@uom": "KT",
+              "#text": "180"
+            },
+            "fx:routeText": "DCT XZZAA/N0180F120 IFR X901 XZN DCT XZZAF"
+          }
+        }
+      }
+    },
+    "ffice:referencedMessageIdentifier": {
+      "@codeSpace": "urn:uuid",
+      "#text": "00000000-0000-4000-8000-000000000198"
+    },
+    "ffice:timestamp": "2026-03-10T10:05:00Z",
+    "ffice:type": "FLIGHT_DATA_RESPONSE",
+    "ffice:uniqueMessageIdentifier": {
+      "@codeSpace": "urn:uuid",
+      "#text": "00000000-0000-4000-8000-000000000111"
+    }
+  }
+}

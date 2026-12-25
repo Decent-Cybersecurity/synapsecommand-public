@@ -1,0 +1,51 @@
+{
+  "ffice:FficeMessage": {
+    "@xsi:type": "ffice:FficeFD_FficeMessageType",
+    "ffice:flight": {
+      "fx:arrival": {
+        "fx:destinationAerodrome": {
+          "fb:locationIndicator": "XZZB"
+        }
+      },
+      "fx:departure": {
+        "fx:actualTimeOfDeparture": {
+          "fx:position": {
+            "@srsName": "urn:ogc:def:crs:EPSG::4326",
+            "fb:pos": "57.1 21.4"
+          },
+          "fx:time": "2026-03-10T09:31:12Z",
+          "fx:type": "WHEELS_OFF"
+        },
+        "fx:departureAerodrome": {
+          "fb:locationIndicator": "XZZA"
+        },
+        "fx:estimatedOffBlockTime": "2026-03-10T09:25:00Z"
+      },
+      "fx:flightIdentification": {
+        "fx:aircraftIdentification": "EXRCS01",
+        "fx:gufi": {
+          "@creationTime": "2026-03-09T18:00:00Z",
+          "@namespaceDomain": "FULLY_QUALIFIED_DOMAIN_NAME",
+          "@namespaceIdentifier": "flights.example",
+          "@codeSpace": "urn:uuid",
+          "#text": "00000000-0000-4000-8000-000000000001"
+        }
+      }
+    },
+    "ffice:relevantAtmServiceProvider": [
+      {
+        "ffice:provider": {
+          "fb:identifier": "XZZA",
+          "fb:identifierDomain": "FF-ICE"
+        },
+        "ffice:providerType": "FFICE_PARTICIPANT"
+      }
+    ],
+    "ffice:timestamp": "2026-03-10T09:32:00Z",
+    "ffice:type": "FLIGHT_DEPARTURE",
+    "ffice:uniqueMessageIdentifier": {
+      "@codeSpace": "urn:uuid",
+      "#text": "00000000-0000-4000-8000-000000000108"
+    }
+  }
+}

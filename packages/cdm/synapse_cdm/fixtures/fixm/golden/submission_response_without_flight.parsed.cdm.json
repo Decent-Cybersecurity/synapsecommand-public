@@ -1,0 +1,96 @@
+[
+  {
+    "event_id": "2dd25f84-eb05-5a1f-bdcb-5385a94c7985",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-03-10T06:59:00.000Z",
+    "oes": null,
+    "payload": {
+      "fixm": {
+        "contract": "fixm-flight/1",
+        "en_route_alternates": [],
+        "flight_key": "uniqueMessageIdentifier",
+        "message_time": "2026-03-10T06:59:00.000Z",
+        "message_type": "SUBMISSION_RESPONSE",
+        "message_type_basis": "ffice:type",
+        "nil_items": [],
+        "originator": {
+          "identifier": "XZZA",
+          "identifier_domain": "FF-ICE"
+        },
+        "referenced_message_identifier": "00000000-0000-4000-8000-000000000199",
+        "routes": [],
+        "special_handling": [],
+        "statuses": [
+          {
+            "explanations": [
+              "SYNTAX"
+            ],
+            "kind": "submission",
+            "value": "REJ"
+          }
+        ],
+        "unique_message_identifier": "00000000-0000-4000-8000-000000000107"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "@xsi:type": "ffice:FficeSR_FficeMessageType",
+          "ffice:originator": {
+            "fb:identifier": "XZZA",
+            "fb:identifierDomain": "FF-ICE"
+          },
+          "ffice:referencedMessageIdentifier": {
+            "#text": "00000000-0000-4000-8000-000000000199",
+            "@codeSpace": "urn:uuid"
+          },
+          "ffice:submissionStatus": {
+            "ffice:explanation": [
+              "SYNTAX"
+            ],
+            "ffice:value": "REJ"
+          },
+          "ffice:timestamp": "2026-03-10T06:59:00Z",
+          "ffice:type": "SUBMISSION_RESPONSE",
+          "ffice:uniqueMessageIdentifier": {
+            "#text": "00000000-0000-4000-8000-000000000107",
+            "@codeSpace": "urn:uuid"
+          }
+        }
+      },
+      "namespace": "FIXM (Flight Information Exchange Model), FF-ICE Message"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "fixm",
+      "adapter_version": "1.0.0",
+      "format_name": "FIXM (Flight Information Exchange Model), FF-ICE Message",
+      "format_version": "FF-ICE Message 1.1.0 with Bug Fix 2024.04.30, over FIXM Core 4.3.0",
+      "observed_at": "2026-03-10T06:59:00.000Z",
+      "original_id": "00000000-0000-4000-8000-000000000107",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "FIXM",
+      "transformations": [
+        "the message states no GUFI: ids are derived from its own message identifier, so another message about the same flight does not correlate",
+        "observed_at is the message's own timestamp"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "00000000-0000-4000-8000-000000000107",
+        "system": "FIXM"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

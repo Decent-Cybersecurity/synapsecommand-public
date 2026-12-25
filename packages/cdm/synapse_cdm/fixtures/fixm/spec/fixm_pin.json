@@ -1,0 +1,1124 @@
+{
+  "what_this_is": "The pin record of the fixm adapter: the releases its reading rests on, the digest of every schema file of the closure, where the closure is held, the terms, the places where the published documents leave a reading open and how each was read, and the digest of every fixture. It holds no copy of any of them.",
+  "adapter": {
+    "name": "fixm",
+    "ordinal": 46,
+    "direction": "ingest",
+    "fixture_directory": "fixm"
+  },
+  "format": "FIXM (Flight Information Exchange Model): FF-ICE Message 1.1.0 with Bug Fix 2024.04.30, over FIXM Core 4.3.0",
+  "release": {
+    "publisher": "FIXM Change Control Board (FIXM CCB), https://www.fixm.aero",
+    "status": "current: the publisher's release list names these three as the current releases of the model and of its two applications",
+    "core": {
+      "version": "4.3.0",
+      "date": "Feb 3, 2023 (the release list's own spelling)",
+      "archive": {
+        "file": "FIXM_Core_v4.3.0_full_archive.zip",
+        "url": "https://fixm.aero/releases/FIXM-4.3.0/FIXM_Core_v4.3.0_full_archive.zip",
+        "sha256": "c42aeb67ae4e0c3458a8c143f7633a8f1b2a18399ece013587a464e2c2ca17e5",
+        "bytes": 12492375
+      }
+    },
+    "application": {
+      "name": "FF-ICE Message",
+      "version": "1.1.0 with Bug Fix",
+      "dates": "Feb 3, 2023 (1.1.0); Apr 30, 2024 (the bug fix, FF-ICE Message Bug Fix v2024.04.30, change request 195)",
+      "archive": {
+        "file": "FIXM_FF-ICE_Message_Bug_Fix_v2024.04.30_with_FF-ICE_Message_v1.1.0_and_Core_v4.3.0_full_archive.zip",
+        "url": "https://fixm.aero/releases/FFICE-Msg-1.1.0/FIXM_FF-ICE_Message_Bug_Fix_v2024.04.30_with_FF-ICE_Message_v1.1.0_and_Core_v4.3.0_full_archive.zip",
+        "sha256": "b1027f362990dda17afa7292f5396b56a006d3fe46eeffcc5e66f1115a43a960",
+        "bytes": 61641048
+      }
+    },
+    "namespaces": {
+      "base": "http://www.fixm.aero/base/4.3",
+      "flight": "http://www.fixm.aero/flight/4.3",
+      "ffice": "http://www.fixm.aero/app/ffice/1.1",
+      "bug_fix": "http://www.fixm.aero/ffice/1.1/bugfix/2024.04.30"
+    },
+    "latest_checked": "2026-12-25: https://fixm.aero/release-config.json",
+    "regulation": "ICAO Doc 9965 (Manual on FF-ICE) and ICAO Doc 4444, which the schema annotations cite, were not read: neither is free of charge. Every reading here is of the schema, of its annotations or of the publisher's user manual"
+  },
+  "retrieved_at": "2026-12-25",
+  "schema_binding": {
+    "environment_variable": "SYNAPSE_CDM_FIXM_XSD_DIR",
+    "entry": "schemas/synapse-driver.xsd: a schema written for this binding that does nothing but import the publisher's two entry schemas, FficeTemplates.xsd and then FficeMessageBugFix.xsd. The order matters: libxml2 keeps the first schema it loads for a namespace, and the bug-fix schema's own imports name the untailored core, under which its templates do not compile",
+    "held": "outside this repository, in the directory the variable names, with its own xsd_pin.json and an OASIS catalog; `normative_validation` reads both. Every schemaLocation of the closure is relative, so no remote address is asked for",
+    "proof": "2026-12-25: the closure compiled with the network blocked and no location refused, and the twelve example messages the publisher offers (`reference_files`) were VALID; with its flightIdentification removed, each of the eleven whose template requires one was refused",
+    "without_it": "the schema tests report BLOCKED_EXTERNAL_EVIDENCE and never a pass. Procedure: download `release.application.archive`, check its digest, copy its `schemas` directory and the driver described under `entry` to a directory, write catalog.xml and xsd_pin.json in the layout `normative_binding` reads, and set the variable to that directory"
+  },
+  "terms": "spec/fixm_terms.json",
+  "candidate_profiles": [
+    {
+      "release": "Basic Message 1.1.0 over FIXM Core 4.3.0",
+      "namespace": "http://www.fixm.aero/app/msg/1.1",
+      "archive": {
+        "file": "FIXM_Basic_Message_v1.1.0_with_Core_v4.3.0_full_archive.zip",
+        "url": "https://fixm.aero/releases/Basic-Msg-1.1.0/FIXM_Basic_Message_v1.1.0_with_Core_v4.3.0_full_archive.zip",
+        "sha256": "4baee7ffcbbf27affe4468509a5fd4c748e39e2ae9e0b49aacf8ea93ff3306b3",
+        "bytes": 13288693
+      },
+      "why": "the publisher's second application. Its message type is free text and its messages have no identifier, so what one means is agreed between its two ends",
+      "state": "recorded, not built: refused at the root (`unsupported-application`)"
+    },
+    {
+      "release": "FF-ICE Message 1.0.0 over FIXM Core 4.2.0",
+      "namespace": "http://www.fixm.aero/app/ffice/1.0",
+      "why": "the earlier release, with another form of the flight identifier",
+      "state": "recorded, not built and not pinned: refused at the root (`unsupported-version`)"
+    }
+  ],
+  "row_sets": {
+    "message_types": {
+      "count": 13,
+      "read": 10,
+      "refused": [
+        "TRIAL_REQUEST",
+        "TRIAL_RESPONSE",
+        "FLIGHT_DATA_REQUEST"
+      ],
+      "locus": "schemas/applications/fficemessage/FficeMessage.xsd, simpleType MessageTypeType; each template under fficetemplates/ restricts it to one"
+    },
+    "route_groups": {
+      "count": 4,
+      "drawn": [
+        "desired",
+        "agreed",
+        "current"
+      ],
+      "locus": "schemas/core/flight/flightdata/FlightData.xsd, complexType RouteTrajectoryGroupContainerType"
+    },
+    "significant_points": {
+      "count": 5,
+      "locus": "schemas/core/base/AeronauticalReference.xsd, complexType SignificantPointChoiceType"
+    },
+    "repeatable_elements": {
+      "count": 22,
+      "locus": "every complexType of schemas/core, FficeMessage.xsd and FficeMessageBugFix.xsd, read for maxOccurs above 1; the count is of `REPEATED` in adapters/fixm.py, extension once per namespace"
+    }
+  },
+  "ambiguity_register": {
+    "A1_message_time": {
+      "question": "timestamp is optional in the schema and in every template, and eleven of the publisher's twelve examples omit it.",
+      "reading": "no other time of the document says when the message was sent, so a message without it needs the caller's as-of context and is refused without one"
+    },
+    "A2_message_type": {
+      "question": "The type may be stated by ffice:type, by the template in xsi:type, or by both.",
+      "reading": "either is enough, and two that disagree are refused"
+    },
+    "A3_two_positions": {
+      "question": "A route element may state coordinates in its start point and in its point4D, and nothing in the schema says that they are the same place.",
+      "reading": "both are carried; equal or alone they place the waypoint; different, the route is not drawn"
+    },
+    "A4_order": {
+      "question": "seqNum is optional; the annotation of RouteTrajectoryGroupType's element says the elements are ordered along the route.",
+      "reading": "document order is the order; seqNum is the waypoint's sequence when every element states one and they increase, and a seqNum that contradicts the document order leaves the route undrawn"
+    },
+    "A5_nil": {
+      "question": "FIXM exchanges no nil reason.",
+      "reading": "the user manual's 'Rules for Absent Data': an item to delete in a Flight Plan Update, an item not available to the requestor in a Flight Data Response; no meaning is given for any other message, and none is assumed"
+    },
+    "A6_agreed_route": {
+      "question": "More than one provider may answer about one flight, each with an agreed route.",
+      "reading": "the annotation of `agreed` speaks of the agreement of one provider, so the originator is part of that plan object's identity when the message states it"
+    },
+    "A7_flight_level_datum": {
+      "question": "FlightLevelType is a pressure surface, stated in hundreds of feet (FL) or in tens of metres (SM).",
+      "reading": "FL is the CDM's flight level; SM has no unit there and is carried without conversion. AltitudeType is above mean sea level by its annotation"
+    },
+    "A8_position_order": {
+      "question": "GeographicalPositionType's pos is a list of two numbers.",
+      "reading": "latitude, then longitude: the annotation of LatLongPosType, and the fixed srsName urn:ogc:def:crs:EPSG::4326"
+    },
+    "A9_rules_of_a_data_response": {
+      "question": "The Flight Data Response template leaves out flightRulesCategory.",
+      "reading": "the bug-fix extension carries it, by that release's own notes; `flight_rules_basis` says which of the two stated it"
+    }
+  },
+  "documents_consulted": {
+    "FF-ICE Message Bug Fix v2024.04.30 Release Notes": {
+      "sha256": "82cef43bf719bc46bad47ca7f212556ca3b88af6e3de70d35b8713642ea6afd4",
+      "bytes": 162035,
+      "pages": 3,
+      "used": "what the extension adds, to which messages, and the licence"
+    },
+    "FF-ICE Message v1.1.0 Release Notes": {
+      "sha256": "60104ff954a1bc476d013ec1864cf0526c5fad3557e730aee3b3a3f234a26e84",
+      "bytes": 212966,
+      "pages": 3,
+      "used": "the scope of the release and the licence"
+    },
+    "FIXM User Manual 4.3.0, Rules for Absent Data": {
+      "url": "https://docs.fixm.aero/",
+      "edition": "4.3.0",
+      "sha256": "9ac25c75e10d53bf62e2c05b58d4afdd051a632b120820629f64c872a52f3a28",
+      "bytes": 4978,
+      "used": "A5"
+    },
+    "FIXM User Manual 4.3.0, Route/Trajectory": {
+      "url": "https://docs.fixm.aero/",
+      "edition": "4.3.0",
+      "sha256": "f69cfed318ec68a1bdc2404040262535720f5a13bf088fc0fb0a256ffa79d620",
+      "bytes": 29154,
+      "used": "A3, A4"
+    },
+    "The publisher's release list": {
+      "url": "https://fixm.aero/release-config.json",
+      "sha256": "73864d139998b376d8b482572e6e9069f83540e8abb41192bc5a6397ded802e5",
+      "bytes": 18762,
+      "used": "the current releases and their dates"
+    }
+  },
+  "reference_files": {
+    "note": "the publisher's example messages, from https://docs.fixm.aero/assets/downloads/, validated outside the repository to prove the closure and read once through the adapter; none is a fixture",
+    "files": {
+      "examples/C-10_Flight_Data_Request_EXAMPLE_001.xml": {
+        "sha256": "67030ff8c6e83e2427eb33fb9dc9c2b49cf30f0df770a1c78b926b831fb0228d",
+        "bytes": 3138
+      },
+      "examples/C-11_Flight_Data_Response_EXAMPLE_001.xml": {
+        "sha256": "3e87865e762e16134ad34c538d59fafce5e12a73db8750195784c0befd380f51",
+        "bytes": 45078
+      },
+      "examples/C-11_Flight_Data_Response_EXAMPLE_002.xml": {
+        "sha256": "ab475834755a5c4c735e2829da159a119d3a24e2a8bd2eeeceeca3414185de29",
+        "bytes": 3269
+      },
+      "examples/C-12_Flight_Departure_EXAMPLE_001.xml": {
+        "sha256": "1d430ec1df3c10b9fdd79c50f88083022ae2d3ece75f2bb3b530e621fc91fd32",
+        "bytes": 3862
+      },
+      "examples/C-13_Flight_Arrival_EXAMPLE_001.xml": {
+        "sha256": "18899e3f0953656764b9af0271a4426b71f167897db15a0a89997b239dffb056",
+        "bytes": 3899
+      },
+      "examples/C-1_Submission_Response_EXAMPLE_001.xml": {
+        "sha256": "b2d00d46d61fcc7e4bb032a5bf6547e2d8a9e4450adbd326d2dc3cd2c11edfa1",
+        "bytes": 3197
+      },
+      "examples/C-4_Filed_Flight_Plan_EXAMPLE_001.xml": {
+        "sha256": "98ede9da40a94a3885585309ab5b42e026d72bd5f1a329f364698e7ee6a5cc7c",
+        "bytes": 42708
+      },
+      "examples/C-5_Filing_Status_EXAMPLE_001.xml": {
+        "sha256": "efad215113cdbcb6323a73297ff0b124bb445a8698eb576361a482e9fadadbe6",
+        "bytes": 42557
+      },
+      "examples/C-6_Trial_Request_EXAMPLE_001.xml": {
+        "sha256": "8edb00b49cfa1e45cdab2289a6a84a43bd546aac044b56b56cafcfbf65238f89",
+        "bytes": 74651
+      },
+      "examples/C-7_Trial_Response_EXAMPLE_001.xml": {
+        "sha256": "241aa7f4e1fe23f11e1117038ca61b47f8d7c3876dc7f723d77868ae0e96c285",
+        "bytes": 90664
+      },
+      "examples/C-8_Flight_Cancellation_EXAMPLE_001.xml": {
+        "sha256": "9c1c19e658ce23330116975215186d38dcf088559786d1972f086734cde0dfd8",
+        "bytes": 1675
+      },
+      "examples/C-9_Flight_Plan_Update_EXAMPLE_001.xml": {
+        "sha256": "905f1acc5410b54bac2e73a7269724424e7068649725e3e44e4e82019238ed9a",
+        "bytes": 28493
+      }
+    }
+  },
+  "schema_file_count": 173,
+  "schema_files": {
+    "catalog.xml": {
+      "sha256": "67447e34426af8135bb6d56b0e6e0a482e86c6e4fb058e82dbe872cadb652110",
+      "bytes": 525
+    },
+    "schemas/applications/fficemessage/FficeMessage.xsd": {
+      "sha256": "d6a685e79ce455c0bd033fdb9062ea7be508f1c10ac867f1884f3b746a73941a",
+      "bytes": 27510
+    },
+    "schemas/applications/fficemessage/fficetemplates/FficeBase.xsd": {
+      "sha256": "12f6fad4090fe9a45491fce09273384f07e705fc2a48d9e6bbe6089caecceaa0",
+      "bytes": 3387
+    },
+    "schemas/applications/fficemessage/fficetemplates/FficeFlight.xsd": {
+      "sha256": "12433d9db563569da5b7e90d8b7488ee65ee70cf7109b9064d484fc763188fe1",
+      "bytes": 3445
+    },
+    "schemas/applications/fficemessage/fficetemplates/FficeTemplates.xsd": {
+      "sha256": "c29556e53201bbcd92288ba1b3e7a557c268b9be39dc79c7ac9609e944a2352c",
+      "bytes": 3831
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/FiledFlightPlan.xsd": {
+      "sha256": "71ac6448c291fa774cf377e7bfa59ec429424d23e99fbeaab86f61865abdb1e7",
+      "bytes": 2729
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/base/FficeFFP_Base.xsd": {
+      "sha256": "8bbd113ab42e06fbebf3548c0268d61d6477b384cf92e14a4f444ecd04207b5a",
+      "bytes": 2503
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/base/FficeFFP_Organization.xsd": {
+      "sha256": "6e2dc9fbd1cfc58527e228143fc20cd8fe106158947d8e7067704020c93ca48d",
+      "bytes": 4638
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/fficemessage/FficeFFP_FficeMessage.xsd": {
+      "sha256": "b4ef4344e80d2238780e5af7f531063248f937871767bef8b20a2fad43316b3d",
+      "bytes": 9094
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/flight/FficeFFP_Flight.xsd": {
+      "sha256": "384293749918df81c59f7429c0b1a3af465feba0805d5d31cba568673fe99283",
+      "bytes": 2875
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/flight/aircraft/FficeFFP_Aircraft.xsd": {
+      "sha256": "b3203a7e4c9247cc06afa0d8473b8edf3af75b01179324a0c1d25901b229c7d1",
+      "bytes": 7742
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/flight/arrival/FficeFFP_Arrival.xsd": {
+      "sha256": "b6e5beb2eaecabe172769dcea4d3b13cb8233f1179ee9f421f97955d77b3944a",
+      "bytes": 5106
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/flight/capability/FficeFFP_Capability.xsd": {
+      "sha256": "c9d7dcedd72b6407ea28d9546b26571c06d59054f3827d4117d7cf4fb2b46dd9",
+      "bytes": 7898
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/flight/departure/FficeFFP_Departure.xsd": {
+      "sha256": "ead119274a0c64eb856c15b6fb7d002529ee472ae3963267b500318fd163bd3b",
+      "bytes": 6515
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/flight/enroute/FficeFFP_EnRoute.xsd": {
+      "sha256": "ee1f01bf7dd4eb30794bf6bf36ce9321b71e813c919dcdd593a2ceb5e0e90e4c",
+      "bytes": 3823
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/flight/flightdata/FficeFFP_FlightData.xsd": {
+      "sha256": "2b2230a6af252813b95de11c9ad36a3073d181e565c5b70bdb7de3e1b705b35f",
+      "bytes": 14389
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/flight/flightroutetrajectory/FficeFFP_Constraints.xsd": {
+      "sha256": "2a19aa7a4f99d5c013edff56ade09694cbe196f9f7f77d4d9f8edd00db7d259c",
+      "bytes": 8816
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/flight/flightroutetrajectory/FficeFFP_FlightRouteTrajectory.xsd": {
+      "sha256": "9941d255a9931f0dc78e14554b8f2537bbdfbdcdb54fc207176505500632d2b5",
+      "bytes": 2565
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/flight/flightroutetrajectory/FficeFFP_RouteChanges.xsd": {
+      "sha256": "003da570d4c947907b43a33257da116d91d77cdcddc3976de7e063d361bb8319",
+      "bytes": 9391
+    },
+    "schemas/applications/fficemessage/fficetemplates/filedflightplan/flight/flightroutetrajectory/FficeFFP_RouteTrajectory.xsd": {
+      "sha256": "86a706513c3d5a2974b462a23957590e6866c750cda5aac4807849ec90947d45",
+      "bytes": 25110
+    },
+    "schemas/applications/fficemessage/fficetemplates/filingstatus/FilingStatus.xsd": {
+      "sha256": "86ca2eefde3d41afde739122f72b2f846acb2a3e78d1aa1d7d15a759d3fb5857",
+      "bytes": 2722
+    },
+    "schemas/applications/fficemessage/fficetemplates/filingstatus/base/FficeFS_Base.xsd": {
+      "sha256": "849c8aa107c78faf9e2a93e1b4dc063e561647566bec9be5dfb94522e471e8ca",
+      "bytes": 2498
+    },
+    "schemas/applications/fficemessage/fficetemplates/filingstatus/base/FficeFS_Organization.xsd": {
+      "sha256": "6bf12e2001b0819df49c6b3d2138303d9cc44100607a3f412a1ecc7d65a72fd5",
+      "bytes": 4633
+    },
+    "schemas/applications/fficemessage/fficetemplates/filingstatus/fficemessage/FficeFS_FficeMessage.xsd": {
+      "sha256": "cadda383fb68d5678eb7ae1d9d52a425d075a8475d114e7f742655c168557e4b",
+      "bytes": 9766
+    },
+    "schemas/applications/fficemessage/fficetemplates/filingstatus/flight/FficeFS_Flight.xsd": {
+      "sha256": "fc9ec8e3a43a7b811ee1af2467fda983333ac8b1947b3ed478b0ce8b680d8420",
+      "bytes": 2667
+    },
+    "schemas/applications/fficemessage/fficetemplates/filingstatus/flight/arrival/FficeFS_Arrival.xsd": {
+      "sha256": "03a126279d58df863a6f658556a42834fe9d114b84d107a0103c2a87bafe9030",
+      "bytes": 3527
+    },
+    "schemas/applications/fficemessage/fficetemplates/filingstatus/flight/departure/FficeFS_Departure.xsd": {
+      "sha256": "80624612e52e97c0785369f122967442213f485e3b2a29a435ffbbc71d35094f",
+      "bytes": 3524
+    },
+    "schemas/applications/fficemessage/fficetemplates/filingstatus/flight/flightdata/FficeFS_FlightData.xsd": {
+      "sha256": "e8dc965793b786465e3cad9cf696a112cd12baff01285c5fa5db15da801c7e27",
+      "bytes": 11435
+    },
+    "schemas/applications/fficemessage/fficetemplates/filingstatus/flight/flightroutetrajectory/FficeFS_Constraints.xsd": {
+      "sha256": "0c49e70ebc5ed27b3b6e7784164a6ca0404f6274823d43d6d5e371d30f98631a",
+      "bytes": 8804
+    },
+    "schemas/applications/fficemessage/fficetemplates/filingstatus/flight/flightroutetrajectory/FficeFS_FlightRouteTrajectory.xsd": {
+      "sha256": "0ee52284ffe60c61f043999300e9aea98bd231f27da425a0d5d4d2c8e5ed4c3f",
+      "bytes": 2558
+    },
+    "schemas/applications/fficemessage/fficetemplates/filingstatus/flight/flightroutetrajectory/FficeFS_RouteChanges.xsd": {
+      "sha256": "90748940b817a03ad0d34ca3d62979771dbf4d716ca2f2bc3fd60845d9407a91",
+      "bytes": 9379
+    },
+    "schemas/applications/fficemessage/fficetemplates/filingstatus/flight/flightroutetrajectory/FficeFS_RouteTrajectory.xsd": {
+      "sha256": "b1e5c70cbdc3cd598e7ce2b87d399b61b7a51b9b1f09731378cc25a34bf195c9",
+      "bytes": 25054
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightarrival/FlightArrival.xsd": {
+      "sha256": "c5f77c464a6add437b75cb4a636fa02df5a8bb1038f7e51b4ca8cb823c6acfe4",
+      "bytes": 2723
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightarrival/base/FficeFA_Base.xsd": {
+      "sha256": "f1974adaee89a0bd283a79cf191d0991a8a3a670c1fb1c7bdf4a1190c4a24225",
+      "bytes": 2499
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightarrival/base/FficeFA_Organization.xsd": {
+      "sha256": "550c78988a21bc585f0a102e11aa1fce7ec99a03315c26a7923b4758b86a998f",
+      "bytes": 4634
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightarrival/fficemessage/FficeFA_FficeMessage.xsd": {
+      "sha256": "8862704c952ac2664e2f2ee2392c41488a4eadc5afcfc33bead59eb3969a8b0a",
+      "bytes": 8503
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightarrival/flight/FficeFA_Flight.xsd": {
+      "sha256": "ee9200fa6d34c70a52e20644a3550a519ab3f5a669e002257105edfea548f14c",
+      "bytes": 2577
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightarrival/flight/arrival/FficeFA_Arrival.xsd": {
+      "sha256": "12a929b0a4975d2c8ebe431053e7bc089a0f51eedc77dc2f54cc111a5e9c83d4",
+      "bytes": 5819
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightarrival/flight/departure/FficeFA_Departure.xsd": {
+      "sha256": "c3f85d7bb8c4fcc557b54dc45a52a5258d1dc247e660157e20c11d139afcdb4c",
+      "bytes": 5483
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightarrival/flight/flightdata/FficeFA_FlightData.xsd": {
+      "sha256": "4110ccc5eb72b0be5d1658ffcdbe90b88df7a99c0601efb34c896e87d6a6df80",
+      "bytes": 8434
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightcancellation/FlightCancellation.xsd": {
+      "sha256": "7e610f0cfbd033707742b6ba180c1da7d2ec99e8e89b1f75945284385ec66248",
+      "bytes": 2728
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightcancellation/base/FficeFC_Base.xsd": {
+      "sha256": "699e1d836a61b431d30e00d8cb22c58e23ee66191c54c29f25d0b4a5605a7d00",
+      "bytes": 2504
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightcancellation/base/FficeFC_Organization.xsd": {
+      "sha256": "29cf9b94e21951b3a961c096664329914275f4440332f11bdd3dfe68aecbd075",
+      "bytes": 4639
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightcancellation/fficemessage/FficeFC_FficeMessage.xsd": {
+      "sha256": "48a460db89f9cc40539bc71d9016b74f82e4089c671b0dcd5cd2c942e3a9ea89",
+      "bytes": 8459
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightcancellation/flight/FficeFC_Flight.xsd": {
+      "sha256": "22d07d276fa399c2f01c4a4a3938ad1bbaee1dfe4dc4e735231b6a59ac7ed3c5",
+      "bytes": 2582
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightcancellation/flight/arrival/FficeFC_Arrival.xsd": {
+      "sha256": "296271cd30f63a6998285542ad99f7d06e44373d8de9a8eb69ad7068b156c4c8",
+      "bytes": 3656
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightcancellation/flight/departure/FficeFC_Departure.xsd": {
+      "sha256": "c748a2b49ee7ad03549ad91f505b0902c626cc2c2b93ec6119e712b59710b091",
+      "bytes": 5488
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightcancellation/flight/flightdata/FficeFC_FlightData.xsd": {
+      "sha256": "4037f08d6e13b573c8c789131530f8aa65d4180f90a8d7de60e9b0efd67c8e34",
+      "bytes": 8439
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdatarequest/FlightDataRequest.xsd": {
+      "sha256": "fecf7421861c2898f3562260ddf10a2718d0c8c57f5ba0639918e7c0297d5b53",
+      "bytes": 2734
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdatarequest/base/FficeFDRQ_Base.xsd": {
+      "sha256": "0eb4c54231a2e42511eda808b5301e145589bfc14991494260ffaa926e91ff43",
+      "bytes": 2506
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdatarequest/base/FficeFDRQ_Organization.xsd": {
+      "sha256": "5af0e15bd98b00c975d93d306fd989a58e05891fd11fea7a7c0b6bc88cb71f22",
+      "bytes": 4641
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdatarequest/fficemessage/FficeFDRQ_FficeMessage.xsd": {
+      "sha256": "50432c15b6d8c7a012c235277d6c8178c2593a61f26cfea5bca2a759c67cb02e",
+      "bytes": 6320
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdatarequest/flight/FficeFDRQ_Flight.xsd": {
+      "sha256": "972f297c662954993396482a915f4a024d3f28762ffaeff66cd67108722e4452",
+      "bytes": 2588
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdatarequest/flight/arrival/FficeFDRQ_Arrival.xsd": {
+      "sha256": "73758f098411300d06e139d55ae5504b8623a279ece0a00a8a657cbdc9a241b5",
+      "bytes": 3676
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdatarequest/flight/departure/FficeFDRQ_Departure.xsd": {
+      "sha256": "0c614c0953126871fa053a2f3a35d7b73426272c2d139c897679c68a4f15e1ed",
+      "bytes": 5556
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdatarequest/flight/flightdata/FficeFDRQ_FlightData.xsd": {
+      "sha256": "081d9c1b2a9ef882b3b933bb9487ce4c3da0878702a29e93f72efc0cd9e308ad",
+      "bytes": 8523
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdataresponse/FlightDataResponse.xsd": {
+      "sha256": "54a77f9d8ac4dfc0cffef88fb23517cccd1bf0c8cc557acc15e16894abc53ee9",
+      "bytes": 2735
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdataresponse/base/FficeFDRP_Base.xsd": {
+      "sha256": "da8838efb37f387671d286352cbffb87b101a8448e538122a627b72ad4d039fd",
+      "bytes": 2507
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdataresponse/base/FficeFDRP_Organization.xsd": {
+      "sha256": "2cfb381496df5dc827c4a1c49680861f3f09fdfc2a672682ad7213e3e7e0a370",
+      "bytes": 4642
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdataresponse/fficemessage/FficeFDRP_FficeMessage.xsd": {
+      "sha256": "05eda9356050c7039a0a5da0234c3c564fad07546317e8e1f2af7bb67bf3f316",
+      "bytes": 7654
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdataresponse/flight/FficeFDRP_Flight.xsd": {
+      "sha256": "d3a3895264c3eac655141131b45be7c6798251f516dddf31f73a30b7705886c8",
+      "bytes": 2455
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdataresponse/flight/flightdata/FficeFDRP_FlightData.xsd": {
+      "sha256": "5165e0646236c88f8ede5efd5b9f8c0ccc726eec311d2c32c2d4acf6ad780257",
+      "bytes": 14078
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdeparture/FlightDeparture.xsd": {
+      "sha256": "799dbb6d5afef3473c077cbbe8aea35d74156f653dbf8afa8502cff3d34c5182",
+      "bytes": 2725
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdeparture/base/FficeFD_Base.xsd": {
+      "sha256": "5413290b1076b5c411ce8b52c9d0ab1afea1805535b1dc30d07471db29358f72",
+      "bytes": 2501
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdeparture/base/FficeFD_Organization.xsd": {
+      "sha256": "c92b3ce649604901be6c4e52ffe6a29c5c38434e352f4477f62f09fad8bbad04",
+      "bytes": 4636
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdeparture/fficemessage/FficeFD_FficeMessage.xsd": {
+      "sha256": "bfdc2ad5b1a5a945521c7a0ae2bee524548ed8320cf2fc64ae4d080d22269e22",
+      "bytes": 8508
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdeparture/flight/FficeFD_Flight.xsd": {
+      "sha256": "6b5fd8154b47cf20167611b30982b744527dcd0ab2f27be84c2d9ce1aaeb25cb",
+      "bytes": 2579
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdeparture/flight/arrival/FficeFD_Arrival.xsd": {
+      "sha256": "068ca6ad01fcd843f5aed4abd95a1cae0aa2d39ef7a30328a958771878ab8914",
+      "bytes": 3653
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdeparture/flight/departure/FficeFD_Departure.xsd": {
+      "sha256": "69d1a41c73f6208484500965db1b99ef758b9ab37c2813752794f38b709ba58d",
+      "bytes": 7246
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightdeparture/flight/flightdata/FficeFD_FlightData.xsd": {
+      "sha256": "dcca58286488d077b97b7c8c85cdbc7ab4252624c39a3d50ba0644bdd1145e69",
+      "bytes": 8436
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/FlightPlanUpdate.xsd": {
+      "sha256": "62702d2217e07fc47a878d8df1bbcdb23691d363ec61aa98cc2dac3aa7838bca",
+      "bytes": 2730
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/base/FficeFPU_Base.xsd": {
+      "sha256": "35d408fd720e71b45ca56fa360bc628eca0454d498e0238e002ddd714f1ac02c",
+      "bytes": 2504
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/base/FficeFPU_Organization.xsd": {
+      "sha256": "4a0f51f2c6143c3266ec328111eaed09541cd21d9f37329f97cefc31f866ef8c",
+      "bytes": 4639
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/fficemessage/FficeFPU_FficeMessage.xsd": {
+      "sha256": "b4bf3c3f2ef3399a7c088c5abb61ea2520ce043d988e61a27c3d6e028632a790",
+      "bytes": 9119
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/flight/FficeFPU_Flight.xsd": {
+      "sha256": "60ac7eca198535d67a17c3b15127d54fdfc53b9265793aafbef187191c9facb1",
+      "bytes": 2876
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/flight/aircraft/FficeFPU_Aircraft.xsd": {
+      "sha256": "62fcc5075adecc05fbc1aec867c3d346f4fa4b99071206660921f9e2172c4ff3",
+      "bytes": 5992
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/flight/arrival/FficeFPU_Arrival.xsd": {
+      "sha256": "bf90c426fb79c1b231e3539aa7afaad21437141fb104a0307e9d3a6e2a09b91c",
+      "bytes": 5425
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/flight/capability/FficeFPU_Capability.xsd": {
+      "sha256": "209ad3d40e5ba866ec99f5db40e3306e68bd7df6bd90172832f06338e4c82e30",
+      "bytes": 7899
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/flight/departure/FficeFPU_Departure.xsd": {
+      "sha256": "0f49cbcdc2401f50e1d5f658679aeddfee8fa81c9b713b083f3ddc5313816915",
+      "bytes": 8212
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/flight/enroute/FficeFPU_EnRoute.xsd": {
+      "sha256": "6637f9bbc1e5611b3ffb93cb1c08cdd97a4f904db9740f310f2e3f8878a6c18e",
+      "bytes": 3824
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/flight/flightdata/FficeFPU_FlightData.xsd": {
+      "sha256": "ed6ddca06eb71f629f27a83bb7ff6e5dfdb943a7d63cb3477051b1f88c685fdd",
+      "bytes": 14780
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/flight/flightroutetrajectory/FficeFPU_Constraints.xsd": {
+      "sha256": "ce0b271f8d1b23ddd09af122b742b5533364fac2fb52ed4cc8deba2e09d4b95c",
+      "bytes": 8817
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/flight/flightroutetrajectory/FficeFPU_FlightRouteTrajectory.xsd": {
+      "sha256": "f15edc0d784d1961255944148cbaff0b6ce1175d09ed8153671dcfd580dbe9ca",
+      "bytes": 2566
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/flight/flightroutetrajectory/FficeFPU_RouteChanges.xsd": {
+      "sha256": "b0b2f833390cf756037a012de8237cd137a3d9e14b20f7197fa609e16e123213",
+      "bytes": 9392
+    },
+    "schemas/applications/fficemessage/fficetemplates/flightplanupdate/flight/flightroutetrajectory/FficeFPU_RouteTrajectory.xsd": {
+      "sha256": "efe8a7976d48edc1cb8271f3963193d77ae1008117f2acea545675ed14fde348",
+      "bytes": 25175
+    },
+    "schemas/applications/fficemessage/fficetemplates/planningstatus/PlanningStatus.xsd": {
+      "sha256": "1790b2f3a74406741e28c41668de64a88a7abbb9efb90a0b87b51c2535de6e71",
+      "bytes": 2724
+    },
+    "schemas/applications/fficemessage/fficetemplates/planningstatus/base/FficePS_Base.xsd": {
+      "sha256": "17afc6bb2e1689b4927b2da660bb55b3678a20b89d95bdbc73e94c7bbf395244",
+      "bytes": 2500
+    },
+    "schemas/applications/fficemessage/fficetemplates/planningstatus/base/FficePS_Organization.xsd": {
+      "sha256": "63b79ba0e9c607d1511b844a226a0f601974d7668b3e9c8912b713064770c793",
+      "bytes": 4635
+    },
+    "schemas/applications/fficemessage/fficetemplates/planningstatus/fficemessage/FficePS_FficeMessage.xsd": {
+      "sha256": "1f38f764c440e8a12114773e6fe17846f763620703def126ceb7ca89aeb6f219",
+      "bytes": 8773
+    },
+    "schemas/applications/fficemessage/fficetemplates/planningstatus/flight/FficePS_Flight.xsd": {
+      "sha256": "fdc5b8bfdd3bcd62edf90359b8226933e97c2151e33f051c99d107a1be3c96ef",
+      "bytes": 2669
+    },
+    "schemas/applications/fficemessage/fficetemplates/planningstatus/flight/arrival/FficePS_Arrival.xsd": {
+      "sha256": "b551266e6afee62dca6c399b99409eca2863edbb7f1c0ecbefec4f6bd6c36793",
+      "bytes": 3529
+    },
+    "schemas/applications/fficemessage/fficetemplates/planningstatus/flight/departure/FficePS_Departure.xsd": {
+      "sha256": "d44d651a3b2d4c60cf6336d85985ddfa0624beaa3fe1e54fb559a017defd6019",
+      "bytes": 3526
+    },
+    "schemas/applications/fficemessage/fficetemplates/planningstatus/flight/flightdata/FficePS_FlightData.xsd": {
+      "sha256": "a838f01bea1faba258cb3201cf9633ac0caba2874d91a6253742ff25c7583f56",
+      "bytes": 11437
+    },
+    "schemas/applications/fficemessage/fficetemplates/planningstatus/flight/flightroutetrajectory/FficePS_Constraints.xsd": {
+      "sha256": "63cb5265d2d7c355bfdca47e7558b5244e95e3c538111c230cd6a05d691b089b",
+      "bytes": 8806
+    },
+    "schemas/applications/fficemessage/fficetemplates/planningstatus/flight/flightroutetrajectory/FficePS_FlightRouteTrajectory.xsd": {
+      "sha256": "de21eb3190b41770a13b9009653e7a6f2897f73737ce04a9511bd7337aafe1a2",
+      "bytes": 2560
+    },
+    "schemas/applications/fficemessage/fficetemplates/planningstatus/flight/flightroutetrajectory/FficePS_RouteChanges.xsd": {
+      "sha256": "2a0794754be4db7ef43c5ed76bf62c2b7544ceaab142524c50400f10612df68b",
+      "bytes": 9381
+    },
+    "schemas/applications/fficemessage/fficetemplates/planningstatus/flight/flightroutetrajectory/FficePS_RouteTrajectory.xsd": {
+      "sha256": "b26410161b55328fe47454dead1c653b13907edeeebb8108ab6c316f565b20ed",
+      "bytes": 25056
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/PreliminaryFlightPlan.xsd": {
+      "sha256": "a59befd2ff8f20c1437a376d7c136c32b73c79caa3f7e922c590c6c54ac64451",
+      "bytes": 2735
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/base/FficePFP_Base.xsd": {
+      "sha256": "db6afc614574bce566bb67c4e382ef7d77c1371dd8266d4bddae63cd4d3d4ec3",
+      "bytes": 2509
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/base/FficePFP_Organization.xsd": {
+      "sha256": "1b753a826f08477919b756ab2b04080b63fb59d498c17372d6051b328a80542c",
+      "bytes": 4644
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/fficemessage/FficePFP_FficeMessage.xsd": {
+      "sha256": "d2758116fe3f880f01c729428980ed0b94a90f240536459be9d31d5769640c9a",
+      "bytes": 8161
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/flight/FficePFP_Flight.xsd": {
+      "sha256": "6bce33a34d592958e08b3bf042a07db323ca80da5f7d434010f23be002850607",
+      "bytes": 2881
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/flight/aircraft/FficePFP_Aircraft.xsd": {
+      "sha256": "f7944c4f08e777dcc30e91e5946acf1e8a4c9509cabe5fe6700a78eb71042d92",
+      "bytes": 5997
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/flight/arrival/FficePFP_Arrival.xsd": {
+      "sha256": "4848d877fb2ddb49b7b477cde609368a879c9fdf16118a0910fb34e82ebbc07b",
+      "bytes": 5112
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/flight/capability/FficePFP_Capability.xsd": {
+      "sha256": "aadb8d6984925d10e0b22491664378975840d9a507cf729ca3b5f4971738b27e",
+      "bytes": 7904
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/flight/departure/FficePFP_Departure.xsd": {
+      "sha256": "08a0bb698d7cb4bea873a74892b7583889b2a8d00afa8449de9da1d6bd889285",
+      "bytes": 6521
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/flight/enroute/FficePFP_EnRoute.xsd": {
+      "sha256": "bcefd2d315691f5c37163335942e472d64a2c3949873007f6dcd47b34d6e5365",
+      "bytes": 3569
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/flight/flightdata/FficePFP_FlightData.xsd": {
+      "sha256": "fcce0a47f9dbdcfe539b349574cd19410da81eaea2496b3d0b526268bdc8ebb4",
+      "bytes": 14443
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/flight/flightroutetrajectory/FficePFP_Constraints.xsd": {
+      "sha256": "706397bee45fbdcf6ca47c3e32c406e73b4af859b878500230811680116d486c",
+      "bytes": 8822
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/flight/flightroutetrajectory/FficePFP_FlightRouteTrajectory.xsd": {
+      "sha256": "c4a89a63e43be1954874c8d0edba8d4755f05db95f85ae5d12e2acbd796153f4",
+      "bytes": 2571
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/flight/flightroutetrajectory/FficePFP_RouteChanges.xsd": {
+      "sha256": "d3d092157bc9e3df17fc67e8eafa8d3f278a7613907f3f401fea4cc8029a144a",
+      "bytes": 9397
+    },
+    "schemas/applications/fficemessage/fficetemplates/preliminaryflightplan/flight/flightroutetrajectory/FficePFP_RouteTrajectory.xsd": {
+      "sha256": "0f0aecc5e6d4dd5c994e128eaf647181285410e0d35b383c665a287bd4adfa86",
+      "bytes": 25116
+    },
+    "schemas/applications/fficemessage/fficetemplates/submissionresponse/SubmissionResponse.xsd": {
+      "sha256": "cc8d0d59030443ffc4c0ffa9c65cc01f00849aa55261e3faf702ffec1a38a15e",
+      "bytes": 2728
+    },
+    "schemas/applications/fficemessage/fficetemplates/submissionresponse/base/FficeSR_Base.xsd": {
+      "sha256": "2338c6b3e1d74e51d1666155e7302f038023889c55983861417f74c1b43c3359",
+      "bytes": 2504
+    },
+    "schemas/applications/fficemessage/fficetemplates/submissionresponse/base/FficeSR_Organization.xsd": {
+      "sha256": "a9f37e304b3440a877c00c28e3f770c4faa15aee2f3906adb30f4aec2d38bd17",
+      "bytes": 4639
+    },
+    "schemas/applications/fficemessage/fficetemplates/submissionresponse/fficemessage/FficeSR_FficeMessage.xsd": {
+      "sha256": "2e5e3eace2af1258bdb7e184d5ddaa8d7f29a2a3ddddb6e803849a6832a8f343",
+      "bytes": 8031
+    },
+    "schemas/applications/fficemessage/fficetemplates/submissionresponse/flight/FficeSR_Flight.xsd": {
+      "sha256": "d86c715104411d93fadc01338e84fe23fc4f71fa7f5e3f9fade04c22df9a042d",
+      "bytes": 2452
+    },
+    "schemas/applications/fficemessage/fficetemplates/submissionresponse/flight/flightdata/FficeSR_FlightData.xsd": {
+      "sha256": "043225168d72cab6d88b7b42a316cc3a54c590a510f151c17d95d33fe62664c9",
+      "bytes": 5510
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/TrialRequest.xsd": {
+      "sha256": "45ad5c7eecc081d61c6fd04572fd7430277cfeb1551fe108bc1946ee789b4536",
+      "bytes": 2725
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/base/FficeTRQ_Base.xsd": {
+      "sha256": "d6734e25170d295d1be803d8b8b98703bbc3c910ab94ad08ac57c2f0638b7c3e",
+      "bytes": 2499
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/base/FficeTRQ_Organization.xsd": {
+      "sha256": "3005b9437724d85a46dd3603353f449714ed5529f9a44f1398ca35bd86f72263",
+      "bytes": 4634
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/fficemessage/FficeTRQ_FficeMessage.xsd": {
+      "sha256": "e6c6a66f84395d09fcac17a7add2b4d5026beb262db997529711168f874ec474",
+      "bytes": 7565
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/flight/FficeTRQ_Flight.xsd": {
+      "sha256": "80bf3f46c9b8020963355f4d33d950479b602c1db46c71375c2c351f6ccbb35b",
+      "bytes": 2871
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/flight/aircraft/FficeTRQ_Aircraft.xsd": {
+      "sha256": "8ea7bdd2a61dfb74223c96b5991a16b25b0384120dfaa237259e865b9290cfc9",
+      "bytes": 5987
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/flight/arrival/FficeTRQ_Arrival.xsd": {
+      "sha256": "984a2653fbed786f7ad02bb2ceeda78b41c33f27420b6da41e490e56ba0314b0",
+      "bytes": 5102
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/flight/capability/FficeTRQ_Capability.xsd": {
+      "sha256": "bf192aea15483217f52b0e8633e2a09cf2efae5896babd2fac504239f30e6fb0",
+      "bytes": 7894
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/flight/departure/FficeTRQ_Departure.xsd": {
+      "sha256": "0b8dd79e977603d1a61ef84001e459a307ffe4472fd2e460cfc225639f78c87d",
+      "bytes": 6511
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/flight/enroute/FficeTRQ_EnRoute.xsd": {
+      "sha256": "3601183bf5be0de7623732a03ef6a446399b50d6c0af1bc3840239591f60b481",
+      "bytes": 3559
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/flight/flightdata/FficeTRQ_FlightData.xsd": {
+      "sha256": "8ca38e6c6ccc05e8a83fa2adfd47ca12130f26d4434c349d01d43829f34357b4",
+      "bytes": 14561
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/flight/flightroutetrajectory/FficeTRQ_Constraints.xsd": {
+      "sha256": "6849868aedd3f72e66c5516fd20aecf83bf22d7f7b10ca6b53a2a4981b0f78fb",
+      "bytes": 8812
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/flight/flightroutetrajectory/FficeTRQ_FlightRouteTrajectory.xsd": {
+      "sha256": "2992e8a99ebd351fb1b9cfc64adbc7c340f80b239fb58dcf68821fda1441a882",
+      "bytes": 2561
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/flight/flightroutetrajectory/FficeTRQ_RouteChanges.xsd": {
+      "sha256": "b8b5d290991e32dd672570e5eaff4a9159fa9fcdbad20246dcfe14b226c63d84",
+      "bytes": 9387
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialrequest/flight/flightroutetrajectory/FficeTRQ_RouteTrajectory.xsd": {
+      "sha256": "5e372ee8f9cdf189d6ff70ddf278a3ccf38102caf073eb2643a1222a4b30c315",
+      "bytes": 25106
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialresponse/TrialResponse.xsd": {
+      "sha256": "0578f5926ce8f5368096328760df7e42838ff2ae6e1ec7703a2f452447b4380d",
+      "bytes": 2726
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialresponse/base/FficeTRP_Base.xsd": {
+      "sha256": "4369d19f267bf1735bc11ed9655eb02086fb7be8074dd44aa0552f58dfddf05c",
+      "bytes": 2500
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialresponse/base/FficeTRP_Organization.xsd": {
+      "sha256": "299575d7e5178a7e92c5ab60c0d6fcad4fd6c1b63754c642af0491d3ebaa8830",
+      "bytes": 4635
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialresponse/fficemessage/FficeTRP_FficeMessage.xsd": {
+      "sha256": "da68edb2bf4f839b6b3e76ef6eb79aa7dcd19226e510260d8d565b434823a6e3",
+      "bytes": 7689
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialresponse/flight/FficeTRP_Flight.xsd": {
+      "sha256": "c26bbb4ebd8f5eecce570bdf6534702cb32ea4cb3c78db3507f84984aeceecf6",
+      "bytes": 2672
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialresponse/flight/arrival/FficeTRP_Arrival.xsd": {
+      "sha256": "1a4095032f4bd5bd09265ef15fa1e804126d346f629ad83cd80e9891f8690a59",
+      "bytes": 3530
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialresponse/flight/departure/FficeTRP_Departure.xsd": {
+      "sha256": "a60277fcf2888b2d6be4298205cf7dd9ccafd2ae8a7475e7611a0b0560dd3418",
+      "bytes": 3527
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialresponse/flight/flightdata/FficeTRP_FlightData.xsd": {
+      "sha256": "2888543a2ee7c071ffc3b69f0ddf97575ef1958e065f5e2b1d088e928e71c0a6",
+      "bytes": 10892
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialresponse/flight/flightroutetrajectory/FficeTRP_Constraints.xsd": {
+      "sha256": "4c0aab44c169e5a4aef0bb253b6b0bead08545cbf95f4fd001dc94c486c8324f",
+      "bytes": 8813
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialresponse/flight/flightroutetrajectory/FficeTRP_FlightRouteTrajectory.xsd": {
+      "sha256": "e91817322978b8431ac6a6a4f1384b87149de6c89a282e92fb571e01b9a7d67e",
+      "bytes": 2562
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialresponse/flight/flightroutetrajectory/FficeTRP_RouteChanges.xsd": {
+      "sha256": "c5c8051a7239156e36f2d4f7da8d72004715753bc63b8a437ddaa37d51d1bb8a",
+      "bytes": 9388
+    },
+    "schemas/applications/fficemessage/fficetemplates/trialresponse/flight/flightroutetrajectory/FficeTRP_RouteTrajectory.xsd": {
+      "sha256": "77f62334aa50c103e14a8fec0f1a85ce77f3141e9365283569860cd35276ed29",
+      "bytes": 25079
+    },
+    "schemas/core/Fixm.xsd": {
+      "sha256": "8c04604e9fb601b71ea70ba778f79d984a155b8b90dc44b0ed803f12529eea41",
+      "bytes": 2517
+    },
+    "schemas/core/base/Address.xsd": {
+      "sha256": "7277a4472880179cf881dfd7667a7713382d160887574a97be2fc26a64ad7a28",
+      "bytes": 13180
+    },
+    "schemas/core/base/AeronauticalReference.xsd": {
+      "sha256": "f247052998fe95bc5c8e51741b5b505301931085903f4d0ad0625b25af975afc",
+      "bytes": 31219
+    },
+    "schemas/core/base/Base.xsd": {
+      "sha256": "576b05c7be0ce29143a356c42630779dff9f4800fd1dc36e1c7bf702e748b7da",
+      "bytes": 3052
+    },
+    "schemas/core/base/Extension.xsd": {
+      "sha256": "d270971cc7440596a68dd28e72ce632c542a4f955792b092908d3bb1ee3d9d8c",
+      "bytes": 18708
+    },
+    "schemas/core/base/Measures.xsd": {
+      "sha256": "462fea061c2d2ceba658711a4bf9b7310abd88627cb432131f2610ff1b3db9dc",
+      "bytes": 17235
+    },
+    "schemas/core/base/Organization.xsd": {
+      "sha256": "9681e578ca6da26375617fcd809cc78a4be19f2c06786136bb8ff21fe64f4165",
+      "bytes": 6255
+    },
+    "schemas/core/base/RangesAndChoices.xsd": {
+      "sha256": "82b697f0ce992055a81202106c6b8c04461e89dbe0888112dea4144c854b0847",
+      "bytes": 10160
+    },
+    "schemas/core/base/Types.xsd": {
+      "sha256": "aaa1c8709df49f18fb09b99dabee5470c679a9687cc3193e5d7cf3423d1ed9f4",
+      "bytes": 14665
+    },
+    "schemas/core/base/UnitOfMeasures.xsd": {
+      "sha256": "02d1621ee17d9cd1ffb0c5769d34f2afdf83cf3d391488c95f08c0b01f3b0943",
+      "bytes": 13344
+    },
+    "schemas/core/flight/Flight.xsd": {
+      "sha256": "abf85021a612bb130124d689eee2b86c13e52cac7ff019c67adfad2271ba3227",
+      "bytes": 2903
+    },
+    "schemas/core/flight/aircraft/Aircraft.xsd": {
+      "sha256": "5c570de23e3135c86d648af305d6b32b7114ebdebd167f60b51bbfb013d98107",
+      "bytes": 11605
+    },
+    "schemas/core/flight/arrival/Arrival.xsd": {
+      "sha256": "f0d60c13b6eb675aebf98b1cf7d1b9873a64770417ec77013f8122eaa3e95065",
+      "bytes": 9880
+    },
+    "schemas/core/flight/capability/Capability.xsd": {
+      "sha256": "b1da0f798e9a1ab78476507f942b5c46452cad2c37bcd02d7bdc4915bae76395",
+      "bytes": 38574
+    },
+    "schemas/core/flight/cargo/Cargo.xsd": {
+      "sha256": "9bd5fce83c7ae7cac79663009793a703fe030dab6b3fbe54077c564700bb0d60",
+      "bytes": 2559
+    },
+    "schemas/core/flight/cargo/DangerousGoods.xsd": {
+      "sha256": "08d07682a180f2ad21d67e9b1dbec740983d4b6915b1286f66db634c0a4ea3b4",
+      "bytes": 6401
+    },
+    "schemas/core/flight/cargo/Packaging.xsd": {
+      "sha256": "3091fa98551951a529e5d32f4803b0e2b856740e7b4015f0f704908f408e455c",
+      "bytes": 15352
+    },
+    "schemas/core/flight/cargo/RadioactiveMaterials.xsd": {
+      "sha256": "34929bd5b0622a83221c2544a868026e4f3ec0ec9c42854cb7d53e4f0d32dfb8",
+      "bytes": 6000
+    },
+    "schemas/core/flight/departure/Departure.xsd": {
+      "sha256": "1e075b923474d9c4261c4277fd40222dc91f448358f6a93aac723e5ce886306f",
+      "bytes": 12741
+    },
+    "schemas/core/flight/emergency/Emergency.xsd": {
+      "sha256": "8b5e0911ee9782fb4ef584abada400d40d916e0488b064403519cb94fbc01e2f",
+      "bytes": 12122
+    },
+    "schemas/core/flight/enroute/EnRoute.xsd": {
+      "sha256": "1b8a5fab0022dfcbd0942e0cf00ae7642049dd441a438b44a8a8c4d5a0c9f72d",
+      "bytes": 8082
+    },
+    "schemas/core/flight/flightdata/FlightData.xsd": {
+      "sha256": "16b3c471d6747299a357cd9c92fa2e720a5a96552ea576e42b9d6cf6f2f1af06",
+      "bytes": 29174
+    },
+    "schemas/core/flight/flightroutetrajectory/Constraints.xsd": {
+      "sha256": "214c030ca463a3be35006c7b46eb042542dcc9d66e67494f004ea0687a24a513",
+      "bytes": 8507
+    },
+    "schemas/core/flight/flightroutetrajectory/FlightRouteTrajectory.xsd": {
+      "sha256": "8094fddb2292e85bb2de6d4dcff832c437b4b26081a67601bee831c59f53853b",
+      "bytes": 2577
+    },
+    "schemas/core/flight/flightroutetrajectory/RouteChanges.xsd": {
+      "sha256": "57a686192907f30764f0cf7991de75e79bf7ccba2c27e2e42702aa8ffe0f7cd3",
+      "bytes": 10675
+    },
+    "schemas/core/flight/flightroutetrajectory/RouteTrajectory.xsd": {
+      "sha256": "9f968a2a6990db87d61291dc0100e89d87a8bf10c28228925e331401cd465b5d",
+      "bytes": 48120
+    },
+    "schemas/extensions/fficemessagebugfix/FficeMessageBugFix.xsd": {
+      "sha256": "b357c9f39ac9b1981bb6660a930d5c4ab958775b161837bde3ad16fc4fb2d992",
+      "bytes": 4821
+    },
+    "schemas/synapse-driver.xsd": {
+      "sha256": "e7c65ba390f4ab7297a140f7341dcd09adbf6f9fd199b0657c7dc006e549733a",
+      "bytes": 861
+    }
+  },
+  "file_count": 50,
+  "files": {
+    "PROVENANCE.json": {
+      "sha256": "bce3b3bff28ce0b88d2306f220d60e4db86c2debf8ebd2c9e192b24668b32b3a",
+      "bytes": 9984
+    },
+    "filed_flight_plan.parsed.json": {
+      "sha256": "20fd445ded7423891fe92f47c827bd7e1f9ebd85436e304fe2639d4dfb8fd41b",
+      "bytes": 7941
+    },
+    "filed_flight_plan.xml": {
+      "sha256": "3eb696d542d1ab0fbd9c7a17df6f8cfd5dfff54fc966b734afd5538e65082442",
+      "bytes": 8656
+    },
+    "filed_flight_plan_by_names.parsed.json": {
+      "sha256": "23d258a00ef644bb790bd63b2fc037134c3ff12f6aeac85238d02b4adcce2e86",
+      "bytes": 3820
+    },
+    "filed_flight_plan_by_names.xml": {
+      "sha256": "b50354e5c770d48d9966053208929731c504bd04df4ea7096077e13978e95f42",
+      "bytes": 4680
+    },
+    "filing_status_agreed_route.parsed.json": {
+      "sha256": "80259c01fa7f3a57d22c30aac59dee31f83b4e80e17ff03d8669f8030d34afe0",
+      "bytes": 10161
+    },
+    "filing_status_agreed_route.xml": {
+      "sha256": "7d7b79d2d5b4761ad950166eaff7602eae7934e9ed23d73be5d367e5f8af9555",
+      "bytes": 10176
+    },
+    "flight_arrival.parsed.json": {
+      "sha256": "c88f0af4a425d1903ebefc9ec164c23db1833808ac476375d8ad2c3070fb5cb5",
+      "bytes": 1448
+    },
+    "flight_arrival.xml": {
+      "sha256": "f1909d0ce2097ae123dd4de028a9c5307634704b9c05be97fb5f579eba4cba5e",
+      "bytes": 1989
+    },
+    "flight_cancellation.parsed.json": {
+      "sha256": "18dbdc60aeb9ea857a5ea531fc39338978fa998366a46fae554ceb7f25cbbcee",
+      "bytes": 1243
+    },
+    "flight_cancellation.xml": {
+      "sha256": "0698a88347e4156ff3e2b7568edf7e286874341932fa4d7521931da54a7134ac",
+      "bytes": 1687
+    },
+    "flight_data_response_emergency.parsed.json": {
+      "sha256": "f6ab11b439b1bf20ddef9eb6b105b4d3eeb9a1d1f88657d337b86656577748ae",
+      "bytes": 2667
+    },
+    "flight_data_response_emergency.xml": {
+      "sha256": "f82ddd19f7451d47635b33139f6fa7557e55f26e0e41736b8496f5c1a21c37fd",
+      "bytes": 3050
+    },
+    "flight_departure.parsed.json": {
+      "sha256": "16b6c115186be375ae9975171f9cfef73f2fd8edfb2d501bfb49376ae2af67da",
+      "bytes": 1496
+    },
+    "flight_departure.xml": {
+      "sha256": "19f2b46607b7bfcf87a11f43f4c0d69c79796fb8d65e86b99a535db378988728",
+      "bytes": 1995
+    },
+    "flight_plan_update.parsed.json": {
+      "sha256": "7e0ef70bcd5f155fee72dca58b5d472c2c2daf0e94d9f9bdc6f8c0db662d9516",
+      "bytes": 1591
+    },
+    "flight_plan_update.xml": {
+      "sha256": "82bf1b0692d7514409df8c4336f91ddf9ac037f8d019084dc6b16dbcdf4f4390",
+      "bytes": 2037
+    },
+    "malformed/PROVENANCE.json": {
+      "sha256": "2dd9589b42a9f57ec2f917bdd82949ba49cb9f03077148b02697581595adb856",
+      "bytes": 8485
+    },
+    "malformed/another_reference_system.xml": {
+      "sha256": "db48b38f7ef50e5295caa73947ebde760b9efff8e56f0d50460b212f0357a0de",
+      "bytes": 1998
+    },
+    "malformed/date_that_does_not_exist.xml": {
+      "sha256": "e17ad54b1be141be5411273bdb23ed905e8f93bf6793f782ae83da013a67f468",
+      "bytes": 8656
+    },
+    "malformed/entity_declaration.xml": {
+      "sha256": "d5775483f7cd01a94d211359b8d424f704b6a2d77303c7e730843489f1806e88",
+      "bytes": 2026
+    },
+    "malformed/gufi_and_legacy_gufi.xml": {
+      "sha256": "b6e73ae54edba6662bcb39e545bd0756f10a5425f965ef327b4d0717fee6e6f2",
+      "bytes": 8751
+    },
+    "malformed/gufi_not_a_uuid.xml": {
+      "sha256": "c2c4e300dccc6589159d2a068bfd4cf328ff120fae1801f757945ae90c604de7",
+      "bytes": 8627
+    },
+    "malformed/latitude_out_of_range.xml": {
+      "sha256": "71d6952762c95de0d908896bea7e254431b46b5405bec5fae63dbccc847dc54c",
+      "bytes": 8656
+    },
+    "malformed/level_without_unit.xml": {
+      "sha256": "67e229a1778540b1d175c361775172f6779d2540db21aa400124e90439fbcff7",
+      "bytes": 8647
+    },
+    "malformed/nil_with_content.xml": {
+      "sha256": "11682772b82dda480c57a8690af28f66559679d6fc9da714a14694c31344252a",
+      "bytes": 2057
+    },
+    "malformed/no_flight.xml": {
+      "sha256": "13d17b89def3e390aa0b9f619fe5feb2a7fc5b6f23a082abe0a4c7779a634c62",
+      "bytes": 1102
+    },
+    "malformed/no_identity.xml": {
+      "sha256": "7b9d735c0a4283d6d241c7867f50ba76a778d4ca0d7f3e783c14b2027e796b23",
+      "bytes": 979
+    },
+    "malformed/no_timestamp.xml": {
+      "sha256": "b94373c67d4979dc283cb19cf7619449e41aaa2b38c99213ba3714d6fa5f5bbe",
+      "bytes": 8594
+    },
+    "malformed/position_with_one_number.xml": {
+      "sha256": "bc7bb4f4131844c11ae56ca14e9d6dd4d73bcc82ac8d16ec1ba829fff3f3b899",
+      "bytes": 8650
+    },
+    "malformed/speed_not_a_number.xml": {
+      "sha256": "0751b69b5ad44b873bb157d55090b23fee95e473df6dfe9328114531c745115d",
+      "bytes": 8658
+    },
+    "malformed/time_without_zone.xml": {
+      "sha256": "30d67ef12b9eb66636e26457590c98ab6d5685cab37dcb797ec5de995055aabf",
+      "bytes": 8655
+    },
+    "malformed/truncated.xml": {
+      "sha256": "d20afe4d80a952277978ef102d463509cefc7c647ae9f2e5d2e3a92104fea9a5",
+      "bytes": 7453
+    },
+    "malformed/two_off_block_times.xml": {
+      "sha256": "fa86143890936a89d52e8af1fafe0403e8f13b0f22d3345682114accaccabb57",
+      "bytes": 2068
+    },
+    "malformed/type_contradicts_template.xml": {
+      "sha256": "4aad0cbd506e3da7b288ca555be8503d35d65acd9f603a4e6b29a4e37d6f0e6f",
+      "bytes": 1993
+    },
+    "malformed/unknown_emergency_phase.xml": {
+      "sha256": "68278da231737e20fb26a16e8c7912209a00f0c53ac04f269f29f19726f6d773",
+      "bytes": 3050
+    },
+    "malformed/unknown_filing_status.xml": {
+      "sha256": "16324c8ba9c1094ae8b8e2198999c2cd2e49b0f381a268a527376a12d2c1da25",
+      "bytes": 10174
+    },
+    "planning_status_negotiate.parsed.json": {
+      "sha256": "bfba630ec587772b3bda14632720d9849955d23e7c9d19721b08d607be67a572",
+      "bytes": 2948
+    },
+    "planning_status_negotiate.xml": {
+      "sha256": "754de964cb3bbb4421ab86a93f60cdc53262627100bc638f4a7cbf77f75656af",
+      "bytes": 3481
+    },
+    "preliminary_flight_plan.parsed.json": {
+      "sha256": "d45811449f3e38e80ec2f3668e1712871e4e2bd1f0c60b1a671dfdc466427fc3",
+      "bytes": 4056
+    },
+    "preliminary_flight_plan.xml": {
+      "sha256": "d31085228c0c4bee0ad72a9eced3454b7b983c168fd5620c612389adbe100f5c",
+      "bytes": 4564
+    },
+    "refusals/PROVENANCE.json": {
+      "sha256": "92248302bb620b51966eb735f0ca0bc4eb629c85fc7933e753b1ff69a848c070",
+      "bytes": 2728
+    },
+    "refusals/basic_message.xml": {
+      "sha256": "b603f25f656f3ef173f4d2fb7134f5e6e14cc41e6c51520b670ee928ae9812c9",
+      "bytes": 641
+    },
+    "refusals/core_flight.xml": {
+      "sha256": "c407c7a894aebd7124eb78800b191c23fae74cb569438fb592b510c0ed346b8a",
+      "bytes": 530
+    },
+    "refusals/ffice_message_1_0.xml": {
+      "sha256": "f509def55dce039dc11a6b47cfaece1cb267de8f69b08eb9123236365e4a3077",
+      "bytes": 1687
+    },
+    "refusals/flight_data_request.xml": {
+      "sha256": "5f4dce6be9abc1f145c0b78a0ba5fb5870fbbc2ddd64b32dd0bc3784e80b1277",
+      "bytes": 1553
+    },
+    "refusals/trial_request.xml": {
+      "sha256": "af137fbfad00712690edf872a8f15b166510acc6c23d31fb2ba7c6015c758477",
+      "bytes": 6392
+    },
+    "refusals/trial_response.xml": {
+      "sha256": "fb77f4a1786c91a18f668e65a50801d664ae1cb7eeffaac97c9b15dc73c152e8",
+      "bytes": 5842
+    },
+    "submission_response_without_flight.parsed.json": {
+      "sha256": "1d4bb495e9ea79ad4ed33337fafe8b90eaa9eab3d39bf371bff0896dd4efa398",
+      "bytes": 663
+    },
+    "submission_response_without_flight.xml": {
+      "sha256": "1f1bc5ee5702baf736e24f929aaa527dd026d2ca6f0e85bcee06220849a8e9ac",
+      "bytes": 1102
+    }
+  }
+}

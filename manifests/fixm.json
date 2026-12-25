@@ -1,0 +1,181 @@
+{
+  "adapter": {
+    "adapter_version": "1.0.0",
+    "binding": "standard-encoding",
+    "capabilities": {
+      "directions_exercised": [
+        "ingest"
+      ],
+      "limits": {
+        "absent_because": {
+          "max_decompressed_bytes": "this adapter inflates nothing: a compressed message is unwrapped by the host under its own bounds before it is handed over",
+          "max_parse_seconds": "no wall-clock bound is enforced by this adapter; the conformance suite's parser worker kills a decode that overruns its deadline, and the byte, depth and element bounds make every walk in this module linear in a bounded input"
+        },
+        "declared_because": {
+          "max_depth": {
+            "enforced_at": "`secure_xml.parse` counts the depth in expat's StartElementHandler and refuses on the element that crosses the bound; a parsed twin (a dict) is held to it by the base class's `enforce_depth_bound` before `to_cdm` runs",
+            "kind": "implementation_cap",
+            "source": "FIXM states no maximum nesting. A level constraint's bound inside a route element sits 11 elements deep; 64 (`MAX_DEPTH`) is more than five times that. This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_fixm_adapter.py::test_a_document_past_the_depth_bound_is_refused"
+          },
+          "max_input_bytes": {
+            "enforced_at": "`Adapter.__init_subclass__` wraps this class's own `to_cdm` with `enforce_input_bound` at class-definition time, and `secure_xml.parse` reads the same bound off the octets before it creates a parser",
+            "kind": "implementation_cap",
+            "source": "FIXM states no maximum document size. A published filed flight plan with 22 route elements is about 43 KB, so 16 MiB (`MAX_INPUT_BYTES`, `adapters/fixm.py`) holds four route groups of the 2 000 elements the schema admits in one. This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_input_bounds.py::test_every_adapter_refuses_one_octet_over_its_declared_bound"
+          },
+          "max_objects": {
+            "enforced_at": "`FixmAdapter.to_cdm` builds one Event and walks the four group names of the schema; a group stated twice is refused (`bad-structure`)",
+            "kind": "implementation_cap",
+            "source": "One Event, and at most one PlanObject for each of the three route groups that are drawn; the schema admits each group once. A second cap the manifest has no field for stands beside it: `MAX_ELEMENTS` (500 000), refused by `secure_xml.parse`. This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_fixm_adapter.py::test_a_message_makes_at_most_four_objects"
+          }
+        },
+        "max_decompressed_bytes": null,
+        "max_depth": 64,
+        "max_input_bytes": 16777216,
+        "max_objects": 4,
+        "max_parse_seconds": null
+      },
+      "message_types": [
+        "ffice:FficeMessage of type FILED_FLIGHT_PLAN, PRELIMINARY_FLIGHT_PLAN or FLIGHT_PLAN_UPDATE: one PLAN_INJECT Event, and one ROUTE PlanObject per route group whose every element states coordinates",
+        "ffice:FficeMessage of type FILING_STATUS, PLANNING_STATUS, SUBMISSION_RESPONSE, FLIGHT_CANCELLATION, FLIGHT_DEPARTURE, FLIGHT_ARRIVAL or FLIGHT_DATA_RESPONSE: one STATUS_CHANGE Event, and the same PlanObject for a route it returns"
+      ],
+      "unknown_fields": "preserved",
+      "unknown_fields_basis": "the Event holds the whole message verbatim in its structured residual (`residual.data.message`), and any key a parsed twin holds beside its root element with it, so an extension, an attribute or an element this module does not type is carried",
+      "wire": true
+    },
+    "claim_external_system": null,
+    "claim_status": "VERIFIED",
+    "constituents": [],
+    "direction": "ingest",
+    "evidence": {
+      "available": false
+    },
+    "format": {
+      "name": "FIXM (Flight Information Exchange Model), FF-ICE Message",
+      "version": "FF-ICE Message 1.1.0 with Bug Fix 2024.04.30, over FIXM Core 4.3.0"
+    },
+    "id": "fixm",
+    "license_class": "OPEN",
+    "limitations": [
+      {
+        "id": "ff-ice-message-only",
+        "notes": null,
+        "severity": null,
+        "summary": "only the FF-ICE Message 1.1.0 over FIXM Core 4.3.0 is read: the Basic Message application, a bare fx:Flight and every other release are refused at the root",
+        "unsupported_paths": []
+      },
+      {
+        "id": "message-types-in-scope",
+        "notes": null,
+        "severity": null,
+        "summary": "TRIAL_REQUEST, TRIAL_RESPONSE and FLIGHT_DATA_REQUEST are refused by name: a trial changes no flight plan data and a request states no flight information",
+        "unsupported_paths": []
+      },
+      {
+        "id": "route-drawn-only-from-stated-coordinates",
+        "notes": null,
+        "severity": null,
+        "summary": "a route becomes a PlanObject only when every element states coordinates; no named point, airway, SID or STAR is resolved, no route text expanded and no bearing and distance computed, and `no_plan_object` states the reason",
+        "unsupported_paths": []
+      },
+      {
+        "id": "antimeridian-not-split",
+        "notes": null,
+        "severity": null,
+        "summary": "a route across the 180 degree meridian is one line through the stated coordinates and is not split there",
+        "unsupported_paths": []
+      },
+      {
+        "id": "negotiating-route-not-drawn",
+        "notes": null,
+        "severity": null,
+        "summary": "a negotiating route group is carried in the Event and never drawn, because the schema calls it transitory",
+        "unsupported_paths": []
+      },
+      {
+        "id": "no-aircraft-entity",
+        "notes": null,
+        "severity": null,
+        "summary": "no Entity is made and no Event has a geometry: a flight plan is not an observed aircraft",
+        "unsupported_paths": []
+      },
+      {
+        "id": "message-time-required",
+        "notes": null,
+        "severity": null,
+        "summary": "a message without `timestamp`, which the schema allows, needs `FixmAdapter(as_of=AsOf(instant, basis))` and is otherwise refused; no other time stands in",
+        "unsupported_paths": []
+      },
+      {
+        "id": "identity-without-a-gufi",
+        "notes": null,
+        "severity": null,
+        "summary": "a message that states no GUFI is keyed on its own message identifier, so two such messages about one flight do not correlate",
+        "unsupported_paths": []
+      },
+      {
+        "id": "updates-not-merged",
+        "notes": null,
+        "severity": null,
+        "summary": "each message is translated alone: an update states only what changed, a nilled item is listed and not deleted from an earlier plan, and a cancellation removes no PlanObject",
+        "unsupported_paths": []
+      },
+      {
+        "id": "constraints-in-the-residual",
+        "notes": null,
+        "severity": null,
+        "summary": "route constraints, planned speed and level changes, climb and descent profiles, elapsed times and weather at a point are carried only in the residual; `constraints` counts the first",
+        "unsupported_paths": []
+      },
+      {
+        "id": "metric-flight-level",
+        "notes": null,
+        "severity": null,
+        "summary": "a flight level in tens of metres (SM) has no unit in the CDM and is not converted: the waypoint has no vertical and the block states the level",
+        "unsupported_paths": []
+      },
+      {
+        "id": "template-rules-not-run",
+        "notes": null,
+        "severity": null,
+        "summary": "the message templates are not validated at run time: a message that omits an item its template requires is read when the reading does not need it",
+        "unsupported_paths": []
+      },
+      {
+        "id": "synthetic-fixtures-only",
+        "notes": null,
+        "severity": null,
+        "summary": "every fixture is synthetic, written from the pinned schema; the publisher's examples prove the schema closure outside the repository and are not part of it",
+        "unsupported_paths": []
+      },
+      {
+        "id": "evidence-availability",
+        "notes": null,
+        "severity": null,
+        "summary": "the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false until a published distribution carries this adapter",
+        "unsupported_paths": []
+      }
+    ],
+    "limitations_empty_reason": null,
+    "maturity": {
+      "basis": "L3 PROVENANCE VERIFIED, from evidence that runs today: `python -m synapse_cdm.harness --adapter fixm` reports translate, schema, provenance, lossless (basis: ledger, MAPPINGS declared, no LOST leaf) and golden PASS on every fixture, and every fixture validates against the pinned FF-ICE Message schema closure where the environment holds it (BLOCKED, never passed, where it does not). Every fixture is synthetic. L4 is NOT declared: the adapter is ingest-only, so the roundtrip check is inapplicable rather than passed, and a rung passed vacuously is not a rung declared.",
+      "external_exercise": null,
+      "level": "L3"
+    },
+    "name": "FIXM FF-ICE flight message translator",
+    "payload_adapter": null,
+    "profiles": [],
+    "residual": "structured"
+  },
+  "api": {
+    "version": "3"
+  },
+  "cdm": {
+    "schema_version": "3.2.0",
+    "supported": "3.x"
+  },
+  "manifest_schema_version": "2.1.0",
+  "schema_id": "synapse.adapter-manifest/v1"
+}

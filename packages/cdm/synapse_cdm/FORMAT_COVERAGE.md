@@ -118,6 +118,8 @@ run is a guess with a table around it.
 | `cat002 1.0.0` | implemented by `adapters/asterix_cat002.py` on the item catalogue in `adapters/cat002_codec.py`, `adapters/asterix_monoradar.py` and the shared `adapters/asterix_frame.py`, with a binary fixture, its parsed twin and a golden file each (landed 2026-12-25) |
 | `cat002 1.0.0 · parked` | implemented, but the value lands in `attributes`/`payload` because the CDM has no field that means it |
 | `cat002 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual, in the shape of `cat019`'s |
+| `fixm 1.0.0` | implemented by `adapters/fixm.py`, with an FF-ICE message fixture as its octets, its parsed twin and a golden file each (landed 2026-12-25) |
+| `fixm 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the Event holds the whole message verbatim (`residual.data.message`), and each PlanObject its own route group (`residual.data.group`) (landed 2026-12-25) |
 
 **What `· provisional` qualifies, precisely.** It is a statement about the **XML element name**,
 not about the mapping. The normative XSD is distributed through NATO national representatives
@@ -348,6 +350,7 @@ friendly-force-tracking document to arrive. The next park gets the same treatmen
 | 43 | `cat065` | shipped | this document's CAT065 section and `fixtures/cat065/spec/cat065_pin.json`, which records it beside the adapter's name. ASTERIX Part 15 Category 065 SDPS service status reports |
 | 44 | `cat001` | shipped | this document's CAT001 section and `fixtures/cat001/spec/cat001_pin.json`, which records it beside the adapter's name. ASTERIX Part 2a Category 001 monoradar target reports |
 | 45 | `cat002` | shipped | this document's CAT002 section and `fixtures/cat002/spec/cat002_pin.json`, which records it beside the adapter's name. ASTERIX Part 2b Category 002 monoradar service messages |
+| 46 | `fixm` | shipped | `adapters/fixm.py`, whose docstring claims the ordinal, `fixtures/fixm/README.md` and `fixtures/fixm/spec/fixm_pin.json`, which records it beside the adapter's name. One FF-ICE message of FIXM (FF-ICE Message 1.1.0 over FIXM Core 4.3.0) becomes one `PLAN_INJECT` or `STATUS_CHANGE` Event carrying the `fixm-flight/1` block, and one ROUTE PlanObject for each route whose every element states coordinates; ingest only, the twenty-eighth `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 
 `tests/test_cdm_ordinals.py` treats this table as the authority and checks every other site against
 it: one adapter per ordinal, one ordinal per adapter, and a Phase 1 ordinal permitted to have no
@@ -401,6 +404,8 @@ one change and never at Phase 1 here, so the count still stays at one.
 `cat001` at #44 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 `cat002` at #45 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
+one change and never at Phase 1 here, so the count still stays at one.
+`fixm` at #46 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 
 ## Cursor-on-Target (TAK) — ingest and egress
@@ -16207,6 +16212,83 @@ given a position are each refused with the reason.
 **Out of scope, each with its reason.** Completing a category 001 time (state between payloads). A
 polygon of the blind zone (no station position). The meaning of the station's configuration,
 processing and warning values and of SP (agreed between users).
+
+## FIXM FF-ICE Message 1.1.0 over FIXM Core 4.3.0 (`http://www.fixm.aero/app/ffice/1.1`) — ingest only
+
+`fixm` is #46 in the ordinal table: `adapters/fixm.py`, ingest only, the twenty-eighth adapter to
+declare `residual: structured`, landed 2026-12-25. It reads one XML document of the Flight
+Information Exchange Model: an `ffice:FficeMessage` of the FF-ICE Message application 1.1.0 with Bug
+Fix 2024.04.30, over FIXM Core 4.3.0, as its octets or as the parsed twin `twin_of` builds. It
+writes one Event per message, `PLAN_INJECT` or `STATUS_CHANGE`, whose `payload.fixm` is
+`fixm-flight/1`, a typed block in the adapter's module, and one ROUTE `PlanObject` for each
+`desired`, `agreed` or `current` route group whose every element states coordinates. No CDM field
+was added for either.
+
+**The route is carried as filed.** No named point, airway, SID or STAR is looked up, no route text
+is expanded and no bearing and distance is computed. A group that is not drawn is in the Event point
+by point, with the reason (`no_plan_object`) and the element that decides it.
+
+**A plan is not an aircraft.** No Entity is made, no Event has a geometry, and the identity is the
+flight's GUFI and never its call sign. Estimated and actual times are separate fields, and
+`observed_at` is the message's own `timestamp` or the caller's as-of context, never another time of
+the document.
+
+The schemas are not in this repository. `fixtures/fixm/spec/fixm_pin.json` records each file of the
+closure by digest and `fixtures/fixm/spec/fixm_terms.json` the publisher's licence; the external
+validator binding is `fixm` in `normative_validation.py` (`SYNAPSE_CDM_FIXM_XSD_DIR`), and without
+the closure it reports `BLOCKED_EXTERNAL_EVIDENCE`. Fixtures: `fixtures/fixm/`, written by its
+`spec/build_fixtures.py`. The rows below name every property of the message, the flight and the route;
+what lies deeper and is not mapped is named by the property that holds it.
+
+| FIXM | CDM field | Status | Notes |
+|---|---|---|---|
+| `ffice:type`, `@xsi:type` of the root | `Event.event_type`, `Event.payload` | `fixm 1.0.0` | The message type, from the element, the template or both; two that disagree are refused `contradiction`. `FILED_FLIGHT_PLAN`, `PRELIMINARY_FLIGHT_PLAN` and `FLIGHT_PLAN_UPDATE` are `PLAN_INJECT`; `FILING_STATUS`, `PLANNING_STATUS`, `SUBMISSION_RESPONSE`, `FLIGHT_CANCELLATION`, `FLIGHT_DEPARTURE`, `FLIGHT_ARRIVAL` and `FLIGHT_DATA_RESPONSE` are `STATUS_CHANGE` |
+| `ffice:timestamp` | `Event.observed_at`, `SourceRef.observed_at`, `PlanObject.validity` | `fixm 1.0.0` | The schema makes it optional. Without it the caller states the instant and its basis (`FixmAdapter(as_of=AsOf(instant, basis))`), or the message is refused `no-message-time` |
+| `ffice:uniqueMessageIdentifier` | `SourceRef.original_id`, `Event.source_ids`, `Event.event_id` | `fixm 1.0.0` | Part of the Event's key beside the GUFI; without it the key has the message type and time instead |
+| `ffice:referencedMessageIdentifier`, `ffice:respondByLimit`, `ffice:operatorFlightPlanVersion` | `Event.payload` | `fixm 1.0.0` | As stated; the referenced message is never looked up |
+| `ffice:originator` | `Event.payload`, `PlanObject.source_ids` | `fixm 1.0.0` | `identifier`, `identifierDomain` and `name`. It is part of an `agreed` route's key, because the schema defines that group as one provider's agreement |
+| `ffice:filingStatus`, `ffice:planningStatus`, `ffice:submissionStatus` with `value`, `explanation`, `trajectoryPurpose`, `expectedEvaluationTime` | `Event.payload` | `fixm 1.0.0` | Each a typed status with every explanation in order; a status's own `originator` is in the residual |
+| `gufi`, `gufiLegacy`, `@creationTime`, `@namespaceDomain`, `@namespaceIdentifier` | `Event.source_ids`, `Event.event_id`, `PlanObject.source_ids`, `PlanObject.object_id`, `Event.payload` | `fixm 1.0.0` | A version 4 UUID, lower-cased for the key, or refused `bad-identifier`. Every object also carries it under the system `FIXM GUFI`, so the messages about one flight correlate. A `SUBMISSION_RESPONSE` that names no flight is keyed on its own message identifier, which `flight_key` says; with neither, `no-identity` |
+| `flightIdentification`: `aircraftIdentification`, `aircraftIdentificationPrevious` | `Event.payload`, `PlanObject.label` | `fixm 1.0.0` | The call sign: data, and never a key |
+| `iataFlightDesignator` with `iataOperatorCode`, `flightNumber`, `operationalSuffix` | `Event.payload` | `fixm 1.0.0` | Three fields, never joined into a call sign |
+| `flightRulesCategory` | `Event.payload` | `fixm 1.0.0` | I, V, Y or Z, from the flight or, in a data response, from the bug-fix extension; `flight_rules_basis` says which |
+| `flightType`, `specialHandling`, `remarks`, `operator` with `designatorIcao` | `Event.payload` | `fixm 1.0.0` | As stated; the operating organisation is in the residual |
+| `aircraft`: `aircraftType` (`icaoAircraftTypeDesignator`, `otherAircraftType`, `aircraftCount`), `registration`, `aircraftAddress`, `wakeTurbulence` | `Event.payload` | `fixm 1.0.0` | The aircraft as the plan describes it. The address is a filed number, not a received one, and makes no Entity |
+| `departure`: `departureAerodrome`, `departurePoint`, `airfileIndicator`, `takeoffAlternateAerodrome`, `runwayDirection`, `estimatedOffBlockTime`, `estimatedRouteStartTime` | `Event.payload` | `fixm 1.0.0` | Each its own field; an estimated time is never a time of departure |
+| `actualTimeOfDeparture`, `actualTimeOfArrival` with `time`, `type`, `position` | `Event.payload` | `fixm 1.0.0` | Beside the estimated times and never merged with them; what it is the time of stays stated (`WHEELS_OFF`, `IN_BLOCKS` and the rest). The position places nothing |
+| `departureAerodromePrevious`, `departurePointPrevious`, `estimatedOffBlockTimePrevious`, `estimatedRouteStartTimePrevious`, `destinationAerodromePrevious` | `Event.payload` | `fixm 1.0.0` | The value before the change, under its own name |
+| `arrival`: `destinationAerodrome`, `destinationAerodromeAlternate`, `arrivalAerodrome`, `runwayDirection`; `enRoute`: `alternateAerodrome` | `Event.payload` | `fixm 1.0.0` | The filed destination and the aerodrome of arrival stay two fields |
+| an aerodrome's `locationIndicator`, `iataDesignator`, `name`, `referencePoint` | `Event.payload` | `fixm 1.0.0` | As stated. `referenceRelativePoint` is in the residual |
+| `routeTrajectoryGroup`: `desired`, `agreed`, `current` | `PlanObject.route`, `PlanObject.geometry`, `PlanObject.object_id`, `Event.payload` | `fixm 1.0.0` | Every group in the Event. A PlanObject too when there are at least two elements, every one states coordinates, no element states two different ones and any `seqNum` agrees with the document order |
+| `negotiating` | `Event.payload` | `fixm 1.0.0` | Never drawn: the schema calls it transitory |
+| `element` in document order, `@seqNum` | `PlanObject.route.waypoints[].sequence`, `Event.payload` | `fixm 1.0.0` | `seqNum` is the sequence when every element states one and they increase; without any, the index is |
+| `elementStartPoint`: `aerodromeReferencePoint`, `designatedPoint`, `navaid`, `position`, `relativePoint` | `PlanObject.route.waypoints[].name`, `PlanObject.route.waypoints[].position`, `Event.payload` | `fixm 1.0.0` | The kind, the designator and the coordinates the point itself states. A relative point keeps its reference, `bearing` with `@zeroBearingType` and `distance`, and is not computed |
+| `point4D` with `position`, `level`, `time` | `PlanObject.route.waypoints[].position`, `PlanObject.route.waypoints[].eta`, `Event.payload` | `fixm 1.0.0` | `absoluteTime` is the ETA; `relativeTimeFromInitialPredictionPoint` stays a duration, because the document does not say when the prediction starts |
+| `fb:pos`, `@srsName` | `PlanObject.route.waypoints[].position`, `PlanObject.geometry` | `fixm 1.0.0` | Latitude first; EPSG 4326 is the only system the schema admits and any other is refused `unsupported-crs`. `Position.position_source` is `UNKNOWN`: nobody measured a planned point |
+| `flightLevel`, `altitude`, `visualFlightRules` | `Position.vertical`, `Event.payload` | `fixm 1.0.0` | A flight level in hundreds of feet is FL and an altitude is MSL in its own unit; `SM` (tens of metres) has no unit in the CDM and is not converted, so the waypoint has no vertical and the block states it |
+| `routeDesignatorToNextElement`: `routeDesignator`, `standardInstrumentDeparture`, `standardInstrumentArrival`, `otherRouteDesignator` | `PlanObject.route.legs[].attributes`, `Event.payload` | `fixm 1.0.0` | The kind and the designator, on the leg to the next element. `course_deg` and `distance_m` stay null: the source states neither |
+| `flightRulesChange`, `routeTruncationIndicator`, `modified`, `modifiedRouteItemReference` | `Event.payload` | `fixm 1.0.0` | Per element; the reference from the core or from the bug-fix extension |
+| `routeInformation`: `routeText`, `airacReference`, `cruisingSpeed`, `cruisingLevel`, `totalEstimatedElapsedTime` | `PlanObject.route.metadata`, `Event.payload` | `fixm 1.0.0` | On the plan object under `fixm-route/1` and on the Event. Only a data response may state a `routeText`; it is verbatim |
+| `emergency` with `phase`, `emergencyDescription`; `radioCommunicationFailure` | `Event.severity`, `Event.payload` | `fixm 1.0.0` | INCERFA is ADVISORY, ALERFA is WARNING, DETRESFA is CRITICAL, an emergency with no phase is WARNING and a radio failure alone is ADVISORY; every other message is INFO |
+| `@xsi:nil` | `Event.payload` | `fixm 1.0.0` | Each nilled element by its path with what a nil means in that message: `delete` in an update, `not-available` in a data response, `not-defined` elsewhere. Nothing is deleted. A nil beside content is refused `nil-with-content` |
+| `constraint` | `Event.payload`, `Event.residual` | `fixm 1.0.0 · residual` | Counted per element; the constraints themselves (`level`, `speed`, `time`, `description`, `activation`, `departureOrArrivalIndicator`, `timeSpecification`, `restrictionReference`) are in the residual |
+| the rest of a route: `routeChange` with `cruiseClimbStart`, `plannedDelay`, `alongRouteDistance`, `estimatedElapsedTime`, `climbProfile`, `descentProfile`, `climbSchedule`, `descentSchedule`, `takeoffMass`; of a `point4D`: `altimeterSetting`, `metData`, `pointProperty`, `predictedAirspeed`, `predictedGroundspeed`, `verticalRange` | `PlanObject.residual`, `Event.residual` | `fixm 1.0.0 · residual` | Verbatim |
+| the rest of an aircraft: `aircraftApproachCategory`, `coloursAndMarkings`, `capabilities` with its communication, navigation, surveillance and survival parts | `Event.residual` | `fixm 1.0.0 · residual` | Verbatim |
+| `supplementaryInformation`, `flightPlanOriginator`, `flightPlanSubmitter`, `flightConstraint`, `dangerousGoods` with its packages and radioactive materials | `Event.residual` | `fixm 1.0.0 · residual` | Verbatim. The name of a pilot in command is personal data and is never lifted into the typed block |
+| `reclearanceInFlight`, `airportSlotIdentification`, `boundaryCrossingCoordination`, `currentModeACode`; the rest of an `emergency` (`actionTaken`, `lastContact`, `otherInformation`, its `originator`) and of a radio failure | `Event.residual` | `fixm 1.0.0 · residual` | Verbatim. A `lastContact` position is a report about the past and places nothing |
+| `ffice:recipient`, `ffice:relevantAtmServiceProvider`, `ffice:forwardingProvider`, `ffice:translationProvider`, `ffice:translationRecipient`, `ffice:informationRequest` | `Event.residual` | `fixm 1.0.0 · residual` | The routing of the message, verbatim |
+| `extension` of any type, `@href`, and every element this list does not name | `Event.residual` | `fixm 1.0.0 · residual` | `residual.data.message` is the whole message; a key beside the root of a parsed twin, which no XML document gives, is kept at `residual.data.beside_root` and never read |
+| a drawn route group | `PlanObject.residual` | `fixm 1.0.0 · residual` | `residual.data.group`: the group verbatim, so the plan object is complete alone |
+| `TRIAL_REQUEST`, `TRIAL_RESPONSE`, `FLIGHT_DATA_REQUEST` | — | refused | `out-of-scope-message`, naming the type. A trial changes no flight plan data, so its route must not reach a consumer as a plan, and a request states no flight information |
+| the Basic Message application, a bare `fx:Flight`, every other FIXM release | — | refused | `unsupported-application` and `unsupported-version`. Basic Message 1.1.0 is recorded in the pin as a candidate second application and is not built |
+| a document that is none of these; no `flight` where the type needs one; no type at all; a template the release does not have | — | refused | `not-a-message`, `unsupported-input`, `no-flight`, `no-message-type`, `unknown-template` |
+| a value outside an enumeration the schema lists, a number without its unit, a time without `Z`, a latitude of 97, a structure the schema does not have, a twin that no document could give | — | refused | `bad-enumeration`, `bad-number`, `no-unit`, `bad-time`, `bad-duration`, `bad-position`, `bad-structure`, `mixed-content`, `bad-twin` |
+| a DOCTYPE, an entity, an external reference; more than 16 MiB, 64 levels or 500 000 elements | — | refused | `secure_xml.XmlRefused`, before a tree is built |
+| egress | — | refused | Ingest only: `from_cdm` is the base class's refusal and the manifest advertises no egress |
+
+**The message templates are not run at translation time.** A message that omits an item its template
+requires is read when the reading does not need the item, and `fixtures/fixm/spec/fixm_pin.json`
+records the open readings (`ambiguity_register`).
 
 ## Gaps, and what each one costs
 

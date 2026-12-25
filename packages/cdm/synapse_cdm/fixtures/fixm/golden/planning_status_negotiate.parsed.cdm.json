@@ -1,0 +1,251 @@
+[
+  {
+    "event_id": "ad024c14-1a66-540a-b65c-dd76a180538a",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-03-10T16:03:00.000Z",
+    "oes": null,
+    "payload": {
+      "fixm": {
+        "aircraft_identification": "EXRCS03",
+        "contract": "fixm-flight/1",
+        "en_route_alternates": [],
+        "flight_key": "gufiLegacy",
+        "gufi": {
+          "legacy": true,
+          "value": "00000000-0000-4000-8000-000000000003"
+        },
+        "message_time": "2026-03-10T16:03:00.000Z",
+        "message_type": "PLANNING_STATUS",
+        "message_type_basis": "ffice:type",
+        "nil_items": [],
+        "operator_flight_plan_version": 1,
+        "originator": {
+          "identifier": "XZZC",
+          "identifier_domain": "FF-ICE"
+        },
+        "referenced_message_identifier": "00000000-0000-4000-8000-000000000103",
+        "routes": [
+          {
+            "cruising_level": {
+              "kind": "flight_level",
+              "uom": "FL",
+              "value": 240.0
+            },
+            "cruising_speed": {
+              "uom": "MACH",
+              "value": 0.72
+            },
+            "group": "negotiating",
+            "no_plan_object": "negotiating",
+            "points": [
+              {
+                "index": 0,
+                "start": {
+                  "designator": "XZZA",
+                  "kind": "aerodrome"
+                },
+                "to_next": {
+                  "designator": "DIRECT",
+                  "kind": "other"
+                }
+              },
+              {
+                "flight_rules_change": "VFR",
+                "index": 1,
+                "start": {
+                  "designator": "XZZAC",
+                  "kind": "designated_point"
+                },
+                "to_next": {
+                  "designator": "X901",
+                  "kind": "route"
+                }
+              },
+              {
+                "index": 2,
+                "start": {
+                  "kind": "relative_point",
+                  "relative": {
+                    "bearing": {
+                      "uom": "DEG",
+                      "value": 45.0
+                    },
+                    "distance": {
+                      "uom": "NM",
+                      "value": 12.0
+                    },
+                    "reference": "XZN",
+                    "zero_bearing": "MAGNETIC_NORTH"
+                  }
+                },
+                "to_next": {
+                  "designator": "UNSPECIFIED",
+                  "kind": "other"
+                }
+              },
+              {
+                "index": 3,
+                "start": {
+                  "designator": "XZZC",
+                  "kind": "aerodrome"
+                }
+              }
+            ]
+          }
+        ],
+        "special_handling": [],
+        "statuses": [
+          {
+            "explanations": [
+              "RUNWAY IN USE CHANGED"
+            ],
+            "kind": "planning",
+            "value": "NEGOTIATE"
+          }
+        ],
+        "unique_message_identifier": "00000000-0000-4000-8000-000000000106"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "@xsi:type": "ffice:FficePS_FficeMessageType",
+          "ffice:flight": {
+            "fx:flightIdentification": {
+              "fx:aircraftIdentification": "EXRCS03",
+              "fx:gufiLegacy": {
+                "#text": "00000000-0000-4000-8000-000000000003",
+                "@codeSpace": "urn:uuid"
+              }
+            },
+            "fx:routeTrajectoryGroup": {
+              "fx:negotiating": {
+                "fx:element": [
+                  {
+                    "fx:elementStartPoint": {
+                      "fb:aerodromeReferencePoint": {
+                        "fb:locationIndicator": "XZZA"
+                      }
+                    },
+                    "fx:routeDesignatorToNextElement": {
+                      "fx:otherRouteDesignator": "DIRECT"
+                    }
+                  },
+                  {
+                    "fx:elementStartPoint": {
+                      "fb:designatedPoint": {
+                        "fb:designator": "XZZAC"
+                      }
+                    },
+                    "fx:flightRulesChange": "VFR",
+                    "fx:routeDesignatorToNextElement": {
+                      "fx:routeDesignator": "X901"
+                    }
+                  },
+                  {
+                    "fx:elementStartPoint": {
+                      "fb:relativePoint": {
+                        "fb:bearing": {
+                          "#text": "45",
+                          "@uom": "DEG",
+                          "@zeroBearingType": "MAGNETIC_NORTH"
+                        },
+                        "fb:distance": {
+                          "#text": "12",
+                          "@uom": "NM"
+                        },
+                        "fb:referencePoint": {
+                          "fb:designator": "XZN"
+                        }
+                      }
+                    },
+                    "fx:routeDesignatorToNextElement": {
+                      "fx:otherRouteDesignator": "UNSPECIFIED"
+                    }
+                  },
+                  {
+                    "fx:elementStartPoint": {
+                      "fb:aerodromeReferencePoint": {
+                        "fb:locationIndicator": "XZZC"
+                      }
+                    }
+                  }
+                ],
+                "fx:routeInformation": {
+                  "fx:cruisingLevel": {
+                    "fb:flightLevel": {
+                      "#text": "240",
+                      "@uom": "FL"
+                    }
+                  },
+                  "fx:cruisingSpeed": {
+                    "#text": "0.72",
+                    "@uom": "MACH"
+                  }
+                }
+              }
+            }
+          },
+          "ffice:operatorFlightPlanVersion": "1",
+          "ffice:originator": {
+            "fb:identifier": "XZZC",
+            "fb:identifierDomain": "FF-ICE"
+          },
+          "ffice:planningStatus": {
+            "ffice:explanation": [
+              "RUNWAY IN USE CHANGED"
+            ],
+            "ffice:value": "NEGOTIATE"
+          },
+          "ffice:referencedMessageIdentifier": {
+            "#text": "00000000-0000-4000-8000-000000000103",
+            "@codeSpace": "urn:uuid"
+          },
+          "ffice:timestamp": "2026-03-10T16:03:00Z",
+          "ffice:type": "PLANNING_STATUS",
+          "ffice:uniqueMessageIdentifier": {
+            "#text": "00000000-0000-4000-8000-000000000106",
+            "@codeSpace": "urn:uuid"
+          }
+        }
+      },
+      "namespace": "FIXM (Flight Information Exchange Model), FF-ICE Message"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "fixm",
+      "adapter_version": "1.0.0",
+      "format_name": "FIXM (Flight Information Exchange Model), FF-ICE Message",
+      "format_version": "FF-ICE Message 1.1.0 with Bug Fix 2024.04.30, over FIXM Core 4.3.0",
+      "observed_at": "2026-03-10T16:03:00.000Z",
+      "original_id": "00000000-0000-4000-8000-000000000106",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "FIXM",
+      "transformations": [
+        "ids are derived from the flight's legacy GUFI, never from the call sign",
+        "observed_at is the message's own timestamp"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "00000000-0000-4000-8000-000000000003#00000000-0000-4000-8000-000000000106",
+        "system": "FIXM"
+      },
+      {
+        "external_id": "00000000-0000-4000-8000-000000000003",
+        "system": "FIXM GUFI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

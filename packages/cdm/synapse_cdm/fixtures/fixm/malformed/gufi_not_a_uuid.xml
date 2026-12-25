@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: a filed flight plan whose every route element states coordinates. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fx="http://www.fixm.aero/flight/4.3" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fficebugfix="http://www.fixm.aero/ffice/1.1/bugfix/2024.04.30" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ffice:FficeFFP_FficeMessageType">
+  <ffice:flight>
+    <fx:aircraft>
+      <fx:aircraftAddress>002901</fx:aircraftAddress>
+      <fx:aircraftApproachCategory>B</fx:aircraftApproachCategory>
+      <fx:aircraftType>
+        <fx:aircraftCount>1</fx:aircraftCount>
+        <fx:otherAircraftType>SYNTHETIC EXERCISE TYPE</fx:otherAircraftType>
+      </fx:aircraftType>
+      <fx:capabilities>
+        <fx:standardCapabilities>STANDARD</fx:standardCapabilities>
+        <fx:surveillance>
+          <fx:surveillanceCapabilityCode>S</fx:surveillanceCapabilityCode>
+        </fx:surveillance>
+      </fx:capabilities>
+      <fx:registration>0000001</fx:registration>
+      <fx:wakeTurbulence>M</fx:wakeTurbulence>
+    </fx:aircraft>
+    <fx:arrival>
+      <fx:destinationAerodrome>
+        <fb:locationIndicator>XZZB</fb:locationIndicator>
+      </fx:destinationAerodrome>
+      <fx:destinationAerodromeAlternate>
+        <fb:locationIndicator>XZZC</fb:locationIndicator>
+      </fx:destinationAerodromeAlternate>
+      <fx:destinationAerodromeAlternate>
+        <fb:locationIndicator>XZZD</fb:locationIndicator>
+      </fx:destinationAerodromeAlternate>
+    </fx:arrival>
+    <fx:departure>
+      <fx:departureAerodrome>
+        <fb:locationIndicator>XZZA</fb:locationIndicator>
+      </fx:departureAerodrome>
+      <fx:estimatedOffBlockTime>2026-03-10T09:00:00Z</fx:estimatedOffBlockTime>
+    </fx:departure>
+    <fx:enRoute>
+      <fx:alternateAerodrome>
+        <fb:locationIndicator>XZZD</fb:locationIndicator>
+      </fx:alternateAerodrome>
+    </fx:enRoute>
+    <fx:flightIdentification>
+      <fx:aircraftIdentification>EXRCS01</fx:aircraftIdentification>
+      <fx:gufi creationTime="2026-03-09T18:00:00Z" namespaceDomain="FULLY_QUALIFIED_DOMAIN_NAME" namespaceIdentifier="flights.example" codeSpace="urn:uuid">EXRCS01</fx:gufi>
+      <fx:iataFlightDesignator>
+        <fx:flightNumber>1</fx:flightNumber>
+        <fx:iataOperatorCode>XZZ</fx:iataOperatorCode>
+      </fx:iataFlightDesignator>
+    </fx:flightIdentification>
+    <fx:flightRulesCategory>I</fx:flightRulesCategory>
+    <fx:flightType>G</fx:flightType>
+    <fx:operator>
+      <fb:designatorIcao>XZZ</fb:designatorIcao>
+    </fx:operator>
+    <fx:remarks>EXERCISE FLIGHT, NOT A REAL PLAN</fx:remarks>
+    <fx:routeTrajectoryGroup>
+      <fx:desired>
+        <fx:element>
+          <fx:alongRouteDistance uom="NM">0</fx:alongRouteDistance>
+          <fx:elementStartPoint>
+            <fb:aerodromeReferencePoint>
+              <fb:locationIndicator>XZZA</fb:locationIndicator>
+            </fb:aerodromeReferencePoint>
+          </fx:elementStartPoint>
+          <fx:point4D>
+            <fx:level>
+              <fb:altitude uom="FT">40</fb:altitude>
+            </fx:level>
+            <fx:pointProperty>
+              <fx:propertyType>WHEELS_OFF</fx:propertyType>
+            </fx:pointProperty>
+            <fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+              <fb:pos>57.1 21.4</fb:pos>
+            </fx:position>
+            <fx:time>
+              <fx:absoluteTime>2026-03-10T09:10:00Z</fx:absoluteTime>
+            </fx:time>
+          </fx:point4D>
+          <fx:routeDesignatorToNextElement>
+            <fx:standardInstrumentDeparture>
+              <fb:designator>XZA1A</fb:designator>
+            </fx:standardInstrumentDeparture>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:designatedPoint>
+              <fb:designator>XZZAA</fb:designator>
+              <fb:position srsName="urn:ogc:def:crs:EPSG::4326">
+                <fb:pos>57.25 21.9</fb:pos>
+              </fb:position>
+            </fb:designatedPoint>
+          </fx:elementStartPoint>
+          <fx:point4D>
+            <fx:level>
+              <fb:flightLevel uom="FL">180</fb:flightLevel>
+            </fx:level>
+            <fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+              <fb:pos>57.25 21.9</fb:pos>
+            </fx:position>
+            <fx:time>
+              <fx:absoluteTime>2026-03-10T09:19:00Z</fx:absoluteTime>
+            </fx:time>
+          </fx:point4D>
+          <fx:routeDesignatorToNextElement>
+            <fx:routeDesignator>X901</fx:routeDesignator>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:point4D>
+            <fx:level>
+              <fb:flightLevel uom="FL">240</fb:flightLevel>
+            </fx:level>
+            <fx:pointProperty>
+              <fx:propertyType>TOP_OF_CLIMB</fx:propertyType>
+            </fx:pointProperty>
+            <fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+              <fb:pos>57.32 22.15</fb:pos>
+            </fx:position>
+            <fx:time>
+              <fx:absoluteTime>2026-03-10T09:23:30Z</fx:absoluteTime>
+            </fx:time>
+          </fx:point4D>
+          <fx:routeDesignatorToNextElement>
+            <fx:routeDesignator>X901</fx:routeDesignator>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:constraint>
+            <fx:level>
+              <fx:activation>PLAN_TO_ATTAIN</fx:activation>
+              <fx:level>
+                <fb:flightLevel uom="FL">200</fb:flightLevel>
+              </fx:level>
+            </fx:level>
+          </fx:constraint>
+          <fx:elementStartPoint>
+            <fb:navaid>
+              <fb:designator>XZN</fb:designator>
+              <fb:navaidServiceType>VOR_DME</fb:navaidServiceType>
+              <fb:position srsName="urn:ogc:def:crs:EPSG::4326">
+                <fb:pos>57.55 22.9</fb:pos>
+              </fb:position>
+            </fb:navaid>
+          </fx:elementStartPoint>
+          <fx:routeDesignatorToNextElement>
+            <fx:standardInstrumentArrival>
+              <fb:designator>XZB1B</fb:designator>
+            </fx:standardInstrumentArrival>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:aerodromeReferencePoint>
+              <fb:locationIndicator>XZZB</fb:locationIndicator>
+            </fb:aerodromeReferencePoint>
+          </fx:elementStartPoint>
+          <fx:point4D>
+            <fx:level>
+              <fb:altitude uom="FT">35</fb:altitude>
+            </fx:level>
+            <fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+              <fb:pos>57.7 23.4</fb:pos>
+            </fx:position>
+            <fx:time>
+              <fx:absoluteTime>2026-03-10T09:52:00Z</fx:absoluteTime>
+            </fx:time>
+          </fx:point4D>
+        </fx:element>
+        <fx:routeInformation>
+          <fx:airacReference>2026-02-19Z</fx:airacReference>
+          <fx:cruisingLevel>
+            <fb:flightLevel uom="FL">240</fb:flightLevel>
+          </fx:cruisingLevel>
+          <fx:cruisingSpeed uom="KT">310</fx:cruisingSpeed>
+          <fx:totalEstimatedElapsedTime>PT0H42M</fx:totalEstimatedElapsedTime>
+        </fx:routeInformation>
+      </fx:desired>
+    </fx:routeTrajectoryGroup>
+    <fx:specialHandling>HUM STATE</fx:specialHandling>
+    <fx:supplementaryInformation>
+      <fx:fuelEndurance>PT4H0M</fx:fuelEndurance>
+      <fx:personsOnBoard>2</fx:personsOnBoard>
+      <fx:pilotInCommand>
+        <fb:name>SYNTHETIC PILOT</fb:name>
+      </fx:pilotInCommand>
+    </fx:supplementaryInformation>
+  </ffice:flight>
+  <ffice:operatorFlightPlanVersion>1</ffice:operatorFlightPlanVersion>
+  <ffice:originator>
+    <fb:identifier>XZZ</fb:identifier>
+    <fb:identifierDomain>FF-ICE</fb:identifierDomain>
+  </ffice:originator>
+  <ffice:recipient>
+    <fb:identifier>XZZA</fb:identifier>
+    <fb:identifierDomain>FF-ICE</fb:identifierDomain>
+  </ffice:recipient>
+  <ffice:relevantAtmServiceProvider>
+    <ffice:provider>
+      <fb:identifier>XZZA</fb:identifier>
+      <fb:identifierDomain>FF-ICE</fb:identifierDomain>
+    </ffice:provider>
+    <ffice:providerType>FFICE_PARTICIPANT</ffice:providerType>
+  </ffice:relevantAtmServiceProvider>
+  <ffice:timestamp>2026-03-10T07:00:00.250Z</ffice:timestamp>
+  <ffice:type>FILED_FLIGHT_PLAN</ffice:type>
+  <ffice:uniqueMessageIdentifier codeSpace="urn:uuid">00000000-0000-4000-8000-000000000101</ffice:uniqueMessageIdentifier>
+</ffice:FficeMessage>

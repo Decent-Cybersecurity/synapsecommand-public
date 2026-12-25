@@ -1,0 +1,53 @@
+{
+  "adapter": "fixm",
+  "license_class_supported_by_these_readings": "OPEN",
+  "mapping_rule_applied": "The mapping rule the ais terms record quotes (fixtures/ais/spec/ais_terms.json): a standard or data service that a public body offers the public free of charge -> PUBLIC_GOVERNMENT; an open licence released by its author -> OPEN. Applied: every FIXM schema file carries its author's own licence, an instance of the BSD template that permits redistribution and use, with or without modification, and the publisher's site says that commercial use is permitted under it.",
+  "not_committed": "This record is a reading of the publisher's pages and files, not a pin and not legal advice. The licence would permit redistribution with its notice; no schema file, release note, manual page or published example is redistributed with this package all the same. The adapter's code and the fixtures were written from the schema's content model and copy no part of it. The licence forbids using the names of the FIXM CCB members to endorse a derived product, and nothing here claims such an endorsement.",
+  "read_at": "2026-12-25",
+  "standards": [
+    {
+      "fetched_at": "2026-12-25",
+      "http_status": 200,
+      "publisher": "FIXM Change Control Board (FIXM CCB)",
+      "availability": "free_public_page",
+      "identifier": "FIXM Copyright and Disclaimer",
+      "name": "The publisher's copyright page",
+      "page_url": "https://fixm.aero/disclaimer.html",
+      "summary": "Commercial uses of the FIXM Specification are permitted as the licence states: redistribution and use in source and binary forms, with or without modification, on condition that the notice, the conditions and the disclaimer are kept and that no CCB member's name is used to endorse a derived product.",
+      "notes": "The page says that the licence is an instance of the BSD licence template and that the authoritative reference for FIXM is www.FIXM.aero."
+    },
+    {
+      "fetched_at": "2026-12-25",
+      "http_status": 200,
+      "publisher": "FIXM Change Control Board (FIXM CCB)",
+      "availability": "free_public_download",
+      "identifier": "FIXM Core 4.3.0",
+      "name": "FIXM Core 4.3.0 (XML Schema, logical model, primer, traceability report)",
+      "page_url": "https://fixm.aero/release.html?rel=FIXM-4.3.0",
+      "summary": "No sign-in and no click-through. Every schema file carries the licence above; its notice names the members of the FIXM CCB and the year 2023.",
+      "notes": "Held outside the repository; the archive's digest is in fixm_pin.json."
+    },
+    {
+      "fetched_at": "2026-12-25",
+      "http_status": 200,
+      "publisher": "FIXM Change Control Board (FIXM CCB)",
+      "availability": "free_public_download",
+      "identifier": "FF-ICE Message 1.1.0 with Bug Fix 2024.04.30",
+      "name": "FF-ICE Message 1.1.0 (XML Schema, message templates, bug-fix extension)",
+      "page_url": "https://fixm.aero/release.html?rel=FFICE-Msg-1.1.0",
+      "summary": "No sign-in and no click-through. Every schema file and both release notes carry the same licence.",
+      "notes": "Held outside the repository; the archive's digest is in fixm_pin.json."
+    },
+    {
+      "fetched_at": "2026-12-25",
+      "http_status": 200,
+      "publisher": "FIXM Change Control Board (FIXM CCB)",
+      "availability": "free_public_page",
+      "identifier": "FIXM User Manual 4.3.0",
+      "name": "The publisher's user manual and example messages",
+      "page_url": "https://docs.fixm.aero/",
+      "summary": "Public pages. Each example message carries the same licence; its notice names the members of the FIXM CCB and the year 2024.",
+      "notes": "Used to read the rules for absent data and to prove the schema closure; not copied."
+    }
+  ]
+}

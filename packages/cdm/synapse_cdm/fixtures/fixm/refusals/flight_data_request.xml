@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: a flight data request, which states no flight information. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fx="http://www.fixm.aero/flight/4.3" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fficebugfix="http://www.fixm.aero/ffice/1.1/bugfix/2024.04.30" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ffice:FficeFDRQ_FficeMessageType">
+  <ffice:flight>
+    <fx:arrival>
+      <fx:destinationAerodrome>
+        <fb:locationIndicator>XZZB</fb:locationIndicator>
+      </fx:destinationAerodrome>
+    </fx:arrival>
+    <fx:departure>
+      <fx:departureAerodrome>
+        <fb:locationIndicator>XZZA</fb:locationIndicator>
+      </fx:departureAerodrome>
+      <fx:estimatedOffBlockTime>2026-03-10T09:00:00Z</fx:estimatedOffBlockTime>
+    </fx:departure>
+    <fx:flightIdentification>
+      <fx:aircraftIdentification>EXRCS01</fx:aircraftIdentification>
+      <fx:gufi creationTime="2026-03-09T18:00:00Z" namespaceDomain="FULLY_QUALIFIED_DOMAIN_NAME" namespaceIdentifier="flights.example" codeSpace="urn:uuid">00000000-0000-4000-8000-000000000001</fx:gufi>
+    </fx:flightIdentification>
+  </ffice:flight>
+  <ffice:informationRequest>
+    <ffice:type>FLIGHT_PLAN</ffice:type>
+  </ffice:informationRequest>
+  <ffice:timestamp>2026-03-10T08:22:00Z</ffice:timestamp>
+  <ffice:type>FLIGHT_DATA_REQUEST</ffice:type>
+  <ffice:uniqueMessageIdentifier codeSpace="urn:uuid">00000000-0000-4000-8000-000000000122</ffice:uniqueMessageIdentifier>
+</ffice:FficeMessage>

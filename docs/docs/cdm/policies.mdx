@@ -133,9 +133,9 @@ because the first version of `lossless.residual()` was the latter and it turned 
 into two keys named `affected_constellations[0]` and `affected_constellations[1]` — the never-drop
 rule satisfied in the letter, and a consumer that could no longer read the field as a list.
 
-**Seventeen of the forty-four adapters in this repository do not use the container, and that is ruled
-rather than pending.** The fourteen of Part 1 keep their `attributes` / `payload` parking under
-`source_extras` and declare `residual: legacy` in their manifests. The information is already
+**Seventeen of the forty-five adapters in this repository do not use the container, and that is
+ruled rather than pending.** The fourteen of Part 1 keep their `attributes` / `payload` parking
+under `source_extras` and declare `residual: legacy` in their manifests. The information is already
 preserved; only the placement would change, and paying for that with every golden file and every
 downstream consumer buys nothing a reader can use. Every Part 2 adapter declares
 `residual: structured` and carries its leftovers in the container under its own format's namespace —
@@ -144,10 +144,10 @@ first. `geojson`, `geopackage` and, since 2026-12-24, `cat010` build it with
 `lossless.residual_block()`; `c2sim`, `aixm511`, `aixm52`, `dis7`, `tacticalapi`, `link16_gateway`
 (since 2026-10-10), `readsb_trace`, `nexrad2`, `ndbc_stdmet`, `coops_csv` and `airnow_hourly` (since
 2026-10-15) and `grib2`, `cog` and `iem_n0q` (since 2026-10-17), `barentswatch_hais` and
-`frost_observations` (since 2026-10-22), `cesmo_internal` (since 2026-10-24), `cat020`, `cat019` and `iwxxm`
-(since 2026-12-24) and `cat063`, `cat065`, `cat001` and `cat002`
-(since 2026-12-25) build their `Residual` directly under the same namespace. The three
-STANAG 4559 translators (`stanag4559_catalog`, `stanag4559_stream`, `stanag4559_workflow`, since
-2026-10-24) are the one dated exception, by ruling: they carry the whole source record verbatim
-under `payload.record`, the specification's own golden form, leave `residual` null and declare
-`residual: legacy` (ARCHITECTURE.md §5).
+`frost_observations` (since 2026-10-22), `cesmo_internal` (since 2026-10-24), `cat020`, `cat019` and
+`iwxxm` (since 2026-12-24) and `cat063`, `cat065`, `cat001`, `cat002` and `fixm` (since 2026-12-25)
+build their `Residual` directly under the same namespace. The three STANAG 4559 translators
+(`stanag4559_catalog`, `stanag4559_stream`, `stanag4559_workflow`, since 2026-10-24) are the one
+dated exception, by ruling: they carry the whole source record verbatim under `payload.record`, the
+specification's own golden form, leave `residual` null and declare `residual: legacy`
+(ARCHITECTURE.md §5).

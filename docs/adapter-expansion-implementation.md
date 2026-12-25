@@ -2735,6 +2735,100 @@ document with room — the deepest XML nests 15 elements and the deepest JSON tw
 - **Compatibility evidence.** the gate over both files (Validation).
 - **Covering tests.** `gates/commit_message.py`.
 
+### D90 — `fixm`: FF-ICE Message 1.1.0 with Bug Fix 2024.04.30 over FIXM Core 4.3.0; Basic Message recorded and not read
+
+- **What.** The `fixm` adapter reads one application of the Flight Information Exchange Model: the
+  FF-ICE Message 1.1.0 (`http://www.fixm.aero/app/ffice/1.1`) with its bug-fix extension of 30
+  April 2024 (`http://www.fixm.aero/ffice/1.1/bugfix/2024.04.30`), over FIXM Core 4.3.0. The Basic
+  Message 1.1.0, a bare `fx:Flight` and every other release are refused by name.
+  `fixtures/fixm/spec/fixm_pin.json` states the archives, their digests and the reading;
+  `fixtures/fixm/spec/fixm_terms.json` states the licence.
+- **Why.** The three are the current releases of the publisher's own list, read on 2026-12-25. The
+  FF-ICE Message has a closed list of thirteen message types, a unique message identifier, a time of
+  sending, an operator's plan version and one published schema template per message type, so a
+  message says what it is. The Basic Message has a free-text type and no message identity, so what
+  one of its messages means is a private agreement between its two ends.
+- **Alternatives.** Basic Message first (refused for the reason above; it stays in the pin as the
+  candidate second application). Both at once (two readings of one core, and no source for what the
+  second one's messages mean).
+- **Compatibility evidence.** The closure compiles with the network blocked and the publisher's
+  twelve example messages are VALID under it; the reading is in the pin's `schema_binding`.
+- **Covering tests.** `tests/test_cdm_fixm_adapter.py`: the refusals of the other applications and
+  releases, and the `normative` tests.
+
+### D91 — A message is an Event that carries the plan as filed; a route is a PlanObject only when every point states coordinates
+
+- **What.** Every accepted message is one `Event` whose `payload["fixm"]` validates against
+  `fixm-flight/1` (`FlightBlock`): the message, its status, the flight's identification, the
+  aircraft as described, departure and arrival with estimated and actual times apart, and every
+  route group point by point, with a route text verbatim where the message states one (only a data
+  response may). Beside it, a `desired`, `agreed` or `current` route group becomes one `PlanObject`
+  (`ObjectType.ROUTE`, `Route` with its waypoints and the legs the source names) when it has at
+  least two elements and EVERY element states coordinates, in its own start point or in its
+  `point4D`. Otherwise the block says why there is none (`no_plan_object`). A `negotiating` group
+  never becomes one: the schema calls it transitory. No `Entity` is made: a filed plan is not an
+  observed aircraft.
+- **Why.** This is the brief's option (a) with option (b) for the rest. `PlanObject.geometry` is
+  required, and a filed route is usually named points and airways; a line drawn through the few
+  points that state a position is a route nobody filed. A named point is never looked up, a route
+  text is never expanded, a bearing and distance is never computed. The published filed flight plan
+  states a position at every element, so (a) is real and not a corner case; a plan by names alone is
+  also valid, so (b) is needed. D32 is the precedent for the typed block; `tak` 1.1.0 is the
+  precedent for a plan object with a `PLAN_INJECT` event beside it.
+- **Alternatives.** (a) alone: a plan by names would be refused or lost. (b) alone: a route whose
+  every point is stated would not draw. An optional geometry on `PlanObject`: a change to
+  `models.py` and to the published schemas, not needed.
+- **Compatibility evidence.** `python -m synapse_cdm.schemas --check --out schemas`: no schema moves;
+  `PAYLOAD_MODELS` is not extended.
+- **Covering tests.** The route tests of `tests/test_cdm_fixm_adapter.py`.
+
+### D92 — Identity is the flight's GUFI, and a message without one is keyed on its own identifier
+
+- **What.** The GUFI (or `gufiLegacy`), a version 4 UUID, is lower-cased and is the key: the Event is
+  `derive("FIXM", "<gufi>#<uniqueMessageIdentifier>", kind="event")`, the plan object
+  `derive("FIXM", "<gufi>#<group>", kind="plan_object")`, so a later message about the flight
+  replaces its route and does not add a second one. An `agreed` group's key also names the
+  originator the message states, because the schema defines that group as one provider's agreement. A
+  message with no message identifier is keyed on its type and its time instead. A submission
+  response may name no flight: it is keyed on its own identifier alone, and `flight_key` says so.
+  With neither, the message is refused (`no-identity`).
+- **Why.** The GUFI is "an immutable identifier associated with a flight". A call sign is reused every
+  day and is carried as data, never as a key. D33 is the precedent.
+- **Alternatives.** Keying the route on the message (each update leaves the superseded route on the
+  map). Keying on call sign, aerodrome and time when no GUFI is stated (an identity nobody stated).
+- **Covering tests.** The identity tests of `tests/test_cdm_fixm_adapter.py`.
+
+### D93 — `observed_at` is the message's `timestamp`, or the caller's as-of context; no other time stands in
+
+- **What.** `ffice:timestamp` is optional in every template and the publisher's own examples mostly
+  omit it. Without it the adapter needs `FixmAdapter(as_of=AsOf(instant, basis))` (D26's class) and
+  otherwise refuses the message (`no-message-time`). The estimated off-block time, the GUFI's
+  creation time, an actual time of departure and the clock are never used in its place.
+- **Why.** `Event.observed_at` is required and means when the source said it. Each of the other times
+  is a statement about something else.
+- **Covering tests.** `test_a_message_without_a_timestamp_needs_the_callers_context`.
+
+### D94 — Ten of the thirteen message types; a nil is reported and never applied
+
+- **What.** The plan messages (`FILED_FLIGHT_PLAN`, `PRELIMINARY_FLIGHT_PLAN`, `FLIGHT_PLAN_UPDATE`)
+  are `PLAN_INJECT`; the filing, planning and submission statuses, `FLIGHT_CANCELLATION`,
+  `FLIGHT_DEPARTURE`, `FLIGHT_ARRIVAL` and `FLIGHT_DATA_RESPONSE` are `STATUS_CHANGE`.
+  `TRIAL_REQUEST`, `TRIAL_RESPONSE` and `FLIGHT_DATA_REQUEST` are refused by name. An `xsi:nil`
+  element is listed in `nil_items` with what it means for that message type: an item to delete in an
+  update, an item not available in a data response, and no stated meaning elsewhere. An update is
+  one message and is never merged into an earlier plan.
+- **Severity.** INFO, except where the message states an alert phase (INCERFA is ADVISORY, ALERFA is
+  WARNING, DETRESFA is CRITICAL, an emergency with no phase is WARNING) or a radio communication
+  failure (ADVISORY). The scale is this repository's reading of the three phases, in their order; the
+  phase itself is in the block as stated.
+- **Why.** A trial changes no flight plan data by its own definition, so its route must not reach a
+  consumer as a plan; a data request states no flight information beyond an identifier. FIXM gives
+  a nil no reason of its own, so the message type is the only thing that says what it means, and a
+  stateless translator holds no earlier plan to change.
+- **Alternatives.** Carrying a trial as an Event marked as a trial: a consumer that reads the route
+  and not the mark would be wrong about a real flight. It can be added when a consumer needs it.
+- **Covering tests.** The scope and nil tests of `tests/test_cdm_fixm_adapter.py`.
+
 
 ## Progress
 

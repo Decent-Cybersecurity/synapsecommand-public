@@ -1,7 +1,7 @@
 # Contributing
 
 This repository holds the SynapseCommand **Canonical Data Model** — the contract layer that
-forty-four integration adapters translate into. A contract is the wrong place for a surprise, so the
+forty-five integration adapters translate into. A contract is the wrong place for a surprise, so the
 rules below are short and they are enforced by something that fails a build rather than by
 review alone.
 
@@ -225,6 +225,14 @@ copied wrongly the first time it is inconvenient.
   indicator; an aerodrome that states only a designator uses the `EX` block. Two adapters use one
   spelling and no identity is shared: each derives its ids under its own system name (added
   2026-12-24).
+- **Flight plans: every name in the XZ block.** A flight message names aerodromes, points, airways
+  and an operator, and real ones exist in every plausible spelling. A synthetic one uses aerodromes
+  `XZZA` to `XZZZ` (never `ZZZZ`, for the reason the weather reports have), named points `XZZAA` to
+  `XZZZZ`, navaids `XZA` to `XZZ`, procedures `XZA1A` and the like, ATS routes `X901` to `X999`, the
+  operator `XZZ`, the call signs `EXRCS01` to `EXRCS99`, registrations from the seven-digit block
+  above, addresses from the `0029xx` block below, and version 4 UUIDs that are zeros but for their
+  last digits. The spelling is meant to look artificial; no registry was searched to show that a
+  name is unallocated (added 2026-12-25).
 - **Places: the Baltic rectangle, 56.0° N to 58.5° N and 20.0° E to 24.5° E.** Every position, grid
   corner, footprint vertex and tile a new fixture states lies inside it. It is the smallest
   half-degree rectangle around the positions the existing fixture READMEs name — the Gulf of

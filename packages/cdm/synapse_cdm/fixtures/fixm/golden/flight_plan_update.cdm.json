@@ -1,0 +1,154 @@
+[
+  {
+    "event_id": "9b223641-d9ef-546d-bd6d-78a60d31c275",
+    "event_type": "PLAN_INJECT",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-03-10T08:10:00.000Z",
+    "oes": null,
+    "payload": {
+      "fixm": {
+        "aircraft_identification": "EXRCS01",
+        "arrival": {
+          "alternates": [],
+          "destination": {
+            "location_indicator": "XZZB"
+          }
+        },
+        "contract": "fixm-flight/1",
+        "departure": {
+          "aerodrome": {
+            "location_indicator": "XZZA"
+          },
+          "estimated_off_block_time": "2026-03-10T09:25:00.000Z",
+          "estimated_off_block_time_previous": "2026-03-10T09:00:00.000Z",
+          "takeoff_alternates": []
+        },
+        "en_route_alternates": [],
+        "flight_key": "gufi",
+        "gufi": {
+          "creation_time": "2026-03-09T18:00:00.000Z",
+          "legacy": false,
+          "namespace_domain": "FULLY_QUALIFIED_DOMAIN_NAME",
+          "namespace_identifier": "flights.example",
+          "value": "00000000-0000-4000-8000-000000000001"
+        },
+        "message_time": "2026-03-10T08:10:00.000Z",
+        "message_type": "FLIGHT_PLAN_UPDATE",
+        "message_type_basis": "ffice:type",
+        "nil_items": [
+          {
+            "meaning": "delete",
+            "path": "ffice:flight/fx:arrival/fx:destinationAerodromeAlternate[0]"
+          },
+          {
+            "meaning": "delete",
+            "path": "ffice:flight/fx:remarks"
+          },
+          {
+            "meaning": "delete",
+            "path": "ffice:flight/fx:specialHandling"
+          }
+        ],
+        "operator_flight_plan_version": 2,
+        "routes": [],
+        "special_handling": [],
+        "statuses": [],
+        "unique_message_identifier": "00000000-0000-4000-8000-000000000104"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "@xsi:type": "ffice:FficeFPU_FficeMessageType",
+          "ffice:flight": {
+            "fx:arrival": {
+              "fx:destinationAerodrome": {
+                "fb:locationIndicator": "XZZB"
+              },
+              "fx:destinationAerodromeAlternate": [
+                {
+                  "@xsi:nil": "true"
+                }
+              ]
+            },
+            "fx:departure": {
+              "fx:departureAerodrome": {
+                "fb:locationIndicator": "XZZA"
+              },
+              "fx:estimatedOffBlockTime": "2026-03-10T09:25:00Z",
+              "fx:estimatedOffBlockTimePrevious": "2026-03-10T09:00:00Z"
+            },
+            "fx:flightIdentification": {
+              "fx:aircraftIdentification": "EXRCS01",
+              "fx:gufi": {
+                "#text": "00000000-0000-4000-8000-000000000001",
+                "@codeSpace": "urn:uuid",
+                "@creationTime": "2026-03-09T18:00:00Z",
+                "@namespaceDomain": "FULLY_QUALIFIED_DOMAIN_NAME",
+                "@namespaceIdentifier": "flights.example"
+              }
+            },
+            "fx:remarks": {
+              "@xsi:nil": "true"
+            },
+            "fx:specialHandling": {
+              "@xsi:nil": "true"
+            }
+          },
+          "ffice:operatorFlightPlanVersion": "2",
+          "ffice:relevantAtmServiceProvider": [
+            {
+              "ffice:provider": {
+                "fb:identifier": "XZZA",
+                "fb:identifierDomain": "FF-ICE"
+              },
+              "ffice:providerType": "FFICE_PARTICIPANT"
+            }
+          ],
+          "ffice:timestamp": "2026-03-10T08:10:00Z",
+          "ffice:type": "FLIGHT_PLAN_UPDATE",
+          "ffice:uniqueMessageIdentifier": {
+            "#text": "00000000-0000-4000-8000-000000000104",
+            "@codeSpace": "urn:uuid"
+          }
+        }
+      },
+      "namespace": "FIXM (Flight Information Exchange Model), FF-ICE Message"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "fixm",
+      "adapter_version": "1.0.0",
+      "format_name": "FIXM (Flight Information Exchange Model), FF-ICE Message",
+      "format_version": "FF-ICE Message 1.1.0 with Bug Fix 2024.04.30, over FIXM Core 4.3.0",
+      "observed_at": "2026-03-10T08:10:00.000Z",
+      "original_id": "00000000-0000-4000-8000-000000000104",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "FIXM",
+      "transformations": [
+        "ids are derived from the flight's GUFI, never from the call sign",
+        "observed_at is the message's own timestamp"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "00000000-0000-4000-8000-000000000001#00000000-0000-4000-8000-000000000104",
+        "system": "FIXM"
+      },
+      {
+        "external_id": "00000000-0000-4000-8000-000000000001",
+        "system": "FIXM GUFI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

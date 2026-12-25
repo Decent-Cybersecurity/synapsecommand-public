@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: a flight plan update that changes one time and deletes three items. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fx="http://www.fixm.aero/flight/4.3" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fficebugfix="http://www.fixm.aero/ffice/1.1/bugfix/2024.04.30" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ffice:FficeFPU_FficeMessageType">
+  <ffice:flight>
+    <fx:arrival>
+      <fx:destinationAerodrome>
+        <fb:locationIndicator>XZZB</fb:locationIndicator>
+      </fx:destinationAerodrome>
+      <fx:destinationAerodromeAlternate xsi:nil="true"/>
+    </fx:arrival>
+    <fx:departure>
+      <fx:departureAerodrome>
+        <fb:locationIndicator>XZZA</fb:locationIndicator>
+      </fx:departureAerodrome>
+      <fx:estimatedOffBlockTime>2026-03-10T09:25:00Z</fx:estimatedOffBlockTime>
+      <fx:estimatedOffBlockTimePrevious>2026-03-10T09:00:00Z</fx:estimatedOffBlockTimePrevious>
+    </fx:departure>
+    <fx:flightIdentification>
+      <fx:aircraftIdentification>EXRCS01</fx:aircraftIdentification>
+      <fx:gufi creationTime="2026-03-09T18:00:00Z" namespaceDomain="FULLY_QUALIFIED_DOMAIN_NAME" namespaceIdentifier="flights.example" codeSpace="urn:uuid">00000000-0000-4000-8000-000000000001</fx:gufi>
+    </fx:flightIdentification>
+    <fx:remarks xsi:nil="true"/>
+    <fx:specialHandling xsi:nil="true"/>
+  </ffice:flight>
+  <ffice:operatorFlightPlanVersion>2</ffice:operatorFlightPlanVersion>
+  <ffice:relevantAtmServiceProvider>
+    <ffice:provider>
+      <fb:identifier>XZZA</fb:identifier>
+      <fb:identifierDomain>FF-ICE</fb:identifierDomain>
+    </ffice:provider>
+    <ffice:providerType>FFICE_PARTICIPANT</ffice:providerType>
+  </ffice:relevantAtmServiceProvider>
+  <ffice:timestamp>2026-03-10T08:10:00Z</ffice:timestamp>
+  <ffice:type>FLIGHT_PLAN_UPDATE</ffice:type>
+  <ffice:uniqueMessageIdentifier codeSpace="urn:uuid">00000000-0000-4000-8000-000000000104</ffice:uniqueMessageIdentifier>
+</ffice:FficeMessage>

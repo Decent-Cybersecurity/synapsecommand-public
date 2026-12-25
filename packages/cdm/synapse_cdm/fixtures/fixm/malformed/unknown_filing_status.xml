@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: a filing status that returns an agreed and a negotiating route. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fx="http://www.fixm.aero/flight/4.3" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fficebugfix="http://www.fixm.aero/ffice/1.1/bugfix/2024.04.30" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ffice:FficeFS_FficeMessageType">
+  <ffice:filingStatus>
+    <ffice:explanation>LEVEL CAPPED AT FL200</ffice:explanation>
+    <ffice:explanation>EXERCISE</ffice:explanation>
+    <ffice:trajectoryPurpose>ATC_CHANGE</ffice:trajectoryPurpose>
+    <ffice:value>ACCEPTED</ffice:value>
+  </ffice:filingStatus>
+  <ffice:flight>
+    <fx:flightIdentification>
+      <fx:aircraftIdentification>EXRCS01</fx:aircraftIdentification>
+      <fx:gufi creationTime="2026-03-09T18:00:00Z" namespaceDomain="FULLY_QUALIFIED_DOMAIN_NAME" namespaceIdentifier="flights.example" codeSpace="urn:uuid">00000000-0000-4000-8000-000000000001</fx:gufi>
+    </fx:flightIdentification>
+    <fx:routeTrajectoryGroup>
+      <fx:agreed>
+        <fx:element>
+          <fx:alongRouteDistance uom="NM">0</fx:alongRouteDistance>
+          <fx:elementStartPoint>
+            <fb:aerodromeReferencePoint>
+              <fb:locationIndicator>XZZA</fb:locationIndicator>
+            </fb:aerodromeReferencePoint>
+          </fx:elementStartPoint>
+          <fx:point4D>
+            <fx:level>
+              <fb:altitude uom="FT">40</fb:altitude>
+            </fx:level>
+            <fx:pointProperty>
+              <fx:propertyType>WHEELS_OFF</fx:propertyType>
+            </fx:pointProperty>
+            <fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+              <fb:pos>57.1 21.4</fb:pos>
+            </fx:position>
+            <fx:time>
+              <fx:absoluteTime>2026-03-10T09:10:00Z</fx:absoluteTime>
+            </fx:time>
+          </fx:point4D>
+          <fx:routeDesignatorToNextElement>
+            <fx:standardInstrumentDeparture>
+              <fb:designator>XZA1A</fb:designator>
+            </fx:standardInstrumentDeparture>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:designatedPoint>
+              <fb:designator>XZZAA</fb:designator>
+              <fb:position srsName="urn:ogc:def:crs:EPSG::4326">
+                <fb:pos>57.25 21.9</fb:pos>
+              </fb:position>
+            </fb:designatedPoint>
+          </fx:elementStartPoint>
+          <fx:point4D>
+            <fx:level>
+              <fb:flightLevel uom="FL">180</fb:flightLevel>
+            </fx:level>
+            <fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+              <fb:pos>57.25 21.9</fb:pos>
+            </fx:position>
+            <fx:time>
+              <fx:absoluteTime>2026-03-10T09:19:00Z</fx:absoluteTime>
+            </fx:time>
+          </fx:point4D>
+          <fx:routeDesignatorToNextElement>
+            <fx:routeDesignator>X901</fx:routeDesignator>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:navaid>
+              <fb:designator>XZN</fb:designator>
+              <fb:navaidServiceType>VOR_DME</fb:navaidServiceType>
+              <fb:position srsName="urn:ogc:def:crs:EPSG::4326">
+                <fb:pos>57.55 22.9</fb:pos>
+              </fb:position>
+            </fb:navaid>
+          </fx:elementStartPoint>
+          <fx:extension xsi:type="fficebugfix:FficeMessageBugFixRouteTrajectoryElementExtensionType">
+            <fficebugfix:modifiedRouteItemReference>4</fficebugfix:modifiedRouteItemReference>
+          </fx:extension>
+          <fx:modified>MODIFIED_ROUTE_ITEM</fx:modified>
+          <fx:routeDesignatorToNextElement>
+            <fx:standardInstrumentArrival>
+              <fb:designator>XZB1B</fb:designator>
+            </fx:standardInstrumentArrival>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:aerodromeReferencePoint>
+              <fb:locationIndicator>XZZB</fb:locationIndicator>
+            </fb:aerodromeReferencePoint>
+          </fx:elementStartPoint>
+          <fx:point4D>
+            <fx:level>
+              <fb:altitude uom="FT">35</fb:altitude>
+            </fx:level>
+            <fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+              <fb:pos>57.7 23.4</fb:pos>
+            </fx:position>
+            <fx:time>
+              <fx:absoluteTime>2026-03-10T09:52:00Z</fx:absoluteTime>
+            </fx:time>
+          </fx:point4D>
+        </fx:element>
+        <fx:routeInformation>
+          <fx:cruisingLevel>
+            <fb:flightLevel uom="FL">200</fb:flightLevel>
+          </fx:cruisingLevel>
+          <fx:cruisingSpeed uom="KT">310</fx:cruisingSpeed>
+        </fx:routeInformation>
+      </fx:agreed>
+      <fx:negotiating>
+        <fx:element>
+          <fx:alongRouteDistance uom="NM">0</fx:alongRouteDistance>
+          <fx:elementStartPoint>
+            <fb:aerodromeReferencePoint>
+              <fb:locationIndicator>XZZA</fb:locationIndicator>
+            </fb:aerodromeReferencePoint>
+          </fx:elementStartPoint>
+          <fx:point4D>
+            <fx:level>
+              <fb:altitude uom="FT">40</fb:altitude>
+            </fx:level>
+            <fx:pointProperty>
+              <fx:propertyType>WHEELS_OFF</fx:propertyType>
+            </fx:pointProperty>
+            <fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+              <fb:pos>57.1 21.4</fb:pos>
+            </fx:position>
+            <fx:time>
+              <fx:absoluteTime>2026-03-10T09:10:00Z</fx:absoluteTime>
+            </fx:time>
+          </fx:point4D>
+          <fx:routeDesignatorToNextElement>
+            <fx:standardInstrumentDeparture>
+              <fb:designator>XZA1A</fb:designator>
+            </fx:standardInstrumentDeparture>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:designatedPoint>
+              <fb:designator>XZZAA</fb:designator>
+              <fb:position srsName="urn:ogc:def:crs:EPSG::4326">
+                <fb:pos>57.25 21.9</fb:pos>
+              </fb:position>
+            </fb:designatedPoint>
+          </fx:elementStartPoint>
+          <fx:point4D>
+            <fx:level>
+              <fb:flightLevel uom="FL">180</fb:flightLevel>
+            </fx:level>
+            <fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+              <fb:pos>57.25 21.9</fb:pos>
+            </fx:position>
+            <fx:time>
+              <fx:absoluteTime>2026-03-10T09:19:00Z</fx:absoluteTime>
+            </fx:time>
+          </fx:point4D>
+          <fx:routeDesignatorToNextElement>
+            <fx:routeDesignator>X901</fx:routeDesignator>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:point4D>
+            <fx:level>
+              <fb:flightLevel uom="FL">240</fb:flightLevel>
+            </fx:level>
+            <fx:pointProperty>
+              <fx:propertyType>TOP_OF_CLIMB</fx:propertyType>
+            </fx:pointProperty>
+            <fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+              <fb:pos>57.32 22.15</fb:pos>
+            </fx:position>
+            <fx:time>
+              <fx:absoluteTime>2026-03-10T09:23:30Z</fx:absoluteTime>
+            </fx:time>
+          </fx:point4D>
+          <fx:routeDesignatorToNextElement>
+            <fx:routeDesignator>X901</fx:routeDesignator>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:constraint>
+            <fx:level>
+              <fx:activation>PLAN_TO_ATTAIN</fx:activation>
+              <fx:level>
+                <fb:flightLevel uom="FL">200</fb:flightLevel>
+              </fx:level>
+            </fx:level>
+          </fx:constraint>
+          <fx:elementStartPoint>
+            <fb:navaid>
+              <fb:designator>XZN</fb:designator>
+              <fb:navaidServiceType>VOR_DME</fb:navaidServiceType>
+              <fb:position srsName="urn:ogc:def:crs:EPSG::4326">
+                <fb:pos>57.55 22.9</fb:pos>
+              </fb:position>
+            </fb:navaid>
+          </fx:elementStartPoint>
+          <fx:routeDesignatorToNextElement>
+            <fx:standardInstrumentArrival>
+              <fb:designator>XZB1B</fb:designator>
+            </fx:standardInstrumentArrival>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:aerodromeReferencePoint>
+              <fb:locationIndicator>XZZB</fb:locationIndicator>
+            </fb:aerodromeReferencePoint>
+          </fx:elementStartPoint>
+          <fx:point4D>
+            <fx:level>
+              <fb:altitude uom="FT">35</fb:altitude>
+            </fx:level>
+            <fx:position srsName="urn:ogc:def:crs:EPSG::4326">
+              <fb:pos>57.7 23.4</fb:pos>
+            </fx:position>
+            <fx:time>
+              <fx:absoluteTime>2026-03-10T09:52:00Z</fx:absoluteTime>
+            </fx:time>
+          </fx:point4D>
+        </fx:element>
+        <fx:routeInformation>
+          <fx:cruisingLevel>
+            <fb:flightLevel uom="FL">200</fb:flightLevel>
+          </fx:cruisingLevel>
+          <fx:cruisingSpeed uom="KT">310</fx:cruisingSpeed>
+        </fx:routeInformation>
+      </fx:negotiating>
+    </fx:routeTrajectoryGroup>
+  </ffice:flight>
+  <ffice:operatorFlightPlanVersion>2</ffice:operatorFlightPlanVersion>
+  <ffice:originator>
+    <fb:identifier>XZZA</fb:identifier>
+    <fb:identifierDomain>FF-ICE</fb:identifierDomain>
+  </ffice:originator>
+  <ffice:referencedMessageIdentifier codeSpace="urn:uuid">00000000-0000-4000-8000-000000000104</ffice:referencedMessageIdentifier>
+  <ffice:respondByLimit>2026-03-10T08:30:00Z</ffice:respondByLimit>
+  <ffice:timestamp>2026-03-10T08:12:00Z</ffice:timestamp>
+  <ffice:type>FILING_STATUS</ffice:type>
+  <ffice:uniqueMessageIdentifier codeSpace="urn:uuid">00000000-0000-4000-8000-000000000105</ffice:uniqueMessageIdentifier>
+</ffice:FficeMessage>

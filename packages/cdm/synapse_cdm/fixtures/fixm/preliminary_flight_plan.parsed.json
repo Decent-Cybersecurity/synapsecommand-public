@@ -1,0 +1,138 @@
+{
+  "ffice:FficeMessage": {
+    "@xsi:type": "ffice:FficePFP_FficeMessageType",
+    "ffice:flight": {
+      "fx:arrival": {
+        "fx:destinationAerodrome": {
+          "fb:locationIndicator": "XZZD"
+        }
+      },
+      "fx:departure": {
+        "fx:airfileIndicator": "AIRFILE",
+        "fx:departurePoint": {
+          "fx:designatedPoint": {
+            "fb:designator": "XZZAD"
+          }
+        },
+        "fx:estimatedRouteStartTime": "2026-03-11T12:00:00Z"
+      },
+      "fx:flightIdentification": {
+        "fx:aircraftIdentification": "EXRCS03",
+        "fx:gufiLegacy": {
+          "@codeSpace": "urn:uuid",
+          "#text": "00000000-0000-4000-8000-000000000003"
+        }
+      },
+      "fx:flightRulesCategory": "I",
+      "fx:routeTrajectoryGroup": {
+        "fx:desired": {
+          "fx:element": [
+            {
+              "@seqNum": "0",
+              "fx:elementStartPoint": {
+                "fb:designatedPoint": {
+                  "fb:designator": "XZZAD"
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:flightLevel": {
+                    "@uom": "SM",
+                    "#text": "1130"
+                  }
+                },
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "56.6 21.1"
+                },
+                "fx:time": {
+                  "fx:relativeTimeFromInitialPredictionPoint": "PT0S"
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:otherRouteDesignator": "DIRECT"
+              }
+            },
+            {
+              "@seqNum": "10",
+              "fx:elementStartPoint": {
+                "fb:designatedPoint": {
+                  "fb:designator": "XZZAE"
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:flightLevel": {
+                    "@uom": "SM",
+                    "#text": "1130"
+                  }
+                },
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "56.9 21.6"
+                },
+                "fx:time": {
+                  "fx:relativeTimeFromInitialPredictionPoint": "PT8M"
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:otherRouteDesignator": "DIRECT"
+              }
+            },
+            {
+              "@seqNum": "20",
+              "fx:elementStartPoint": {
+                "fb:designatedPoint": {
+                  "fb:designator": "XZZAF"
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:flightLevel": {
+                    "@uom": "SM",
+                    "#text": "1130"
+                  }
+                },
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "56.6 22.9"
+                },
+                "fx:time": {
+                  "fx:relativeTimeFromInitialPredictionPoint": "PT21M30S"
+                }
+              }
+            }
+          ],
+          "fx:routeInformation": {
+            "fx:cruisingLevel": {
+              "fb:flightLevel": {
+                "@uom": "SM",
+                "#text": "1130"
+              }
+            },
+            "fx:cruisingSpeed": {
+              "@uom": "KM_H",
+              "#text": "740"
+            }
+          }
+        }
+      }
+    },
+    "ffice:operatorFlightPlanVersion": "1",
+    "ffice:relevantAtmServiceProvider": [
+      {
+        "ffice:provider": {
+          "fb:identifier": "XZZA",
+          "fb:identifierDomain": "FF-ICE"
+        },
+        "ffice:providerType": "FFICE_PARTICIPANT"
+      }
+    ],
+    "ffice:timestamp": "2026-03-10T16:00:00Z",
+    "ffice:type": "PRELIMINARY_FLIGHT_PLAN",
+    "ffice:uniqueMessageIdentifier": {
+      "@codeSpace": "urn:uuid",
+      "#text": "00000000-0000-4000-8000-000000000103"
+    }
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "ffice:FficeMessage": {
+    "@xsi:type": "ffice:FficePS_FficeMessageType",
+    "ffice:flight": {
+      "fx:flightIdentification": {
+        "fx:aircraftIdentification": "EXRCS03",
+        "fx:gufiLegacy": {
+          "@codeSpace": "urn:uuid",
+          "#text": "00000000-0000-4000-8000-000000000003"
+        }
+      },
+      "fx:routeTrajectoryGroup": {
+        "fx:negotiating": {
+          "fx:element": [
+            {
+              "fx:elementStartPoint": {
+                "fb:aerodromeReferencePoint": {
+                  "fb:locationIndicator": "XZZA"
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:otherRouteDesignator": "DIRECT"
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:designatedPoint": {
+                  "fb:designator": "XZZAC"
+                }
+              },
+              "fx:flightRulesChange": "VFR",
+              "fx:routeDesignatorToNextElement": {
+                "fx:routeDesignator": "X901"
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:relativePoint": {
+                  "fb:bearing": {
+                    "@uom": "DEG",
+                    "@zeroBearingType": "MAGNETIC_NORTH",
+                    "#text": "45"
+                  },
+                  "fb:distance": {
+                    "@uom": "NM",
+                    "#text": "12"
+                  },
+                  "fb:referencePoint": {
+                    "fb:designator": "XZN"
+                  }
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:otherRouteDesignator": "UNSPECIFIED"
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:aerodromeReferencePoint": {
+                  "fb:locationIndicator": "XZZC"
+                }
+              }
+            }
+          ],
+          "fx:routeInformation": {
+            "fx:cruisingLevel": {
+              "fb:flightLevel": {
+                "@uom": "FL",
+                "#text": "240"
+              }
+            },
+            "fx:cruisingSpeed": {
+              "@uom": "MACH",
+              "#text": "0.72"
+            }
+          }
+        }
+      }
+    },
+    "ffice:operatorFlightPlanVersion": "1",
+    "ffice:originator": {
+      "fb:identifier": "XZZC",
+      "fb:identifierDomain": "FF-ICE"
+    },
+    "ffice:planningStatus": {
+      "ffice:explanation": [
+        "RUNWAY IN USE CHANGED"
+      ],
+      "ffice:value": "NEGOTIATE"
+    },
+    "ffice:referencedMessageIdentifier": {
+      "@codeSpace": "urn:uuid",
+      "#text": "00000000-0000-4000-8000-000000000103"
+    },
+    "ffice:timestamp": "2026-03-10T16:03:00Z",
+    "ffice:type": "PLANNING_STATUS",
+    "ffice:uniqueMessageIdentifier": {
+      "@codeSpace": "urn:uuid",
+      "#text": "00000000-0000-4000-8000-000000000106"
+    }
+  }
+}

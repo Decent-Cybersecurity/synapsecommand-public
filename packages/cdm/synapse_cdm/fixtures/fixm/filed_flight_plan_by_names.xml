@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: a filed flight plan by names alone: a point, an airway and a bearing and distance. -->
+<ffice:FficeMessage xmlns:ffice="http://www.fixm.aero/app/ffice/1.1" xmlns:fx="http://www.fixm.aero/flight/4.3" xmlns:fb="http://www.fixm.aero/base/4.3" xmlns:fficebugfix="http://www.fixm.aero/ffice/1.1/bugfix/2024.04.30" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ffice:FficeFFP_FficeMessageType">
+  <ffice:flight>
+    <fx:aircraft>
+      <fx:aircraftAddress>002901</fx:aircraftAddress>
+      <fx:aircraftApproachCategory>B</fx:aircraftApproachCategory>
+      <fx:aircraftType>
+        <fx:aircraftCount>1</fx:aircraftCount>
+        <fx:otherAircraftType>SYNTHETIC EXERCISE TYPE</fx:otherAircraftType>
+      </fx:aircraftType>
+      <fx:capabilities>
+        <fx:standardCapabilities>STANDARD</fx:standardCapabilities>
+        <fx:surveillance>
+          <fx:surveillanceCapabilityCode>S</fx:surveillanceCapabilityCode>
+        </fx:surveillance>
+      </fx:capabilities>
+      <fx:registration>0000002</fx:registration>
+      <fx:wakeTurbulence>M</fx:wakeTurbulence>
+    </fx:aircraft>
+    <fx:arrival>
+      <fx:destinationAerodrome>
+        <fb:locationIndicator>XZZC</fb:locationIndicator>
+      </fx:destinationAerodrome>
+    </fx:arrival>
+    <fx:departure>
+      <fx:departureAerodrome>
+        <fb:locationIndicator>XZZA</fb:locationIndicator>
+      </fx:departureAerodrome>
+      <fx:estimatedOffBlockTime>2026-03-10T23:30:00Z</fx:estimatedOffBlockTime>
+    </fx:departure>
+    <fx:flightIdentification>
+      <fx:aircraftIdentification>EXRCS02</fx:aircraftIdentification>
+      <fx:gufi creationTime="2026-03-09T18:00:00Z" namespaceDomain="FULLY_QUALIFIED_DOMAIN_NAME" namespaceIdentifier="flights.example" codeSpace="urn:uuid">00000000-0000-4000-8000-000000000002</fx:gufi>
+    </fx:flightIdentification>
+    <fx:flightRulesCategory>Y</fx:flightRulesCategory>
+    <fx:routeTrajectoryGroup>
+      <fx:desired>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:aerodromeReferencePoint>
+              <fb:locationIndicator>XZZA</fb:locationIndicator>
+            </fb:aerodromeReferencePoint>
+          </fx:elementStartPoint>
+          <fx:routeDesignatorToNextElement>
+            <fx:otherRouteDesignator>DIRECT</fx:otherRouteDesignator>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:designatedPoint>
+              <fb:designator>XZZAC</fb:designator>
+            </fb:designatedPoint>
+          </fx:elementStartPoint>
+          <fx:flightRulesChange>VFR</fx:flightRulesChange>
+          <fx:routeDesignatorToNextElement>
+            <fx:routeDesignator>X901</fx:routeDesignator>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:relativePoint>
+              <fb:bearing uom="DEG" zeroBearingType="MAGNETIC_NORTH">45</fb:bearing>
+              <fb:distance uom="NM">12</fb:distance>
+              <fb:referencePoint>
+                <fb:designator>XZN</fb:designator>
+              </fb:referencePoint>
+            </fb:relativePoint>
+          </fx:elementStartPoint>
+          <fx:routeDesignatorToNextElement>
+            <fx:otherRouteDesignator>UNSPECIFIED</fx:otherRouteDesignator>
+          </fx:routeDesignatorToNextElement>
+        </fx:element>
+        <fx:element>
+          <fx:elementStartPoint>
+            <fb:aerodromeReferencePoint>
+              <fb:locationIndicator>XZZC</fb:locationIndicator>
+            </fb:aerodromeReferencePoint>
+          </fx:elementStartPoint>
+          <fx:routeTruncationIndicator>ROUTE_TRUNCATION</fx:routeTruncationIndicator>
+        </fx:element>
+        <fx:routeInformation>
+          <fx:cruisingLevel>
+            <fb:visualFlightRules>VFR</fb:visualFlightRules>
+          </fx:cruisingLevel>
+          <fx:cruisingSpeed uom="KT">120</fx:cruisingSpeed>
+        </fx:routeInformation>
+      </fx:desired>
+    </fx:routeTrajectoryGroup>
+  </ffice:flight>
+  <ffice:operatorFlightPlanVersion>1</ffice:operatorFlightPlanVersion>
+  <ffice:relevantAtmServiceProvider>
+    <ffice:provider>
+      <fb:identifier>XZZA</fb:identifier>
+      <fb:identifierDomain>FF-ICE</fb:identifierDomain>
+    </ffice:provider>
+    <ffice:providerType>FFICE_PARTICIPANT</ffice:providerType>
+  </ffice:relevantAtmServiceProvider>
+  <ffice:timestamp>2026-03-10T07:05:00Z</ffice:timestamp>
+  <ffice:type>FILED_FLIGHT_PLAN</ffice:type>
+  <ffice:uniqueMessageIdentifier codeSpace="urn:uuid">00000000-0000-4000-8000-000000000102</ffice:uniqueMessageIdentifier>
+</ffice:FficeMessage>

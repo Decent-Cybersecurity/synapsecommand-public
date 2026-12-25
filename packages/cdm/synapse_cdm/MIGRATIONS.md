@@ -158,7 +158,7 @@ behind it.
    stays a PRE-CHECK and does not become a sixth condition: the workflow checks condition 1
    already, and what a clone changes is only whether the finding arrives before the tag or after
    it.
-2. **All forty-four harnesses are green**, and at least one of them run against the INSTALLED
+2. **All forty-five harnesses are green**, and at least one of them run against the INSTALLED
    wheel rather than the source tree — `gates/wheel_install.py` does both halves and is the gate
    this condition means. The workflow runs it with `--mutation-check`, so the release build also
    proves the gate can still fail. Neither the count nor the roster is written down anywhere that a
@@ -950,7 +950,7 @@ now true of it.
 release tag is `v3.10.0`, and `3.10.0` is what the index serves — `PUBLICATION.md` entry 33 is the
 measurement.
 
-**What moved inside the distribution: 437 shipped files**: `MIGRATIONS.md`, this section, the roster
+**What moved inside the distribution: 515 shipped files**: `MIGRATIONS.md`, this section, the roster
 count in the release procedure, the dated witness paragraphs in that procedure and in the pipeline
 section, the release's dated account in the pipeline section and the index note in the 3.10.0
 section; `release_notes.py`, whose known limitations section links the text it used to repeat; and the
@@ -1170,6 +1170,41 @@ For the `cat002` landing of 2026-12-25: the modules `asterix_cat002.py`, `cat002
 `special_field_of_length_zero.cat002`, `time_of_day_of_a_whole_day.cat002`, `wrong_category.cat002`;
 under `spec/` `build_fixtures.py`, `cat002_pin.json`.
 
+For the `fixm` landing of 2026-12-25: the module `fixm.py` under `adapters/`;
+`normative_validation.py`, whose `BINDINGS` gains `fixm`; the roster counts and lists in
+`__init__.py`, `adapter.py`, `lossless.py`, `symbology.py`, `version.py`, `pyproject.toml` (comments
+only) and `README.md`; `FORMAT_COVERAGE.md`, with its status rows, ordinal row and section; and the
+fixture set under `fixtures/fixm/`: at the top level `PROVENANCE.json`, `README.md`,
+`filed_flight_plan.parsed.json`, `filed_flight_plan.xml`, `filed_flight_plan_by_names.parsed.json`,
+`filed_flight_plan_by_names.xml`, `filing_status_agreed_route.parsed.json`,
+`filing_status_agreed_route.xml`, `flight_arrival.parsed.json`, `flight_arrival.xml`,
+`flight_cancellation.parsed.json`, `flight_cancellation.xml`,
+`flight_data_response_emergency.parsed.json`, `flight_data_response_emergency.xml`,
+`flight_departure.parsed.json`, `flight_departure.xml`, `flight_plan_update.parsed.json`,
+`flight_plan_update.xml`, `planning_status_negotiate.parsed.json`, `planning_status_negotiate.xml`,
+`preliminary_flight_plan.parsed.json`, `preliminary_flight_plan.xml`,
+`submission_response_without_flight.parsed.json`, `submission_response_without_flight.xml`; under
+`golden/` `filed_flight_plan.cdm.json`, `filed_flight_plan.parsed.cdm.json`,
+`filed_flight_plan_by_names.cdm.json`, `filed_flight_plan_by_names.parsed.cdm.json`,
+`filing_status_agreed_route.cdm.json`, `filing_status_agreed_route.parsed.cdm.json`,
+`flight_arrival.cdm.json`, `flight_arrival.parsed.cdm.json`, `flight_cancellation.cdm.json`,
+`flight_cancellation.parsed.cdm.json`, `flight_data_response_emergency.cdm.json`,
+`flight_data_response_emergency.parsed.cdm.json`, `flight_departure.cdm.json`,
+`flight_departure.parsed.cdm.json`, `flight_plan_update.cdm.json`,
+`flight_plan_update.parsed.cdm.json`, `planning_status_negotiate.cdm.json`,
+`planning_status_negotiate.parsed.cdm.json`, `preliminary_flight_plan.cdm.json`,
+`preliminary_flight_plan.parsed.cdm.json`, `submission_response_without_flight.cdm.json`,
+`submission_response_without_flight.parsed.cdm.json`; under `malformed/` `PROVENANCE.json`,
+`another_reference_system.xml`, `date_that_does_not_exist.xml`, `entity_declaration.xml`,
+`gufi_and_legacy_gufi.xml`, `gufi_not_a_uuid.xml`, `latitude_out_of_range.xml`,
+`level_without_unit.xml`, `nil_with_content.xml`, `no_flight.xml`, `no_identity.xml`,
+`no_timestamp.xml`, `position_with_one_number.xml`, `speed_not_a_number.xml`,
+`time_without_zone.xml`, `truncated.xml`, `two_off_block_times.xml`,
+`type_contradicts_template.xml`, `unknown_emergency_phase.xml`, `unknown_filing_status.xml`; under
+`refusals/` `PROVENANCE.json`, `basic_message.xml`, `core_flight.xml`, `ffice_message_1_0.xml`,
+`flight_data_request.xml`, `trial_request.xml`, `trial_response.xml`; under `spec/`
+`build_fixtures.py`, `fixm_pin.json`, `fixm_terms.json`.
+
 **THE ASTERIX CATEGORY 063 ADAPTER LANDS, 2026-12-25: `cat063` as #42, the roster moves forty to forty-one, and no wire contract moves.**
 `cat063` 1.0.0 reads one data block of EUROCONTROL ASTERIX Part 10 Category 063, sensor status
 reports, Edition 1.7 of 5 June 2025, as its octets or its parsed twin, and writes one `SENSOR`
@@ -1324,6 +1359,40 @@ release commit among them; the dated witness paragraphs say what this run did;
 `da2e197d9c0612322ed9763e29f3ea4e2fa70132`, the commit `v3.5.0` names.
 That witness round changed only this file in the distribution. `PACKAGE_VERSION` still reads
 `3.10.0`.
+
+**THE FIXM ADAPTER LANDS, 2026-12-25: `fixm` as #46, the roster moves forty-four to forty-five, and
+no wire contract moves.** `fixm` 1.0.0 reads one FF-ICE message of the Flight Information Exchange
+Model (FF-ICE Message 1.1.0 with Bug Fix 2024.04.30, over FIXM Core 4.3.0), as its octets or its
+parsed twin, and writes one Event: `PLAN_INJECT` for a filed plan, a preliminary plan and an update,
+`STATUS_CHANGE` for a filing, planning or submission status, a cancellation, a departure, an arrival
+and a data response. Its `payload.fixm` is `fixm-flight/1`, a typed model in the adapter's module on
+the terms of decision D32 (a named, versioned payload contract, no schema change). A `desired`,
+`agreed` or `current` route becomes a ROUTE `PlanObject` as well, and only when every one of its
+elements states coordinates; otherwise the route stays in the Event as filed, with the reason. A
+waypoint's position source is `UNKNOWN`, a 3.1.0 value, so a projection of such a PlanObject to
+3.0.0 is refused by name and not degraded. No named point, airway or procedure is resolved, no route
+text is expanded, no aircraft Entity is made, and estimated and actual times stay apart. Identity is
+the flight's GUFI and never the call sign. A message without a timestamp, which the schema allows,
+needs the caller's as-of context or is refused. A trial request, a trial response, a flight data
+request, the Basic Message application and every other release are refused by name, and each is a
+limitation in the manifest. Decisions D90 to D94 of `docs/adapter-expansion-implementation.md`
+record the choices. The binding is `standard-encoding` with claim `VERIFIED` and licence `OPEN` on
+the readings `fixtures/fixm/spec/fixm_terms.json` records; maturity L3, ingest only,
+`evidence.available` false until a release attaches its records. `normative_validation.py` gains the
+binding name `fixm` (`SYNAPSE_CDM_FIXM_XSD_DIR`): the schema closure stays outside this repository,
+`fixtures/fixm/spec/fixm_pin.json` records it by digest, and every translated fixture was validated
+against it. Outside the distribution: `manifests/fixm.json`, the support matrix, the parser-safety
+and roster-count pages, CONTRIBUTING.md's rule for a synthetic flight, `.gitattributes`,
+`gates/wheel_install.py`'s classification of `test_cdm_fixm_adapter.py` (package-only), the
+roster-pin and normative-validation tests, and the release notes' post-3.10.0 row. `SCHEMA_VERSION`
+stays at 3.2.0: no model, enum, published CDM schema or golden of the forty-four moved, and
+`PACKAGE_VERSION` still reads `3.10.0`. **The version need is a MINOR**: an `Adapter` subclass, a
+fixture set and a binding name appear and nothing is removed, so the next release is at least
+3.11.0. No number is typed here.
+
+**Bump ruling.** `synapse_cdm/normative_validation.py:BINDINGS` — MINOR: the external validator
+bindings gain the name `fixm`, with its own environment variable, on 2026-12-25; no entry is
+removed, none changes, and a name that is not in the table is still refused.
 
 ### 3.10.0 — 2026-12-25 — four adapter modules land, `cat010` as #38, `cat020` as #39, `cat019` as #40 and `iwxxm` as #41, `tak` 1.1.0 reads drawings and routes as plans, the GeoPackage reader reads a conforming package under SQLite 3.54, the roster moves thirty-six to forty, and no wire contract moves
 

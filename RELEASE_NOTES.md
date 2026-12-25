@@ -103,6 +103,7 @@ after that tag, is in no release and is in no figure above.
 | `stanag4676` | 34 |
 | `tacticalapi` | 10 |
 | `tak` | 12 |
+| `fixm` | 22 (**post-3.10.0**, in no release) |
 
 ## Published by CI over OIDC
 

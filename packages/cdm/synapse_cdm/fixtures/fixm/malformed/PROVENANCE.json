@@ -1,0 +1,177 @@
+{
+  "schema_id": "synapse.fixture-provenance/v1",
+  "directory": "fixm/malformed",
+  "fixtures": [
+    {
+      "file": "another_reference_system.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "date_that_does_not_exist.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "entity_declaration.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "gufi_and_legacy_gufi.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "gufi_not_a_uuid.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "latitude_out_of_range.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "level_without_unit.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "nil_with_content.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "no_flight.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "no_identity.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "no_timestamp.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "position_with_one_number.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "speed_not_a_number.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "time_without_zone.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "truncated.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "two_off_block_times.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "type_contradicts_template.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "unknown_emergency_phase.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    },
+    {
+      "file": "unknown_filing_status.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned FF-ICE Message 1.1.0 schema. No published example, no real flight, aircraft, operator, aerodrome or route is copied.",
+      "standard_ref": "fixm/spec/fixm_pin.json"
+    }
+  ]
+}

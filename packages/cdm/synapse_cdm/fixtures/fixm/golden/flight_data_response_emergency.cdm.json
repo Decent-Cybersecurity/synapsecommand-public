@@ -1,0 +1,387 @@
+[
+  {
+    "event_id": "9543e22f-5eab-5b17-b61f-f12e2b37dcab",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-03-10T10:05:00.000Z",
+    "oes": null,
+    "payload": {
+      "fixm": {
+        "aircraft_identification": "EXRCS04",
+        "contract": "fixm-flight/1",
+        "emergency": {
+          "description": "EXERCISE: NO CONTACT SINCE 0940",
+          "phase": "ALERFA"
+        },
+        "en_route_alternates": [],
+        "flight_key": "gufi",
+        "flight_rules": "Z",
+        "flight_rules_basis": "bug-fix extension",
+        "gufi": {
+          "creation_time": "2026-03-09T18:00:00.000Z",
+          "legacy": false,
+          "namespace_domain": "FULLY_QUALIFIED_DOMAIN_NAME",
+          "namespace_identifier": "flights.example",
+          "value": "00000000-0000-4000-8000-000000000004"
+        },
+        "message_time": "2026-03-10T10:05:00.000Z",
+        "message_type": "FLIGHT_DATA_RESPONSE",
+        "message_type_basis": "ffice:type",
+        "nil_items": [
+          {
+            "meaning": "not-available",
+            "path": "ffice:flight/fx:aircraft"
+          }
+        ],
+        "radio_communication_failure": true,
+        "referenced_message_identifier": "00000000-0000-4000-8000-000000000198",
+        "routes": [
+          {
+            "cruising_level": {
+              "kind": "flight_level",
+              "uom": "FL",
+              "value": 120.0
+            },
+            "cruising_speed": {
+              "uom": "KT",
+              "value": 180.0
+            },
+            "group": "current",
+            "plan_object_id": "b949e65b-ecbc-5da3-b024-e1a035e705ab",
+            "points": [
+              {
+                "index": 0,
+                "start": {
+                  "designator": "XZZAA",
+                  "kind": "designated_point",
+                  "position": {
+                    "lat": 57.25,
+                    "lon": 21.9
+                  }
+                },
+                "to_next": {
+                  "designator": "X901",
+                  "kind": "route"
+                }
+              },
+              {
+                "index": 1,
+                "start": {
+                  "designator": "XZN",
+                  "kind": "navaid",
+                  "position": {
+                    "lat": 57.55,
+                    "lon": 22.9
+                  }
+                }
+              }
+            ],
+            "route_text": "DCT XZZAA/N0180F120 IFR X901 XZN DCT XZZAF"
+          }
+        ],
+        "special_handling": [],
+        "statuses": [],
+        "unique_message_identifier": "00000000-0000-4000-8000-000000000111"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "@xsi:type": "ffice:FficeFDRP_FficeMessageType",
+          "ffice:flight": {
+            "fx:aircraft": {
+              "@xsi:nil": "true"
+            },
+            "fx:emergency": {
+              "fx:emergencyDescription": "EXERCISE: NO CONTACT SINCE 0940",
+              "fx:phase": "ALERFA"
+            },
+            "fx:extension": [
+              {
+                "@xsi:type": "fficebugfix:FficeMessageBugFixFlightExtensionType",
+                "fficebugfix:flightRulesCategory": "Z"
+              }
+            ],
+            "fx:flightIdentification": {
+              "fx:aircraftIdentification": "EXRCS04",
+              "fx:gufi": {
+                "#text": "00000000-0000-4000-8000-000000000004",
+                "@codeSpace": "urn:uuid",
+                "@creationTime": "2026-03-09T18:00:00Z",
+                "@namespaceDomain": "FULLY_QUALIFIED_DOMAIN_NAME",
+                "@namespaceIdentifier": "flights.example"
+              }
+            },
+            "fx:radioCommunicationFailure": {
+              "fx:radioFailureRemarks": "EXERCISE"
+            },
+            "fx:routeTrajectoryGroup": {
+              "fx:current": {
+                "fx:element": [
+                  {
+                    "fx:elementStartPoint": {
+                      "fb:designatedPoint": {
+                        "fb:designator": "XZZAA",
+                        "fb:position": {
+                          "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                          "fb:pos": "57.25 21.9"
+                        }
+                      }
+                    },
+                    "fx:routeDesignatorToNextElement": {
+                      "fx:routeDesignator": "X901"
+                    }
+                  },
+                  {
+                    "fx:elementStartPoint": {
+                      "fb:navaid": {
+                        "fb:designator": "XZN",
+                        "fb:navaidServiceType": "VOR_DME",
+                        "fb:position": {
+                          "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                          "fb:pos": "57.55 22.9"
+                        }
+                      }
+                    }
+                  }
+                ],
+                "fx:routeInformation": {
+                  "fx:cruisingLevel": {
+                    "fb:flightLevel": {
+                      "#text": "120",
+                      "@uom": "FL"
+                    }
+                  },
+                  "fx:cruisingSpeed": {
+                    "#text": "180",
+                    "@uom": "KT"
+                  },
+                  "fx:routeText": "DCT XZZAA/N0180F120 IFR X901 XZN DCT XZZAF"
+                }
+              }
+            }
+          },
+          "ffice:referencedMessageIdentifier": {
+            "#text": "00000000-0000-4000-8000-000000000198",
+            "@codeSpace": "urn:uuid"
+          },
+          "ffice:timestamp": "2026-03-10T10:05:00Z",
+          "ffice:type": "FLIGHT_DATA_RESPONSE",
+          "ffice:uniqueMessageIdentifier": {
+            "#text": "00000000-0000-4000-8000-000000000111",
+            "@codeSpace": "urn:uuid"
+          }
+        }
+      },
+      "namespace": "FIXM (Flight Information Exchange Model), FF-ICE Message"
+    },
+    "schema_version": "3.2.0",
+    "severity": "WARNING",
+    "source": {
+      "adapter": "fixm",
+      "adapter_version": "1.0.0",
+      "format_name": "FIXM (Flight Information Exchange Model), FF-ICE Message",
+      "format_version": "FF-ICE Message 1.1.0 with Bug Fix 2024.04.30, over FIXM Core 4.3.0",
+      "observed_at": "2026-03-10T10:05:00.000Z",
+      "original_id": "00000000-0000-4000-8000-000000000111",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "FIXM",
+      "transformations": [
+        "ids are derived from the flight's GUFI, never from the call sign",
+        "observed_at is the message's own timestamp"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "00000000-0000-4000-8000-000000000004#00000000-0000-4000-8000-000000000111",
+        "system": "FIXM"
+      },
+      {
+        "external_id": "00000000-0000-4000-8000-000000000004",
+        "system": "FIXM GUFI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "area": null,
+    "expires_at": null,
+    "geometry": {
+      "coordinates": [
+        [
+          21.9,
+          57.25
+        ],
+        [
+          22.9,
+          57.55
+        ]
+      ],
+      "type": "LineString"
+    },
+    "integrity": null,
+    "label": "EXRCS04 current",
+    "object_id": "b949e65b-ecbc-5da3-b024-e1a035e705ab",
+    "object_kind": "plan_object",
+    "object_type": "ROUTE",
+    "quality": null,
+    "residual": {
+      "data": {
+        "group": {
+          "fx:element": [
+            {
+              "fx:elementStartPoint": {
+                "fb:designatedPoint": {
+                  "fb:designator": "XZZAA",
+                  "fb:position": {
+                    "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                    "fb:pos": "57.25 21.9"
+                  }
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:routeDesignator": "X901"
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:navaid": {
+                  "fb:designator": "XZN",
+                  "fb:navaidServiceType": "VOR_DME",
+                  "fb:position": {
+                    "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                    "fb:pos": "57.55 22.9"
+                  }
+                }
+              }
+            }
+          ],
+          "fx:routeInformation": {
+            "fx:cruisingLevel": {
+              "fb:flightLevel": {
+                "#text": "120",
+                "@uom": "FL"
+              }
+            },
+            "fx:cruisingSpeed": {
+              "#text": "180",
+              "@uom": "KT"
+            },
+            "fx:routeText": "DCT XZZAA/N0180F120 IFR X901 XZN DCT XZZAF"
+          }
+        }
+      },
+      "namespace": "FIXM (Flight Information Exchange Model), FF-ICE Message"
+    },
+    "route": {
+      "legs": [
+        {
+          "attributes": {
+            "designator": "X901",
+            "kind": "route"
+          },
+          "course_deg": null,
+          "distance_m": null,
+          "from_seq": 0,
+          "to_seq": 1
+        }
+      ],
+      "metadata": {
+        "fixm": {
+          "aircraft_identification": "EXRCS04",
+          "contract": "fixm-route/1",
+          "cruising_level": {
+            "kind": "flight_level",
+            "uom": "FL",
+            "value": 120.0
+          },
+          "cruising_speed": {
+            "uom": "KT",
+            "value": 180.0
+          },
+          "flight_rules": "Z",
+          "group": "current",
+          "gufi": "00000000-0000-4000-8000-000000000004",
+          "message_type": "FLIGHT_DATA_RESPONSE",
+          "route_text": "DCT XZZAA/N0180F120 IFR X901 XZN DCT XZZAF",
+          "unique_message_identifier": "00000000-0000-4000-8000-000000000111"
+        }
+      },
+      "waypoints": [
+        {
+          "altitude_constraint": null,
+          "eta": null,
+          "name": "XZZAA",
+          "position": {
+            "accuracy_m": null,
+            "alt_m": null,
+            "lat": 57.25,
+            "lon": 21.9,
+            "position_source": "UNKNOWN",
+            "vertical": null
+          },
+          "sequence": 0
+        },
+        {
+          "altitude_constraint": null,
+          "eta": null,
+          "name": "XZN",
+          "position": {
+            "accuracy_m": null,
+            "alt_m": null,
+            "lat": 57.55,
+            "lon": 22.9,
+            "position_source": "UNKNOWN",
+            "vertical": null
+          },
+          "sequence": 1
+        }
+      ]
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "fixm",
+      "adapter_version": "1.0.0",
+      "format_name": "FIXM (Flight Information Exchange Model), FF-ICE Message",
+      "format_version": "FF-ICE Message 1.1.0 with Bug Fix 2024.04.30, over FIXM Core 4.3.0",
+      "observed_at": "2026-03-10T10:05:00.000Z",
+      "original_id": "00000000-0000-4000-8000-000000000111",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "FIXM",
+      "transformations": [
+        "ids are derived from the flight's GUFI, never from the call sign",
+        "observed_at is the message's own timestamp",
+        "geometry is the line through the coordinates the elements state, in document order; no point, airway or procedure was looked up and no route text expanded",
+        "a waypoint's vertical is the level stated at it: a flight level as FL, an altitude as MSL"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "00000000-0000-4000-8000-000000000004#current",
+        "system": "FIXM"
+      },
+      {
+        "external_id": "00000000-0000-4000-8000-000000000004",
+        "system": "FIXM GUFI"
+      }
+    ],
+    "status": null,
+    "style": {},
+    "validity": {
+      "effective": null,
+      "observed_at": "2026-03-10T10:05:00.000Z",
+      "valid_from": null,
+      "valid_to": null
+    }
+  }
+]

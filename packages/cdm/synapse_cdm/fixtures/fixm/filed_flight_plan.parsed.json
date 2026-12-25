@@ -1,0 +1,267 @@
+{
+  "ffice:FficeMessage": {
+    "@xsi:type": "ffice:FficeFFP_FficeMessageType",
+    "ffice:flight": {
+      "fx:aircraft": {
+        "fx:aircraftAddress": "002901",
+        "fx:aircraftApproachCategory": "B",
+        "fx:aircraftType": [
+          {
+            "fx:aircraftCount": "1",
+            "fx:otherAircraftType": "SYNTHETIC EXERCISE TYPE"
+          }
+        ],
+        "fx:capabilities": {
+          "fx:standardCapabilities": "STANDARD",
+          "fx:surveillance": {
+            "fx:surveillanceCapabilityCode": "S"
+          }
+        },
+        "fx:registration": "0000001",
+        "fx:wakeTurbulence": "M"
+      },
+      "fx:arrival": {
+        "fx:destinationAerodrome": {
+          "fb:locationIndicator": "XZZB"
+        },
+        "fx:destinationAerodromeAlternate": [
+          {
+            "fb:locationIndicator": "XZZC"
+          },
+          {
+            "fb:locationIndicator": "XZZD"
+          }
+        ]
+      },
+      "fx:departure": {
+        "fx:departureAerodrome": {
+          "fb:locationIndicator": "XZZA"
+        },
+        "fx:estimatedOffBlockTime": "2026-03-10T09:00:00Z"
+      },
+      "fx:enRoute": {
+        "fx:alternateAerodrome": [
+          {
+            "fb:locationIndicator": "XZZD"
+          }
+        ]
+      },
+      "fx:flightIdentification": {
+        "fx:aircraftIdentification": "EXRCS01",
+        "fx:gufi": {
+          "@creationTime": "2026-03-09T18:00:00Z",
+          "@namespaceDomain": "FULLY_QUALIFIED_DOMAIN_NAME",
+          "@namespaceIdentifier": "flights.example",
+          "@codeSpace": "urn:uuid",
+          "#text": "00000000-0000-4000-8000-000000000001"
+        },
+        "fx:iataFlightDesignator": {
+          "fx:flightNumber": "1",
+          "fx:iataOperatorCode": "XZZ"
+        }
+      },
+      "fx:flightRulesCategory": "I",
+      "fx:flightType": "G",
+      "fx:operator": {
+        "fb:designatorIcao": "XZZ"
+      },
+      "fx:remarks": "EXERCISE FLIGHT, NOT A REAL PLAN",
+      "fx:routeTrajectoryGroup": {
+        "fx:desired": {
+          "fx:element": [
+            {
+              "fx:alongRouteDistance": {
+                "@uom": "NM",
+                "#text": "0"
+              },
+              "fx:elementStartPoint": {
+                "fb:aerodromeReferencePoint": {
+                  "fb:locationIndicator": "XZZA"
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:altitude": {
+                    "@uom": "FT",
+                    "#text": "40"
+                  }
+                },
+                "fx:pointProperty": [
+                  {
+                    "fx:propertyType": "WHEELS_OFF"
+                  }
+                ],
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "57.1 21.4"
+                },
+                "fx:time": {
+                  "fx:absoluteTime": "2026-03-10T09:10:00Z"
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:standardInstrumentDeparture": {
+                  "fb:designator": "XZA1A"
+                }
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:designatedPoint": {
+                  "fb:designator": "XZZAA",
+                  "fb:position": {
+                    "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                    "fb:pos": "57.25 21.9"
+                  }
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:flightLevel": {
+                    "@uom": "FL",
+                    "#text": "180"
+                  }
+                },
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "57.25 21.9"
+                },
+                "fx:time": {
+                  "fx:absoluteTime": "2026-03-10T09:19:00Z"
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:routeDesignator": "X901"
+              }
+            },
+            {
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:flightLevel": {
+                    "@uom": "FL",
+                    "#text": "240"
+                  }
+                },
+                "fx:pointProperty": [
+                  {
+                    "fx:propertyType": "TOP_OF_CLIMB"
+                  }
+                ],
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "57.32 22.15"
+                },
+                "fx:time": {
+                  "fx:absoluteTime": "2026-03-10T09:23:30Z"
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:routeDesignator": "X901"
+              }
+            },
+            {
+              "fx:constraint": [
+                {
+                  "fx:level": {
+                    "fx:activation": "PLAN_TO_ATTAIN",
+                    "fx:level": {
+                      "fb:flightLevel": {
+                        "@uom": "FL",
+                        "#text": "200"
+                      }
+                    }
+                  }
+                }
+              ],
+              "fx:elementStartPoint": {
+                "fb:navaid": {
+                  "fb:designator": "XZN",
+                  "fb:navaidServiceType": "VOR_DME",
+                  "fb:position": {
+                    "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                    "fb:pos": "57.55 22.9"
+                  }
+                }
+              },
+              "fx:routeDesignatorToNextElement": {
+                "fx:standardInstrumentArrival": {
+                  "fb:designator": "XZB1B"
+                }
+              }
+            },
+            {
+              "fx:elementStartPoint": {
+                "fb:aerodromeReferencePoint": {
+                  "fb:locationIndicator": "XZZB"
+                }
+              },
+              "fx:point4D": {
+                "fx:level": {
+                  "fb:altitude": {
+                    "@uom": "FT",
+                    "#text": "35"
+                  }
+                },
+                "fx:position": {
+                  "@srsName": "urn:ogc:def:crs:EPSG::4326",
+                  "fb:pos": "57.7 23.4"
+                },
+                "fx:time": {
+                  "fx:absoluteTime": "2026-03-10T09:52:00Z"
+                }
+              }
+            }
+          ],
+          "fx:routeInformation": {
+            "fx:airacReference": "2026-02-19Z",
+            "fx:cruisingLevel": {
+              "fb:flightLevel": {
+                "@uom": "FL",
+                "#text": "240"
+              }
+            },
+            "fx:cruisingSpeed": {
+              "@uom": "KT",
+              "#text": "310"
+            },
+            "fx:totalEstimatedElapsedTime": "PT0H42M"
+          }
+        }
+      },
+      "fx:specialHandling": "HUM STATE",
+      "fx:supplementaryInformation": {
+        "fx:fuelEndurance": "PT4H0M",
+        "fx:personsOnBoard": "2",
+        "fx:pilotInCommand": {
+          "fb:name": "SYNTHETIC PILOT"
+        }
+      }
+    },
+    "ffice:operatorFlightPlanVersion": "1",
+    "ffice:originator": {
+      "fb:identifier": "XZZ",
+      "fb:identifierDomain": "FF-ICE"
+    },
+    "ffice:recipient": [
+      {
+        "fb:identifier": "XZZA",
+        "fb:identifierDomain": "FF-ICE"
+      }
+    ],
+    "ffice:relevantAtmServiceProvider": [
+      {
+        "ffice:provider": {
+          "fb:identifier": "XZZA",
+          "fb:identifierDomain": "FF-ICE"
+        },
+        "ffice:providerType": "FFICE_PARTICIPANT"
+      }
+    ],
+    "ffice:timestamp": "2026-03-10T07:00:00.250Z",
+    "ffice:type": "FILED_FLIGHT_PLAN",
+    "ffice:uniqueMessageIdentifier": {
+      "@codeSpace": "urn:uuid",
+      "#text": "00000000-0000-4000-8000-000000000101"
+    }
+  }
+}

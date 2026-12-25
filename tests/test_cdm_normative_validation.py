@@ -230,13 +230,14 @@ def test_the_module_imports_and_the_adapters_discover_without_lxml_at_module_lev
 
 
 def test_an_unknown_binding_name_is_refused_and_every_hook_is_named():
-    """The four hooks of phase 0, and `iwxxm` since 2026-12-24."""
+    """The four hooks of phase 0, `iwxxm` since 2026-12-24 and `fixm` since 2026-12-25."""
     with pytest.raises(KeyError):
         nv.validate("no-such-binding", b"<x/>")
-    assert sorted(nv.BINDINGS) == ["aixm511", "aixm52", "c2sim", "dnotam", "iwxxm"]
+    assert sorted(nv.BINDINGS) == ["aixm511", "aixm52", "c2sim", "dnotam", "fixm", "iwxxm"]
     assert {b.env_var for b in nv.BINDINGS.values()} == {
         "SYNAPSE_CDM_C2SIM_XSD_DIR", "SYNAPSE_CDM_AIXM511_XSD_DIR",
-        "SYNAPSE_CDM_AIXM52_XSD_DIR", "SYNAPSE_CDM_DNOTAM_XSD_DIR", "SYNAPSE_CDM_IWXXM_XSD_DIR"}
+        "SYNAPSE_CDM_AIXM52_XSD_DIR", "SYNAPSE_CDM_DNOTAM_XSD_DIR", "SYNAPSE_CDM_IWXXM_XSD_DIR",
+        "SYNAPSE_CDM_FIXM_XSD_DIR"}
 
 
 def test_the_support_helper_skips_with_the_registers_word_when_the_hook_is_unset(monkeypatch):

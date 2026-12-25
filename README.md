@@ -13,7 +13,7 @@ publishers' terms. [`PUBLICATION.md`](PUBLICATION.md) records when this reposito
 which protections are enforced on it and how each was verified, and its ledger of what publication
 left open and what has since been ruled on.
 
-This is the contract layer, and it is public because that is what a contract is for. **Forty-four
+This is the contract layer, and it is public because that is what a contract is for. **Forty-five
 integration adapters are shipped and harness-verified**: `pntmap` (ingest), `tak`, `ais`,
 `adsb`, `legion` (ingest), `cat021`, `stanag4676`, `gmti`, `stanag4609`, `cat048`, `cat034`,
 `cat062`, `cat023`, `cat002`, `cat001`, `cat065`, `cat063`, `cat019`, `cat020`, `cat010`, `stanag4586` (ingest), `geojson`, `geopackage` (ingest), `c2sim`,
@@ -21,11 +21,11 @@ integration adapters are shipped and harness-verified**: `pntmap` (ingest), `tak
 `readsb_trace` (ingest), `nexrad2` (ingest), `ndbc_stdmet` (ingest), `coops_csv` (ingest),
 `airnow_hourly` (ingest), `grib2` (ingest), `cog` (ingest), `iem_n0q` (ingest), `barentswatch_hais`
 (ingest), `frost_observations` (ingest), `cesmo_internal` (ingest), `stanag4559_catalog` (ingest),
-`stanag4559_stream` (ingest), `stanag4559_workflow` (ingest)
-and `iwxxm` (ingest) — byte-exact on the wire
+`stanag4559_stream` (ingest), `stanag4559_workflow` (ingest), `iwxxm` (ingest)
+and `fixm` (ingest) — byte-exact on the wire
 wherever the format is binary and the direction is bidirectional. Without a
 canonical model in the middle, N adapters means N(N−1)/2 translations and N private notions of
-"a contact" — nine hundred and forty-six and forty-four as of today; with one, an adapter is a
+"a contact" — nine hundred and ninety and forty-five as of today; with one, an adapter is a
 thin translator and nothing else. The precise support boundary of each — edition, wire binding, directions, replayed
 forms, message families, exclusions and evidence scope — is the generated
 [support matrix](docs/docs/cdm/support-matrix.mdx), drift-checked against the declarations.
@@ -124,7 +124,7 @@ may not be made.
 
 You do not need this repository to use the CDM. The distribution is `synapse-cdm`, it depends on
 `pydantic` and `jsonschema` and nothing else, and it carries the models, the adapter SDK, the
-harness and **every fixture the forty-four shipped adapters are verified against** — which is what
+harness and **every fixture the forty-five shipped adapters are verified against** — which is what
 makes conformance something you can prove rather than take on trust.
 
 **Install.** From PyPI, and nothing else is needed:
@@ -182,6 +182,8 @@ The `cat065` adapter is part of the distribution built from this tree; no releas
 The `cat001` adapter is part of the distribution built from this tree; no release before 3.11.0 carries it.
 
 The `cat002` adapter is part of the distribution built from this tree; no release before 3.11.0 carries it.
+
+The `fixm` adapter is part of the distribution built from this tree; no release before 3.11.0 carries it.
 
 The observation contract models (`synapse_cdm.observation_contracts`) and the `synapse-decode` host command are part of the distribution built from this tree; no release before 3.5.0 carries them.
 

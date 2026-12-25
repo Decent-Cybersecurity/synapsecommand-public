@@ -152,13 +152,14 @@ class Binding:
 
 
 #: The four hooks phase 0 provisioned (`docs/adapter-expansion-implementation.md`, Source pins), and
-#: `iwxxm`, added 2026-12-24 with that adapter (`fixtures/iwxxm/spec/iwxxm_pin.json`).
+#: `iwxxm` and `fixm`, added 2026-12-24 and 2026-12-25 with those adapters (`fixtures/<name>/spec/`).
 BINDINGS: dict[str, Binding] = {
     "c2sim": Binding("c2sim", "SYNAPSE_CDM_C2SIM_XSD_DIR"),
     "aixm511": Binding("aixm511", "SYNAPSE_CDM_AIXM511_XSD_DIR"),
     "aixm52": Binding("aixm52", "SYNAPSE_CDM_AIXM52_XSD_DIR"),
     "dnotam": Binding("dnotam", "SYNAPSE_CDM_DNOTAM_XSD_DIR"),
     "iwxxm": Binding("iwxxm", "SYNAPSE_CDM_IWXXM_XSD_DIR"),
+    "fixm": Binding("fixm", "SYNAPSE_CDM_FIXM_XSD_DIR"),
 }
 
 

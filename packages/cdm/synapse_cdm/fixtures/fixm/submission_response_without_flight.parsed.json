@@ -1,0 +1,25 @@
+{
+  "ffice:FficeMessage": {
+    "@xsi:type": "ffice:FficeSR_FficeMessageType",
+    "ffice:originator": {
+      "fb:identifier": "XZZA",
+      "fb:identifierDomain": "FF-ICE"
+    },
+    "ffice:referencedMessageIdentifier": {
+      "@codeSpace": "urn:uuid",
+      "#text": "00000000-0000-4000-8000-000000000199"
+    },
+    "ffice:submissionStatus": {
+      "ffice:explanation": [
+        "SYNTAX"
+      ],
+      "ffice:value": "REJ"
+    },
+    "ffice:timestamp": "2026-03-10T06:59:00Z",
+    "ffice:type": "SUBMISSION_RESPONSE",
+    "ffice:uniqueMessageIdentifier": {
+      "@codeSpace": "urn:uuid",
+      "#text": "00000000-0000-4000-8000-000000000107"
+    }
+  }
+}
