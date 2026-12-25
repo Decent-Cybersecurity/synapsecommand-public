@@ -1,0 +1,60 @@
+{
+  "block": {
+    "category": 1,
+    "length": 17,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "e944",
+      "index": 0,
+      "item_octets": {
+        "I001/010": "2501",
+        "I001/020": "90",
+        "I001/042": "087cf784",
+        "I001/141": "ed00",
+        "I001/161": "01a1",
+        "I001/170": "ba"
+      },
+      "items": {
+        "I001/010": {
+          "sac": 37,
+          "sic": 1
+        },
+        "I001/020": {
+          "first_part": {
+            "ant": 0,
+            "rab": 0,
+            "sim": 0,
+            "spi": 0,
+            "ssr_psr": 1,
+            "typ": 1
+          }
+        },
+        "I001/042": {
+          "x_raw": 2172,
+          "y_raw": 63364
+        },
+        "I001/141": {
+          "truncated_time_raw": 60672
+        },
+        "I001/161": {
+          "track_plot_number": 417
+        },
+        "I001/170": {
+          "first_part": {
+            "con": 1,
+            "dou": 1,
+            "gho": 1,
+            "man": 1,
+            "rad": 0,
+            "rdpc": 1,
+            "spare_3": 0
+          }
+        }
+      },
+      "profile": "track",
+      "record_count": 1
+    }
+  ]
+}

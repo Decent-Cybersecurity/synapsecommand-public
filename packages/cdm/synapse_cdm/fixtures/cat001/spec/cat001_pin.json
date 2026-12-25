@@ -1,0 +1,234 @@
+{
+  "what_this_is": "The pinned identity of the document the CAT001 row set in FORMAT_COVERAGE.md was read from, and every value taken from it that a ruling cites, each with its locus. A quotation with no pin behind it is a recollection.",
+  "adapter": {
+    "name": "cat001",
+    "ordinal": 44,
+    "phase": "shipped: adapters/asterix_cat001.py on the item catalogue and the two profiles in adapters/cat001_codec.py, the random field sequence in adapters/asterix_monoradar.py and the shared block and FSPEC rules in adapters/asterix_frame.py, bidirectional, octet-exact.",
+    "fixture_directory": "cat001",
+    "name_ruling": "The category number and nothing else, for the adapter and its fixture directory, as the other ASTERIX adapters are named. The module carries the family prefix, asterix_cat001, as theirs do."
+  },
+  "source": {
+    "document": "EUROCONTROL Specification for Surveillance Data Exchange, ASTERIX Part 2a: Category 001, Monoradar Target Reports",
+    "document_identifier": "EUROCONTROL-SPEC-0149-2a",
+    "edition": "1.4",
+    "edition_date_as_the_document_states_it": "18/08/2022",
+    "edition_date_where": "The cover and the document characteristics sheet on PDF page 2.",
+    "edition_date_on_the_publication_page": "18 August 2022",
+    "status_on_the_cover": "Released Edition",
+    "class_on_the_cover": "General Public",
+    "retrieved_at": "2026-12-25",
+    "retrieved_from": "https://www.eurocontrol.int/sites/default/files/2022-08/cat001-asterix-mtr-part2a-v1.4.pdf, linked from https://www.eurocontrol.int/publication/cat001-eurocontrol-standard-document-radar-data-exchange-part-2a",
+    "bytes": 951209,
+    "sha256": "623eae5fb286afc98f780196d7cdeb5dc02454790b0b43aab94955f56e5d809c",
+    "pages": 48,
+    "pdf_version": "1.6",
+    "local_path": "fixtures/cat001/spec/eurocontrol-asterix-cat001-pt2a-ed14.pdf",
+    "verification_performed": [
+      "SHA-256 and byte count computed from the file on disk at the path above.",
+      "Pages: the page objects reachable from the catalog's /Pages tree, walked in /Kids order, are 48, and the declared /Count is 48.",
+      "Identity read from the document and not from the filename: the cover states Edition 1.4 and EUROCONTROL-SPEC-0149-2a.",
+      "Every item of section 5.2, both profiles with their encoding rules in sections 5.3 and 5.4, and chapter 6 read from this copy."
+    ]
+  },
+  "licence": {
+    "class": "PUBLIC_GOVERNMENT",
+    "where": "PDF page 48, the last page",
+    "terms_in_substance": "Published for information purposes. It may be copied in whole or in part if EUROCONTROL is mentioned as the source and the copy is not used for commercial purposes, and it may not be modified without prior written permission from EUROCONTROL.",
+    "consequence": "The document is not redistributed here: the PDF is untracked and this record reproduces its identity. No EUROCONTROL text is carried beyond the short quotations a ruling needs."
+  },
+  "the_pin_IS_the_current_edition": {
+    "availability_check": {
+      "edition": "1.4",
+      "offered": true,
+      "checked_on": "2026-12-25",
+      "what_was_checked": "EUROCONTROL's publication page for the document, named in source.retrieved_from, and its list of ASTERIX categories and their statuses dated 22 October 2025.",
+      "result": "Edition 1.4 is the newest file on the page and the edition the list names.",
+      "what_is_NOT_claimed": "That no later edition exists unpublished."
+    }
+  },
+  "what_the_document_defines": {
+    "data_items": [
+      "I001/010",
+      "I001/020",
+      "I001/030",
+      "I001/040",
+      "I001/042",
+      "I001/050",
+      "I001/060",
+      "I001/070",
+      "I001/080",
+      "I001/090",
+      "I001/100",
+      "I001/120",
+      "I001/130",
+      "I001/131",
+      "I001/141",
+      "I001/150",
+      "I001/161",
+      "I001/170",
+      "I001/200",
+      "I001/210"
+    ],
+    "count": 20,
+    "locus": "sections 5.2.1 to 5.2.20",
+    "report_kinds": {
+      "0": "plot",
+      "1": "track"
+    },
+    "report_kind_locus": "I001/020 bit 8, section 5.2.2"
+  },
+  "the_uap": {
+    "locus": "sections 5.3.1 and 5.4.1, Tables 2 and 3",
+    "single": false,
+    "how_a_record_says_which": "Bit 8 of I001/020 (NOTE to section 5.3.2.2). The item is FRN 2 in both profiles, behind the same first item, so it is read before the profile is known.",
+    "plot": {
+      "order_by_frn": [
+        "I001/010",
+        "I001/020",
+        "I001/040",
+        "I001/070",
+        "I001/090",
+        "I001/130",
+        "I001/141",
+        "I001/050",
+        "I001/120",
+        "I001/131",
+        "I001/080",
+        "I001/100",
+        "I001/060",
+        "I001/030",
+        "I001/150",
+        "spare",
+        "spare",
+        "spare",
+        "spare",
+        "SP",
+        "RFS"
+      ],
+      "frn_count": 21,
+      "spare_frns": [
+        16,
+        17,
+        18,
+        19
+      ],
+      "fspec_octets_maximum": 3,
+      "maximum_locus": "section 5.3.1.2"
+    },
+    "track": {
+      "order_by_frn": [
+        "I001/010",
+        "I001/020",
+        "I001/161",
+        "I001/040",
+        "I001/042",
+        "I001/200",
+        "I001/070",
+        "I001/090",
+        "I001/141",
+        "I001/130",
+        "I001/131",
+        "I001/120",
+        "I001/170",
+        "I001/210",
+        "I001/050",
+        "I001/080",
+        "I001/100",
+        "I001/060",
+        "I001/030",
+        "SP",
+        "RFS",
+        "I001/150",
+        "spare",
+        "spare",
+        "spare",
+        "spare",
+        "spare",
+        "spare"
+      ],
+      "frn_count": 28,
+      "spare_frns": [
+        23,
+        24,
+        25,
+        26,
+        27,
+        28
+      ],
+      "fspec_octets_maximum": 4,
+      "maximum_locus": "section 5.4.1.2, which also says an FRN higher than 22 shall be set to zero"
+    }
+  },
+  "the_successor": {
+    "stated_by": "EUROCONTROL's list of ASTERIX categories and their statuses dated 22 October 2025",
+    "what_it_says": "Category 001 is replaced by category 048.",
+    "what_is_NOT_claimed": "No item-for-item mapping from this category to category 048. None is stated in either document that was read."
+  },
+  "the_compulsory_items": {
+    "locus": "sections 5.3.2 and 5.4.2",
+    "refused_when_absent": {
+      "every record": [
+        "I001/020"
+      ],
+      "first record of a sequence from one source": [
+        "I001/010"
+      ],
+      "plot": [
+        "I001/040"
+      ],
+      "track": [
+        "I001/161",
+        "one of I001/040 and I001/042, except in a track cancellation message"
+      ]
+    },
+    "not_refused": "I001/070, I001/090 and I001/170 are called compulsory too, but are to be sent 'when available' or when a bit is set, so an absent one is a statement and not a fault.",
+    "the_cancellation_message": "The document does not define the term. It is read as I001/170 with TRE = 1, 'Last report for a track'."
+  },
+  "the_truncated_time_of_day": {
+    "locus": "section 5.2.15",
+    "layout": "16 bits, 1/128 s: the low 16 bits of the time of day, so the value repeats every 512 s and restarts at midnight.",
+    "ruling": "Completed from the injected clock to the nearest instant that has these bits. NOTE 1 allows the derivation while the clocks differ by less than 512 s. The nearest-instant rule is right for a difference under 256 s, and under 192 s across midnight, where the last run is 384 s long.",
+    "what_was_not_used": "The time of day of a category 002 message, which another payload carries."
+  },
+  "the_position": {
+    "no_site_item": "No item states where the radar stands. The caller supplies it, by asterix_cat048.py's rule.",
+    "azimuth_zero": {
+      "stated_here": false,
+      "taken_from": "EUROCONTROL-SPEC-0149-2b Edition 1.2, sections 4.2.1.1.3 and 4.2.1.2.1: the sector 0 crossing message signals 'the crossing of the North azimuth', and the north marker message 'the crossing of the local geographical North'. The copy read has 1385400 bytes, 32 pages and SHA-256 cd9eb336eff05a3c550024fdd18a8c391010e799798fabd0ea972622dd1ebcb6.",
+      "ruling": "Geographical north, written on every position as a reading."
+    },
+    "range": {
+      "stated_here": false,
+      "ruling": "Slant. Section 3.1.7 defines a measured item as one 'transmitted without any intermediate processing', and I001/040 is named a measured position."
+    },
+    "no_detection": "Section 5.4.2.4, recommendation 3: with I001/020 stating no detection and I001/040 the only position, it 'should be interpreted as a calculated position in polar coordinates'. The derived position says so."
+  },
+  "the_scaling_factors": {
+    "I001/042": "Section 5.2.5: 1/64 NM times 2^f. The default is f = 0 and no item states f.",
+    "I001/120": "Section 5.2.12: 2^(-14+f) NM/s, default f = 6. No item states f.",
+    "ruling": "The values at the default f are carried and named as that. Neither becomes a CDM position or motion."
+  },
+  "the_random_field_sequence": {
+    "locus": "chapter 6",
+    "layout": "One octet with the number of fields, then for each a one-octet FRN and the item's contents.",
+    "ruling": "An item inside the field is the same item and satisfies the same rules. Refused: an item held twice, the field inside itself, a spare number, and the Special Purpose Field (section 5.3.2.16, NOTE 4)."
+  },
+  "the_special_purpose_field": "FRN 20 in both profiles. Section 5.3.2.16, NOTE 2: the first octet is the length and counts itself. The octets are carried and never interpreted.",
+  "not_committed": {
+    "the_pdf_is_not_in_git": true,
+    "why": "No PDF is tracked in this repository. An edition, a byte count and a SHA-256 let any reader fetch the same file and check it."
+  },
+  "ambiguity_register": {
+    "convention": "Numbered from 1 within this row set.",
+    "entries": {
+      "1": "The text layer of PDF page 48 holds words that are not on the printed page: 'Edition: 1.11', '19 April 2022' and an ISBN. They are taken for a leftover of a template. The printed page and the cover are used.",
+      "2": "Table 1 gives I001/120 the unit 2^-14 NM/s and section 5.2.12 gives 2^(-14+f) NM/s with a default f of 6. The item's own section is used.",
+      "3": "Section 5.2.14 draws the received power in bits 7 to 1 and its note makes bit 8 the sign. It is read as eight bits, two's complement.",
+      "4": "Section 5.2.19 gives a heading and no reference direction for it. It is carried and sets no course.",
+      "5": "Section 5.2.12 does not say which sign of the Doppler speed is approaching. It is carried and sets no motion.",
+      "6": "Sections 5.2.2 and 5.2.18 end an item's first extent with an FX bit 'extension into next extent' and define no further extent. A record that sets the last one is refused.",
+      "7": "Section 5.3.2.2 finds the profile by I001/020 and chapter 6 lets any item move into the random field sequence. A record whose I001/020 is there has no readable profile and is refused.",
+      "8": "Chapter 6 does not say whether a random field sequence may be empty. A count of zero is accepted and carried."
+    }
+  }
+}

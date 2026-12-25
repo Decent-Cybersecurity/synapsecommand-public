@@ -27,8 +27,8 @@ pattern that stops matching is a FAILURE with the path and the pattern quoted, a
 re-anchor it deliberately rather than to delete the row.
 
 The double-count sites are the ones this exists for most. `symbology.py` and
-`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that forty-two adapters
-cannot grow forty-two slightly different opinions" — and that is exactly the shape that half-edited
+`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that forty-three adapters
+cannot grow forty-three slightly different opinions" — and that is exactly the shape that half-edited
 last time: commit 94c000a had to repair "seven adapters cannot grow six slightly different
 opinions", a sentence that had been half-updated and read as prose either way.
 """
@@ -1188,8 +1188,10 @@ PKG_README_SITES: tuple[ReadmeSite, ...] = (
     # next adapter like any roster count, so it is derived rather than written.
     ReadmeSite(
         "the fourth register entry's count of adapters with an egress direction",
-        rf"affected — (?P<n>[a-z]+) of the (?P<roster>{ROSTER_WORD}) shipped adapters, every one of "
-        r"which",
+        # `[a-z]+` could not read a hyphen, and the count reached twenty-one on 2026-12-25 with
+        # `cat001`. The number is still compared with the tree's.
+        rf"affected — (?P<n>[a-z]+(?:-[a-z]+)?) of the (?P<roster>{ROSTER_WORD}) shipped adapters, "
+        r"every one of which",
         {
             "n": lambda: len([c for c in shipped_adapters().values()
                               if c.direction != "ingest"]),

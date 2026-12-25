@@ -41,6 +41,8 @@
 # The fifth ASTERIX category, and the last of this round. Same reason, same habit: the extension
 # arrives in the commit that produces the blocks.
 *.cat023 -text -diff
+# ASTERIX category 001, raw data blocks, added in the change that lands the adapter that reads them.
+*.cat001 -text -diff
 # ASTERIX category 065, raw data blocks, added in the change that lands the adapter that reads them.
 *.cat065 -text -diff
 # ASTERIX category 063, raw data blocks, added in the change that lands the adapter that reads them.

@@ -1,0 +1,53 @@
+{
+  "block": {
+    "category": 1,
+    "length": 18,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "e302",
+      "index": 0,
+      "item_octets": {
+        "I001/010": "2501",
+        "I001/020": "10",
+        "I001/030": "0d51a5c8",
+        "I001/040": "18004000",
+        "I001/141": "ed00"
+      },
+      "items": {
+        "I001/010": {
+          "sac": 37,
+          "sic": 1
+        },
+        "I001/020": {
+          "first_part": {
+            "ant": 0,
+            "rab": 0,
+            "sim": 0,
+            "spi": 0,
+            "ssr_psr": 1,
+            "typ": 0
+          }
+        },
+        "I001/030": {
+          "values": [
+            6,
+            40,
+            82,
+            100
+          ]
+        },
+        "I001/040": {
+          "rho_raw": 6144,
+          "theta_raw": 16384
+        },
+        "I001/141": {
+          "truncated_time_raw": 60672
+        }
+      },
+      "profile": "plot",
+      "record_count": 1
+    }
+  ]
+}

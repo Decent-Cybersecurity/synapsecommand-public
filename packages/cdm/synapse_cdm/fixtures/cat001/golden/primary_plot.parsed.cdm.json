@@ -1,0 +1,230 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always. 'Military identification' in I001/020 is a transponder function and states no allegiance",
+      "data_source": {
+        "basis": "I001/010, 'the radar station from which the data are received'. It names the radar and not the target, so it is not a SourceId",
+        "sac": 37,
+        "sic": 1,
+        "stated_by_record": 0
+      },
+      "entity_type_basis": "UNKNOWN: no transponder reply is stated. A primary echo is not identified as a vehicle, and \u00a75.2.3 lists angels among them",
+      "identity_basis": "the id is scoped to THIS REPORT: the station, the completed time, the raw positions and the record index. The category has no aircraft address, and I001/161 is unique only 'within a particular track/plot file', so an id made from it would join two aircraft",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the compulsory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "measured_position_polar": {
+        "basis": "I001/040, from the radar station",
+        "rho_nm": 48.0,
+        "theta_deg": 90.0
+      },
+      "position_basis": {
+        "derived": false,
+        "reason": "no sensor_position was injected at construction, and no item of the category states where the radar stands"
+      },
+      "radar_plot_characteristics": {
+        "basis": "I001/130. 'The actual meaning of the bits is application dependent'",
+        "raw": [
+          18
+        ]
+      },
+      "radial_doppler_speed": {
+        "basis": "I001/120: the unit is 2^(-14+f) NM/s and no item states f. NOTE 1's default f = 6 is assumed for this number. The sign convention is not stated, so it sets no motion",
+        "nm_per_s_at_f_6": 0.09375
+      },
+      "received_power_dbm": -88.0,
+      "report": "plot",
+      "target_report": {
+        "antenna": 1,
+        "detection_in_last_scan": {
+          "raw": 1,
+          "text": "Sole primary detection"
+        },
+        "fixed_transponder": false,
+        "simulated": false,
+        "special_position_identification": false
+      },
+      "unavailable_fields": [
+        "I001/030",
+        "I001/050",
+        "I001/060",
+        "I001/070",
+        "I001/080",
+        "I001/090",
+        "I001/100",
+        "I001/150"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "e70a2694-1dd9-5fbd-a0c6-7d6f76e8bd27",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 1,
+          "length": 17,
+          "record_count": 1
+        },
+        "record": {
+          "fspec": "e760",
+          "index": 0,
+          "item_octets": {
+            "I001/010": "2501",
+            "I001/020": "10",
+            "I001/040": "18004000",
+            "I001/120": "18",
+            "I001/130": "24",
+            "I001/131": "a8",
+            "I001/141": "ed00"
+          },
+          "items": {
+            "I001/010": {
+              "sac": 37,
+              "sic": 1
+            },
+            "I001/020": {
+              "first_part": {
+                "ant": 0,
+                "rab": 0,
+                "sim": 0,
+                "spi": 0,
+                "ssr_psr": 1,
+                "typ": 0
+              }
+            },
+            "I001/040": {
+              "rho_raw": 6144,
+              "theta_raw": 16384
+            },
+            "I001/120": {
+              "doppler_raw": 24
+            },
+            "I001/130": {
+              "values": [
+                18
+              ]
+            },
+            "I001/131": {
+              "power_raw": 168
+            },
+            "I001/141": {
+              "truncated_time_raw": 60672
+            }
+          },
+          "profile": "plot",
+          "record_count": 1
+        },
+        "source_identifier": {
+          "sac": 37,
+          "sic": 1,
+          "stated_by_record": 0
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 001 \u2014 Monoradar Target Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat001",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 001 \u2014 Monoradar Target Reports",
+      "format_version": "Edition 1.4",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT001",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2501|2026-04-29T06:14:50.000Z|6144|16384|no-x|no-y|0",
+        "system": "CAT001_REPORT"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:14:50.000Z",
+    "valid_to": null
+  },
+  {
+    "event_id": "055f2cdc-ab36-5624-a9ab-d420dcdae5b7",
+    "event_type": "DETECTION",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:14:50.000Z",
+    "oes": null,
+    "payload": {
+      "detection": "Sole primary detection",
+      "observed_at_basis": {
+        "completed_from": "the injected clock: the instant nearest the receipt time whose time of day has these 16 low bits. \u00a75.2.15 NOTE 1 allows the derivation while the clocks differ by less than 512 s. Which 512 s the record belongs to, and the date, are not in the record",
+        "completed_time_of_day_s": 22490.0,
+        "distance_from_receipt_s": -10.0,
+        "item": "I001/141",
+        "repeats_every_s": 512.0,
+        "truncated_time_raw": 60672,
+        "truncated_time_s": 474.0
+      },
+      "record_count": 1,
+      "record_index": 0,
+      "report": "plot",
+      "reported_by": "2501",
+      "severity_basis": {
+        "basis": "INFO: a routine report. No emergency statement is set in I001/020",
+        "carried_and_not_raised": [],
+        "event_type_basis": "the radar detected the target in the last scan",
+        "raised_by": []
+      },
+      "simulated": false,
+      "test_target": false,
+      "track_plot_number": null
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "e70a2694-1dd9-5fbd-a0c6-7d6f76e8bd27"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 1,
+          "length": 17,
+          "record_count": 1
+        },
+        "fspec": "e760",
+        "record_index": 0
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 001 \u2014 Monoradar Target Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat001",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 001 \u2014 Monoradar Target Reports",
+      "format_version": "Edition 1.4",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT001",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2501|2026-04-29T06:14:50.000Z|6144|16384|no-x|no-y|0",
+        "system": "CAT001_REPORT"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

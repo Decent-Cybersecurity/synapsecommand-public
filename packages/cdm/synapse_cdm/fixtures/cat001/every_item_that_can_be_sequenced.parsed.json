@@ -1,0 +1,90 @@
+{
+  "block": {
+    "category": 1,
+    "length": 27,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "410102",
+      "index": 0,
+      "item_octets": {
+        "I001/020": "30",
+        "RFS": "06012501031800400007ed000404ec0505780f80"
+      },
+      "items": {
+        "I001/020": {
+          "first_part": {
+            "ant": 0,
+            "rab": 0,
+            "sim": 0,
+            "spi": 0,
+            "ssr_psr": 3,
+            "typ": 0
+          }
+        },
+        "RFS": {
+          "fields": [
+            {
+              "frn": 1,
+              "item": {
+                "sac": 37,
+                "sic": 1
+              },
+              "ref": "I001/010"
+            },
+            {
+              "frn": 3,
+              "item": {
+                "rho_raw": 6144,
+                "theta_raw": 16384
+              },
+              "ref": "I001/040"
+            },
+            {
+              "frn": 7,
+              "item": {
+                "truncated_time_raw": 60672
+              },
+              "ref": "I001/141"
+            },
+            {
+              "frn": 4,
+              "item": {
+                "code": 1260,
+                "g": 0,
+                "l": 0,
+                "spare_13": 0,
+                "v": 0
+              },
+              "ref": "I001/070"
+            },
+            {
+              "frn": 5,
+              "item": {
+                "g": 0,
+                "height_raw": 1400,
+                "v": 0
+              },
+              "ref": "I001/090"
+            },
+            {
+              "frn": 15,
+              "item": {
+                "spare_2_1": 0,
+                "spare_5_4": 0,
+                "spare_7": 0,
+                "x2": 0,
+                "xa": 1,
+                "xc": 0
+              },
+              "ref": "I001/150"
+            }
+          ]
+        }
+      },
+      "profile": "plot",
+      "record_count": 1
+    }
+  ]
+}

@@ -112,6 +112,9 @@ run is a guess with a table around it.
 | `cat065 1.0.0` | implemented by `adapters/asterix_cat065.py` on the item catalogue in `adapters/cat065_codec.py` and the shared `adapters/asterix_frame.py`, with a binary fixture, its parsed twin and a golden file each (landed 2026-12-25) |
 | `cat065 1.0.0 · parked` | implemented, but the value lands in `attributes`/`payload` because the CDM has no field that means it |
 | `cat065 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual, in the shape of `cat019`'s |
+| `cat001 1.0.0` | implemented by `adapters/asterix_cat001.py` on the item catalogue in `adapters/cat001_codec.py`, `adapters/asterix_monoradar.py` and the shared `adapters/asterix_frame.py`, with a binary fixture, its parsed twin and a golden file each (landed 2026-12-25) |
+| `cat001 1.0.0 · parked` | implemented, but the value lands in `attributes`/`payload` because the CDM has no field that means it |
+| `cat001 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual, in the shape of `cat020`'s |
 
 **What `· provisional` qualifies, precisely.** It is a statement about the **XML element name**,
 not about the mapping. The normative XSD is distributed through NATO national representatives
@@ -340,6 +343,7 @@ friendly-force-tracking document to arrive. The next park gets the same treatmen
 | 41 | `iwxxm` | shipped | `adapters/iwxxm.py`, whose docstring claims the ordinal, `fixtures/iwxxm/README.md` and `fixtures/iwxxm/spec/iwxxm_pin.json`, which records it beside the adapter's name. One IWXXM 2025-2 METAR, SPECI or TAF, or a bulletin of them, becomes `ENVIRONMENTAL_OBSERVATION` Events carrying the `point-observation/1` contract and the `iwxxm-report/1` block, one for the observation or base forecast and one per trend or change group, and one `FACILITY` Entity per aerodrome; ingest only, the twenty-third `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-24, so the row had no Phase 1 in this table |
 | 42 | `cat063` | shipped | this document's CAT063 section and `fixtures/cat063/spec/cat063_pin.json`, which records it beside the adapter's name. ASTERIX Part 10 Category 063 sensor status reports |
 | 43 | `cat065` | shipped | this document's CAT065 section and `fixtures/cat065/spec/cat065_pin.json`, which records it beside the adapter's name. ASTERIX Part 15 Category 065 SDPS service status reports |
+| 44 | `cat001` | shipped | this document's CAT001 section and `fixtures/cat001/spec/cat001_pin.json`, which records it beside the adapter's name. ASTERIX Part 2a Category 001 monoradar target reports |
 
 `tests/test_cdm_ordinals.py` treats this table as the authority and checks every other site against
 it: one adapter per ordinal, one ordinal per adapter, and a Phase 1 ordinal permitted to have no
@@ -389,6 +393,8 @@ one change and never at Phase 1 here, so the count still stays at one.
 `cat063` at #42 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 `cat065` at #43 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
+one change and never at Phase 1 here, so the count still stays at one.
+`cat001` at #44 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 
 ## Cursor-on-Target (TAK) — ingest and egress
@@ -16054,6 +16060,81 @@ given a position are each refused with the reason.
 **Out of scope, each with its reason.** Recognising the last batch of a cycle (no item states the
 number of batches). Reporting that tracks were renumbered (it needs the message before). The Reserved
 Expansion Field's contents, the system reference point included.
+
+## ASTERIX Category 001 — Monoradar Target Reports (Part 2a, Edition 1.4) — ingest and egress
+
+Implemented by `adapters/asterix_cat001.py` on the item catalogue and the two profiles in
+`adapters/cat001_codec.py`, the random field sequence in `adapters/asterix_monoradar.py`, and the
+block, FSPEC and round-trip rules in `adapters/asterix_frame.py`. One radar station reports plots,
+which are single detections, and tracks. One data block becomes one `Entity` and one `Event` per
+record, every Entity first.
+
+| | |
+|---|---|
+| Category | **001** — Monoradar Target Reports |
+| Specification | EUROCONTROL-SPEC-0149-2a, ASTERIX Part 2a Category 001, **Edition 1.4**, 18/08/2022, Released Edition |
+| SHA-256 | `623eae5fb286afc98f780196d7cdeb5dc02454790b0b43aab94955f56e5d809c`, 951 209 bytes, 48 pages, `fixtures/cat001/spec/eurocontrol-asterix-cat001-pt2a-ed14.pdf` |
+
+Edition 1.4 is the newest file on the publisher's page for the category and the edition its status
+list names, checked 2026-12-25. The same list says category 048 replaces it. No item-for-item mapping
+between the two is claimed. The pin record, `fixtures/cat001/spec/cat001_pin.json`, holds both
+profiles, the loci and an eight-entry ambiguity register.
+
+**Five rulings decide the rows below.**
+
+1. **The record says which profile numbers it.** Plots and tracks have different UAPs behind one CAT
+   octet. Bit 8 of I001/020 decides, and that item is FRN 2 in both (NOTE to §5.3.2.2). One block may
+   hold both kinds.
+2. **The time of day is completed from the injected clock.** I001/141 repeats every 512 s. The
+   instant nearest the receipt time is taken, which §5.2.15 NOTE 1 allows for clocks that close. The
+   raw value and the distance from receipt are on the Event. A category 002 message would state the
+   whole time, and is another payload, so it is not used.
+3. **A position needs the caller's `sensor_position`**, by the rule of `cat048` and with its
+   arithmetic. This part states neither that the azimuth is from north nor that the range is slant.
+   The first is read from Part 2b and the second from the definition of a measured item (§3.1.7), and
+   each derived position names both readings.
+4. **The report is the Entity.** The category has no aircraft address, and I001/161 is unique only
+   within one track file. An id made from it would join two aircraft.
+5. **A value whose scale no item states is carried and not converted.** I001/042 and I001/120 each
+   have a factor `f` that is agreed outside the message.
+
+| CAT001 | CDM field | Status | Notes |
+|---|---|---|---|
+| CAT, LEN and the FSPEC | `Entity.residual` | `cat001 1.0.0 · residual` | §4.2.2.2. LEN must equal the buffer. The FSPEC octets are kept as read. Plot FRNs 16 to 19 and track FRNs 23 to 28 have no item: a record that sets one is refused, because it has no length |
+| I001/010 Data Source Identifier | `Entity.attributes`, `Event.payload` | `cat001 1.0.0 · parked` | The radar and not the target. A record without one belongs to the sequence before it (§5.3.2.1), and says which record stated it. A first record without one is refused |
+| I001/020 Target Report Descriptor | `Entity.entity_type`, `Event.event_type`, `Event.severity`, `Entity.attributes` | `cat001 1.0.0` | Ruling 1. A transponder reply gives `PLATFORM`, an echo alone or a fixed transponder `UNKNOWN`. The codes 7500, 7600 and 7700 and the military emergency bit are `CRITICAL` with an `ALERT`. SIM and TST are on the Event. SPI is carried and not raised. Absent is refused |
+| I001/030 Warning/Error Conditions | `Entity.attributes` | `cat001 1.0.0 · parked` | Every value, with its text where NOTES 2 and 3 of §5.2.3 give one. The others are listed as unresolved |
+| I001/040 Measured Position in Polar Coordinates | `Entity.position`, `Entity.attributes` | `cat001 1.0.0` | Ruling 3. `ESTIMATED`, as `cat048` gives it. None without a site, without a valid I001/090, or when the height exceeds the slant range. With no detection it is named a calculated position (§5.4.2.4). Compulsory for a plot |
+| I001/042 Calculated Position in Cartesian Coordinates | `Entity.attributes` | `cat001 1.0.0 · parked` | Ruling 5. Given at `f = 0` and named as that |
+| I001/050, I001/060 Mode-2 Code and Confidence | `Entity.attributes` | `cat001 1.0.0 · parked` | Four octal digits and the names of the low-quality pulses. V and G are left out of a smoothed code, for which they have no meaning |
+| I001/070, I001/080 Mode-3/A Code and Confidence | `Entity.attributes` | `cat001 1.0.0 · parked` | As Mode 2. A code is not an identity: it is assigned again and again |
+| I001/090 Mode-C Code in Binary Representation | `Entity.attributes`, `Entity.position` | `cat001 1.0.0 · parked` | A pressure altitude in flight levels. It corrects the slant range when it is valid and not garbled, and never fills `alt_m` |
+| I001/100 Mode-C Code and Code Confidence Indicator | `Entity.attributes` | `cat001 1.0.0 · parked` | The reply in Gray notation as received, and its low-quality pulses. Not converted |
+| I001/120 Measured Radial Doppler Speed | `Entity.attributes` | `cat001 1.0.0 · parked` | Ruling 5. Given at `f = 6`. The sign's direction is not stated either |
+| I001/130 Radar Plot Characteristics | `Entity.attributes` | `cat001 1.0.0 · parked` | "The actual meaning of the bits is application dependent". Raw |
+| I001/131 Received Power | `Entity.attributes` | `cat001 1.0.0 · parked` | dBm |
+| I001/141 Truncated Time of Day | `Event.observed_at`, `Entity.valid_from` | `cat001 1.0.0` | Ruling 2. Absent: the injected clock, and the Event says so |
+| I001/150 Presence of X-Pulse | `Entity.attributes` | `cat001 1.0.0 · parked` | The modes it was received in |
+| I001/161 Track/Plot Number | `Entity.attributes`, `Event.payload` | `cat001 1.0.0 · parked` | Ruling 4. Compulsory for a track |
+| I001/170 Track Status | `Event.event_type`, `Entity.entity_type`, `Entity.attributes` | `cat001 1.0.0` | TRE, the last report of a track, gives `STATUS_CHANGE` and excuses a missing position. The other bits are carried |
+| I001/200 Calculated Track Velocity in Polar Coordinates | `Entity.kinematics`, `Entity.attributes` | `cat001 1.0.0` | The speed. The heading is carried only: the document does not say what it is measured from |
+| I001/210 Track Quality | `Entity.attributes` | `cat001 1.0.0 · parked` | "Actual bit signification is application dependent". Raw |
+| RFS, Random Field Sequencing | `Entity.attributes`, `Entity.residual` | `cat001 1.0.0` | Chapter 6. An item inside it is the same item and meets the same rules. Refused: an item held twice, the field inside itself, a spare number, and SP |
+| SP, Special Purpose Field | `Entity.attributes` | `cat001 1.0.0 · parked` | Octets carried verbatim and never interpreted |
+| Every spare bit | `Entity.residual` | `cat001 1.0.0 · residual` | Kept as read and written back as read |
+| Every item as decoded, and its octets | `Entity.residual` | `cat001 1.0.0 · residual` | `residual.data.record` on the record's Entity, with `residual.data.block` and the source it belongs to beside it. Each octet string is compared with its re-encoding on egress |
+
+**Values the format cannot state** are null or `UNKNOWN` with the reason on the object: course, climb,
+height above the ellipsoid, position accuracy, affiliation, confidence and the end of validity.
+
+**Egress** turns Entities this adapter made back into one data block, octet for octet, from the
+record in the residual. An Entity from another adapter, one whose residual is gone, one whose position
+or motion was changed, and an order that would give a record to another station are each refused with
+the reason.
+
+**Out of scope, each with its reason.** Joining the reports of one track (a track number is unique
+only within one file). Completing a time from a category 002 message (state between payloads). The
+contents of SP and the application-dependent bits of I001/130 and I001/210 (agreed between users).
 
 ## Gaps, and what each one costs
 
