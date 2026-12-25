@@ -1,0 +1,396 @@
+{
+  "what_this_is": "The pin record of the aixm45 adapter: the release its reading rests on, the digest of every schema file of the two closures, where they are held, the terms, the places where the published documents leave a reading open and how each was read, and the digest of every fixture. It holds no copy of any of them.",
+  "adapter": {
+    "name": "aixm45",
+    "ordinal": 47,
+    "direction": "ingest",
+    "fixture_directory": "aixm45"
+  },
+  "format": "AIXM (Aeronautical Information Exchange Model) 4.5, schema release 4.5-r2: the documents AIXM-Snapshot and AIXM-update",
+  "release": {
+    "publisher": "EUROCONTROL, https://aixm.aero",
+    "status": "an earlier release that the publisher still offers beside AIXM 5: a separate format, with no namespace and no GML",
+    "schema": {
+      "version": "4.5-r2, as the annotation of every schema file states it",
+      "date": "9 October 2006, the date on the publisher's page; the files state none",
+      "page": "https://aixm.aero/document/aixm-45-specification",
+      "archive": {
+        "file": "aixm_schema_4-5-r2.zip",
+        "url": "https://aixm.aero/sites/default/files/imce/library/aixm_schema_4-5-r2.zip",
+        "sha256": "d17aaf4f8018dd466578f6531423e5cf0380d515a814d12d4777840a466034a8",
+        "bytes": 63326
+      }
+    },
+    "target_namespace": null,
+    "latest_checked": "2026-12-25: https://aixm.aero/page/aixm-45"
+  },
+  "retrieved_at": "2026-12-25",
+  "schema_binding": {
+    "environment_variable": "SYNAPSE_CDM_AIXM45_XSD_DIR",
+    "bindings": {
+      "aixm45": {
+        "record": "xsd_pin.json",
+        "entry": "AIXM-Snapshot.xsd"
+      },
+      "aixm45-update": {
+        "record": "xsd_pin_update.json",
+        "entry": "AIXM-Update.xsd"
+      }
+    },
+    "why_two": "each entry schema includes AIXM-Features.xsd and AIXM-DataTypes.xsd and defines the attribute group `Changes` in its own way (only the update has `chg`), so no one schema joins them",
+    "held": "outside this repository, in the directory the variable names, with one record per entry schema; `normative_validation` reads both. Every schemaLocation is a file name in the same directory, so no remote address is asked for and no catalog is needed",
+    "proof": "2026-12-25: both closures compiled with the network blocked. The primer's snapshot example (section 5.2) was VALID under the snapshot schema and its Changed (5.1.4.4) and Withdrawn (5.1.5) examples, set in a root element and a Group, were VALID under the update schema; each was refused under the other schema, and an unlisted datum, a missing datum, 60 minutes and five decimals of a second were refused",
+    "without_it": "the schema tests report BLOCKED_EXTERNAL_EVIDENCE and never a pass. Procedure: download `release.schema.archive`, check its digest, unpack the four schema files into one directory, write xsd_pin.json and xsd_pin_update.json in the layout `normative_binding` reads, and set the variable to that directory"
+  },
+  "terms": "spec/aixm45_terms.json",
+  "row_sets": {
+    "feature_elements": {
+      "count": 111,
+      "locus": "AIXM-Snapshot.xsd, element AIXM-Snapshot: 111 choices; AIXM-Update.xsd offers the same without Oae. `ELEMENTS` in adapters/aixm45.py"
+    },
+    "features_read": {
+      "count": 15,
+      "read": [
+        "Ase",
+        "Abd",
+        "Adg",
+        "Acr",
+        "Ahp",
+        "Rwy",
+        "Rdn",
+        "Vor",
+        "Dme",
+        "Ndb",
+        "Tcn",
+        "Mkr",
+        "Ils",
+        "Mls",
+        "Obs"
+      ],
+      "locus": "AIXM-Features.xsd, the types of these elements; chosen as the counterparts of the features the aixm511 adapter reads"
+    },
+    "repeatable_elements": {
+      "count": 31,
+      "locus": "AIXM-Features.xsd, every complexType and group read for maxOccurs above 1 on an element or on the sequence that holds it"
+    },
+    "datum_codes": {
+      "count": 25,
+      "locus": "AIXM-DataTypes.xsd, simpleType codeDatumBase"
+    },
+    "border_path_codes": {
+      "count": 8,
+      "locus": "AIXM-DataTypes.xsd, simpleType codeTypeAirspaceVertexBase"
+    },
+    "vertical_reference_codes": {
+      "count": 7,
+      "locus": "AIXM-DataTypes.xsd, simpleType codeDistVerBase"
+    }
+  },
+  "ambiguity_register": {
+    "A1_root_spelling": {
+      "question": "The primer writes the update's root AIXM-Update; AIXM-Update.xsd declares AIXM-update.",
+      "reading": "the schema decides: AIXM-update is read, and the other spelling is refused by name"
+    },
+    "A2_version_attribute": {
+      "question": "The attribute is free text, and the primer's snapshot example of edition 4.5 still says 1.1.",
+      "reading": "4.5, 4.5-r1 and 4.5-r2 are read and anything else is refused, because the attribute is the only statement of the release in a document without a namespace"
+    },
+    "A3_time_zone": {
+      "question": "`created` and `effective` are xsd:dateTime, which may omit the zone; the primer's examples omit it and no document names a default.",
+      "reading": "no zone is assumed: the caller states one with its basis, or the document is refused"
+    },
+    "A4_snapshot_validity": {
+      "question": "A snapshot states the instant its versions were selected for and not when each began (annotation of `effective`; primer 5.2).",
+      "reading": "that instant is `valid_from` of the Entity, which the CDM requires, with a note that says so, and `validity.observed_at` of an area"
+    },
+    "A5_withdrawal": {
+      "question": "A withdrawn feature no longer exists from the effective date (primer 5.1.5), and the document states nothing about its beginning.",
+      "reading": "`valid_to` is the effective date and `valid_from` repeats it, with a note"
+    },
+    "A6_mid": {
+      "question": "Every key may carry `mid`, which a sender fills from its own database (primer 3.3 and 5.1.4.3).",
+      "reading": "it is carried and is part of no identity"
+    },
+    "A7_datum": {
+      "question": "codeDatum is optional for an aerodrome and does not exist for a runway direction.",
+      "reading": "no datum is assumed: the coordinates are typed and there is no CDM position"
+    },
+    "A8_datum_codes": {
+      "question": "The schema lists 25 datum codes; the AICM domain report gives no meaning for NTH.",
+      "reading": "the code is carried as stated; only WGE is WGS-84 and only WGE makes a position"
+    },
+    "A9_great_circle": {
+      "question": "The path GRC is a great circle, and the AICM domain report adds that it is a line segment for short distances.",
+      "reading": "the vertices are drawn as stated, and the area's note says that an edge is a straight segment in longitude and latitude"
+    },
+    "A10_arcs": {
+      "question": "The AICM Manual 5.3.2 notes that States do not say on what surface an arc is drawn, and assumes a sphere.",
+      "reading": "an arc or a circle is typed and not drawn, because any polygon would be an approximation the document does not state"
+    },
+    "A11_unlimited": {
+      "question": "An unlimited upper limit has no code of its own.",
+      "reading": "FL 999 against STD on an upper or maximum limit, the convention of the AICM Manual 5.4, question 8, is read as `unlimited` and makes no bound"
+    },
+    "A12_served_copy": {
+      "question": "The publisher also serves the schema files at https://aixm.aero/schema/4.5/; there AIXM-DataTypes.xsd differs from the archive's.",
+      "reading": "the difference is two comment lines, read on 2026-12-25; the archive is the pin"
+    }
+  },
+  "documents_consulted": {
+    "AIXM Primer, Edition 4.5, 20/03/2006, Released Issue": {
+      "sha256": "7ecc6ac1544a261026ece94dbc189b15879f2bddc9367f9085976f0cb177cfd2",
+      "bytes": 343877,
+      "pages": 62,
+      "url": "https://aixm.aero/sites/default/files/imce/library/aixm_primer_4-5.pdf",
+      "used": "the document kinds, the change categories, natural keys and the examples of the proof"
+    },
+    "AICM Manual, Edition 4.5, 17 October 2007, Released Issue": {
+      "sha256": "9e5d002944a5d648f379d0e97abf59f26d8f28cc4140b36db90ca6de902d69f5",
+      "bytes": 2025308,
+      "pages": 94,
+      "url": "https://aixm.aero/sites/default/files/imce/library/aicm_manual_4-5.pdf",
+      "used": "the airspace geometry, the vertical limits and the conventions for GND and unlimited"
+    },
+    "AIXM conceptual model: E-R diagrams and reports": {
+      "sha256": "bc2accfaaea70bad5dec76421e2e4854ad281aa56a660ed4b61bc9688c4d622d",
+      "bytes": 1982223,
+      "url": "https://aixm.aero/sites/default/files/imce/library/aixm_conceptual_model_e-r_diagrams_-_reports.zip",
+      "used": "the meaning of the coded values and the rules between attributes"
+    }
+  },
+  "reference_files": {
+    "note": "two examples of the primer, typed from its text to prove the closures outside the repository; none is a fixture",
+    "files": {
+      "examples/primer_dme_snapshot.xml": {
+        "sha256": "ed57a39414305b03e99dbeccfdc78f1e38a96e8fa53c0e189f8de2cec4a786c7",
+        "bytes": 857
+      },
+      "examples/primer_vor_changed_key.xml": {
+        "sha256": "c7c47ba7b2d0833b79740e4c3e16a66ad9cd659a10d1b2411508d6874298420d",
+        "bytes": 1252
+      }
+    }
+  },
+  "schema_file_count": 4,
+  "schema_files": {
+    "AIXM-DataTypes.xsd": {
+      "sha256": "d5c31f735f3ab0617b44468746096c1c2385d693f81cef44055d8a1068bb88ab",
+      "bytes": 202907
+    },
+    "AIXM-Features.xsd": {
+      "sha256": "fd1e1b4edb22d023bca0aaa9f7a65337741980c0404b06288aa6e3f8ed6b9d7e",
+      "bytes": 399298
+    },
+    "AIXM-Snapshot.xsd": {
+      "sha256": "8d011209c9846effe3736a3ddd1fa2b78e69b8efe551bcec95777b5a1a05dcbb",
+      "bytes": 21862
+    },
+    "AIXM-Update.xsd": {
+      "sha256": "a4446fdba71cf87f8ac0bfa179a16ae115b6b6d4b01aa5722bee0f7431c39306",
+      "bytes": 53103
+    }
+  },
+  "files": {
+    "PROVENANCE.json": {
+      "sha256": "b5b91a9940930294c61b447b64e7ef0bf1120eda0bd596d91e2e2b22d5b66e84",
+      "bytes": 9194
+    },
+    "malformed/PROVENANCE.json": {
+      "sha256": "22339062c300ab5ff3ca0bd0a82000aecf5d51ee83bd3314294055f816e85b77",
+      "bytes": 10944
+    },
+    "malformed/circle_and_vertices.xml": {
+      "sha256": "851eacda346c395b60ebed3b4563da1a72ffc9fe92c29662da7364dd839f624c",
+      "bytes": 3699
+    },
+    "malformed/date_that_does_not_exist.xml": {
+      "sha256": "6f21ea559cb9008af0743443a340f2f24ceee4c1a7ac0df6ed61133b9ae0e445",
+      "bytes": 974
+    },
+    "malformed/datum_not_listed.xml": {
+      "sha256": "04a081a06b20df78471cca0de9483cba4a71cec73eb0822bf227fb9f70440108",
+      "bytes": 978
+    },
+    "malformed/elevation_in_a_flight_level.xml": {
+      "sha256": "57fb26e308736ae15d122ce9a164efae8084072c0f126825fc9ba89ddd04f8ef",
+      "bytes": 975
+    },
+    "malformed/elevation_not_a_number.xml": {
+      "sha256": "e26d39cd364488293631f282463247b58a0272b5016ccd5f7f167b0878a84327",
+      "bytes": 974
+    },
+    "malformed/entity_declaration.xml": {
+      "sha256": "9c37daa0abaf8759e40fcd5aae29c76e9d8a7c46b8aabba6299fa8525a6c8a17",
+      "bytes": 1005
+    },
+    "malformed/feature_not_in_the_schema.xml": {
+      "sha256": "162423ae8a33cf3715b1e23e06c992d8e43c910117509ca27f49ccd775e88a7e",
+      "bytes": 974
+    },
+    "malformed/latitude_past_the_pole.xml": {
+      "sha256": "26df90783ce7fd151df4dc6d0101b7ddd12d6067b852308079e5214a4df0dd6c",
+      "bytes": 972
+    },
+    "malformed/latitude_with_an_easting.xml": {
+      "sha256": "9ebb0e66fd4a7d3f5d3b570042be0ad3f1bd36394c41868a3833807898beac60",
+      "bytes": 974
+    },
+    "malformed/latitude_with_five_decimals.xml": {
+      "sha256": "4d6c67b8b940ff3e91889a225cada639669d14477ebf034cff11d8c8a6f66a82",
+      "bytes": 978
+    },
+    "malformed/latitude_with_sixty_minutes.xml": {
+      "sha256": "e010156250e6b3df5b7137d609c90677f1ce28bc300393ab51cdc8dfeda6e7ff",
+      "bytes": 974
+    },
+    "malformed/longitude_with_a_sign.xml": {
+      "sha256": "8cf904d26e6361f1c128da5eac87fd21805df87be812fcd24add890d9f733d61",
+      "bytes": 974
+    },
+    "malformed/longitude_with_two_degree_digits.xml": {
+      "sha256": "12e8ccf2154072a0ece57b3d6cd2692697e050de4c541c7c37792595e6db2633",
+      "bytes": 973
+    },
+    "malformed/no_effective_date.xml": {
+      "sha256": "4409e6ec2c3567f9baf0041974452553364bb694781851d4e8cb66304c89cce0",
+      "bytes": 941
+    },
+    "malformed/no_feature.xml": {
+      "sha256": "c96dc70c90f20a895fd6d5695795e68670a20de3684f9b009cfffe754eee6725",
+      "bytes": 201
+    },
+    "malformed/no_natural_key.xml": {
+      "sha256": "b7fa3ecaf58fe94cbca6c93f2d0e57d69209dfa8c6dcd1613341ef01c5ad6613",
+      "bytes": 908
+    },
+    "malformed/operation_without_a_component.xml": {
+      "sha256": "d8cce65a64e1bb1b628b6f783d310fe0ce5257fba86bfe057c8e80e83a581fb0",
+      "bytes": 1668
+    },
+    "malformed/path_not_listed.xml": {
+      "sha256": "98f5bcf8e47980bb37c0193acbbfd3df3cdab84b51adea187b23ee47f29f9d20",
+      "bytes": 3221
+    },
+    "malformed/text_among_elements.xml": {
+      "sha256": "812425650cebd5e827229428af7723197d808c053c7b3062279c5c2a6dd00e04",
+      "bytes": 975
+    },
+    "malformed/time_without_zone.xml": {
+      "sha256": "c02b02c8fdd59f7872406c234f1407f27a45a03acf46f93dcefd44d038c08486",
+      "bytes": 973
+    },
+    "malformed/truncated.xml": {
+      "sha256": "a85e5c86c283aee840202f0754c8e57edeadd23a530a1d1f2d5a8c5e17816a0b",
+      "bytes": 842
+    },
+    "malformed/vertex_without_a_longitude.xml": {
+      "sha256": "2e3aa2cd996376adc6b7c158eff43d52ce056e3c3c2742afddca329a8801a24f",
+      "bytes": 3189
+    },
+    "malformed/vertical_reference_not_listed.xml": {
+      "sha256": "61af31550e4124b2123bb0d9985f2f9325f9af2c6e8b866e10f77f12afdf493b",
+      "bytes": 3221
+    },
+    "malformed/withdrawal_of_a_whole_feature.xml": {
+      "sha256": "7b6e552b30bfb2db9a8f54a8316ba361899a6cc002e19d66ea507a4adbf8da74",
+      "bytes": 2173
+    },
+    "refusals/PROVENANCE.json": {
+      "sha256": "b1f174636014a02a3cb627383f943f5f4c50637e45cec717963e7a7bac73c4e1",
+      "bytes": 1453
+    },
+    "refusals/aixm_5_1_1_message.xml": {
+      "sha256": "d7894f89f7e558b276f9908c5da6ee56838914ff3e45fd49ea8257cc6ea654e2",
+      "bytes": 179
+    },
+    "refusals/release_4_0.xml": {
+      "sha256": "986c53bf42b2b1e59b881ae0a4960d01b94e867e4cb8295884b84c6982667da8",
+      "bytes": 971
+    },
+    "refusals/root_spelled_as_in_the_primer.xml": {
+      "sha256": "68553c22e73ee8318153b64c6c5bc7f6edfd560277736006b9ad38a8b9c901bb",
+      "bytes": 2161
+    },
+    "snapshot_aerodromes.parsed.json": {
+      "sha256": "964ce680cc723623c149e88064e4f9885a380b3db40bbde0ec4a18266f2a8eba",
+      "bytes": 2719
+    },
+    "snapshot_aerodromes.xml": {
+      "sha256": "ebe5e6eee6e8a050e74be58d32a37d2b901de2dedb83adf02c75bb03cd1d7a1d",
+      "bytes": 2571
+    },
+    "snapshot_airspace.parsed.json": {
+      "sha256": "dabc793dcef882dc0d03d859455efff8e1746c2febeff7c8d4d8566abedb9bdf",
+      "bytes": 3471
+    },
+    "snapshot_airspace.xml": {
+      "sha256": "18309bdf5804c378468a48e59a98ce029c5b705ac41459e456bcb17bf30d9b2c",
+      "bytes": 3221
+    },
+    "snapshot_borders_not_drawn.parsed.json": {
+      "sha256": "743a976ba57230cbcc6ce82ae285656e262bb3b7d040574d639afc433d3e0c6f",
+      "bytes": 4008
+    },
+    "snapshot_borders_not_drawn.xml": {
+      "sha256": "59cf17c49d667b0722575c64886b0a065a2f57cea179fc564ddcd5fc14cfbb37",
+      "bytes": 3549
+    },
+    "snapshot_derived_and_corridor.parsed.json": {
+      "sha256": "852ec018b0dd9af25cee609d9993521faa00802de75d2d651e09e57deb743e4b",
+      "bytes": 1815
+    },
+    "snapshot_derived_and_corridor.xml": {
+      "sha256": "1a9a41e714a8aa5359b95f9b43af49cb14e66bed95265850f4537e31ff2b3abb",
+      "bytes": 1639
+    },
+    "snapshot_landing_systems.parsed.json": {
+      "sha256": "ffc2ad0725dae3b1a96a59aa7ed21b9ab18bdc72e8270d1ee439d80af0042a0b",
+      "bytes": 2654
+    },
+    "snapshot_landing_systems.xml": {
+      "sha256": "fe5f0ff2701d6641e94dc489356190ef73c32836efa4a5f798794b3ba7dd6644",
+      "bytes": 2472
+    },
+    "snapshot_navaids.parsed.json": {
+      "sha256": "3bb9b93c71d46fd777d9fb7d1d43541d7edf4bc8397fd4c04df2cdc242c70acd",
+      "bytes": 3261
+    },
+    "snapshot_navaids.xml": {
+      "sha256": "39b75e308ebefeb66a4dda8d8042e1b028e670834add99e3877e3ae730cb2b9a",
+      "bytes": 2997
+    },
+    "snapshot_obstacles.parsed.json": {
+      "sha256": "12491aa603cd5de73137b76209c6a389f067cb9c7e5e70d57ec34da41e7dce07",
+      "bytes": 972
+    },
+    "snapshot_obstacles.xml": {
+      "sha256": "f5fd318c81d7ca181b1f27f1adb5b94734a02638e9b0a9ea80ac128a96fc0845",
+      "bytes": 974
+    },
+    "snapshot_other_features.parsed.json": {
+      "sha256": "70c427fcfdf7f0ed1d0d6c1037bfebc262a2dbdb257f0131cf05ce24fe60659d",
+      "bytes": 1091
+    },
+    "snapshot_other_features.xml": {
+      "sha256": "7c6600341b2f647ba3a3a71985914d6a72b6907f6d5d17d1f67817865523ee08",
+      "bytes": 966
+    },
+    "update_of_airspaces.parsed.json": {
+      "sha256": "0a002e68af10c44dcfcbea9bf3d3a71a49456041dd83cbfb4fb314a02b806d2d",
+      "bytes": 2140
+    },
+    "update_of_airspaces.xml": {
+      "sha256": "de49c383cf835726c3b81209cb03e39b62ea370cfeb75e358a359a5ee2059562",
+      "bytes": 2161
+    },
+    "update_of_features.parsed.json": {
+      "sha256": "3b7f698b9e40635927e7b80af6de465ca5708c653a107e785ca08a70b78a6807",
+      "bytes": 2378
+    },
+    "update_of_features.xml": {
+      "sha256": "99f966094515c12767e91718b07ec2910acb4569eb87ae2ec8c5e93a911eceaa",
+      "bytes": 2114
+    }
+  },
+  "file_count": 50
+}

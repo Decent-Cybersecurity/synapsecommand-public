@@ -1,0 +1,33 @@
+{
+  "schema_id": "synapse.fixture-provenance/v1",
+  "directory": "aixm45/refusals",
+  "fixtures": [
+    {
+      "file": "aixm_5_1_1_message.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "release_4_0.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "root_spelled_as_in_the_primer.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    }
+  ]
+}

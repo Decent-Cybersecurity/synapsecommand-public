@@ -1,0 +1,134 @@
+{
+  "AIXM-Snapshot": {
+    "@version": "4.5-r2",
+    "@origin": "XZZ EXERCISE",
+    "@created": "2026-02-20T08:30:00Z",
+    "@effective": "2026-03-19T00:00:00Z",
+    "members": [
+      {
+        "Vor": {
+          "VorUid": {
+            "@mid": "4500020",
+            "codeId": "XZA",
+            "geoLat": "564500N",
+            "geoLong": "0210000E"
+          },
+          "OrgUid": {
+            "txtName": "XZZ EXERCISE AUTHORITY"
+          },
+          "txtName": "EXERCISE VOR",
+          "codeType": "DVOR",
+          "valFreq": "113.25",
+          "uomFreq": "MHZ",
+          "codeTypeNorth": "MAG",
+          "valDeclination": "8.4",
+          "codeDatum": "WGE",
+          "valElev": "120",
+          "uomDistVer": "FT",
+          "Vtt": {
+            "codeWorkHr": "TIMSH",
+            "Timsh": [
+              {
+                "codeTimeRef": "UTC",
+                "codeType": "UNMO",
+                "dateValidWef": "SDLST",
+                "dateValidTil": "EDLST",
+                "codeDay": "TUE",
+                "timeWef": "22:00",
+                "timeTil": "24:00"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "Dme": {
+          "DmeUid": {
+            "codeId": "XZA",
+            "geoLat": "564500N",
+            "geoLong": "0210000E"
+          },
+          "OrgUid": {
+            "txtName": "XZZ EXERCISE AUTHORITY"
+          },
+          "VorUid": {
+            "codeId": "XZA",
+            "geoLat": "564500N",
+            "geoLong": "0210000E"
+          },
+          "codeType": "N",
+          "codeChannel": "79Y",
+          "valGhostFreq": "113.25",
+          "uomGhostFreq": "MHZ",
+          "codeDatum": "WGE"
+        }
+      },
+      {
+        "Ndb": {
+          "NdbUid": {
+            "codeId": "XZB",
+            "geoLat": "571500N",
+            "geoLong": "0224500E"
+          },
+          "OrgUid": {
+            "txtName": "XZZ EXERCISE AUTHORITY"
+          },
+          "valFreq": "365",
+          "uomFreq": "KHZ",
+          "codeClass": "L",
+          "codeDatum": "WGE"
+        }
+      },
+      {
+        "Tcn": {
+          "TcnUid": {
+            "codeId": "XZC",
+            "geoLat": "574500N",
+            "geoLong": "0231500E"
+          },
+          "OrgUid": {
+            "txtName": "XZZ EXERCISE AUTHORITY"
+          },
+          "codeChannel": "57X",
+          "valMagVar": "8.6",
+          "dateMagVar": "2025",
+          "codeDatum": "WGE",
+          "valElev": "120",
+          "uomDistVer": "FT"
+        }
+      },
+      {
+        "Mkr": {
+          "MkrUid": {
+            "codeId": "-.-.",
+            "geoLat": "565500N",
+            "geoLong": "0235000E"
+          },
+          "OrgUid": {
+            "txtName": "XZZ EXERCISE AUTHORITY"
+          },
+          "codeClass": "LFM",
+          "valFreq": "75",
+          "uomFreq": "MHZ",
+          "valAxisBrg": "090",
+          "codeDatum": "WGE"
+        }
+      },
+      {
+        "Ndb": {
+          "NdbUid": {
+            "codeId": "XZD",
+            "geoLat": "571500N",
+            "geoLong": "0225500E"
+          },
+          "OrgUid": {
+            "txtName": "XZZ EXERCISE AUTHORITY"
+          },
+          "valFreq": "402",
+          "uomFreq": "KHZ",
+          "codeDatum": "EUS"
+        }
+      }
+    ]
+  }
+}

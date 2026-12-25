@@ -1,0 +1,217 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Obs",
+        "key": {
+          "geoLat": "565612.5N",
+          "geoLong": "0235712.5E"
+        },
+        "obstacle": {
+          "description": "MAST",
+          "elevation": {
+            "accuracy": 3.0,
+            "height": 376.0,
+            "uom": "FT",
+            "value": 412.5
+          },
+          "group": "N",
+          "lighted": "Y",
+          "lighting": "Red, steady",
+          "name": "EXERCISE MAST",
+          "point": {
+            "datum": "WGE",
+            "geo_lat": "565612.5N",
+            "geo_long": "0235712.5E",
+            "latitude": 56.93680555555556,
+            "longitude": 23.95347222222222
+          }
+        },
+        "reading": "typed",
+        "references": []
+      }
+    },
+    "confidence": null,
+    "entity_id": "8cd237db-2bce-515e-a138-dd1d7a65e4fb",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 56.93680555555556,
+      "lon": 23.95347222222222,
+      "position_source": "MANUAL",
+      "vertical": {
+        "reference": "MSL",
+        "uncertainty": null,
+        "unit": "ft",
+        "value": 412.5
+      }
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "document": {
+          "@created": "2026-02-20T08:30:00Z",
+          "@effective": "2026-03-19T00:00:00Z",
+          "@origin": "XZZ EXERCISE",
+          "@version": "4.5-r2"
+        },
+        "member": {
+          "Obs": {
+            "ObsUid": {
+              "geoLat": "565612.5N",
+              "geoLong": "0235712.5E"
+            },
+            "codeDatum": "WGE",
+            "codeGroup": "N",
+            "codeLgt": "Y",
+            "txtDescrLgt": "Red, steady",
+            "txtDescrType": "MAST",
+            "txtName": "EXERCISE MAST",
+            "uomDistVer": "FT",
+            "valElev": "412.5",
+            "valElevAccuracy": "3",
+            "valHgt": "376"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends",
+        "position is the stated coordinate pair, stated in WGS-84, as decimal degrees",
+        "position.vertical is the stated elevation above mean sea level"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Obs:{\"geoLat\":\"565612.5N\",\"geoLong\":\"0235712.5E\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Obs",
+        "key": {
+          "geoLat": "5657N",
+          "geoLong": "02359E"
+        },
+        "no_position": "other-datum",
+        "obstacle": {
+          "description": "CHIMNEY",
+          "elevation": {
+            "uom": "M",
+            "value": 80.0
+          },
+          "group": "Y",
+          "lighted": "N",
+          "point": {
+            "datum": "U",
+            "geo_lat": "5657N",
+            "geo_long": "02359E",
+            "latitude": 56.95,
+            "longitude": 23.983333333333334
+          }
+        },
+        "reading": "typed",
+        "references": []
+      }
+    },
+    "confidence": null,
+    "entity_id": "1e84a583-011a-54ef-a50e-8a96e952f8fb",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Obs": {
+            "ObsUid": {
+              "geoLat": "5657N",
+              "geoLong": "02359E"
+            },
+            "codeDatum": "U",
+            "codeGroup": "Y",
+            "codeLgt": "N",
+            "txtDescrType": "CHIMNEY",
+            "uomDistVer": "M",
+            "valElev": "80"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 1,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Obs:{\"geoLat\":\"5657N\",\"geoLong\":\"02359E\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  }
+]

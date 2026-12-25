@@ -27,8 +27,8 @@ pattern that stops matching is a FAILURE with the path and the pattern quoted, a
 re-anchor it deliberately rather than to delete the row.
 
 The double-count sites are the ones this exists for most. `symbology.py` and
-`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that forty-five adapters
-cannot grow forty-five slightly different opinions" — and that is exactly the shape that half-edited
+`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that forty-six adapters
+cannot grow forty-six slightly different opinions" — and that is exactly the shape that half-edited
 last time: commit 94c000a had to repair "seven adapters cannot grow six slightly different
 opinions", a sentence that had been half-updated and read as prose either way.
 """
@@ -100,6 +100,11 @@ def spelled(word: str) -> int:
         tens, _, units = key.partition("-")
         if tens in _TENS and units in _UNITS and 1 <= _UNITS[units] <= 9:
             return _TENS[tens] + _UNITS[units]
+    # `"one thousand and thirty-five"` → 1035, the form the pair arithmetic first needed on
+    # 2026-12-25 when the roster reached forty-six (46 × 45 / 2). One shape again: `one thousand`,
+    # `and`, then one word below a hundred.
+    if key.startswith("one thousand and ") and " " not in key[len("one thousand and "):]:
+        return 1000 + spelled(key[len("one thousand and "):])
     # `"one hundred and seventy-one"` → 171, the form the pair arithmetic first needed on
     # 2026-09-21 when the roster reached nineteen (19 × 18 / 2). Exactly one shape — a unit,
     # `hundred`, `and`, then a word this function already parses — and nothing else, for the
@@ -2557,6 +2562,15 @@ TREE_EXEMPT: tuple[tuple[str, str, str], ...] = (
     # the notes described the 3.10.0 artefact, a roster of forty. It retired the same day with the
     # 3.11.0 release commit, which rewrote the notes for a roster of forty-five; the three readiness
     # rows are dated readings and stay.
+    # ADDED 2026-12-25 (the `aixm45` landing, the first adapter after `v3.11.0`), the same shape:
+    # one row exempts RELEASE_NOTES.md's roster heading while the notes describe the 3.11.0
+    # artefact, and retires with the next release commit; the readiness rows are dated readings and stay.
+    ('RELEASE_NOTES.md',
+     '# Forty-five adapters, all harness-verified',
+     "the 3.11.0 notes describe the 3.11.0 artefact, a roster of forty-five, beside the rows marked post-3.11.0; a reading of the released tree, which the release round that rewrites the notes retires"),
+    ('docs/soif-part1-release-readiness.md',
+     '`manifests --check` for the forty-five shipped adapters, the support-matrix and current-contracts checks',
+     "the 3.11.0 readiness report's reading of the release tree it certified, when the roster was forty-five; a dated certification, kept as written"),
     ('docs/soif-part1-release-readiness.md',
      '`manifests --check` for the forty shipped adapters, the support-matrix and current-contracts checks',
      "the 3.10.0 readiness report's reading of the release tree it certified, when the roster was forty; a dated certification, kept as written"),

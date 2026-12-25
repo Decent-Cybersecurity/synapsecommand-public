@@ -1,0 +1,116 @@
+{
+  "AIXM-Snapshot": {
+    "@version": "4.5-r2",
+    "@origin": "XZZ EXERCISE",
+    "@created": "2026-02-20T08:30:00Z",
+    "@effective": "2026-03-19T00:00:00Z",
+    "members": [
+      {
+        "Ahp": {
+          "AhpUid": {
+            "@mid": "4500010",
+            "codeId": "XZZA"
+          },
+          "OrgUid": {
+            "txtName": "XZZ EXERCISE AUTHORITY"
+          },
+          "txtName": "EXERCISE AERODROME",
+          "codeIcao": "XZZA",
+          "codeIata": "XZA",
+          "codeType": "AD",
+          "geoLat": "565500N",
+          "geoLong": "0235800E",
+          "codeDatum": "WGE",
+          "valGeoAccuracy": "30",
+          "uomGeoAccuracy": "M",
+          "valElev": "36",
+          "valGeoidUndulation": "70",
+          "uomDistVer": "FT",
+          "txtNameCitySer": "EXERCISE CITY",
+          "valMagVar": "8.5",
+          "dateMagVar": "2025",
+          "valMagVarChg": "0.2",
+          "valTransitionAlt": "5000",
+          "uomTransitionAlt": "FT",
+          "Aht": {
+            "codeWorkHr": "H24"
+          }
+        }
+      },
+      {
+        "Rwy": {
+          "RwyUid": {
+            "AhpUid": {
+              "codeId": "XZZA"
+            },
+            "txtDesig": "09/27"
+          },
+          "valLen": "2550",
+          "valWid": "45",
+          "uomDimRwy": "M",
+          "codeComposition": "ASPH",
+          "codePreparation": "GROOVED",
+          "codeCondSfc": "GOOD",
+          "codeSts": "CLSD"
+        }
+      },
+      {
+        "Rwy": {
+          "RwyUid": {
+            "AhpUid": {
+              "codeId": "XZZA"
+            },
+            "txtDesig": "18/36"
+          },
+          "codeComposition": "GRASS"
+        }
+      },
+      {
+        "Rdn": {
+          "RdnUid": {
+            "RwyUid": {
+              "AhpUid": {
+                "codeId": "XZZA"
+              },
+              "txtDesig": "09/27"
+            },
+            "txtDesig": "09"
+          },
+          "geoLat": "565500.12N",
+          "geoLong": "0235600.34E",
+          "valTrueBrg": "090.5",
+          "valMagBrg": "082",
+          "valElevTdz": "34",
+          "uomElevTdz": "FT"
+        }
+      },
+      {
+        "Rdn": {
+          "RdnUid": {
+            "RwyUid": {
+              "AhpUid": {
+                "codeId": "XZZA"
+              },
+              "txtDesig": "09/27"
+            },
+            "txtDesig": "27"
+          }
+        }
+      },
+      {
+        "Ahp": {
+          "AhpUid": {
+            "codeId": "XZZB"
+          },
+          "OrgUid": {
+            "txtName": "XZZ EXERCISE AUTHORITY"
+          },
+          "txtName": "EXERCISE HELIPORT",
+          "codeType": "HP",
+          "geoLat": "5700N",
+          "geoLong": "02400E"
+        }
+      }
+    ]
+  }
+}

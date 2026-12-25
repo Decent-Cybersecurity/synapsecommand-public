@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: an obstacle in WGS-84 and one in an unknown datum -->
+<AIXM-Snapshot version="4.5-r2" origin="XZZ EXERCISE" created="2026-02-20T08:30:00Z" effective="2026-03-19T00:00:00Z">
+  <Obs>
+    <ObsUid>
+      <geoLat>565612.5N</geoLat>
+      <geoLong>0235712.5E</geoLong>
+    </ObsUid>
+    <txtName>EXERCISE MAST</txtName>
+    <txtDescrType>MAST</txtDescrType>
+    <codeGroup>N</codeGroup>
+    <codeLgt>Y</codeLgt>
+    <txtDescrLgt>Red, steady</txtDescrLgt>
+    <codeDatum>WGE</codeDatum>
+    <valElev>412.5</valElev>
+    <valElevAccuracy>3</valElevAccuracy>
+    <valHgt>376</valHgt>
+    <uomDistVer>FT</uomDistVer>
+  </Obs>
+  <Obs>
+    <ObsUid>
+      x<geoLat>5657N</geoLat>
+      <geoLong>02359E</geoLong>
+    </ObsUid>
+    <txtDescrType>CHIMNEY</txtDescrType>
+    <codeGroup>Y</codeGroup>
+    <codeLgt>N</codeLgt>
+    <codeDatum>U</codeDatum>
+    <valElev>80</valElev>
+    <uomDistVer>M</uomDistVer>
+  </Obs>
+</AIXM-Snapshot>

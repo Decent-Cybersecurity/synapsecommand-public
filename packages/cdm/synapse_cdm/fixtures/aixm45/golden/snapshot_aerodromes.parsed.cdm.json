@@ -1,0 +1,672 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "aerodrome": {
+          "city_served": "EXERCISE CITY",
+          "code_id": "XZZA",
+          "code_type": "AD",
+          "elevation": {
+            "geoid_undulation": 70.0,
+            "uom": "FT",
+            "value": 36.0
+          },
+          "iata": "XZA",
+          "icao": "XZZA",
+          "magnetic_variation": {
+            "annual_change": 0.2,
+            "value": 8.5,
+            "year": "2025"
+          },
+          "name": "EXERCISE AERODROME",
+          "point": {
+            "accuracy": {
+              "uom": "M",
+              "value": 30.0
+            },
+            "datum": "WGE",
+            "geo_lat": "565500N",
+            "geo_long": "0235800E",
+            "latitude": 56.916666666666664,
+            "longitude": 23.966666666666665
+          },
+          "transition_altitude": {
+            "uom": "FT",
+            "value": 5000.0
+          },
+          "working_hours": {
+            "code": "H24",
+            "timesheets": []
+          }
+        },
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Ahp",
+        "key": {
+          "codeId": "XZZA"
+        },
+        "mid": "4500010",
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Org",
+            "entity_id": "e518f108-3376-51be-b68a-a927e7f17d21",
+            "key": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "role": "OrgUid"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "dbc276c4-57ea-5c7a-b918-eefffe7b4a9b",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 56.916666666666664,
+      "lon": 23.966666666666665,
+      "position_source": "MANUAL",
+      "vertical": {
+        "reference": "MSL",
+        "uncertainty": null,
+        "unit": "ft",
+        "value": 36.0
+      }
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "document": {
+          "@created": "2026-02-20T08:30:00Z",
+          "@effective": "2026-03-19T00:00:00Z",
+          "@origin": "XZZ EXERCISE",
+          "@version": "4.5-r2"
+        },
+        "member": {
+          "Ahp": {
+            "AhpUid": {
+              "@mid": "4500010",
+              "codeId": "XZZA"
+            },
+            "Aht": {
+              "codeWorkHr": "H24"
+            },
+            "OrgUid": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "codeDatum": "WGE",
+            "codeIata": "XZA",
+            "codeIcao": "XZZA",
+            "codeType": "AD",
+            "dateMagVar": "2025",
+            "geoLat": "565500N",
+            "geoLong": "0235800E",
+            "txtName": "EXERCISE AERODROME",
+            "txtNameCitySer": "EXERCISE CITY",
+            "uomDistVer": "FT",
+            "uomGeoAccuracy": "M",
+            "uomTransitionAlt": "FT",
+            "valElev": "36",
+            "valGeoAccuracy": "30",
+            "valGeoidUndulation": "70",
+            "valMagVar": "8.5",
+            "valMagVarChg": "0.2",
+            "valTransitionAlt": "5000"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": "4500010",
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends",
+        "position is the stated coordinate pair, stated in WGS-84, as decimal degrees",
+        "position.vertical is the stated elevation above mean sea level"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Ahp:{\"codeId\":\"XZZA\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Rwy",
+        "key": {
+          "AhpUid": {
+            "codeId": "XZZA"
+          },
+          "txtDesig": "09/27"
+        },
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Ahp",
+            "entity_id": "dbc276c4-57ea-5c7a-b918-eefffe7b4a9b",
+            "key": {
+              "codeId": "XZZA"
+            },
+            "role": "AhpUid"
+          }
+        ],
+        "runway": {
+          "composition": "ASPH",
+          "condition": "GOOD",
+          "designator": "09/27",
+          "length": {
+            "uom": "M",
+            "value": 2550.0
+          },
+          "preparation": "GROOVED",
+          "state": "CLSD",
+          "width": {
+            "uom": "M",
+            "value": 45.0
+          }
+        }
+      }
+    },
+    "confidence": null,
+    "entity_id": "451f42e4-a95b-5a49-a10a-0b8b57a81ec8",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Rwy": {
+            "RwyUid": {
+              "AhpUid": {
+                "codeId": "XZZA"
+              },
+              "txtDesig": "09/27"
+            },
+            "codeComposition": "ASPH",
+            "codeCondSfc": "GOOD",
+            "codePreparation": "GROOVED",
+            "codeSts": "CLSD",
+            "uomDimRwy": "M",
+            "valLen": "2550",
+            "valWid": "45"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 1,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Rwy:{\"AhpUid\":{\"codeId\":\"XZZA\"},\"txtDesig\":\"09/27\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": {
+      "attributes": {},
+      "namespace": "AIXM 4.5 codeStsSfc",
+      "since": null,
+      "state": "CLSD"
+    },
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Rwy",
+        "key": {
+          "AhpUid": {
+            "codeId": "XZZA"
+          },
+          "txtDesig": "18/36"
+        },
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Ahp",
+            "entity_id": "dbc276c4-57ea-5c7a-b918-eefffe7b4a9b",
+            "key": {
+              "codeId": "XZZA"
+            },
+            "role": "AhpUid"
+          }
+        ],
+        "runway": {
+          "composition": "GRASS",
+          "designator": "18/36"
+        }
+      }
+    },
+    "confidence": null,
+    "entity_id": "c25dfc2e-a7ea-5d7a-9fb2-8884aadf4e76",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Rwy": {
+            "RwyUid": {
+              "AhpUid": {
+                "codeId": "XZZA"
+              },
+              "txtDesig": "18/36"
+            },
+            "codeComposition": "GRASS"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 2,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Rwy:{\"AhpUid\":{\"codeId\":\"XZZA\"},\"txtDesig\":\"18/36\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Rdn",
+        "key": {
+          "RwyUid": {
+            "AhpUid": {
+              "codeId": "XZZA"
+            },
+            "txtDesig": "09/27"
+          },
+          "txtDesig": "09"
+        },
+        "no_position": "no-datum",
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Rwy",
+            "entity_id": "451f42e4-a95b-5a49-a10a-0b8b57a81ec8",
+            "key": {
+              "AhpUid": {
+                "codeId": "XZZA"
+              },
+              "txtDesig": "09/27"
+            },
+            "role": "RwyUid"
+          }
+        ],
+        "runway_direction": {
+          "designator": "09",
+          "magnetic_bearing": 82.0,
+          "threshold": {
+            "geo_lat": "565500.12N",
+            "geo_long": "0235600.34E",
+            "latitude": 56.9167,
+            "longitude": 23.933427777777776
+          },
+          "touchdown_zone_elevation": {
+            "uom": "FT",
+            "value": 34.0
+          },
+          "true_bearing": 90.5
+        }
+      }
+    },
+    "confidence": null,
+    "entity_id": "85ba1591-2b61-5a18-9167-0052399163ee",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Rdn": {
+            "RdnUid": {
+              "RwyUid": {
+                "AhpUid": {
+                  "codeId": "XZZA"
+                },
+                "txtDesig": "09/27"
+              },
+              "txtDesig": "09"
+            },
+            "geoLat": "565500.12N",
+            "geoLong": "0235600.34E",
+            "uomElevTdz": "FT",
+            "valElevTdz": "34",
+            "valMagBrg": "082",
+            "valTrueBrg": "090.5"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 3,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Rdn:{\"RwyUid\":{\"AhpUid\":{\"codeId\":\"XZZA\"},\"txtDesig\":\"09/27\"},\"txtDesig\":\"09\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Rdn",
+        "key": {
+          "RwyUid": {
+            "AhpUid": {
+              "codeId": "XZZA"
+            },
+            "txtDesig": "09/27"
+          },
+          "txtDesig": "27"
+        },
+        "no_position": "no-coordinates",
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Rwy",
+            "entity_id": "451f42e4-a95b-5a49-a10a-0b8b57a81ec8",
+            "key": {
+              "AhpUid": {
+                "codeId": "XZZA"
+              },
+              "txtDesig": "09/27"
+            },
+            "role": "RwyUid"
+          }
+        ],
+        "runway_direction": {
+          "designator": "27"
+        }
+      }
+    },
+    "confidence": null,
+    "entity_id": "f2e07563-ed4b-5e5a-83b8-f4f73de34f95",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Rdn": {
+            "RdnUid": {
+              "RwyUid": {
+                "AhpUid": {
+                  "codeId": "XZZA"
+                },
+                "txtDesig": "09/27"
+              },
+              "txtDesig": "27"
+            }
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 4,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Rdn:{\"RwyUid\":{\"AhpUid\":{\"codeId\":\"XZZA\"},\"txtDesig\":\"09/27\"},\"txtDesig\":\"27\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "aerodrome": {
+          "code_id": "XZZB",
+          "code_type": "HP",
+          "name": "EXERCISE HELIPORT",
+          "point": {
+            "geo_lat": "5700N",
+            "geo_long": "02400E",
+            "latitude": 57.0,
+            "longitude": 24.0
+          }
+        },
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Ahp",
+        "key": {
+          "codeId": "XZZB"
+        },
+        "no_position": "no-datum",
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Org",
+            "entity_id": "e518f108-3376-51be-b68a-a927e7f17d21",
+            "key": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "role": "OrgUid"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "d6122e60-9261-508f-b2f9-47ebb973324a",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Ahp": {
+            "AhpUid": {
+              "codeId": "XZZB"
+            },
+            "OrgUid": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "codeType": "HP",
+            "geoLat": "5700N",
+            "geoLong": "02400E",
+            "txtName": "EXERCISE HELIPORT"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 5,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Ahp:{\"codeId\":\"XZZB\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  }
+]

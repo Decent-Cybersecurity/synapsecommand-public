@@ -1,0 +1,110 @@
+{
+  "AIXM-update": {
+    "@version": "4.5-r2",
+    "@origin": "XZZ EXERCISE",
+    "@created": "2026-02-20T08:30:00Z",
+    "@effective": "2026-03-19T02:00:00+02:00",
+    "@number": "17",
+    "@use_chg": "1",
+    "groups": [
+      {
+        "@Name": "XZZ-2026-03",
+        "@SubName": "1",
+        "@Reason": "Runway works"
+      },
+      {}
+    ],
+    "members": [
+      {
+        "change": "New",
+        "group": "0",
+        "Obs": {
+          "ObsUid": {
+            "geoLat": "565700N",
+            "geoLong": "0235800E"
+          },
+          "txtDescrType": "CRANE",
+          "codeGroup": "N",
+          "codeLgt": "Y",
+          "codeDatum": "WGE",
+          "valElev": "65",
+          "uomDistVer": "M"
+        }
+      },
+      {
+        "change": "Changed",
+        "group": "0",
+        "Rwy": {
+          "RwyUid": {
+            "AhpUid": {
+              "codeId": "XZZA"
+            },
+            "txtDesig": "09/27"
+          },
+          "valLen": "2550",
+          "valWid": "45",
+          "uomDimRwy": "M",
+          "codeSts": {
+            "@chg": "1",
+            "#text": "WIP"
+          }
+        }
+      },
+      {
+        "change": "Changed",
+        "group": "1",
+        "VorUid": {
+          "@mid": "4500020",
+          "codeId": "XZA",
+          "geoLat": "564500N",
+          "geoLong": "0210000E"
+        },
+        "Vor": {
+          "VorUid": {
+            "@mid": "4500020",
+            "codeId": "XZA",
+            "geoLat": {
+              "@chg": "1",
+              "#text": "564512N"
+            },
+            "geoLong": "0210000E"
+          },
+          "OrgUid": {
+            "txtName": "XZZ EXERCISE AUTHORITY"
+          },
+          "codeType": "DVOR",
+          "valFreq": "113.25",
+          "uomFreq": "MHZ",
+          "codeTypeNorth": "MAG",
+          "codeDatum": "WGE"
+        }
+      },
+      {
+        "change": "Withdrawn",
+        "group": "1",
+        "NdbUid": {
+          "codeId": "XZB",
+          "geoLat": "571500N",
+          "geoLong": "0224500E"
+        }
+      },
+      {
+        "change": "Withdrawn",
+        "group": "1",
+        "AbdUid": {
+          "AseUid": {
+            "codeType": "D",
+            "codeId": "XZZA3"
+          }
+        }
+      },
+      {
+        "change": "Withdrawn",
+        "group": "1",
+        "OrgUid": {
+          "txtName": "XZZ FORMER AUTHORITY"
+        }
+      }
+    ]
+  }
+}

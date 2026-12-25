@@ -1,0 +1,195 @@
+{
+  "adapter": {
+    "adapter_version": "1.0.0",
+    "binding": "standard-encoding",
+    "capabilities": {
+      "directions_exercised": [
+        "ingest"
+      ],
+      "limits": {
+        "absent_because": {
+          "max_decompressed_bytes": "this adapter inflates nothing: a compressed document is unwrapped by the host under its own bounds before it is handed over",
+          "max_parse_seconds": "no wall-clock bound is enforced by this adapter; the conformance suite's parser worker kills a decode that overruns its deadline, and the byte, depth and element bounds make every walk in this module linear in a bounded input"
+        },
+        "declared_because": {
+          "max_depth": {
+            "enforced_at": "`secure_xml.parse` counts the depth in expat's StartElementHandler and refuses on the element that crosses the bound; a parsed twin (a dict) is held to it by the base class's `enforce_depth_bound` before `to_cdm` runs",
+            "kind": "implementation_cap",
+            "source": "AIXM 4.5 states no maximum nesting. The key of an ILS inside an update sits 9 elements deep; 32 (`MAX_DEPTH`) is more than three times that. This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_aixm45_adapter.py::test_a_document_past_the_depth_bound_is_refused"
+          },
+          "max_input_bytes": {
+            "enforced_at": "`Adapter.__init_subclass__` wraps this class's own `to_cdm` with `enforce_input_bound` at class-definition time, and `secure_xml.parse` reads the same bound off the octets before it creates a parser",
+            "kind": "implementation_cap",
+            "source": "AIXM 4.5 states no maximum document size. 16 MiB (`MAX_INPUT_BYTES`, `adapters/aixm45.py`) is the bound of the family's 5.1.1 adapter. This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_input_bounds.py::test_every_adapter_refuses_one_octet_over_its_declared_bound"
+          },
+          "max_objects": {
+            "enforced_at": "`Aixm45Adapter.to_cdm` counts the features of the document and refuses (`too-many-features`) before any object is built",
+            "kind": "implementation_cap",
+            "source": "One Entity for each of at most 20 000 features (`MAX_FEATURES`, the family's bound on time slices), and at most one PlanObject for each of them. A second cap the manifest has no field for stands beside it: `MAX_ELEMENTS` (500 000), refused by `secure_xml.parse`. This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_aixm45_adapter.py::test_the_feature_bound"
+          }
+        },
+        "max_decompressed_bytes": null,
+        "max_depth": 32,
+        "max_input_bytes": 16777216,
+        "max_objects": 40000,
+        "max_parse_seconds": null
+      },
+      "message_types": [
+        "AIXM-Snapshot: one Entity per feature element, and one CONTROL_MEASURE PlanObject per airspace border whose every vertex is stated in WGS-84 on a straight path",
+        "AIXM-update: the same for each New and Changed feature, and one Entity that ends for each Withdrawn one"
+      ],
+      "unknown_fields": "preserved",
+      "unknown_fields_basis": "each Entity holds its feature element verbatim in its structured residual (`residual.data.member`), and the first one holds the document's own attributes, its groups and any key a parsed twin holds beside its root element, so an attribute or an element this module does not type is carried",
+      "wire": true
+    },
+    "claim_external_system": null,
+    "claim_status": "VERIFIED",
+    "constituents": [],
+    "direction": "ingest",
+    "evidence": {
+      "available": false
+    },
+    "format": {
+      "name": "AIXM",
+      "version": "4.5-r2"
+    },
+    "id": "aixm45",
+    "license_class": "OPEN",
+    "limitations": [
+      {
+        "id": "features-in-scope",
+        "notes": null,
+        "severity": null,
+        "summary": "typed reading covers the airspace, its border, derived geometry and corridor, the aerodrome, the runway and its directions, the navigation aids and the obstacle; every other feature is an UNKNOWN Entity with its identity and its element in the residual",
+        "unsupported_paths": []
+      },
+      {
+        "id": "release-4-5-only",
+        "notes": null,
+        "severity": null,
+        "summary": "a document whose `version` is not 4.5, 4.5-r1 or 4.5-r2 is refused, and so is a root element spelled AIXM-Update, which the schema does not define",
+        "unsupported_paths": []
+      },
+      {
+        "id": "wgs-84-only",
+        "notes": null,
+        "severity": null,
+        "summary": "no datum is converted: a feature stated in another datum, or without one, has typed coordinates and no CDM position",
+        "unsupported_paths": []
+      },
+      {
+        "id": "runway-direction-has-no-position",
+        "notes": null,
+        "severity": null,
+        "summary": "AIXM 4.5 has no datum element for a runway direction, so its threshold is typed and never a CDM position",
+        "unsupported_paths": []
+      },
+      {
+        "id": "border-drawn-only-from-straight-paths",
+        "notes": null,
+        "severity": null,
+        "summary": "a border with a circle, an arc, a stretch of a geographical border or a vertex in another datum is typed and not drawn; `not_drawn` states the reason and nothing is approximated",
+        "unsupported_paths": []
+      },
+      {
+        "id": "antimeridian-not-split",
+        "notes": null,
+        "severity": null,
+        "summary": "a border across the 180 degree meridian is typed and not drawn",
+        "unsupported_paths": []
+      },
+      {
+        "id": "derived-geometry-not-computed",
+        "notes": null,
+        "severity": null,
+        "summary": "an airspace defined by operations on others, by another one's extent or by a corridor is typed and not drawn",
+        "unsupported_paths": []
+      },
+      {
+        "id": "limits-from-the-same-document",
+        "notes": null,
+        "severity": null,
+        "summary": "an area has vertical limits only when the document also states its airspace feature; an update that states the border alone makes an area without them",
+        "unsupported_paths": []
+      },
+      {
+        "id": "vertical-references",
+        "notes": null,
+        "severity": null,
+        "summary": "a limit in standard metres, or against QFE, QNH or OTHER, has no counterpart in the CDM and is typed, not projected",
+        "unsupported_paths": []
+      },
+      {
+        "id": "no-start-of-validity-in-a-snapshot",
+        "notes": null,
+        "severity": null,
+        "summary": "a snapshot does not state when a version began: `valid_from` is the instant the snapshot was selected for",
+        "unsupported_paths": []
+      },
+      {
+        "id": "zone-stated-by-the-caller",
+        "notes": null,
+        "severity": null,
+        "summary": "the schema does not require a time zone: a document without one is refused unless the caller states it with `Aixm45Adapter(zone=ZoneBasis(offset, basis))`",
+        "unsupported_paths": []
+      },
+      {
+        "id": "identity-is-the-natural-key",
+        "notes": null,
+        "severity": null,
+        "summary": "a feature is keyed on its natural key as written, so a coordinate in a key written with another precision makes another id; a changed key is linked by `previous_entity_id`",
+        "unsupported_paths": []
+      },
+      {
+        "id": "updates-not-merged",
+        "notes": null,
+        "severity": null,
+        "summary": "each document is translated alone: a withdrawal ends its own feature and removes no earlier object, and a correction to pending data is not recognised as one",
+        "unsupported_paths": []
+      },
+      {
+        "id": "schema-not-run",
+        "notes": null,
+        "severity": null,
+        "summary": "the XML Schema is not run at translation time: only the items this adapter reads are checked",
+        "unsupported_paths": []
+      },
+      {
+        "id": "synthetic-fixtures-only",
+        "notes": null,
+        "severity": null,
+        "summary": "every fixture is synthetic, written from the pinned schema; the publisher's examples prove the schema closure outside the repository and are not part of it",
+        "unsupported_paths": []
+      },
+      {
+        "id": "evidence-availability",
+        "notes": null,
+        "severity": null,
+        "summary": "the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false until a published distribution carries this adapter",
+        "unsupported_paths": []
+      }
+    ],
+    "limitations_empty_reason": null,
+    "maturity": {
+      "basis": "L3 PROVENANCE VERIFIED, from evidence that runs today: `python -m synapse_cdm.harness --adapter aixm45` reports translate, schema, provenance, lossless (basis: ledger, MAPPINGS declared, no LOST leaf) and golden PASS on every fixture, and every fixture validates against the pinned AIXM 4.5 schema closure where the environment holds it (BLOCKED, never passed, where it does not). Every fixture is synthetic. L4 is NOT declared: the adapter is ingest-only, so the roundtrip check is inapplicable rather than passed, and a rung passed vacuously is not a rung declared.",
+      "external_exercise": null,
+      "level": "L3"
+    },
+    "name": "AIXM 4.5 snapshot and update translator",
+    "payload_adapter": null,
+    "profiles": [],
+    "residual": "structured"
+  },
+  "api": {
+    "version": "3"
+  },
+  "cdm": {
+    "schema_version": "3.2.0",
+    "supported": "3.x"
+  },
+  "manifest_schema_version": "2.1.0",
+  "schema_id": "synapse.adapter-manifest/v1"
+}

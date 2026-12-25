@@ -1,0 +1,42 @@
+{
+  "AIXM-Snapshot": {
+    "@version": "4.5-r2",
+    "@origin": "XZZ EXERCISE",
+    "@created": "2026-02-20T08:30:00Z",
+    "@effective": "2026-03-19T00:00:00Z",
+    "members": [
+      {
+        "Obs": {
+          "ObsUid": {
+            "geoLat": "565612.5N",
+            "geoLong": "0235712.5E"
+          },
+          "txtName": "EXERCISE MAST",
+          "txtDescrType": "MAST",
+          "codeGroup": "N",
+          "codeLgt": "Y",
+          "txtDescrLgt": "Red, steady",
+          "codeDatum": "WGE",
+          "valElev": "412.5",
+          "valElevAccuracy": "3",
+          "valHgt": "376",
+          "uomDistVer": "FT"
+        }
+      },
+      {
+        "Obs": {
+          "ObsUid": {
+            "geoLat": "5657N",
+            "geoLong": "02359E"
+          },
+          "txtDescrType": "CHIMNEY",
+          "codeGroup": "Y",
+          "codeLgt": "N",
+          "codeDatum": "U",
+          "valElev": "80",
+          "uomDistVer": "M"
+        }
+      }
+    ]
+  }
+}

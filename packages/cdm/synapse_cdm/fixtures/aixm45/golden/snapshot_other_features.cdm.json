@@ -1,0 +1,237 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Org",
+        "key": {
+          "txtName": "XZZ EXERCISE AUTHORITY"
+        },
+        "reading": "identity",
+        "references": []
+      }
+    },
+    "confidence": null,
+    "entity_id": "e518f108-3376-51be-b68a-a927e7f17d21",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "document": {
+          "@created": "2026-02-20T08:30:00Z",
+          "@effective": "2026-03-19T00:00:00Z",
+          "@origin": "XZZ EXERCISE",
+          "@version": "4.5-r2"
+        },
+        "member": {
+          "Org": {
+            "OrgUid": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "codeType": "S"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Org:{\"txtName\":\"XZZ EXERCISE AUTHORITY\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Dpn",
+        "key": {
+          "codeId": "XZZAA",
+          "geoLat": "573000N",
+          "geoLong": "0220000E"
+        },
+        "reading": "identity",
+        "references": []
+      }
+    },
+    "confidence": null,
+    "entity_id": "32c393f8-714a-5e11-a31f-8fbf96c99010",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Dpn": {
+            "DpnUid": {
+              "codeId": "XZZAA",
+              "geoLat": "573000N",
+              "geoLong": "0220000E"
+            },
+            "codeDatum": "WGE",
+            "codeType": "ICAO"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 1,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Dpn:{\"codeId\":\"XZZAA\",\"geoLat\":\"573000N\",\"geoLong\":\"0220000E\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Gbr",
+        "key": {
+          "txtName": "EXERCISE BORDER"
+        },
+        "reading": "identity",
+        "references": []
+      }
+    },
+    "confidence": null,
+    "entity_id": "4ee925b5-0d9c-53d2-935d-21fe593dba18",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Gbr": {
+            "GbrUid": {
+              "txtName": "EXERCISE BORDER"
+            },
+            "Gbv": [
+              {
+                "codeDatum": "WGE",
+                "codeType": "GRC",
+                "geoLat": "565000N",
+                "geoLong": "0232000E"
+              },
+              {
+                "codeDatum": "WGE",
+                "codeType": "GRC",
+                "geoLat": "571000N",
+                "geoLong": "0233000E"
+              }
+            ],
+            "codeType": "CS"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 2,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Gbr:{\"txtName\":\"EXERCISE BORDER\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  }
+]

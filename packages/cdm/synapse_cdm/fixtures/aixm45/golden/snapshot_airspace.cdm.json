@@ -1,0 +1,848 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "airspace": {
+          "activation": {
+            "code": "TIMSH",
+            "remark": "Activated by the exercise authority.",
+            "timesheets": [
+              {
+                "day": "MOFRI",
+                "end_combination": "E",
+                "end_event": "SS",
+                "end_event_offset": "-30",
+                "start_time": "06:00",
+                "time_reference": "UTCW",
+                "valid_from": "01-03",
+                "valid_until": "31-10"
+              }
+            ]
+          },
+          "activity": "EXERCISE",
+          "code_id": "XZZA1",
+          "code_type": "R",
+          "lower": {
+            "cdm": {
+              "reference": "AGL",
+              "unit": "ft",
+              "value": 0.0
+            },
+            "code": "HEI",
+            "kind": "numeric",
+            "uom": "FT",
+            "value": 0.0
+          },
+          "military": "MIL",
+          "name": "EXERCISE AREA ONE",
+          "upper": {
+            "cdm": {
+              "reference": "FL",
+              "unit": "FL",
+              "value": 195.0
+            },
+            "code": "STD",
+            "kind": "numeric",
+            "uom": "FL",
+            "value": 195.0
+          }
+        },
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Ase",
+        "key": {
+          "codeId": "XZZA1",
+          "codeType": "R"
+        },
+        "mid": "4500001",
+        "reading": "typed",
+        "references": []
+      }
+    },
+    "confidence": null,
+    "entity_id": "0b09efd7-c728-5b10-bc69-38770df1c0df",
+    "entity_type": "OVERLAY_OBJECT",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "document": {
+          "@created": "2026-02-20T08:30:00Z",
+          "@effective": "2026-03-19T00:00:00Z",
+          "@origin": "XZZ EXERCISE",
+          "@version": "4.5-r2"
+        },
+        "member": {
+          "Ase": {
+            "AseUid": {
+              "@mid": "4500001",
+              "codeId": "XZZA1",
+              "codeType": "R"
+            },
+            "Att": {
+              "Timsh": [
+                {
+                  "codeCombTil": "E",
+                  "codeDay": "MOFRI",
+                  "codeEventTil": "SS",
+                  "codeTimeRef": "UTCW",
+                  "dateValidTil": "31-10",
+                  "dateValidWef": "01-03",
+                  "timeRelEventTil": "-30",
+                  "timeWef": "06:00"
+                }
+              ],
+              "codeWorkHr": "TIMSH",
+              "txtRmkWorkHr": "Activated by the exercise authority."
+            },
+            "codeActivity": "EXERCISE",
+            "codeDistVerLower": "HEI",
+            "codeDistVerUpper": "STD",
+            "codeMil": "MIL",
+            "txtName": "EXERCISE AREA ONE",
+            "uomDistVerLower": "FT",
+            "uomDistVerUpper": "FL",
+            "valDistVerLower": "0",
+            "valDistVerUpper": "195"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": "4500001",
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Ase:{\"codeId\":\"XZZA1\",\"codeType\":\"R\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "border": {
+          "limits_from": "this-document",
+          "plan_object_id": "bf949cd0-f10a-5afe-9da4-49e975729b69",
+          "vertices": [
+            {
+              "path": "GRC",
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "570000N",
+                "geo_long": "0213000E",
+                "latitude": 57.0,
+                "longitude": 21.5
+              },
+              "references": []
+            },
+            {
+              "path": "GRC",
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "570000.5N",
+                "geo_long": "0221500.25E",
+                "latitude": 57.00013888888889,
+                "longitude": 22.250069444444446
+              },
+              "references": []
+            },
+            {
+              "path": "RHL",
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "5724N",
+                "geo_long": "02215E",
+                "latitude": 57.4,
+                "longitude": 22.25
+              },
+              "references": []
+            },
+            {
+              "path": "GRC",
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "57.4N",
+                "geo_long": "021.5E",
+                "latitude": 57.4,
+                "longitude": 21.5
+              },
+              "references": []
+            }
+          ]
+        },
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Abd",
+        "key": {
+          "AseUid": {
+            "codeId": "XZZA1",
+            "codeType": "R"
+          }
+        },
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Ase",
+            "entity_id": "0b09efd7-c728-5b10-bc69-38770df1c0df",
+            "key": {
+              "codeId": "XZZA1",
+              "codeType": "R"
+            },
+            "role": "AseUid"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "d192e7b8-df84-5d3b-b8df-f36991e877fc",
+    "entity_type": "OVERLAY_OBJECT",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Abd": {
+            "AbdUid": {
+              "AseUid": {
+                "codeId": "XZZA1",
+                "codeType": "R"
+              }
+            },
+            "Avx": [
+              {
+                "codeDatum": "WGE",
+                "codeType": "GRC",
+                "geoLat": "570000N",
+                "geoLong": "0213000E"
+              },
+              {
+                "codeDatum": "WGE",
+                "codeType": "GRC",
+                "geoLat": "570000.5N",
+                "geoLong": "0221500.25E"
+              },
+              {
+                "codeDatum": "WGE",
+                "codeType": "RHL",
+                "geoLat": "5724N",
+                "geoLong": "02215E"
+              },
+              {
+                "codeDatum": "WGE",
+                "codeType": "GRC",
+                "geoLat": "57.4N",
+                "geoLong": "021.5E"
+              }
+            ]
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 1,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Abd:{\"AseUid\":{\"codeId\":\"XZZA1\",\"codeType\":\"R\"}}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "airspace": {
+          "airspace_class": "D",
+          "code_id": "XZZA2",
+          "code_type": "TMA",
+          "lower": {
+            "cdm": {
+              "reference": "MSL",
+              "unit": "ft",
+              "value": 1500.0
+            },
+            "code": "ALT",
+            "kind": "numeric",
+            "uom": "FT",
+            "value": 1500.0
+          },
+          "minimum": {
+            "cdm": {
+              "reference": "AGL",
+              "unit": "ft",
+              "value": 1000.0
+            },
+            "code": "HEI",
+            "kind": "numeric",
+            "uom": "FT",
+            "value": 1000.0
+          },
+          "name": "EXERCISE TMA",
+          "upper": {
+            "code": "STD",
+            "kind": "unlimited",
+            "not_projected": "FL 999 STD is the model's way to state no upper limit",
+            "uom": "FL",
+            "value": 999.0
+          }
+        },
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Ase",
+        "key": {
+          "codeId": "XZZA2",
+          "codeType": "TMA"
+        },
+        "reading": "typed",
+        "references": []
+      }
+    },
+    "confidence": null,
+    "entity_id": "5a524756-d02e-5b4d-aefa-8f961e07b32f",
+    "entity_type": "OVERLAY_OBJECT",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Ase": {
+            "AseUid": {
+              "codeId": "XZZA2",
+              "codeType": "TMA"
+            },
+            "codeClass": "D",
+            "codeDistVerLower": "ALT",
+            "codeDistVerMnm": "HEI",
+            "codeDistVerUpper": "STD",
+            "txtName": "EXERCISE TMA",
+            "uomDistVerLower": "FT",
+            "uomDistVerMnm": "FT",
+            "uomDistVerUpper": "FL",
+            "valDistVerLower": "1500",
+            "valDistVerMnm": "1000",
+            "valDistVerUpper": "999"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 2,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Ase:{\"codeId\":\"XZZA2\",\"codeType\":\"TMA\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "border": {
+          "limits_from": "this-document",
+          "plan_object_id": "badcfc3c-56e2-51db-98fb-ea19c52f47fd",
+          "vertices": [
+            {
+              "path": "GRC",
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "573000N",
+                "geo_long": "0223000E",
+                "latitude": 57.5,
+                "longitude": 22.5
+              },
+              "references": []
+            },
+            {
+              "path": "GRC",
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "580000N",
+                "geo_long": "0223000E",
+                "latitude": 58.0,
+                "longitude": 22.5
+              },
+              "references": []
+            },
+            {
+              "path": "GRC",
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "580000N",
+                "geo_long": "0233000E",
+                "latitude": 58.0,
+                "longitude": 23.5
+              },
+              "references": []
+            },
+            {
+              "path": "GRC",
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "573000N",
+                "geo_long": "0223000E",
+                "latitude": 57.5,
+                "longitude": 22.5
+              },
+              "references": []
+            }
+          ]
+        },
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Abd",
+        "key": {
+          "AseUid": {
+            "codeId": "XZZA2",
+            "codeType": "TMA"
+          }
+        },
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Ase",
+            "entity_id": "5a524756-d02e-5b4d-aefa-8f961e07b32f",
+            "key": {
+              "codeId": "XZZA2",
+              "codeType": "TMA"
+            },
+            "role": "AseUid"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "ce1c42f7-aaf9-5f8c-8ed3-6bc80e5fef2c",
+    "entity_type": "OVERLAY_OBJECT",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Abd": {
+            "AbdUid": {
+              "AseUid": {
+                "codeId": "XZZA2",
+                "codeType": "TMA"
+              }
+            },
+            "Avx": [
+              {
+                "codeDatum": "WGE",
+                "codeType": "GRC",
+                "geoLat": "573000N",
+                "geoLong": "0223000E"
+              },
+              {
+                "codeDatum": "WGE",
+                "codeType": "GRC",
+                "geoLat": "580000N",
+                "geoLong": "0223000E"
+              },
+              {
+                "codeDatum": "WGE",
+                "codeType": "GRC",
+                "geoLat": "580000N",
+                "geoLong": "0233000E"
+              },
+              {
+                "codeDatum": "WGE",
+                "codeType": "GRC",
+                "geoLat": "573000N",
+                "geoLong": "0223000E"
+              }
+            ]
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 3,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Abd:{\"AseUid\":{\"codeId\":\"XZZA2\",\"codeType\":\"TMA\"}}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "area": {
+      "bounds": null,
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              21.5,
+              57.0
+            ],
+            [
+              22.250069444444446,
+              57.00013888888889
+            ],
+            [
+              22.25,
+              57.4
+            ],
+            [
+              21.5,
+              57.4
+            ],
+            [
+              21.5,
+              57.0
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "validity": {
+        "effective": null,
+        "observed_at": "2026-03-19T00:00:00.000Z",
+        "valid_from": null,
+        "valid_to": null
+      },
+      "vertical": {
+        "lower": {
+          "reference": "AGL",
+          "uncertainty": null,
+          "unit": "ft",
+          "value": 0.0
+        },
+        "upper": {
+          "reference": "FL",
+          "uncertainty": null,
+          "unit": "FL",
+          "value": 195.0
+        }
+      }
+    },
+    "expires_at": null,
+    "geometry": {
+      "coordinates": [
+        [
+          [
+            21.5,
+            57.0
+          ],
+          [
+            22.250069444444446,
+            57.00013888888889
+          ],
+          [
+            22.25,
+            57.4
+          ],
+          [
+            21.5,
+            57.4
+          ],
+          [
+            21.5,
+            57.0
+          ]
+        ]
+      ],
+      "type": "Polygon"
+    },
+    "integrity": null,
+    "label": "XZZA1",
+    "object_id": "bf949cd0-f10a-5afe-9da4-49e975729b69",
+    "object_kind": "plan_object",
+    "object_type": "CONTROL_MEASURE",
+    "quality": null,
+    "residual": {
+      "data": {
+        "AbdUid": {
+          "AseUid": {
+            "codeId": "XZZA1",
+            "codeType": "R"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "route": null,
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 1,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends",
+        "geometry is the stated vertices in the stated order, closed on the first; an edge is a straight segment in longitude and latitude where the source states a great circle or a rhumb line",
+        "area.vertical is the lower and upper limit the airspace feature of this document states"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Abd:{\"AseUid\":{\"codeId\":\"XZZA1\",\"codeType\":\"R\"}}",
+        "system": "AIXM-4.5"
+      },
+      {
+        "external_id": "Ase:{\"codeId\":\"XZZA1\",\"codeType\":\"R\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "style": {},
+    "validity": {
+      "effective": null,
+      "observed_at": "2026-03-19T00:00:00.000Z",
+      "valid_from": null,
+      "valid_to": null
+    }
+  },
+  {
+    "area": {
+      "bounds": null,
+      "geometry": {
+        "coordinates": [
+          [
+            [
+              22.5,
+              57.5
+            ],
+            [
+              22.5,
+              58.0
+            ],
+            [
+              23.5,
+              58.0
+            ],
+            [
+              22.5,
+              57.5
+            ]
+          ]
+        ],
+        "type": "Polygon"
+      },
+      "validity": {
+        "effective": null,
+        "observed_at": "2026-03-19T00:00:00.000Z",
+        "valid_from": null,
+        "valid_to": null
+      },
+      "vertical": {
+        "lower": {
+          "reference": "MSL",
+          "uncertainty": null,
+          "unit": "ft",
+          "value": 1500.0
+        },
+        "upper": null
+      }
+    },
+    "expires_at": null,
+    "geometry": {
+      "coordinates": [
+        [
+          [
+            22.5,
+            57.5
+          ],
+          [
+            22.5,
+            58.0
+          ],
+          [
+            23.5,
+            58.0
+          ],
+          [
+            22.5,
+            57.5
+          ]
+        ]
+      ],
+      "type": "Polygon"
+    },
+    "integrity": null,
+    "label": "XZZA2",
+    "object_id": "badcfc3c-56e2-51db-98fb-ea19c52f47fd",
+    "object_kind": "plan_object",
+    "object_type": "CONTROL_MEASURE",
+    "quality": null,
+    "residual": {
+      "data": {
+        "AbdUid": {
+          "AseUid": {
+            "codeId": "XZZA2",
+            "codeType": "TMA"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "route": null,
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 3,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends",
+        "geometry is the stated vertices in the stated order, closed on the first; an edge is a straight segment in longitude and latitude where the source states a great circle or a rhumb line",
+        "area.vertical is the lower and upper limit the airspace feature of this document states",
+        "the upper limit is not in area.vertical: FL 999 STD is the model's way to state no upper limit"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Abd:{\"AseUid\":{\"codeId\":\"XZZA2\",\"codeType\":\"TMA\"}}",
+        "system": "AIXM-4.5"
+      },
+      {
+        "external_id": "Ase:{\"codeId\":\"XZZA2\",\"codeType\":\"TMA\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "style": {},
+    "validity": {
+      "effective": null,
+      "observed_at": "2026-03-19T00:00:00.000Z",
+      "valid_from": null,
+      "valid_to": null
+    }
+  }
+]

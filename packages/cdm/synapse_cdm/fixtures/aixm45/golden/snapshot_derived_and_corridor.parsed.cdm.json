@@ -1,0 +1,432 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "derived_geometry": {
+          "operations": [],
+          "same_extent_as": {
+            "element": "Ase",
+            "entity_id": "e00f52be-76a3-5986-abe5-79544388ae49",
+            "key": {
+              "codeId": "XZZA3",
+              "codeType": "D"
+            },
+            "role": "AseUidSameExtent"
+          }
+        },
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Adg",
+        "key": {
+          "AseUid": {
+            "codeId": "XZZA8",
+            "codeType": "CTR"
+          }
+        },
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Ase",
+            "entity_id": "6e00c491-bb6e-5e56-a1e2-5da21a1b4ce1",
+            "key": {
+              "codeId": "XZZA8",
+              "codeType": "CTR"
+            },
+            "role": "AseUid"
+          },
+          {
+            "element": "Ase",
+            "entity_id": "e00f52be-76a3-5986-abe5-79544388ae49",
+            "key": {
+              "codeId": "XZZA3",
+              "codeType": "D"
+            },
+            "role": "AseUidSameExtent"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "2f83f306-8cdb-51c1-90c2-70907ad04f3d",
+    "entity_type": "OVERLAY_OBJECT",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "document": {
+          "@created": "2026-02-20T08:30:00Z",
+          "@effective": "2026-03-19T00:00:00Z",
+          "@origin": "XZZ EXERCISE",
+          "@version": "4.5-r2"
+        },
+        "member": {
+          "Adg": {
+            "AdgUid": {
+              "AseUid": {
+                "codeId": "XZZA8",
+                "codeType": "CTR"
+              }
+            },
+            "AseUidSameExtent": {
+              "codeId": "XZZA3",
+              "codeType": "D"
+            }
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Adg:{\"AseUid\":{\"codeId\":\"XZZA8\",\"codeType\":\"CTR\"}}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "derived_geometry": {
+          "base": {
+            "element": "Ase",
+            "entity_id": "5a524756-d02e-5b4d-aefa-8f961e07b32f",
+            "key": {
+              "codeId": "XZZA2",
+              "codeType": "TMA"
+            },
+            "role": "AseUidBase"
+          },
+          "operations": [
+            {
+              "component": {
+                "element": "Ase",
+                "entity_id": "0b09efd7-c728-5b10-bc69-38770df1c0df",
+                "key": {
+                  "codeId": "XZZA1",
+                  "codeType": "R"
+                },
+                "role": "AseUidComponent"
+              },
+              "operation": "UNION"
+            },
+            {
+              "component": {
+                "element": "Ase",
+                "entity_id": "e00f52be-76a3-5986-abe5-79544388ae49",
+                "key": {
+                  "codeId": "XZZA3",
+                  "codeType": "D"
+                },
+                "role": "AseUidComponent"
+              },
+              "operation": "SUBTR"
+            }
+          ]
+        },
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Adg",
+        "key": {
+          "AseUid": {
+            "codeId": "XZZA9",
+            "codeType": "CTA"
+          }
+        },
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Ase",
+            "entity_id": "a3922a01-6a8a-53df-a9ef-c4adf9ef07b8",
+            "key": {
+              "codeId": "XZZA9",
+              "codeType": "CTA"
+            },
+            "role": "AseUid"
+          },
+          {
+            "element": "Ase",
+            "entity_id": "5a524756-d02e-5b4d-aefa-8f961e07b32f",
+            "key": {
+              "codeId": "XZZA2",
+              "codeType": "TMA"
+            },
+            "role": "AseUidBase"
+          },
+          {
+            "element": "Ase",
+            "entity_id": "0b09efd7-c728-5b10-bc69-38770df1c0df",
+            "key": {
+              "codeId": "XZZA1",
+              "codeType": "R"
+            },
+            "role": "AseUidComponent"
+          },
+          {
+            "element": "Ase",
+            "entity_id": "e00f52be-76a3-5986-abe5-79544388ae49",
+            "key": {
+              "codeId": "XZZA3",
+              "codeType": "D"
+            },
+            "role": "AseUidComponent"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "bd207880-633f-5ac2-a55f-ac18d3cd5dd9",
+    "entity_type": "OVERLAY_OBJECT",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Adg": {
+            "AdgUid": {
+              "AseUid": {
+                "codeId": "XZZA9",
+                "codeType": "CTA"
+              }
+            },
+            "AseUidBase": {
+              "codeId": "XZZA2",
+              "codeType": "TMA"
+            },
+            "AseUidComponent": [
+              {
+                "codeId": "XZZA1",
+                "codeType": "R"
+              },
+              {
+                "codeId": "XZZA3",
+                "codeType": "D"
+              }
+            ],
+            "codeOpr": [
+              "UNION",
+              "SUBTR"
+            ]
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 1,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Adg:{\"AseUid\":{\"codeId\":\"XZZA9\",\"codeType\":\"CTA\"}}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "corridor": {
+          "centreline": [
+            {
+              "path": "GRC",
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "564500N",
+                "geo_long": "0210000E",
+                "latitude": 56.75,
+                "longitude": 21.0
+              },
+              "references": [
+                {
+                  "element": "Vor",
+                  "entity_id": "7c89623b-7d3f-5d09-b0a6-53f3dc0fdb8c",
+                  "key": {
+                    "codeId": "XZA",
+                    "geoLat": "564500N",
+                    "geoLong": "0210000E"
+                  },
+                  "role": "VorUidSpn"
+                }
+              ]
+            },
+            {
+              "path": "END",
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "574500N",
+                "geo_long": "0240000E",
+                "latitude": 57.75,
+                "longitude": 24.0
+              },
+              "references": []
+            }
+          ],
+          "width": {
+            "uom": "NM",
+            "value": 10.0
+          }
+        },
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Acr",
+        "key": {
+          "AseUid": {
+            "codeId": "X901",
+            "codeType": "AWY"
+          }
+        },
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Ase",
+            "entity_id": "c5d357b8-6b35-5aaf-b073-27d5b655caae",
+            "key": {
+              "codeId": "X901",
+              "codeType": "AWY"
+            },
+            "role": "AseUid"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "0bccf28b-8141-514c-9742-231c22abbc17",
+    "entity_type": "OVERLAY_OBJECT",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Acr": {
+            "AcrUid": {
+              "AseUid": {
+                "codeId": "X901",
+                "codeType": "AWY"
+              }
+            },
+            "Avx": [
+              {
+                "VorUidSpn": {
+                  "codeId": "XZA",
+                  "geoLat": "564500N",
+                  "geoLong": "0210000E"
+                },
+                "codeDatum": "WGE",
+                "codeType": "GRC",
+                "geoLat": "564500N",
+                "geoLong": "0210000E"
+              },
+              {
+                "codeDatum": "WGE",
+                "codeType": "END",
+                "geoLat": "574500N",
+                "geoLong": "0240000E"
+              }
+            ],
+            "uomWidth": "NM",
+            "valWidth": "10"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 2,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Acr:{\"AseUid\":{\"codeId\":\"X901\",\"codeType\":\"AWY\"}}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  }
+]

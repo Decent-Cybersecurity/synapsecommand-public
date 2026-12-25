@@ -216,3 +216,9 @@ packages/cdm/synapse_cdm/fixtures/iwxxm/** -text
 # `spec/build_fixtures.py --check` compares them byte for byte, so no line ending may be rewritten
 # on checkout. Added 2026-12-25 in the change that lands the adapter.
 packages/cdm/synapse_cdm/fixtures/fixm/** -text
+
+# AIXM 4.5 documents (the `aixm45` adapter): each XML fixture is translated as its octets beside its
+# parsed twin, `fixtures/aixm45/spec/aixm45_pin.json` records the SHA-256 of every one, and
+# `spec/build_fixtures.py --check` compares them byte for byte, so no line ending may be rewritten
+# on checkout. Added 2026-12-25 in the change that lands the adapter.
+packages/cdm/synapse_cdm/fixtures/aixm45/** -text

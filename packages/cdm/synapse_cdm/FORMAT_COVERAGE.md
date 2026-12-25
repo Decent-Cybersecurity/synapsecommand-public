@@ -120,6 +120,8 @@ run is a guess with a table around it.
 | `cat002 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual, in the shape of `cat019`'s |
 | `fixm 1.0.0` | implemented by `adapters/fixm.py`, with an FF-ICE message fixture as its octets, its parsed twin and a golden file each (landed 2026-12-25) |
 | `fixm 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the Event holds the whole message verbatim (`residual.data.message`), and each PlanObject its own route group (`residual.data.group`) (landed 2026-12-25) |
+| `aixm45 1.0.0` | implemented by `adapters/aixm45.py`, with an AIXM 4.5 document fixture as its octets, its parsed twin and a golden file each (landed 2026-12-25) |
+| `aixm45 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: each Entity holds its own feature element verbatim (`residual.data.member`), the first one the document's attributes and groups too (`residual.data.document`), and each PlanObject the key of its border (landed 2026-12-25) |
 
 **What `· provisional` qualifies, precisely.** It is a statement about the **XML element name**,
 not about the mapping. The normative XSD is distributed through NATO national representatives
@@ -351,6 +353,7 @@ friendly-force-tracking document to arrive. The next park gets the same treatmen
 | 44 | `cat001` | shipped | this document's CAT001 section and `fixtures/cat001/spec/cat001_pin.json`, which records it beside the adapter's name. ASTERIX Part 2a Category 001 monoradar target reports |
 | 45 | `cat002` | shipped | this document's CAT002 section and `fixtures/cat002/spec/cat002_pin.json`, which records it beside the adapter's name. ASTERIX Part 2b Category 002 monoradar service messages |
 | 46 | `fixm` | shipped | `adapters/fixm.py`, whose docstring claims the ordinal, `fixtures/fixm/README.md` and `fixtures/fixm/spec/fixm_pin.json`, which records it beside the adapter's name. One FF-ICE message of FIXM (FF-ICE Message 1.1.0 over FIXM Core 4.3.0) becomes one `PLAN_INJECT` or `STATUS_CHANGE` Event carrying the `fixm-flight/1` block, and one ROUTE PlanObject for each route whose every element states coordinates; ingest only, the twenty-eighth `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
+| 47 | `aixm45` | shipped | `adapters/aixm45.py`, whose docstring claims the ordinal, `fixtures/aixm45/README.md` and `fixtures/aixm45/spec/aixm45_pin.json`, which records it beside the adapter's name. One AIXM 4.5 snapshot or update document becomes one Entity per feature carrying the `aixm45-feature/1` block, and one CONTROL_MEASURE PlanObject for each airspace border drawn from straight paths in WGS-84; ingest only, the twenty-ninth `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 
 `tests/test_cdm_ordinals.py` treats this table as the authority and checks every other site against
 it: one adapter per ordinal, one ordinal per adapter, and a Phase 1 ordinal permitted to have no
@@ -406,6 +409,8 @@ one change and never at Phase 1 here, so the count still stays at one.
 `cat002` at #45 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 `fixm` at #46 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
+one change and never at Phase 1 here, so the count still stays at one.
+`aixm45` at #47 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 
 ## Cursor-on-Target (TAK) — ingest and egress
@@ -16289,6 +16294,68 @@ what lies deeper and is not mapped is named by the property that holds it.
 **The message templates are not run at translation time.** A message that omits an item its template
 requires is read when the reading does not need the item, and `fixtures/fixm/spec/fixm_pin.json`
 records the open readings (`ambiguity_register`).
+
+## AIXM 4.5 snapshot and update documents (schema release 4.5-r2) — ingest only
+
+`aixm45` is #47 in the ordinal table: `adapters/aixm45.py`, ingest only, the twenty-ninth adapter to
+declare `residual: structured`, landed 2026-12-25. It reads one `AIXM-Snapshot` or `AIXM-update`
+document of the Aeronautical Information Exchange Model 4.5, as its octets or as the parsed twin
+`twin_of` builds. It writes one Entity per feature element, whose `attributes.aixm45` is
+`aixm45-feature/1`, a typed block in the adapter's module, and one CONTROL_MEASURE `PlanObject` for
+each airspace border it can draw. No CDM field was added for either.
+
+**It is another format than AIXM 5.** AIXM 4.5 is an entity-and-relationship XML with no namespace,
+no GML, no time slice and no feature identifier: a feature is identified by its natural key. Nothing
+of `aixm_codec` is used and no time slice is made. The features read are the counterparts of the
+ones `aixm511` reads; every other feature is its identity, its times and its verbatim element.
+
+**No datum is assumed.** Coordinates are text with a hemisphere letter and a separate datum code. A
+CDM position or geometry exists only where that code is WGS-84; the block says why there is none.
+**No border is approximated.** A circle, an arc, a stretch of a geographical border, a derived
+geometry and a corridor are typed, and `not_drawn` names the reason.
+
+The schemas are not in this repository. `fixtures/aixm45/spec/aixm45_pin.json` records each file by
+digest and `fixtures/aixm45/spec/aixm45_terms.json` the publisher's licence; the external validator
+bindings are `aixm45` and `aixm45-update` in `normative_validation.py`, one per entry schema
+(`SYNAPSE_CDM_AIXM45_XSD_DIR`), and without the closure they report `BLOCKED_EXTERNAL_EVIDENCE`.
+Fixtures: `fixtures/aixm45/`, written by its `spec/build_fixtures.py`. The rows below name every
+element of the features read; what no row types is in the residual.
+
+| External field (AIXM 4.5) | CDM field | Status | Note |
+|---|---|---|---|
+| the root, `@version`, `@number` | `Entity.attributes` | `aixm45 1.0.0` | `4.5`, `4.5-r1` and `4.5-r2`; the attribute is the only statement of the release |
+| `@origin` | `Entity.attributes` | `aixm45 1.0.0` | As stated |
+| `@created` | `SourceRef.observed_at`, `PlanObject.source`, `Entity.attributes` | `aixm45 1.0.0` | A time without a zone is refused `no-zone` unless the caller states one: `Aixm45Adapter(zone=ZoneBasis(offset, basis))` |
+| `@effective` of a snapshot | `Entity.valid_from`, `PlanObject.validity` | `aixm45 1.0.0` | The instant the versions were selected for and not when they began: `observed_at` of an area, and a note on `valid_from` |
+| `@effective` of an update | `Entity.valid_from`, `Entity.valid_to`, `PlanObject.validity` | `aixm45 1.0.0` | Where a new or changed version begins; where a withdrawn feature ends |
+| `Group` with `Name`, `SubName`, `Reason`; `New`, `Changed`, `Withdrawn` | `Entity.attributes` | `aixm45 1.0.0` | The change and its group by index. Nothing is merged into an earlier document |
+| an `XxxUid` element: the natural key, and `@mid` | `Entity.source_ids`, `Entity.entity_id`, `SourceRef.original_id`, `Entity.attributes` | `aixm45 1.0.0` | The key as written. `mid` is artificial: carried as `original_id` and never a key |
+| the old key beside a changed feature | `Entity.source_ids`, `Entity.attributes` | `aixm45 1.0.0` | `previous_key` and `previous_entity_id`, the id the old key makes |
+| every other `XxxUid` in a feature: a feature named by its key | `Entity.attributes` | `aixm45 1.0.0` | `references`: the role, the key and the id that key makes, whether or not the feature is in the document |
+| `Ase`: `txtLocalType`, `txtName`, `codeClass`, `codeLocInd`, `codeActivity`, `codeMil`, `Att` with `codeWorkHr`, `Timsh`, `txtRmkWorkHr` | `Entity.attributes` | `aixm45 1.0.0` | The timetable as stated; no activation is computed |
+| `codeDistVerUpper`, `valDistVerUpper`, `uomDistVerUpper` and the `Lower`, `Mnm` and `Max` triples | `Entity.attributes`, `PlanObject.area` | `aixm45 1.0.0` | HEI is AGL, ALT is MSL, W84 is HAE, STD in feet or metres is BARO and in FL is FL. QFE, QNH, OTHER and `SM` have no counterpart and are typed only. FL 999 against STD on an upper limit is unlimited and makes no bound |
+| `Abd` with `Avx`: `codeType`, `geoLat`, `geoLong`, `codeDatum`, `GbrUid`, the arc's centre and radius | `PlanObject.geometry`, `PlanObject.area`, `Entity.attributes` | `aixm45 1.0.0` | Drawn from the stated vertices when every path is GRC or RHL and every vertex is stated in WGS-84. The vertical limits come from the same document's airspace feature, or there are none |
+| `Circle`: `geoLatCen`, `geoLongCen`, `codeDatum`, `valRadius`, `uomRadius` | `Entity.attributes` | `aixm45 1.0.0` | Typed, and never a polygon |
+| `Adg` with its base, its components and `codeOpr`, or the airspace with the same extent; `Acr` with `valWidth`, `uomWidth` and `Avx` | `Entity.attributes` | `aixm45 1.0.0` | Typed and not computed |
+| `Ahp`: `txtName`, `codeType`, `codeIcao`, `codeIata`, `txtNameCitySer`, `valElev`, `valMagVar`, `dateMagVar`, `valTransitionAlt`, `Aht`; its coordinates | `Entity.position`, `Entity.attributes` | `aixm45 1.0.0` | The reference point is a position only with a stated WGS-84 datum, which the schema makes optional here |
+| `Rwy`: `txtDesig`, `valLen`, `valWid`, `uomDimRwy`, `codeSts` | `Entity.status`, `Entity.attributes` | `aixm45 1.0.0` | The state as its own code, in the namespace `AIXM 4.5 codeStsSfc` |
+| `Rdn`: `txtDesig`, `geoLat`, `geoLong`, `valTrueBrg`, `valMagBrg`, `valElevTdz`, `uomElevTdz` | `Entity.attributes` | `aixm45 1.0.0` | The schema has no datum for a runway direction, so its threshold is never a position |
+| `Vor`, `Dme`, `Ndb`, `Tcn`, `Mkr`: names, types, frequency, channel, declination, magnetic variation, coordinates, elevation, timetable | `Entity.position`, `Entity.attributes` | `aixm45 1.0.0` | `Position.position_source` is `MANUAL`; the stated elevation is above mean sea level |
+| `Ils` with `Ilz` and `Igp`; `Mls` with `Men` and `Mah` | `Entity.attributes` | `aixm45 1.0.0` | One point per site, and no position of the whole |
+| `Obs`: `txtName`, `txtDescrType`, `codeGroup`, `codeLgt`, `valElev`, `valHgt`, `valElevAccuracy`, coordinates | `Entity.position`, `Entity.attributes` | `aixm45 1.0.0` | The height is carried beside the elevation and never added to it |
+| `geoLat`, `geoLong` | `Entity.position`, `PlanObject.geometry`, `Entity.attributes` | `aixm45 1.0.0` | Every form the schema's pattern admits, and no other; `geo_lat` and `geo_long` keep the text |
+| `codeDatum` | `Entity.position`, `Entity.attributes` | `aixm45 1.0.0` | WGE makes a position; no other of the 25 codes does and nothing is converted |
+| every other item of the features read: `txtRmk`, `valGeoAccuracy`, `valCrc`, `codeEm`, `valGeoidUndulation`, the strengths and lighting of a runway, the rest | `Entity.residual` | `aixm45 1.0.0 · residual` | `residual.data.member`, verbatim |
+| the other 96 feature elements of the schema | `Entity.source_ids`, `Entity.residual` | `aixm45 1.0.0 · residual` | An `UNKNOWN` Entity: identity, times, references and the verbatim element, `reading: identity` |
+| the document's own attributes and its groups; a key beside the root of a parsed twin | `Entity.residual` | `aixm45 1.0.0 · residual` | On the first Entity: `residual.data.document` and `residual.data.beside_root` |
+| a drawn border | `PlanObject.residual` | `aixm45 1.0.0 · residual` | `residual.data.AbdUid`, the key of the border; its vertices are on its Entity |
+| AIXM 5 in any version; a document whose `version` is not 4.5; a root spelled `AIXM-Update` | — | refused | `unsupported-version`, `not-a-document` |
+| a coordinate, a code, a number or a time the schema does not admit; an item the schema requires that the reading needs; text among elements; a feature the schema does not have | — | refused | `bad-coordinate`, `bad-code`, `bad-number`, `bad-time`, `missing-item`, `no-key`, `bad-structure`, `mixed-content`, `unknown-feature`, `bad-twin` |
+| a DOCTYPE, an entity, an external reference; more than 16 MiB, 32 levels, 500 000 elements or 20 000 features | — | refused | `secure_xml.XmlRefused` before a tree is built, and `too-many-features` before an object is |
+| egress | — | refused | Ingest only: `from_cdm` is the base class's refusal and the manifest advertises no egress |
+
+**The XML Schema is not run at translation time.** `fixtures/aixm45/spec/aixm45_pin.json` records the
+open readings (`ambiguity_register`).
 
 ## Gaps, and what each one costs
 

@@ -1,0 +1,51 @@
+{
+  "AIXM-Snapshot": {
+    "@version": "4.5-r2",
+    "@origin": "XZZ EXERCISE",
+    "@created": "2026-02-20T08:30:00Z",
+    "@effective": "2026-03-19T00:00:00Z",
+    "members": [
+      {
+        "Org": {
+          "OrgUid": {
+            "txtName": "XZZ EXERCISE AUTHORITY"
+          },
+          "codeType": "S"
+        }
+      },
+      {
+        "Dpn": {
+          "DpnUid": {
+            "codeId": "XZZAA",
+            "geoLat": "573000N",
+            "geoLong": "0220000E"
+          },
+          "codeDatum": "WGE",
+          "codeType": "ICAO"
+        }
+      },
+      {
+        "Gbr": {
+          "GbrUid": {
+            "txtName": "EXERCISE BORDER"
+          },
+          "codeType": "CS",
+          "Gbv": [
+            {
+              "codeType": "GRC",
+              "geoLat": "565000N",
+              "geoLong": "0232000E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "571000N",
+              "geoLong": "0233000E",
+              "codeDatum": "WGE"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "adapter": "aixm45",
+  "license_class_supported_by_these_readings": "OPEN",
+  "mapping_rule_applied": "The mapping rule the ais terms record quotes (fixtures/ais/spec/ais_terms.json): a standard or data service that a public body offers the public free of charge -> PUBLIC_GOVERNMENT; an open licence released by its author -> OPEN. Applied: every AIXM 4.5 schema file carries its author's own licence, an instance of the BSD template that permits redistribution and use, with or without modification.",
+  "not_committed": "This record is a reading of the publisher's pages and files, not a pin and not legal advice. The licence would permit redistribution with its notice; no schema file, manual page or published example is redistributed with this package all the same. The adapter's code and the fixtures were written from the schema's content model and copy no part of it. The licence forbids using the author's name to endorse a derived product, and nothing here claims such an endorsement.",
+  "read_at": "2026-12-25",
+  "standards": [
+    {
+      "fetched_at": "2026-12-25",
+      "http_status": 200,
+      "publisher": "EUROCONTROL",
+      "availability": "free_public_download",
+      "identifier": "AIXM 4.5 (schema release 4.5-r2)",
+      "name": "AIXM 4.5 XML Schema",
+      "page_url": "https://aixm.aero/document/aixm-45-specification",
+      "summary": "No sign-in and no click-through. Every schema file carries a licence of the BSD template; its notice names EUROCONTROL and the year 2006. Redistribution and use in source and binary forms, with or without modification, are permitted when the notice, the conditions and the disclaimer are kept and the name is not used to endorse a derived product.",
+      "notes": "Held outside the repository; the digests are in aixm45_pin.json."
+    },
+    {
+      "fetched_at": "2026-12-25",
+      "http_status": 200,
+      "publisher": "EUROCONTROL",
+      "availability": "free_public_download",
+      "identifier": "AIXM Primer, Edition 4.5",
+      "name": "AIXM Primer",
+      "page_url": "https://aixm.aero/document/aixm-45-specification",
+      "summary": "No sign-in and no click-through. A released issue for the general public.",
+      "notes": "Read and not copied; held outside the repository."
+    },
+    {
+      "fetched_at": "2026-12-25",
+      "http_status": 200,
+      "publisher": "EUROCONTROL",
+      "availability": "free_public_download",
+      "identifier": "AICM Manual, Edition 4.5",
+      "name": "AICM Manual",
+      "page_url": "https://aixm.aero/document/aixm-45-specification",
+      "summary": "No sign-in and no click-through. A released issue for the general public.",
+      "notes": "Read and not copied; held outside the repository."
+    },
+    {
+      "fetched_at": "2026-12-25",
+      "http_status": 200,
+      "publisher": "EUROCONTROL",
+      "availability": "free_public_download",
+      "identifier": "AIXM 4.5 conceptual model reports",
+      "name": "E-R diagrams and reports of the AICM",
+      "page_url": "https://aixm.aero/document/aixm-45-specification",
+      "summary": "No sign-in and no click-through.",
+      "notes": "Read for the meaning of the coded values and not copied; held outside the repository."
+    }
+  ]
+}

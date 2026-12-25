@@ -1,0 +1,168 @@
+{
+  "AIXM-Snapshot": {
+    "@version": "4.5-r2",
+    "@origin": "XZZ EXERCISE",
+    "@created": "2026-02-20T08:30:00Z",
+    "@effective": "2026-03-19T00:00:00Z",
+    "members": [
+      {
+        "Ase": {
+          "AseUid": {
+            "codeType": "D",
+            "codeId": "XZZA3"
+          },
+          "codeDistVerUpper": "QNH",
+          "valDistVerUpper": "2500",
+          "uomDistVerUpper": "FT",
+          "codeDistVerLower": "STD",
+          "valDistVerLower": "60",
+          "uomDistVerLower": "SM"
+        }
+      },
+      {
+        "Abd": {
+          "AbdUid": {
+            "AseUid": {
+              "codeType": "D",
+              "codeId": "XZZA3"
+            }
+          },
+          "Circle": {
+            "geoLatCen": "571500N",
+            "geoLongCen": "0214500E",
+            "codeDatum": "WGE",
+            "valRadius": "5",
+            "uomRadius": "NM"
+          }
+        }
+      },
+      {
+        "Abd": {
+          "AbdUid": {
+            "AseUid": {
+              "codeType": "D",
+              "codeId": "XZZA4"
+            }
+          },
+          "Avx": [
+            {
+              "codeType": "GRC",
+              "geoLat": "571000N",
+              "geoLong": "0230000E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "CWA",
+              "geoLat": "571000N",
+              "geoLong": "0232000E",
+              "codeDatum": "WGE",
+              "geoLatArc": "571000N",
+              "geoLongArc": "0231000E",
+              "valRadiusArc": "5.4",
+              "uomRadiusArc": "NM"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "572000N",
+              "geoLong": "0230000E",
+              "codeDatum": "WGE"
+            }
+          ]
+        }
+      },
+      {
+        "Abd": {
+          "AbdUid": {
+            "AseUid": {
+              "codeType": "D",
+              "codeId": "XZZA5"
+            }
+          },
+          "Avx": [
+            {
+              "codeType": "GRC",
+              "geoLat": "565000N",
+              "geoLong": "0230000E",
+              "codeDatum": "WGE"
+            },
+            {
+              "GbrUid": {
+                "txtName": "EXERCISE BORDER"
+              },
+              "codeType": "FNT",
+              "geoLat": "565000N",
+              "geoLong": "0232000E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "572000N",
+              "geoLong": "0230000E",
+              "codeDatum": "WGE"
+            }
+          ]
+        }
+      },
+      {
+        "Abd": {
+          "AbdUid": {
+            "AseUid": {
+              "codeType": "D",
+              "codeId": "XZZA6"
+            }
+          },
+          "Avx": [
+            {
+              "codeType": "GRC",
+              "geoLat": "563000N",
+              "geoLong": "0230000E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "OTHER",
+              "geoLat": "563000N",
+              "geoLong": "0232000E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "564000N",
+              "geoLong": "0230000E",
+              "codeDatum": "WGE"
+            }
+          ]
+        }
+      },
+      {
+        "Abd": {
+          "AbdUid": {
+            "AseUid": {
+              "codeType": "D",
+              "codeId": "XZZA7"
+            }
+          },
+          "Avx": [
+            {
+              "codeType": "GRC",
+              "geoLat": "563000N",
+              "geoLong": "0220000E",
+              "codeDatum": "EUS"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "563000N",
+              "geoLong": "0222000E",
+              "codeDatum": "EUS"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "564000N",
+              "geoLong": "0220000E",
+              "codeDatum": "EUS"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

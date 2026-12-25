@@ -1,6 +1,6 @@
 # `synapse_cdm` — the Canonical Data Model and adapter framework
 
-Forty-five integration adapters are shipped: PNTMAP GNSS alerts, TAK / Cursor-on-Target, AIS / NMEA
+Forty-six integration adapters are shipped: PNTMAP GNSS alerts, TAK / Cursor-on-Target, AIS / NMEA
 0183 AIVDM, ADS-B 1090ES extended squitter, Picogrid Legion, ASTERIX category 021, STANAG 4676 /
 AEDP-12 Edition B NITS tracks, STANAG 4607 / AEDP-4607 Edition A GMTI, STANAG 4609 / MISP-2019.1 UAS
 Datalink Local Set KLV metadata, ASTERIX category 048 monoradar target reports, ASTERIX category 034
@@ -21,9 +21,10 @@ Historic AIS track JSON (one vessel's track response), MET Norway Frost observat
 CESMO Internal Exchanges (the internal contract of the CESMO and EOB engineering kit, not STANAG
 4658), the SC ISR gateway record of the STANAG 4559 translation layer in its catalogue, stream and
 workflow families (this project's internal record contract, not a NATO wire message), IWXXM 2025-2
-METAR, SPECI and TAF, and FIXM FF-ICE flight messages. Without a canonical model in the middle,
-forty-five adapters means nine hundred and ninety translations and forty-five private notions of "a
-contact". With one, an adapter is a thin translator and nothing else.
+METAR, SPECI and TAF, FIXM FF-ICE flight messages, and AIXM 4.5 snapshot and update documents.
+Without a canonical model in the middle, forty-six adapters means one thousand and thirty-five
+translations and forty-six private notions of "a contact". With one, an adapter is a thin translator
+and nothing else.
 
 **Shipped so far:**
 
@@ -75,6 +76,7 @@ contact". With one, an adapter is a thin translator and nothing else.
 | [`stanag4559_workflow`](adapters/stanag4559_workflow.py) 1.0.0 | ingest | the same record contract, workflow family — one workflow record → one `STATUS_CHANGE` `Event` under the same rule; `geometry` only for a `gaoi` record, `native_state` and the typed artifact carried verbatim, no workflow mutation |
 | [`iwxxm`](adapters/iwxxm.py) 1.0.0 | ingest | IWXXM 2025-2 METAR, SPECI and TAF (packages METAR/SPECI 3.2.0 and TAF 3.0.2, the ICAO Meteorological Information Exchange Model as WMO publishes its schema, pinned by digest and not carried) — one report or one WMO Collect bulletin of them (16 MiB at most), as its octets or its parsed twin → `ENVIRONMENTAL_OBSERVATION` Events carrying the `point-observation/1` contract, one for the observation or the base forecast and one per trend or change group with its own stated period, and one `FACILITY` `Entity` per aerodrome, positioned only by the reference point the report states; `payload.iwxxm` carries the permissible usage, status, translation, codes and nilled properties, a report that does not state its permissible usage is refused, and nil, absent and zero stay apart; SIGMET, AIRMET, the advisories, every other release and the text forms are refused |
 | [`fixm`](adapters/fixm.py) 1.0.0 | ingest | FIXM, the Flight Information Exchange Model: one FF-ICE message (FF-ICE Message 1.1.0 with Bug Fix 2024.04.30 over FIXM Core 4.3.0, pinned by digest and not carried; 16 MiB at most), as its octets or its parsed twin → one `PLAN_INJECT` or `STATUS_CHANGE` Event whose `payload.fixm` is the flight as the message states it, and one ROUTE `PlanObject` for each desired, agreed or current route whose every element states coordinates; no named point, airway or procedure is resolved, no aircraft Entity is made, identity is the GUFI and never the call sign, and a message without a timestamp needs the caller's as-of context; trial messages, data requests, the Basic Message and every other release are refused |
+| [`aixm45`](adapters/aixm45.py) 1.0.0 | ingest | AIXM 4.5 (schema release 4.5-r2, pinned by digest and not carried; not GML and not AIXM 5; 16 MiB at most) — one `AIXM-Snapshot` or `AIXM-update` document, as its octets or its parsed twin → one Entity per feature, whose `attributes.aixm45` types the airspace, its border, derived geometry and corridor, the aerodrome, the runway and its directions, the navigation aids and the obstacle, and one CONTROL_MEASURE `PlanObject` for each border whose every path is straight and whose every vertex is stated in WGS-84; every other feature is its identity and its verbatim element; no datum and no time zone is assumed, no arc is approximated and no time slice is made |
     external format ──▶ Adapter.to_cdm() ──▶ Entity | Event | Track | PlanObject ──▶ platform
     platform        ──▶ Adapter.from_cdm() ─▶ external format          (egress, e.g. TAK)
 
@@ -377,7 +379,7 @@ structurally, and the SKIP text read "the adapter must ship its own round-trip t
 an instruction that was correct and unreachable from a wheel, because `tests/` is not packaged, so
 a consumer who installed from PyPI read a pointer to a directory they did not have. The floor a
 wheel-only consumer got was **ingress** conformance, and egress byte-exactness was proved only in a
-clone. Every adapter that declares an egress direction was affected — twenty-two of the forty-five
+clone. Every adapter that declares an egress direction was affected — twenty-two of the forty-six
 shipped adapters, every one of which now declares its tolerance: the eleven that existed on
 2026-09-16 each emitted something the check could not parse as JSON, and the eleven that shipped since
 (`geojson`, `c2sim`, `dis7`, `link16_gateway`, `cat010`, `cat020`, `cat019`, `cat063`, `cat065`, `cat001` and `cat002`) declared theirs from the start. The second
@@ -422,9 +424,9 @@ cannot find a site nobody has added to it. The sweep is:
 2. **Check the pair arithmetic at every site that states a number**, not just the count. Two
    documents disagreed on whether it is `N×(N−1)` or `N(N−1)/2`, which for the nine adapters of
    the day was 72 against 36; neither was wrong on its own page and together they were a
-   contradiction. At today's forty-five adapters it is 1980 against 990.
+   contradiction. At today's forty-six adapters it is 2070 against 1035.
 3. **Read every sentence that states the count TWICE.** `symbology.py` and
-   `docs/docs/cdm/entity.mdx` both carry "so that forty-five adapters cannot grow forty-five
+   `docs/docs/cdm/entity.mdx` both carry "so that forty-six adapters cannot grow forty-six
    slightly different opinions", and commit 94c000a had to repair that sentence half-updated —
    "seven adapters cannot grow six" — which reads as prose either way.
 4. **Read the gap list's own tallies.** `FORMAT_COVERAGE.md` gap 1 counts how many adapters park

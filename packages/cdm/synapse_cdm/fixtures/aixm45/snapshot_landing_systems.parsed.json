@@ -1,0 +1,107 @@
+{
+  "AIXM-Snapshot": {
+    "@version": "4.5-r2",
+    "@origin": "XZZ EXERCISE",
+    "@created": "2026-02-20T08:30:00Z",
+    "@effective": "2026-03-19T00:00:00Z",
+    "members": [
+      {
+        "Ils": {
+          "IlsUid": {
+            "RdnUid": {
+              "RwyUid": {
+                "AhpUid": {
+                  "codeId": "XZZA"
+                },
+                "txtDesig": "09/27"
+              },
+              "txtDesig": "09"
+            }
+          },
+          "DmeUid": {
+            "codeId": "XZE",
+            "geoLat": "565510N",
+            "geoLong": "0235500E"
+          },
+          "codeCat": "II",
+          "Ilz": {
+            "codeId": "XZE",
+            "valFreq": "110.3",
+            "uomFreq": "MHZ",
+            "valMagBrg": "082",
+            "geoLat": "565500N",
+            "geoLong": "0240000E",
+            "codeDatum": "WGE",
+            "valElev": "33",
+            "uomDistVer": "FT",
+            "Ilt": {
+              "codeWorkHr": "H24"
+            }
+          },
+          "Igp": {
+            "valFreq": "335",
+            "uomFreq": "MHZ",
+            "valSlope": "3",
+            "valRdh": "50",
+            "uomRdh": "FT",
+            "geoLat": "565503N",
+            "geoLong": "0235620E",
+            "codeDatum": "WGE",
+            "valElev": "34",
+            "uomDistVer": "FT"
+          }
+        }
+      },
+      {
+        "Mls": {
+          "MlsUid": {
+            "RdnUid": {
+              "RwyUid": {
+                "AhpUid": {
+                  "codeId": "XZZA"
+                },
+                "txtDesig": "09/27"
+              },
+              "txtDesig": "27"
+            }
+          },
+          "DmeUid": {
+            "codeId": "XZE",
+            "geoLat": "565510N",
+            "geoLong": "0235500E"
+          },
+          "codeId": "XZF",
+          "codeCat": "I",
+          "codeChannel": "526",
+          "Men": {
+            "valAngleNml": "3",
+            "geoLat": "565457N",
+            "geoLong": "0235940E",
+            "codeDatum": "WGE",
+            "valElev": "35",
+            "uomDistVer": "FT"
+          },
+          "Mah": [
+            {
+              "codeType": "F",
+              "valTrueBrg": "270.5",
+              "geoLat": "565500N",
+              "geoLong": "0235540E",
+              "codeDatum": "WGE",
+              "valElev": "33",
+              "uomDistVer": "FT"
+            },
+            {
+              "codeType": "B",
+              "geoLat": "565500N",
+              "geoLong": "0240010E",
+              "codeDatum": "WGE",
+              "valElev": "33",
+              "uomDistVer": "FT"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

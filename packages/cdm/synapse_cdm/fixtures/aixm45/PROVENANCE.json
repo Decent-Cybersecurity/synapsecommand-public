@@ -1,0 +1,186 @@
+{
+  "schema_id": "synapse.fixture-provenance/v1",
+  "directory": "aixm45",
+  "fixtures": [
+    {
+      "file": "snapshot_aerodromes.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_aerodromes.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_airspace.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_airspace.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_borders_not_drawn.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_borders_not_drawn.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_derived_and_corridor.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_derived_and_corridor.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_landing_systems.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_landing_systems.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_navaids.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_navaids.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_obstacles.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_obstacles.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_other_features.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "snapshot_other_features.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "update_of_airspaces.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "update_of_airspaces.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "update_of_features.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    },
+    {
+      "file": "update_of_features.xml",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned AIXM 4.5 schema. No published example and no real airspace, aerodrome, navigation aid, obstacle or authority is copied.",
+      "standard_ref": "aixm45/spec/aixm45_pin.json"
+    }
+  ]
+}

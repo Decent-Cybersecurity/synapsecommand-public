@@ -1,0 +1,399 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Ils",
+        "key": {
+          "RdnUid": {
+            "RwyUid": {
+              "AhpUid": {
+                "codeId": "XZZA"
+              },
+              "txtDesig": "09/27"
+            },
+            "txtDesig": "09"
+          }
+        },
+        "navaid": {
+          "category": "II",
+          "components": [
+            {
+              "code_id": "XZE",
+              "component": "localizer",
+              "frequency": {
+                "uom": "MHZ",
+                "value": 110.3
+              },
+              "magnetic_bearing": 82.0,
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "565500N",
+                "geo_long": "0240000E",
+                "latitude": 56.916666666666664,
+                "longitude": 24.0
+              },
+              "site": {
+                "uom": "FT",
+                "value": 33.0
+              },
+              "working_hours": {
+                "code": "H24",
+                "timesheets": []
+              }
+            },
+            {
+              "component": "glide-path",
+              "frequency": {
+                "uom": "MHZ",
+                "value": 335.0
+              },
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "565503N",
+                "geo_long": "0235620E",
+                "latitude": 56.9175,
+                "longitude": 23.93888888888889
+              },
+              "site": {
+                "uom": "FT",
+                "value": 34.0
+              },
+              "slope": 3.0
+            }
+          ],
+          "kind": "ILS"
+        },
+        "no_position": "components",
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Rdn",
+            "entity_id": "85ba1591-2b61-5a18-9167-0052399163ee",
+            "key": {
+              "RwyUid": {
+                "AhpUid": {
+                  "codeId": "XZZA"
+                },
+                "txtDesig": "09/27"
+              },
+              "txtDesig": "09"
+            },
+            "role": "RdnUid"
+          },
+          {
+            "element": "Dme",
+            "entity_id": "d40092f0-38d4-55ab-83b7-4b7451c9244e",
+            "key": {
+              "codeId": "XZE",
+              "geoLat": "565510N",
+              "geoLong": "0235500E"
+            },
+            "role": "DmeUid"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "3891e528-5df2-5800-a0ff-7e823384441f",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "document": {
+          "@created": "2026-02-20T08:30:00Z",
+          "@effective": "2026-03-19T00:00:00Z",
+          "@origin": "XZZ EXERCISE",
+          "@version": "4.5-r2"
+        },
+        "member": {
+          "Ils": {
+            "DmeUid": {
+              "codeId": "XZE",
+              "geoLat": "565510N",
+              "geoLong": "0235500E"
+            },
+            "Igp": {
+              "codeDatum": "WGE",
+              "geoLat": "565503N",
+              "geoLong": "0235620E",
+              "uomDistVer": "FT",
+              "uomFreq": "MHZ",
+              "uomRdh": "FT",
+              "valElev": "34",
+              "valFreq": "335",
+              "valRdh": "50",
+              "valSlope": "3"
+            },
+            "IlsUid": {
+              "RdnUid": {
+                "RwyUid": {
+                  "AhpUid": {
+                    "codeId": "XZZA"
+                  },
+                  "txtDesig": "09/27"
+                },
+                "txtDesig": "09"
+              }
+            },
+            "Ilz": {
+              "Ilt": {
+                "codeWorkHr": "H24"
+              },
+              "codeDatum": "WGE",
+              "codeId": "XZE",
+              "geoLat": "565500N",
+              "geoLong": "0240000E",
+              "uomDistVer": "FT",
+              "uomFreq": "MHZ",
+              "valElev": "33",
+              "valFreq": "110.3",
+              "valMagBrg": "082"
+            },
+            "codeCat": "II"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Ils:{\"RdnUid\":{\"RwyUid\":{\"AhpUid\":{\"codeId\":\"XZZA\"},\"txtDesig\":\"09/27\"},\"txtDesig\":\"09\"}}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Mls",
+        "key": {
+          "RdnUid": {
+            "RwyUid": {
+              "AhpUid": {
+                "codeId": "XZZA"
+              },
+              "txtDesig": "09/27"
+            },
+            "txtDesig": "27"
+          }
+        },
+        "navaid": {
+          "category": "I",
+          "channel": "526",
+          "code_id": "XZF",
+          "components": [
+            {
+              "component": "elevation",
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "565457N",
+                "geo_long": "0235940E",
+                "latitude": 56.91583333333333,
+                "longitude": 23.994444444444444
+              },
+              "site": {
+                "uom": "FT",
+                "value": 35.0
+              }
+            },
+            {
+              "code_type": "F",
+              "component": "azimuth",
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "565500N",
+                "geo_long": "0235540E",
+                "latitude": 56.916666666666664,
+                "longitude": 23.927777777777777
+              },
+              "site": {
+                "uom": "FT",
+                "value": 33.0
+              },
+              "true_bearing": 270.5
+            },
+            {
+              "code_type": "B",
+              "component": "azimuth",
+              "point": {
+                "datum": "WGE",
+                "geo_lat": "565500N",
+                "geo_long": "0240010E",
+                "latitude": 56.916666666666664,
+                "longitude": 24.002777777777776
+              },
+              "site": {
+                "uom": "FT",
+                "value": 33.0
+              }
+            }
+          ],
+          "kind": "MLS"
+        },
+        "no_position": "components",
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Rdn",
+            "entity_id": "f2e07563-ed4b-5e5a-83b8-f4f73de34f95",
+            "key": {
+              "RwyUid": {
+                "AhpUid": {
+                  "codeId": "XZZA"
+                },
+                "txtDesig": "09/27"
+              },
+              "txtDesig": "27"
+            },
+            "role": "RdnUid"
+          },
+          {
+            "element": "Dme",
+            "entity_id": "d40092f0-38d4-55ab-83b7-4b7451c9244e",
+            "key": {
+              "codeId": "XZE",
+              "geoLat": "565510N",
+              "geoLong": "0235500E"
+            },
+            "role": "DmeUid"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "14c3197b-37ce-5ca2-b5c6-4ea2a627862f",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Mls": {
+            "DmeUid": {
+              "codeId": "XZE",
+              "geoLat": "565510N",
+              "geoLong": "0235500E"
+            },
+            "Mah": [
+              {
+                "codeDatum": "WGE",
+                "codeType": "F",
+                "geoLat": "565500N",
+                "geoLong": "0235540E",
+                "uomDistVer": "FT",
+                "valElev": "33",
+                "valTrueBrg": "270.5"
+              },
+              {
+                "codeDatum": "WGE",
+                "codeType": "B",
+                "geoLat": "565500N",
+                "geoLong": "0240010E",
+                "uomDistVer": "FT",
+                "valElev": "33"
+              }
+            ],
+            "Men": {
+              "codeDatum": "WGE",
+              "geoLat": "565457N",
+              "geoLong": "0235940E",
+              "uomDistVer": "FT",
+              "valAngleNml": "3",
+              "valElev": "35"
+            },
+            "MlsUid": {
+              "RdnUid": {
+                "RwyUid": {
+                  "AhpUid": {
+                    "codeId": "XZZA"
+                  },
+                  "txtDesig": "09/27"
+                },
+                "txtDesig": "27"
+              }
+            },
+            "codeCat": "I",
+            "codeChannel": "526",
+            "codeId": "XZF"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 1,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Mls:{\"RdnUid\":{\"RwyUid\":{\"AhpUid\":{\"codeId\":\"XZZA\"},\"txtDesig\":\"09/27\"},\"txtDesig\":\"27\"}}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  }
+]

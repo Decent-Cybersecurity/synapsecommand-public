@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: features outside the set: identity only -->
+<AIXM-Snapshot version="4.5-r2" origin="XZZ EXERCISE" created="2026-02-20T08:30:00Z" effective="2026-03-19T00:00:00Z">
+  <Org>
+    <OrgUid>
+      <txtName>XZZ EXERCISE AUTHORITY</txtName>
+    </OrgUid>
+    <codeType>S</codeType>
+  </Org>
+  <Dpn>
+    <DpnUid>
+      <codeId>XZZAA</codeId>
+      <geoLat>573000N</geoLat>
+      <geoLong>0220000E</geoLong>
+    </DpnUid>
+    <codeDatum>WGE</codeDatum>
+    <codeType>ICAO</codeType>
+  </Dpn>
+  <Gbr>
+    <GbrUid>
+      <txtName>EXERCISE BORDER</txtName>
+    </GbrUid>
+    <codeType>CS</codeType>
+    <Gbv>
+      <codeType>GRC</codeType>
+      <geoLat>565000N</geoLat>
+      <geoLong>0232000E</geoLong>
+      <codeDatum>WGE</codeDatum>
+    </Gbv>
+    <Gbv>
+      <codeType>GRC</codeType>
+      <geoLat>571000N</geoLat>
+      <geoLong>0233000E</geoLong>
+      <codeDatum>WGE</codeDatum>
+    </Gbv>
+  </Gbr>
+</AIXM-Snapshot>

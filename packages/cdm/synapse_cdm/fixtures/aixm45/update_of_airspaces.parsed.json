@@ -1,0 +1,93 @@
+{
+  "AIXM-update": {
+    "@version": "4.5",
+    "@origin": "XZZ EXERCISE",
+    "@created": "2026-02-20T08:30:00Z",
+    "@effective": "2026-03-19T00:00:00Z",
+    "groups": [
+      {}
+    ],
+    "members": [
+      {
+        "change": "Changed",
+        "group": "0",
+        "Ase": {
+          "AseUid": {
+            "codeType": "R",
+            "codeId": "XZZA1"
+          },
+          "codeDistVerUpper": "ALT",
+          "valDistVerUpper": "6000",
+          "uomDistVerUpper": "M",
+          "codeDistVerLower": "W84",
+          "valDistVerLower": "300",
+          "uomDistVerLower": "M"
+        }
+      },
+      {
+        "change": "Changed",
+        "group": "0",
+        "Abd": {
+          "AbdUid": {
+            "AseUid": {
+              "codeType": "R",
+              "codeId": "XZZA1"
+            }
+          },
+          "Avx": [
+            {
+              "codeType": "GRC",
+              "geoLat": "570000N",
+              "geoLong": "0213000E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "570000N",
+              "geoLong": "0221500E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "573000N",
+              "geoLong": "0215000E",
+              "codeDatum": "WGE"
+            }
+          ]
+        }
+      },
+      {
+        "change": "New",
+        "group": "0",
+        "Abd": {
+          "AbdUid": {
+            "AseUid": {
+              "codeType": "D",
+              "codeId": "XZZA4"
+            }
+          },
+          "Avx": [
+            {
+              "codeType": "GRC",
+              "geoLat": "570000N",
+              "geoLong": "0213000E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "570000N",
+              "geoLong": "0221500E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "573000N",
+              "geoLong": "0215000E",
+              "codeDatum": "WGE"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

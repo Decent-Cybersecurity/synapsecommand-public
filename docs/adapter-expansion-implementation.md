@@ -2829,6 +2829,61 @@ document with room — the deepest XML nests 15 elements and the deepest JSON tw
   and not the mark would be wrong about a real flight. It can be added when a consumer needs it.
 - **Covering tests.** The scope and nil tests of `tests/test_cdm_fixm_adapter.py`.
 
+### D95 — `aixm45`: AIXM 4.5, schema release 4.5-r2, as its own adapter with two bindings
+
+- **What.** The `aixm45` adapter reads the two documents of AIXM 4.5, `AIXM-Snapshot` and
+  `AIXM-update`. `fixtures/aixm45/spec/aixm45_pin.json` states the publisher's archive, the digest of
+  each of its four schema files and the reading; `fixtures/aixm45/spec/aixm45_terms.json` states the
+  licence. `normative_validation.py` gains two names on one environment variable: `aixm45` (the
+  snapshot's entry schema) and `aixm45-update`.
+- **Why.** AIXM 4.5 is not an older profile of AIXM 5: it has no namespace, no GML, no time slice and
+  no feature identifier, so the shared codec does not apply. The two entry schemas each define the
+  attribute group `Changes` in their own way, so no one schema can join them.
+- **Alternatives.** A profile of `aixm511`'s reader (refused: nothing in common but the subject). One
+  binding with an entry schema written here (refused: the two definitions conflict, and a schema
+  written here is not the publisher's).
+- **Compatibility evidence.** Both closures compile with the network blocked, the primer's examples
+  are VALID each under its own schema and INVALID under the other, and every fixture that is
+  translated is VALID.
+- **Covering tests.** The `normative` tests of `tests/test_cdm_aixm45_adapter.py`.
+
+### D96 — One Entity per feature on its natural key; the scope is `aixm511`'s, and the rest is identity only
+
+- **What.** Each feature element is one Entity. Its identity is its `XxxUid` element exactly as
+  written; `mid` is carried and never a key. Fifteen feature elements are typed, the counterparts of
+  the families `aixm511` reads. Each of the other 96 is an `UNKNOWN` Entity with its verbatim element.
+- **Why.** The format has no other identity, and its primer says that `mid` is an artificial value of
+  one database. The feature that is not typed is still a feature the document states, so it is
+  neither refused nor dropped.
+- **Alternatives.** Refusing a document with a feature that is not typed: most real documents have
+  one. Normalising a coordinate inside a key: two keys that the sender wrote differently would then
+  be called one feature by this repository and not by the sender.
+- **Covering tests.** The identity, reference and changed-key tests.
+
+### D97 — No time slice is made; a snapshot's instant is not a beginning; no time zone is assumed
+
+- **What.** A snapshot's `effective` is `valid_from` of each Entity, with a note that it is the
+  instant of selection, and `validity.observed_at` of an area. An update's `effective` begins a new
+  or changed version and ends a withdrawn feature. A time without a zone is refused unless the
+  caller states an offset with its basis.
+- **Why.** `Entity.valid_from` is mandatory in the CDM, and the snapshot states no other instant; the
+  note says what the value is. The schema's `dateTime` admits a missing zone, the primer's own
+  examples omit it, and no document of the release names a default.
+- **Alternatives.** Assuming UTC (refused: nothing in the release says so).
+- **Covering tests.** The tests of the section "times".
+
+### D98 — A position only where WGS-84 is stated; a border only from straight paths; nothing is approximated
+
+- **What.** A CDM position or geometry is made only where the datum code is `WGE`. A border is drawn
+  only when every path is a great circle or a rhumb line. A circle, an arc, a geographical border, a
+  derived geometry and a corridor are typed with the reason they are not drawn. The vertical limits
+  of an area come from the airspace feature of the same document.
+- **Why.** The CDM's geometry is WGS-84 and has no arc. The AICM Manual (5.3.2) says that States do
+  not state on what surface an arc is drawn, so any polygon would be a choice of this repository.
+- **Alternatives.** Densifying arcs and circles, or converting ED 50 (refused: both put coordinates
+  into an area that no document states).
+- **Covering tests.** The tests of the sections "coordinates and datum" and "borders and areas".
+
 
 ## Progress
 

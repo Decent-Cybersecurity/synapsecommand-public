@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: one navigation aid of each kind, the last in another datum -->
+<AIXM-Snapshot version="4.5-r2" origin="XZZ EXERCISE" created="2026-02-20T08:30:00Z" effective="2026-03-19T00:00:00Z">
+  <Vor>
+    <VorUid mid="4500020">
+      <codeId>XZA</codeId>
+      <geoLat>564500N</geoLat>
+      <geoLong>0210000E</geoLong>
+    </VorUid>
+    <OrgUid>
+      <txtName>XZZ EXERCISE AUTHORITY</txtName>
+    </OrgUid>
+    <txtName>EXERCISE VOR</txtName>
+    <codeType>DVOR</codeType>
+    <valFreq>113.25</valFreq>
+    <uomFreq>MHZ</uomFreq>
+    <codeTypeNorth>MAG</codeTypeNorth>
+    <valDeclination>8.4</valDeclination>
+    <codeDatum>WGE</codeDatum>
+    <valElev>120</valElev>
+    <uomDistVer>FT</uomDistVer>
+    <Vtt>
+      <codeWorkHr>TIMSH</codeWorkHr>
+      <Timsh>
+        <codeTimeRef>UTC</codeTimeRef>
+        <codeType>UNMO</codeType>
+        <dateValidWef>SDLST</dateValidWef>
+        <dateValidTil>EDLST</dateValidTil>
+        <codeDay>TUE</codeDay>
+        <timeWef>22:00</timeWef>
+        <timeTil>24:00</timeTil>
+      </Timsh>
+    </Vtt>
+  </Vor>
+  <Dme>
+    <DmeUid>
+      <codeId>XZA</codeId>
+      <geoLat>564500N</geoLat>
+      <geoLong>0210000E</geoLong>
+    </DmeUid>
+    <OrgUid>
+      <txtName>XZZ EXERCISE AUTHORITY</txtName>
+    </OrgUid>
+    <VorUid>
+      <codeId>XZA</codeId>
+      <geoLat>564500N</geoLat>
+      <geoLong>0210000E</geoLong>
+    </VorUid>
+    <codeType>N</codeType>
+    <codeChannel>79Y</codeChannel>
+    <valGhostFreq>113.25</valGhostFreq>
+    <uomGhostFreq>MHZ</uomGhostFreq>
+    <codeDatum>WGE</codeDatum>
+  </Dme>
+  <Ndb>
+    <NdbUid>
+      <codeId>XZB</codeId>
+      <geoLat>571500N</geoLat>
+      <geoLong>0224500E</geoLong>
+    </NdbUid>
+    <OrgUid>
+      <txtName>XZZ EXERCISE AUTHORITY</txtName>
+    </OrgUid>
+    <valFreq>365</valFreq>
+    <uomFreq>KHZ</uomFreq>
+    <codeClass>L</codeClass>
+    <codeDatum>WGE</codeDatum>
+  </Ndb>
+  <Tcn>
+    <TcnUid>
+      <codeId>XZC</codeId>
+      <geoLat>574500N</geoLat>
+      <geoLong>0231500E</geoLong>
+    </TcnUid>
+    <OrgUid>
+      <txtName>XZZ EXERCISE AUTHORITY</txtName>
+    </OrgUid>
+    <codeChannel>57X</codeChannel>
+    <valMagVar>8.6</valMagVar>
+    <dateMagVar>2025</dateMagVar>
+    <codeDatum>WGE</codeDatum>
+    <valElev>120</valElev>
+    <uomDistVer>FT</uomDistVer>
+  </Tcn>
+  <Mkr>
+    <MkrUid>
+      <codeId>-.-.</codeId>
+      <geoLat>565500N</geoLat>
+      <geoLong>0235000E</geoLong>
+    </MkrUid>
+    <OrgUid>
+      <txtName>XZZ EXERCISE AUTHORITY</txtName>
+    </OrgUid>
+    <codeClass>LFM</codeClass>
+    <valFreq>75</valFreq>
+    <uomFreq>MHZ</uomFreq>
+    <valAxisBrg>090</valAxisBrg>
+    <codeDatum>WGE</codeDatum>
+  </Mkr>
+  <Ndb>
+    <NdbUid>
+      <codeId>XZD</codeId>
+      <geoLat>571500N</geoLat>
+      <geoLong>0225500E</geoLong>
+    </NdbUid>
+    <OrgUid>
+      <txtName>XZZ EXERCISE AUTHORITY</txtName>
+    </OrgUid>
+    <valFreq>402</valFreq>
+    <uomFreq>KHZ</uomFreq>
+    <codeDatum>EUS</codeDatum>
+  </Ndb>
+</AIXM-Snapshot>

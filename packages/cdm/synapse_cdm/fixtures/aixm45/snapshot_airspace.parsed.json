@@ -1,0 +1,135 @@
+{
+  "AIXM-Snapshot": {
+    "@version": "4.5-r2",
+    "@origin": "XZZ EXERCISE",
+    "@created": "2026-02-20T08:30:00Z",
+    "@effective": "2026-03-19T00:00:00Z",
+    "members": [
+      {
+        "Ase": {
+          "AseUid": {
+            "@mid": "4500001",
+            "codeType": "R",
+            "codeId": "XZZA1"
+          },
+          "txtName": "EXERCISE AREA ONE",
+          "codeActivity": "EXERCISE",
+          "codeMil": "MIL",
+          "codeDistVerUpper": "STD",
+          "valDistVerUpper": "195",
+          "uomDistVerUpper": "FL",
+          "codeDistVerLower": "HEI",
+          "valDistVerLower": "0",
+          "uomDistVerLower": "FT",
+          "Att": {
+            "codeWorkHr": "TIMSH",
+            "Timsh": [
+              {
+                "codeTimeRef": "UTCW",
+                "dateValidWef": "01-03",
+                "dateValidTil": "31-10",
+                "codeDay": "MOFRI",
+                "timeWef": "06:00",
+                "codeEventTil": "SS",
+                "timeRelEventTil": "-30",
+                "codeCombTil": "E"
+              }
+            ],
+            "txtRmkWorkHr": "Activated by the exercise authority."
+          }
+        }
+      },
+      {
+        "Abd": {
+          "AbdUid": {
+            "AseUid": {
+              "codeType": "R",
+              "codeId": "XZZA1"
+            }
+          },
+          "Avx": [
+            {
+              "codeType": "GRC",
+              "geoLat": "570000N",
+              "geoLong": "0213000E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "570000.5N",
+              "geoLong": "0221500.25E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "RHL",
+              "geoLat": "5724N",
+              "geoLong": "02215E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "57.4N",
+              "geoLong": "021.5E",
+              "codeDatum": "WGE"
+            }
+          ]
+        }
+      },
+      {
+        "Ase": {
+          "AseUid": {
+            "codeType": "TMA",
+            "codeId": "XZZA2"
+          },
+          "txtName": "EXERCISE TMA",
+          "codeClass": "D",
+          "codeDistVerUpper": "STD",
+          "valDistVerUpper": "999",
+          "uomDistVerUpper": "FL",
+          "codeDistVerLower": "ALT",
+          "valDistVerLower": "1500",
+          "uomDistVerLower": "FT",
+          "codeDistVerMnm": "HEI",
+          "valDistVerMnm": "1000",
+          "uomDistVerMnm": "FT"
+        }
+      },
+      {
+        "Abd": {
+          "AbdUid": {
+            "AseUid": {
+              "codeType": "TMA",
+              "codeId": "XZZA2"
+            }
+          },
+          "Avx": [
+            {
+              "codeType": "GRC",
+              "geoLat": "573000N",
+              "geoLong": "0223000E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "580000N",
+              "geoLong": "0223000E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "580000N",
+              "geoLong": "0233000E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "GRC",
+              "geoLat": "573000N",
+              "geoLong": "0223000E",
+              "codeDatum": "WGE"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: new, changed and withdrawn features in two groups -->
+<AIXM-update version="4.5-r2" origin="XZZ EXERCISE" created="2026-02-20T08:30:00Z" effective="2026-03-19T02:00:00+02:00" number="17" use_chg="1">
+  <Group Name="XZZ-2026-03" SubName="1" Reason="Runway works">
+    <New>
+      <Obs>
+        <ObsUid>
+          <geoLat>565700N</geoLat>
+          <geoLong>0235800E</geoLong>
+        </ObsUid>
+        <txtDescrType>CRANE</txtDescrType>
+        <codeGroup>N</codeGroup>
+        <codeLgt>Y</codeLgt>
+        <codeDatum>WGE</codeDatum>
+        <valElev>65</valElev>
+        <uomDistVer>M</uomDistVer>
+      </Obs>
+    </New>
+    <Changed>
+      <Rwy>
+        <RwyUid>
+          <AhpUid>
+            <codeId>XZZA</codeId>
+          </AhpUid>
+          <txtDesig>09/27</txtDesig>
+        </RwyUid>
+        <valLen>2550</valLen>
+        <valWid>45</valWid>
+        <uomDimRwy>M</uomDimRwy>
+        <codeSts chg="1">WIP</codeSts>
+      </Rwy>
+    </Changed>
+  </Group>
+  <Group>
+    <Changed>
+      <VorUid mid="4500020">
+        <codeId>XZA</codeId>
+        <geoLat>564500N</geoLat>
+        <geoLong>0210000E</geoLong>
+      </VorUid>
+      <Vor>
+        <VorUid mid="4500020">
+          <codeId>XZA</codeId>
+          <geoLat chg="1">564512N</geoLat>
+          <geoLong>0210000E</geoLong>
+        </VorUid>
+        <OrgUid>
+          <txtName>XZZ EXERCISE AUTHORITY</txtName>
+        </OrgUid>
+        <codeType>DVOR</codeType>
+        <valFreq>113.25</valFreq>
+        <uomFreq>MHZ</uomFreq>
+        <codeTypeNorth>MAG</codeTypeNorth>
+        <codeDatum>WGE</codeDatum>
+      </Vor>
+    </Changed>
+    <Withdrawn>
+      <NdbUid>
+        <codeId>XZB</codeId>
+        <geoLat>571500N</geoLat>
+        <geoLong>0224500E</geoLong>
+      </NdbUid>
+    </Withdrawn>
+    <Withdrawn>
+      <AbdUid>
+        <AseUid>
+          <codeType>D</codeType>
+          <codeId>XZZA3</codeId>
+        </AseUid>
+      </AbdUid>
+    </Withdrawn>
+    <Withdrawn>
+      <OrgUid>
+        <txtName>XZZ FORMER AUTHORITY</txtName>
+      </OrgUid>
+    </Withdrawn>
+  </Group>
+</AIXM-update>

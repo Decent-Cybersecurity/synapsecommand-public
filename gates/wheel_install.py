@@ -361,6 +361,12 @@ PACKAGE_ONLY_TESTS = (
     # under `tmp_path`. Its `normative` tests need the pinned schema closure, which no wheel
     # carries, and report BLOCKED here.
     "test_cdm_fixm_adapter.py",
+    # `test_cdm_aixm45_adapter.py` is package-only (2026-12-25, the `aixm45` landing): it reads the
+    # adapter, its packaged fixtures, twins, goldens and refused documents under `fixtures/aixm45/`
+    # and runs the packaged builder's `--check`, all through `synapse_cdm.__file__`, writing only
+    # under `tmp_path`. Its `normative` tests need the pinned schema closures, which no wheel
+    # carries, and report BLOCKED here.
+    "test_cdm_aixm45_adapter.py",
 )
 
 #: The other half, each with the repository fact it is about. Not "the rest" — naming the reason

@@ -153,6 +153,8 @@ class Binding:
 
 #: The four hooks phase 0 provisioned (`docs/adapter-expansion-implementation.md`, Source pins), and
 #: `iwxxm` and `fixm`, added 2026-12-24 and 2026-12-25 with those adapters (`fixtures/<name>/spec/`).
+#: `aixm45` (2026-12-25) is two: its snapshot and its update have an entry schema each, which no one
+#: schema joins, so one directory holds one record per entry schema.
 BINDINGS: dict[str, Binding] = {
     "c2sim": Binding("c2sim", "SYNAPSE_CDM_C2SIM_XSD_DIR"),
     "aixm511": Binding("aixm511", "SYNAPSE_CDM_AIXM511_XSD_DIR"),
@@ -160,6 +162,8 @@ BINDINGS: dict[str, Binding] = {
     "dnotam": Binding("dnotam", "SYNAPSE_CDM_DNOTAM_XSD_DIR"),
     "iwxxm": Binding("iwxxm", "SYNAPSE_CDM_IWXXM_XSD_DIR"),
     "fixm": Binding("fixm", "SYNAPSE_CDM_FIXM_XSD_DIR"),
+    "aixm45": Binding("aixm45", "SYNAPSE_CDM_AIXM45_XSD_DIR"),
+    "aixm45-update": Binding("aixm45-update", "SYNAPSE_CDM_AIXM45_XSD_DIR", "xsd_pin_update.json"),
 }
 
 

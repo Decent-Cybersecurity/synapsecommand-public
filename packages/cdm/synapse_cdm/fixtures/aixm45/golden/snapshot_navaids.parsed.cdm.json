@@ -1,0 +1,758 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Vor",
+        "key": {
+          "codeId": "XZA",
+          "geoLat": "564500N",
+          "geoLong": "0210000E"
+        },
+        "mid": "4500020",
+        "navaid": {
+          "code_id": "XZA",
+          "code_type": "DVOR",
+          "components": [],
+          "declination": 8.4,
+          "elevation": {
+            "uom": "FT",
+            "value": 120.0
+          },
+          "frequency": {
+            "uom": "MHZ",
+            "value": 113.25
+          },
+          "kind": "VOR",
+          "name": "EXERCISE VOR",
+          "north": "MAG",
+          "point": {
+            "datum": "WGE",
+            "geo_lat": "564500N",
+            "geo_long": "0210000E",
+            "latitude": 56.75,
+            "longitude": 21.0
+          },
+          "working_hours": {
+            "code": "TIMSH",
+            "timesheets": [
+              {
+                "day": "TUE",
+                "end_time": "24:00",
+                "hours_type": "UNMO",
+                "start_time": "22:00",
+                "time_reference": "UTC",
+                "valid_from": "SDLST",
+                "valid_until": "EDLST"
+              }
+            ]
+          }
+        },
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Org",
+            "entity_id": "e518f108-3376-51be-b68a-a927e7f17d21",
+            "key": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "role": "OrgUid"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "7c89623b-7d3f-5d09-b0a6-53f3dc0fdb8c",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 56.75,
+      "lon": 21.0,
+      "position_source": "MANUAL",
+      "vertical": {
+        "reference": "MSL",
+        "uncertainty": null,
+        "unit": "ft",
+        "value": 120.0
+      }
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "document": {
+          "@created": "2026-02-20T08:30:00Z",
+          "@effective": "2026-03-19T00:00:00Z",
+          "@origin": "XZZ EXERCISE",
+          "@version": "4.5-r2"
+        },
+        "member": {
+          "Vor": {
+            "OrgUid": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "VorUid": {
+              "@mid": "4500020",
+              "codeId": "XZA",
+              "geoLat": "564500N",
+              "geoLong": "0210000E"
+            },
+            "Vtt": {
+              "Timsh": [
+                {
+                  "codeDay": "TUE",
+                  "codeTimeRef": "UTC",
+                  "codeType": "UNMO",
+                  "dateValidTil": "EDLST",
+                  "dateValidWef": "SDLST",
+                  "timeTil": "24:00",
+                  "timeWef": "22:00"
+                }
+              ],
+              "codeWorkHr": "TIMSH"
+            },
+            "codeDatum": "WGE",
+            "codeType": "DVOR",
+            "codeTypeNorth": "MAG",
+            "txtName": "EXERCISE VOR",
+            "uomDistVer": "FT",
+            "uomFreq": "MHZ",
+            "valDeclination": "8.4",
+            "valElev": "120",
+            "valFreq": "113.25"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": "4500020",
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends",
+        "position is the stated coordinate pair, stated in WGS-84, as decimal degrees",
+        "position.vertical is the stated elevation above mean sea level"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Vor:{\"codeId\":\"XZA\",\"geoLat\":\"564500N\",\"geoLong\":\"0210000E\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Dme",
+        "key": {
+          "codeId": "XZA",
+          "geoLat": "564500N",
+          "geoLong": "0210000E"
+        },
+        "navaid": {
+          "channel": "79Y",
+          "code_id": "XZA",
+          "code_type": "N",
+          "components": [],
+          "kind": "DME",
+          "point": {
+            "datum": "WGE",
+            "geo_lat": "564500N",
+            "geo_long": "0210000E",
+            "latitude": 56.75,
+            "longitude": 21.0
+          }
+        },
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Org",
+            "entity_id": "e518f108-3376-51be-b68a-a927e7f17d21",
+            "key": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "role": "OrgUid"
+          },
+          {
+            "element": "Vor",
+            "entity_id": "7c89623b-7d3f-5d09-b0a6-53f3dc0fdb8c",
+            "key": {
+              "codeId": "XZA",
+              "geoLat": "564500N",
+              "geoLong": "0210000E"
+            },
+            "role": "VorUid"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "623f7ef1-55ba-5073-a10b-9401cb644d8c",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 56.75,
+      "lon": 21.0,
+      "position_source": "MANUAL",
+      "vertical": null
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Dme": {
+            "DmeUid": {
+              "codeId": "XZA",
+              "geoLat": "564500N",
+              "geoLong": "0210000E"
+            },
+            "OrgUid": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "VorUid": {
+              "codeId": "XZA",
+              "geoLat": "564500N",
+              "geoLong": "0210000E"
+            },
+            "codeChannel": "79Y",
+            "codeDatum": "WGE",
+            "codeType": "N",
+            "uomGhostFreq": "MHZ",
+            "valGhostFreq": "113.25"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 1,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends",
+        "position is the stated coordinate pair, stated in WGS-84, as decimal degrees"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Dme:{\"codeId\":\"XZA\",\"geoLat\":\"564500N\",\"geoLong\":\"0210000E\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Ndb",
+        "key": {
+          "codeId": "XZB",
+          "geoLat": "571500N",
+          "geoLong": "0224500E"
+        },
+        "navaid": {
+          "category": "L",
+          "code_id": "XZB",
+          "components": [],
+          "frequency": {
+            "uom": "KHZ",
+            "value": 365.0
+          },
+          "kind": "NDB",
+          "point": {
+            "datum": "WGE",
+            "geo_lat": "571500N",
+            "geo_long": "0224500E",
+            "latitude": 57.25,
+            "longitude": 22.75
+          }
+        },
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Org",
+            "entity_id": "e518f108-3376-51be-b68a-a927e7f17d21",
+            "key": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "role": "OrgUid"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "cc04b8b4-5049-54b2-8d4b-8c7191b45042",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 57.25,
+      "lon": 22.75,
+      "position_source": "MANUAL",
+      "vertical": null
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Ndb": {
+            "NdbUid": {
+              "codeId": "XZB",
+              "geoLat": "571500N",
+              "geoLong": "0224500E"
+            },
+            "OrgUid": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "codeClass": "L",
+            "codeDatum": "WGE",
+            "uomFreq": "KHZ",
+            "valFreq": "365"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 2,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends",
+        "position is the stated coordinate pair, stated in WGS-84, as decimal degrees"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Ndb:{\"codeId\":\"XZB\",\"geoLat\":\"571500N\",\"geoLong\":\"0224500E\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Tcn",
+        "key": {
+          "codeId": "XZC",
+          "geoLat": "574500N",
+          "geoLong": "0231500E"
+        },
+        "navaid": {
+          "channel": "57X",
+          "code_id": "XZC",
+          "components": [],
+          "elevation": {
+            "uom": "FT",
+            "value": 120.0
+          },
+          "kind": "TACAN",
+          "magnetic_variation": {
+            "value": 8.6,
+            "year": "2025"
+          },
+          "point": {
+            "datum": "WGE",
+            "geo_lat": "574500N",
+            "geo_long": "0231500E",
+            "latitude": 57.75,
+            "longitude": 23.25
+          }
+        },
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Org",
+            "entity_id": "e518f108-3376-51be-b68a-a927e7f17d21",
+            "key": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "role": "OrgUid"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "fae6dd52-f8c1-5913-9ec4-c58b1c9a8142",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 57.75,
+      "lon": 23.25,
+      "position_source": "MANUAL",
+      "vertical": {
+        "reference": "MSL",
+        "uncertainty": null,
+        "unit": "ft",
+        "value": 120.0
+      }
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Tcn": {
+            "OrgUid": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "TcnUid": {
+              "codeId": "XZC",
+              "geoLat": "574500N",
+              "geoLong": "0231500E"
+            },
+            "codeChannel": "57X",
+            "codeDatum": "WGE",
+            "dateMagVar": "2025",
+            "uomDistVer": "FT",
+            "valElev": "120",
+            "valMagVar": "8.6"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 3,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends",
+        "position is the stated coordinate pair, stated in WGS-84, as decimal degrees",
+        "position.vertical is the stated elevation above mean sea level"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Tcn:{\"codeId\":\"XZC\",\"geoLat\":\"574500N\",\"geoLong\":\"0231500E\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Mkr",
+        "key": {
+          "codeId": "-.-.",
+          "geoLat": "565500N",
+          "geoLong": "0235000E"
+        },
+        "navaid": {
+          "axis_bearing": 90.0,
+          "category": "LFM",
+          "code_id": "-.-.",
+          "components": [],
+          "frequency": {
+            "uom": "MHZ",
+            "value": 75.0
+          },
+          "kind": "MKR",
+          "point": {
+            "datum": "WGE",
+            "geo_lat": "565500N",
+            "geo_long": "0235000E",
+            "latitude": 56.916666666666664,
+            "longitude": 23.833333333333332
+          }
+        },
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Org",
+            "entity_id": "e518f108-3376-51be-b68a-a927e7f17d21",
+            "key": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "role": "OrgUid"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "c42478a2-ef25-56ab-b9cb-46b5ed406dc2",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": {
+      "accuracy_m": null,
+      "alt_m": null,
+      "lat": 56.916666666666664,
+      "lon": 23.833333333333332,
+      "position_source": "MANUAL",
+      "vertical": null
+    },
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Mkr": {
+            "MkrUid": {
+              "codeId": "-.-.",
+              "geoLat": "565500N",
+              "geoLong": "0235000E"
+            },
+            "OrgUid": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "codeClass": "LFM",
+            "codeDatum": "WGE",
+            "uomFreq": "MHZ",
+            "valAxisBrg": "090",
+            "valFreq": "75"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 4,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends",
+        "position is the stated coordinate pair, stated in WGS-84, as decimal degrees"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Mkr:{\"codeId\":\"-.-.\",\"geoLat\":\"565500N\",\"geoLong\":\"0235000E\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "aixm45": {
+        "contract": "aixm45-feature/1",
+        "document": {
+          "created": "2026-02-20T08:30:00.000Z",
+          "effective": "2026-03-19T00:00:00.000Z",
+          "kind": "snapshot",
+          "origin": "XZZ EXERCISE",
+          "version": "4.5-r2"
+        },
+        "element": "Ndb",
+        "key": {
+          "codeId": "XZD",
+          "geoLat": "571500N",
+          "geoLong": "0225500E"
+        },
+        "navaid": {
+          "code_id": "XZD",
+          "components": [],
+          "frequency": {
+            "uom": "KHZ",
+            "value": 402.0
+          },
+          "kind": "NDB",
+          "point": {
+            "datum": "EUS",
+            "geo_lat": "571500N",
+            "geo_long": "0225500E",
+            "latitude": 57.25,
+            "longitude": 22.916666666666668
+          }
+        },
+        "no_position": "other-datum",
+        "reading": "typed",
+        "references": [
+          {
+            "element": "Org",
+            "entity_id": "e518f108-3376-51be-b68a-a927e7f17d21",
+            "key": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "role": "OrgUid"
+          }
+        ]
+      }
+    },
+    "confidence": null,
+    "entity_id": "77e66c34-49a3-5fb4-9065-da10f461a710",
+    "entity_type": "FACILITY",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "member": {
+          "Ndb": {
+            "NdbUid": {
+              "codeId": "XZD",
+              "geoLat": "571500N",
+              "geoLong": "0225500E"
+            },
+            "OrgUid": {
+              "txtName": "XZZ EXERCISE AUTHORITY"
+            },
+            "codeDatum": "EUS",
+            "uomFreq": "KHZ",
+            "valFreq": "402"
+          }
+        }
+      },
+      "namespace": "AIXM"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "aixm45",
+      "adapter_version": "1.0.0",
+      "format_name": "AIXM",
+      "format_version": "4.5-r2",
+      "observed_at": "2026-02-20T08:30:00.000Z",
+      "original_id": null,
+      "record_index": 5,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIXM-4.5",
+      "transformations": [
+        "ids are derived from the feature's natural key as written, never from `mid`",
+        "valid_from is the snapshot's `effective`, the instant at which this version is valid; the document does not state when the version began or ends"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "Ndb:{\"codeId\":\"XZD\",\"geoLat\":\"571500N\",\"geoLong\":\"0225500E\"}",
+        "system": "AIXM-4.5"
+      }
+    ],
+    "status": null,
+    "symbol": null,
+    "valid_from": "2026-03-19T00:00:00.000Z",
+    "valid_to": null
+  }
+]

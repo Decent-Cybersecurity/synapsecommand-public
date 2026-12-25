@@ -1,0 +1,83 @@
+{
+  "AIXM-Snapshot": {
+    "@version": "4.5-r2",
+    "@origin": "XZZ EXERCISE",
+    "@created": "2026-02-20T08:30:00Z",
+    "@effective": "2026-03-19T00:00:00Z",
+    "members": [
+      {
+        "Adg": {
+          "AdgUid": {
+            "AseUid": {
+              "codeType": "CTR",
+              "codeId": "XZZA8"
+            }
+          },
+          "AseUidSameExtent": {
+            "codeType": "D",
+            "codeId": "XZZA3"
+          }
+        }
+      },
+      {
+        "Adg": {
+          "AdgUid": {
+            "AseUid": {
+              "codeType": "CTA",
+              "codeId": "XZZA9"
+            }
+          },
+          "AseUidBase": {
+            "codeType": "TMA",
+            "codeId": "XZZA2"
+          },
+          "codeOpr": [
+            "UNION",
+            "SUBTR"
+          ],
+          "AseUidComponent": [
+            {
+              "codeType": "R",
+              "codeId": "XZZA1"
+            },
+            {
+              "codeType": "D",
+              "codeId": "XZZA3"
+            }
+          ]
+        }
+      },
+      {
+        "Acr": {
+          "AcrUid": {
+            "AseUid": {
+              "codeType": "AWY",
+              "codeId": "X901"
+            }
+          },
+          "valWidth": "10",
+          "uomWidth": "NM",
+          "Avx": [
+            {
+              "VorUidSpn": {
+                "codeId": "XZA",
+                "geoLat": "564500N",
+                "geoLong": "0210000E"
+              },
+              "codeType": "GRC",
+              "geoLat": "564500N",
+              "geoLong": "0210000E",
+              "codeDatum": "WGE"
+            },
+            {
+              "codeType": "END",
+              "geoLat": "574500N",
+              "geoLong": "0240000E",
+              "codeDatum": "WGE"
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

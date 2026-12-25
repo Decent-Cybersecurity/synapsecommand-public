@@ -160,7 +160,7 @@ behind it.
    stays a PRE-CHECK and does not become a sixth condition: the workflow checks condition 1
    already, and what a clone changes is only whether the finding arrives before the tag or after
    it.
-2. **All forty-five harnesses are green**, and at least one of them run against the INSTALLED
+2. **All forty-six harnesses are green**, and at least one of them run against the INSTALLED
    wheel rather than the source tree — `gates/wheel_install.py` does both halves and is the gate
    this condition means. The workflow runs it with `--mutation-check`, so the release build also
    proves the gate can still fail. Neither the count nor the roster is written down anywhere that a
@@ -945,6 +945,86 @@ sentence above is kept as the design it stated; the verifier's header says, mode
 now true of it.
 
 ## History
+
+### Unreleased
+
+**Nothing in this section is in a release: there is no release that contains it.** The newest
+release tag is `v3.11.0`, and `3.11.0` is what the index serves (read from the index on 2026-12-25);
+the measurement of that upload belongs to `PUBLICATION.md`'s ledger and is not made here.
+
+**What moved inside the distribution: 85 shipped files**: `MIGRATIONS.md`, this section and the
+roster count in the release procedure; and the files below. The rest of the landing ships in
+nothing: `manifests/`, the documentation pages, `gates/` and test modules.
+
+For the `aixm45` landing of 2026-12-25: the module `aixm45.py` under `adapters/`;
+`normative_validation.py`, whose `BINDINGS` gains `aixm45` and `aixm45-update`; the roster counts
+and lists in `__init__.py`, `adapter.py`, `lossless.py`, `symbology.py`, `version.py`,
+`pyproject.toml` (comments only) and `README.md`; `FORMAT_COVERAGE.md`, with its status rows,
+ordinal row and section; and the fixture set under `fixtures/aixm45/`: at the top level
+`PROVENANCE.json`, `README.md`, `snapshot_aerodromes.parsed.json`, `snapshot_aerodromes.xml`,
+`snapshot_airspace.parsed.json`, `snapshot_airspace.xml`, `snapshot_borders_not_drawn.parsed.json`,
+`snapshot_borders_not_drawn.xml`, `snapshot_derived_and_corridor.parsed.json`,
+`snapshot_derived_and_corridor.xml`, `snapshot_landing_systems.parsed.json`,
+`snapshot_landing_systems.xml`, `snapshot_navaids.parsed.json`, `snapshot_navaids.xml`,
+`snapshot_obstacles.parsed.json`, `snapshot_obstacles.xml`, `snapshot_other_features.parsed.json`,
+`snapshot_other_features.xml`, `update_of_airspaces.parsed.json`, `update_of_airspaces.xml`,
+`update_of_features.parsed.json`, `update_of_features.xml`; under `golden/`
+`snapshot_aerodromes.cdm.json`, `snapshot_aerodromes.parsed.cdm.json`, `snapshot_airspace.cdm.json`,
+`snapshot_airspace.parsed.cdm.json`, `snapshot_borders_not_drawn.cdm.json`,
+`snapshot_borders_not_drawn.parsed.cdm.json`, `snapshot_derived_and_corridor.cdm.json`,
+`snapshot_derived_and_corridor.parsed.cdm.json`, `snapshot_landing_systems.cdm.json`,
+`snapshot_landing_systems.parsed.cdm.json`, `snapshot_navaids.cdm.json`,
+`snapshot_navaids.parsed.cdm.json`, `snapshot_obstacles.cdm.json`,
+`snapshot_obstacles.parsed.cdm.json`, `snapshot_other_features.cdm.json`,
+`snapshot_other_features.parsed.cdm.json`, `update_of_airspaces.cdm.json`,
+`update_of_airspaces.parsed.cdm.json`, `update_of_features.cdm.json`,
+`update_of_features.parsed.cdm.json`; under `malformed/` `PROVENANCE.json`,
+`circle_and_vertices.xml`, `date_that_does_not_exist.xml`, `datum_not_listed.xml`,
+`elevation_in_a_flight_level.xml`, `elevation_not_a_number.xml`, `entity_declaration.xml`,
+`feature_not_in_the_schema.xml`, `latitude_past_the_pole.xml`, `latitude_with_an_easting.xml`,
+`latitude_with_five_decimals.xml`, `latitude_with_sixty_minutes.xml`, `longitude_with_a_sign.xml`,
+`longitude_with_two_degree_digits.xml`, `no_effective_date.xml`, `no_feature.xml`,
+`no_natural_key.xml`, `operation_without_a_component.xml`, `path_not_listed.xml`,
+`text_among_elements.xml`, `time_without_zone.xml`, `truncated.xml`,
+`vertex_without_a_longitude.xml`, `vertical_reference_not_listed.xml`,
+`withdrawal_of_a_whole_feature.xml`; under `refusals/` `PROVENANCE.json`, `aixm_5_1_1_message.xml`,
+`release_4_0.xml`, `root_spelled_as_in_the_primer.xml`; under `spec/` `aixm45_pin.json`,
+`aixm45_terms.json`, `build_fixtures.py`.
+
+**THE AIXM 4.5 ADAPTER LANDS, 2026-12-25: `aixm45` as #47, the roster moves forty-five to forty-six,
+and no wire contract moves.** `aixm45` 1.0.0 reads one `AIXM-Snapshot` or `AIXM-update` document of
+the Aeronautical Information Exchange Model 4.5 (schema release 4.5-r2), as its octets or its parsed
+twin. It writes one Entity per feature, with `aixm45-feature/1` in `attributes.aixm45`, a typed
+model in the adapter's module on the terms of decision D32 (a named, versioned contract, no schema
+change), and one CONTROL_MEASURE `PlanObject` for each airspace border that is drawn. The features
+read are the counterparts of the ones `aixm511` reads: the airspace with its border, derived
+geometry and corridor, the aerodrome, the runway and its directions, the navigation aids and the
+obstacle. Every other feature of the schema is an `UNKNOWN` Entity with its identity and its
+verbatim element. Identity is the natural key as written. A CDM position or geometry exists only
+where the document states WGS-84; no datum is converted or assumed. A border is drawn only from
+straight paths: a circle, an arc and a stretch of a geographical border are typed with the reason.
+No time slice is made, a snapshot's instant is not called a beginning, and a time without a zone is
+refused unless the caller states the offset and its basis. Each is a limitation in the manifest.
+Decisions D95 to D98 of `docs/adapter-expansion-implementation.md` record the choices. The binding
+is `standard-encoding` with claim `VERIFIED` and licence `OPEN` on the readings
+`fixtures/aixm45/spec/aixm45_terms.json` records; maturity L3, ingest only, `evidence.available`
+false until a release attaches its records. `normative_validation.py` gains the binding names
+`aixm45` and `aixm45-update` on one environment variable (`SYNAPSE_CDM_AIXM45_XSD_DIR`), because the
+two documents have an entry schema each: the closures stay outside this repository,
+`fixtures/aixm45/spec/aixm45_pin.json` records them by digest, and every translated fixture was
+validated against them. Outside the distribution: `manifests/aixm45.json`, the support matrix, the
+parser-safety and roster-count pages, CONTRIBUTING.md's rule for synthetic aeronautical information,
+`.gitattributes`, `gates/wheel_install.py`'s classification of `test_cdm_aixm45_adapter.py`
+(package-only), the roster-pin and normative-validation tests, the number reader of the prose gate,
+which learns one form above a thousand, and the release notes' post-3.11.0 row. `SCHEMA_VERSION`
+stays at 3.2.0: no model, enum, published CDM schema or golden of the forty-five moved, and
+`PACKAGE_VERSION` still reads `3.11.0`. **The version need is a MINOR**: an `Adapter` subclass, a
+fixture set and two binding names appear and nothing is removed, so the next release is at least
+3.12.0. No number is typed here.
+
+**Bump ruling.** `synapse_cdm/normative_validation.py:BINDINGS` — MINOR: the external validator
+bindings gain the names `aixm45` and `aixm45-update`, with one new environment variable, on
+2026-12-25; no entry is removed, none changes, and a name that is not in the table is still refused.
 
 ### 3.11.0 — 2026-12-25 — five adapter modules land, `cat063` as #42, `cat065` as #43, `cat001` as #44, `cat002` as #45 and `fixm` as #46, a Release links the known limitations it repeated, the sibling distribution `synapse-swim-bridge` 0.1.0 lands in the tag and not on the index, the roster moves forty to forty-five, and no wire contract moves
 

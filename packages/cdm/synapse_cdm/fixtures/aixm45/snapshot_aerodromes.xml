@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC: an aerodrome with a closed runway, and a heliport that states no datum -->
+<AIXM-Snapshot version="4.5-r2" origin="XZZ EXERCISE" created="2026-02-20T08:30:00Z" effective="2026-03-19T00:00:00Z">
+  <Ahp>
+    <AhpUid mid="4500010">
+      <codeId>XZZA</codeId>
+    </AhpUid>
+    <OrgUid>
+      <txtName>XZZ EXERCISE AUTHORITY</txtName>
+    </OrgUid>
+    <txtName>EXERCISE AERODROME</txtName>
+    <codeIcao>XZZA</codeIcao>
+    <codeIata>XZA</codeIata>
+    <codeType>AD</codeType>
+    <geoLat>565500N</geoLat>
+    <geoLong>0235800E</geoLong>
+    <codeDatum>WGE</codeDatum>
+    <valGeoAccuracy>30</valGeoAccuracy>
+    <uomGeoAccuracy>M</uomGeoAccuracy>
+    <valElev>36</valElev>
+    <valGeoidUndulation>70</valGeoidUndulation>
+    <uomDistVer>FT</uomDistVer>
+    <txtNameCitySer>EXERCISE CITY</txtNameCitySer>
+    <valMagVar>8.5</valMagVar>
+    <dateMagVar>2025</dateMagVar>
+    <valMagVarChg>0.2</valMagVarChg>
+    <valTransitionAlt>5000</valTransitionAlt>
+    <uomTransitionAlt>FT</uomTransitionAlt>
+    <Aht>
+      <codeWorkHr>H24</codeWorkHr>
+    </Aht>
+  </Ahp>
+  <Rwy>
+    <RwyUid>
+      <AhpUid>
+        <codeId>XZZA</codeId>
+      </AhpUid>
+      <txtDesig>09/27</txtDesig>
+    </RwyUid>
+    <valLen>2550</valLen>
+    <valWid>45</valWid>
+    <uomDimRwy>M</uomDimRwy>
+    <codeComposition>ASPH</codeComposition>
+    <codePreparation>GROOVED</codePreparation>
+    <codeCondSfc>GOOD</codeCondSfc>
+    <codeSts>CLSD</codeSts>
+  </Rwy>
+  <Rwy>
+    <RwyUid>
+      <AhpUid>
+        <codeId>XZZA</codeId>
+      </AhpUid>
+      <txtDesig>18/36</txtDesig>
+    </RwyUid>
+    <codeComposition>GRASS</codeComposition>
+  </Rwy>
+  <Rdn>
+    <RdnUid>
+      <RwyUid>
+        <AhpUid>
+          <codeId>XZZA</codeId>
+        </AhpUid>
+        <txtDesig>09/27</txtDesig>
+      </RwyUid>
+      <txtDesig>09</txtDesig>
+    </RdnUid>
+    <geoLat>565500.12N</geoLat>
+    <geoLong>0235600.34E</geoLong>
+    <valTrueBrg>090.5</valTrueBrg>
+    <valMagBrg>082</valMagBrg>
+    <valElevTdz>34</valElevTdz>
+    <uomElevTdz>FT</uomElevTdz>
+  </Rdn>
+  <Rdn>
+    <RdnUid>
+      <RwyUid>
+        <AhpUid>
+          <codeId>XZZA</codeId>
+        </AhpUid>
+        <txtDesig>09/27</txtDesig>
+      </RwyUid>
+      <txtDesig>27</txtDesig>
+    </RdnUid>
+  </Rdn>
+  <Ahp>
+    <AhpUid>
+      <codeId>XZZB</codeId>
+    </AhpUid>
+    <OrgUid>
+      <txtName>XZZ EXERCISE AUTHORITY</txtName>
+    </OrgUid>
+    <txtName>EXERCISE HELIPORT</txtName>
+    <codeType>HP</codeType>
+    <geoLat>5700N</geoLat>
+    <geoLong>02400E</geoLong>
+  </Ahp>
+</AIXM-Snapshot>
