@@ -1,0 +1,59 @@
+{
+  "block": {
+    "category": 2,
+    "length": 19,
+    "record_count": 2
+  },
+  "records": [
+    {
+      "fspec": "d110",
+      "index": 0,
+      "item_octets": {
+        "I002/000": "04",
+        "I002/010": "2501",
+        "I002/030": "2a3000",
+        "I002/080": "04"
+      },
+      "items": {
+        "I002/000": {
+          "message_type": 4
+        },
+        "I002/010": {
+          "sac": 37,
+          "sic": 1
+        },
+        "I002/030": {
+          "time_of_day_raw": 2764800
+        },
+        "I002/080": {
+          "values": [
+            2
+          ]
+        }
+      },
+      "record_count": 2
+    },
+    {
+      "fspec": "d0",
+      "index": 1,
+      "item_octets": {
+        "I002/000": "c8",
+        "I002/010": "2501",
+        "I002/030": "2a3000"
+      },
+      "items": {
+        "I002/000": {
+          "message_type": 200
+        },
+        "I002/010": {
+          "sac": 37,
+          "sic": 1
+        },
+        "I002/030": {
+          "time_of_day_raw": 2764800
+        }
+      },
+      "record_count": 2
+    }
+  ]
+}

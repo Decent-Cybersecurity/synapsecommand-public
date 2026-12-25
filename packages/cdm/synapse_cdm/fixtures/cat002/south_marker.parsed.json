@@ -1,0 +1,31 @@
+{
+  "block": {
+    "category": 2,
+    "length": 10,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "d0",
+      "index": 0,
+      "item_octets": {
+        "I002/000": "03",
+        "I002/010": "2501",
+        "I002/030": "2a3000"
+      },
+      "items": {
+        "I002/000": {
+          "message_type": 3
+        },
+        "I002/010": {
+          "sac": 37,
+          "sic": 1
+        },
+        "I002/030": {
+          "time_of_day_raw": 2764800
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

@@ -158,7 +158,7 @@ behind it.
    stays a PRE-CHECK and does not become a sixth condition: the workflow checks condition 1
    already, and what a clone changes is only whether the finding arrives before the tag or after
    it.
-2. **All forty-three harnesses are green**, and at least one of them run against the INSTALLED
+2. **All forty-four harnesses are green**, and at least one of them run against the INSTALLED
    wheel rather than the source tree — `gates/wheel_install.py` does both halves and is the gate
    this condition means. The workflow runs it with `--mutation-check`, so the release build also
    proves the gate can still fail. Neither the count nor the roster is written down anywhere that a
@@ -950,7 +950,7 @@ now true of it.
 release tag is `v3.10.0`, and `3.10.0` is what the index serves — `PUBLICATION.md` entry 33 is the
 measurement.
 
-**What moved inside the distribution: 339 shipped files**: `MIGRATIONS.md`, this section, the roster
+**What moved inside the distribution: 437 shipped files**: `MIGRATIONS.md`, this section, the roster
 count in the release procedure, the dated witness paragraphs in that procedure and in the pipeline
 section, the release's dated account in the pipeline section and the index note in the 3.10.0
 section; `release_notes.py`, whose known limitations section links the text it used to repeat; and the
@@ -1120,6 +1120,56 @@ set under `fixtures/cat001/`: at the top level `PROVENANCE.json`, `README.md`,
 `track_without_a_number.cat001`, `track_without_a_position.cat001`, `wrong_category.cat001`; under
 `spec/` `build_fixtures.py`, `cat001_pin.json`.
 
+For the `cat002` landing of 2026-12-25: the modules `asterix_cat002.py`, `cat002_codec.py` under
+`adapters/`; the roster counts and lists in `__init__.py`, `adapter.py`, `lossless.py`,
+`symbology.py`, `version.py`, `pyproject.toml` (comments only) and `README.md`;
+`FORMAT_COVERAGE.md`, with its status rows, ordinal row and section; and the fixture set under
+`fixtures/cat002/`: at the top level `PROVENANCE.json`, `README.md`,
+`blind_zone_filtering_off.cat002`, `blind_zone_filtering_off.parsed.json`,
+`blind_zone_filtering_on.cat002`, `blind_zone_filtering_on.parsed.json`,
+`every_item_in_one_record.cat002`, `every_item_in_one_record.parsed.json`,
+`fspec_longer_than_necessary.cat002`, `fspec_longer_than_necessary.parsed.json`,
+`items_in_a_random_sequence.cat002`, `items_in_a_random_sequence.parsed.json`,
+`items_in_the_wrong_message.cat002`, `items_in_the_wrong_message.parsed.json`,
+`marker_without_a_time.cat002`, `marker_without_a_time.parsed.json`,
+`message_type_not_defined.cat002`, `message_type_not_defined.parsed.json`, `north_marker.cat002`,
+`north_marker.parsed.json`, `one_antenna_turn.cat002`, `one_antenna_turn.parsed.json`,
+`plot_category_not_defined.cat002`, `plot_category_not_defined.parsed.json`,
+`sector_crossing.cat002`, `sector_crossing.parsed.json`, `sector_zero_with_every_count.cat002`,
+`sector_zero_with_every_count.parsed.json`, `south_marker.cat002`, `south_marker.parsed.json`,
+`stamped_before_midnight.cat002`, `stamped_before_midnight.parsed.json`,
+`two_radars_one_block.cat002`, `two_radars_one_block.parsed.json`,
+`values_at_the_field_limits.cat002`, `values_at_the_field_limits.parsed.json`,
+`warnings_none_reserved_and_application.cat002`,
+`warnings_none_reserved_and_application.parsed.json`; under `golden/`
+`blind_zone_filtering_off.cdm.json`, `blind_zone_filtering_off.parsed.cdm.json`,
+`blind_zone_filtering_on.cdm.json`, `blind_zone_filtering_on.parsed.cdm.json`,
+`every_item_in_one_record.cdm.json`, `every_item_in_one_record.parsed.cdm.json`,
+`fspec_longer_than_necessary.cdm.json`, `fspec_longer_than_necessary.parsed.cdm.json`,
+`items_in_a_random_sequence.cdm.json`, `items_in_a_random_sequence.parsed.cdm.json`,
+`items_in_the_wrong_message.cdm.json`, `items_in_the_wrong_message.parsed.cdm.json`,
+`marker_without_a_time.cdm.json`, `marker_without_a_time.parsed.cdm.json`,
+`message_type_not_defined.cdm.json`, `message_type_not_defined.parsed.cdm.json`,
+`north_marker.cdm.json`, `north_marker.parsed.cdm.json`, `one_antenna_turn.cdm.json`,
+`one_antenna_turn.parsed.cdm.json`, `plot_category_not_defined.cdm.json`,
+`plot_category_not_defined.parsed.cdm.json`, `sector_crossing.cdm.json`,
+`sector_crossing.parsed.cdm.json`, `sector_zero_with_every_count.cdm.json`,
+`sector_zero_with_every_count.parsed.cdm.json`, `south_marker.cdm.json`,
+`south_marker.parsed.cdm.json`, `stamped_before_midnight.cdm.json`,
+`stamped_before_midnight.parsed.cdm.json`, `two_radars_one_block.cdm.json`,
+`two_radars_one_block.parsed.cdm.json`, `values_at_the_field_limits.cdm.json`,
+`values_at_the_field_limits.parsed.cdm.json`, `warnings_none_reserved_and_application.cdm.json`,
+`warnings_none_reserved_and_application.parsed.cdm.json`; under `malformed/` `PROVENANCE.json`,
+`README.md`, `declared_length_longer_than_the_block.cat002`, `truncated_payload.cat002`; under
+`refusals/` `PROVENANCE.json`, `filtering_activated_without_a_window.cat002`,
+`fspec_of_a_third_octet.cat002`, `item_runs_past_the_block.cat002`,
+`length_disagrees_with_buffer.cat002`, `missing_data_source_identifier.cat002`,
+`missing_message_type.cat002`, `no_record_in_the_block.cat002`, `plot_counts_of_no_counters.cat002`,
+`random_sequence_names_a_spare_number.cat002`, `random_sequence_repeats_the_records_item.cat002`,
+`sector_crossing_without_a_sector.cat002`, `spare_frn_12.cat002`,
+`special_field_of_length_zero.cat002`, `time_of_day_of_a_whole_day.cat002`, `wrong_category.cat002`;
+under `spec/` `build_fixtures.py`, `cat002_pin.json`.
+
 **THE ASTERIX CATEGORY 063 ADAPTER LANDS, 2026-12-25: `cat063` as #42, the roster moves forty to forty-one, and no wire contract moves.**
 `cat063` 1.0.0 reads one data block of EUROCONTROL ASTERIX Part 10 Category 063, sensor status
 reports, Edition 1.7 of 5 June 2025, as its octets or its parsed twin, and writes one `SENSOR`
@@ -1186,6 +1236,31 @@ pages, `.gitattributes`, `gates/wheel_install.py`'s package-only list, the new t
 `test_cdm_asterix_cat001_adapter.py`, the roster-pin tests and the release notes' post-3.10.0 row.
 `SCHEMA_VERSION` stays at 3.2.0: no model, enum, published schema or golden of another adapter moved.
 The bump this derives is MINOR (an `Adapter` subclass, three modules' public names and a fixture set
+appear; nothing is removed), so the next release is at least 3.11.0.
+
+**THE ASTERIX CATEGORY 002 ADAPTER LANDS, 2026-12-25: `cat002` as #45, the roster moves forty-three to forty-four, and no wire contract moves.**
+`cat002` 1.0.0 reads one data block of EUROCONTROL ASTERIX Part 2b Category 002, monoradar service
+messages, Edition 1.2 of 15 March 2024, as its octets or its parsed twin, and writes one `Entity` and
+one `STATUS_CHANGE` `Event` per record, every Entity first; `from_cdm` turns its own Entities back
+into the same octets. All eleven data items, the random field sequence and the SP field are read. The
+Entity is the radar station, a `SENSOR` under the `ASTERIX_SAC_SIC` identity `cat034` gives the same
+pair. The encoding rules of §5.3.2 are applied: a missing compulsory item is refused, and an item in a
+message it is not allowed in is carried and named. The five defined messages are `INFO` and any other
+type is `ADVISORY`; a station's own warning value has no text in the document and raises nothing. A
+blind zone window is carried in NM and degrees and becomes no geometry, because no item states where
+the station is. Nothing is handed to `cat001`. EUROCONTROL's status list says category 034 replaces
+this one; no item mapping between them is claimed, and three statements of `FORMAT_COVERAGE.md` that
+no copy of the document was in hand are corrected with the date. The item catalogue is
+`adapters/cat002_codec.py` on `adapters/asterix_monoradar.py` and the unchanged
+`adapters/asterix_frame.py`. Maturity L4 on the path-bound ledger and the octet round trip,
+`residual: structured`, `evidence.available` false until a release attaches its records. Every fixture
+is synthetic and no other implementation has been exercised. The document is pinned at
+`fixtures/cat002/spec/cat002_pin.json` and not carried. Outside the distribution:
+`manifests/cat002.json`, the support matrix, the parser-safety and roster-count pages,
+`.gitattributes`, `gates/wheel_install.py`'s package-only list, the new test module
+`test_cdm_asterix_cat002_adapter.py`, the roster-pin tests and the release notes' post-3.10.0 row.
+`SCHEMA_VERSION` stays at 3.2.0: no model, enum, published schema or golden of another adapter moved.
+The bump this derives is MINOR (an `Adapter` subclass, two modules' public names and a fixture set
 appear; nothing is removed), so the next release is at least 3.11.0.
 
 **THE RELEASE BODY STOPS REPEATING EVERY LIMITATION, 2026-12-25 — contract change: yes.** `synapse

@@ -1,0 +1,588 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a service message states no allegiance",
+      "antenna_rotation_period_s": 12.0,
+      "collimation_error": {
+        "azimuth_deg_at_f_2": 0.087890625,
+        "basis": "I002/090, primary against SSR. The azimuth unit is 360/2^(16-f) and no item states f. NOTE 1's default f = 2 is assumed for this number",
+        "range_nm": -0.0625
+      },
+      "data_source_identifier": {
+        "basis": "I002/010, 'the radar station from which the data are received'",
+        "sac": 37,
+        "sic": 1
+      },
+      "encoding_rule_disposition": {
+        "message_type": 9,
+        "present_and_not_allowed_here": [
+          {
+            "item": "I002/020",
+            "rule": "\u00a75.3.2.4"
+          },
+          {
+            "item": "I002/041",
+            "rule": "\u00a75.3.2.6"
+          },
+          {
+            "item": "I002/050",
+            "rule": "\u00a75.3.2.7"
+          },
+          {
+            "item": "I002/060",
+            "rule": "\u00a75.3.2.8"
+          },
+          {
+            "item": "I002/070",
+            "rule": "\u00a75.3.2.9"
+          },
+          {
+            "item": "I002/090",
+            "rule": "\u00a75.3.2.11"
+          },
+          {
+            "item": "I002/080",
+            "rule": "\u00a75.3.2.12"
+          }
+        ]
+      },
+      "entity_type_basis": "SENSOR: the object is the radar station that sent the message",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the compulsory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "message_type": {
+        "raw": 9,
+        "text": "Stop of blind zone filtering"
+      },
+      "plot_counts": [
+        {
+          "antenna": 1,
+          "category": {
+            "raw": 1,
+            "text": "Sole primary plots"
+          },
+          "count": 210
+        },
+        {
+          "antenna": 1,
+          "category": {
+            "raw": 2,
+            "text": "Sole SSR plots"
+          },
+          "count": 640
+        },
+        {
+          "antenna": 2,
+          "category": {
+            "raw": 3,
+            "text": "Combined plots"
+          },
+          "count": 1023
+        }
+      ],
+      "station_configuration_status": {
+        "basis": "I002/050: 'it is felt impractical to attempt to define the individual bits'",
+        "raw": [
+          64,
+          3
+        ]
+      },
+      "station_processing_mode": {
+        "basis": "I002/060: 'no attempt is made to standardise its contents'",
+        "raw": [
+          17
+        ]
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {
+        "I002/080 Warning/Error Conditions": {
+          "raw": [
+            70
+          ],
+          "reason": "\u00a75.2.9: values below 64 are reserved for common standard use and given no text, and the rest are application dependent. Zero is no condition (\u00a75.3.2.12)"
+        }
+      },
+      "warning_error_conditions": [
+        70
+      ]
+    },
+    "confidence": null,
+    "entity_id": "1fbbc57b-e55a-52e8-aa02-10efa1afa394",
+    "entity_type": "SENSOR",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 2,
+          "length": 51,
+          "record_count": 2
+        },
+        "record": {
+          "fspec": "ffb0",
+          "index": 0,
+          "item_octets": {
+            "I002/000": "09",
+            "I002/010": "2501",
+            "I002/020": "07",
+            "I002/030": "2a3000",
+            "I002/041": "0600",
+            "I002/050": "8106",
+            "I002/060": "22",
+            "I002/070": "0304d20a808fff",
+            "I002/080": "8c",
+            "I002/090": "f804"
+          },
+          "items": {
+            "I002/000": {
+              "message_type": 9
+            },
+            "I002/010": {
+              "sac": 37,
+              "sic": 1
+            },
+            "I002/020": {
+              "sector_raw": 7
+            },
+            "I002/030": {
+              "time_of_day_raw": 2764800
+            },
+            "I002/041": {
+              "rotation_period_raw": 1536
+            },
+            "I002/050": {
+              "values": [
+                64,
+                3
+              ]
+            },
+            "I002/060": {
+              "values": [
+                17
+              ]
+            },
+            "I002/070": {
+              "counters": [
+                {
+                  "aerial": 0,
+                  "counter": 210,
+                  "ident": 1
+                },
+                {
+                  "aerial": 0,
+                  "counter": 640,
+                  "ident": 2
+                },
+                {
+                  "aerial": 1,
+                  "counter": 1023,
+                  "ident": 3
+                }
+              ]
+            },
+            "I002/080": {
+              "values": [
+                70
+              ]
+            },
+            "I002/090": {
+              "azimuth_error_raw": 4,
+              "range_error_raw": 248
+            }
+          },
+          "record_count": 2
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 002 \u2014 Monoradar Service Messages"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat002",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 002 \u2014 Monoradar Service Messages",
+      "format_version": "Edition 1.2",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT002",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2501",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a service message states no allegiance",
+      "antenna_rotation_period_s": 12.0,
+      "collimation_error": {
+        "azimuth_deg_at_f_2": 0.087890625,
+        "basis": "I002/090, primary against SSR. The azimuth unit is 360/2^(16-f) and no item states f. NOTE 1's default f = 2 is assumed for this number",
+        "range_nm": -0.0625
+      },
+      "data_source_identifier": {
+        "basis": "I002/010, 'the radar station from which the data are received'",
+        "sac": 37,
+        "sic": 1
+      },
+      "encoding_rule_disposition": {
+        "message_type": 2,
+        "present_and_not_allowed_here": [
+          {
+            "item": "I002/041",
+            "rule": "\u00a75.3.2.6"
+          },
+          {
+            "item": "I002/070",
+            "rule": "\u00a75.3.2.9"
+          },
+          {
+            "item": "I002/090",
+            "rule": "\u00a75.3.2.11"
+          }
+        ]
+      },
+      "entity_type_basis": "SENSOR: the object is the radar station that sent the message",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the compulsory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "message_type": {
+        "raw": 2,
+        "text": "Sector crossing message"
+      },
+      "plot_counts": [
+        {
+          "antenna": 1,
+          "category": {
+            "raw": 1,
+            "text": "Sole primary plots"
+          },
+          "count": 210
+        },
+        {
+          "antenna": 1,
+          "category": {
+            "raw": 2,
+            "text": "Sole SSR plots"
+          },
+          "count": 640
+        },
+        {
+          "antenna": 2,
+          "category": {
+            "raw": 3,
+            "text": "Combined plots"
+          },
+          "count": 1023
+        }
+      ],
+      "station_configuration_status": {
+        "basis": "I002/050: 'it is felt impractical to attempt to define the individual bits'",
+        "raw": [
+          64,
+          3
+        ]
+      },
+      "station_processing_mode": {
+        "basis": "I002/060: 'no attempt is made to standardise its contents'",
+        "raw": [
+          17
+        ]
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {
+        "I002/080 Warning/Error Conditions": {
+          "raw": [
+            70
+          ],
+          "reason": "\u00a75.2.9: values below 64 are reserved for common standard use and given no text, and the rest are application dependent. Zero is no condition (\u00a75.3.2.12)"
+        }
+      },
+      "warning_error_conditions": [
+        70
+      ]
+    },
+    "confidence": null,
+    "entity_id": "1fbbc57b-e55a-52e8-aa02-10efa1afa394",
+    "entity_type": "SENSOR",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 2,
+          "length": 51,
+          "record_count": 2
+        },
+        "record": {
+          "fspec": "ffb0",
+          "index": 1,
+          "item_octets": {
+            "I002/000": "02",
+            "I002/010": "2501",
+            "I002/020": "40",
+            "I002/030": "2a3000",
+            "I002/041": "0600",
+            "I002/050": "8106",
+            "I002/060": "22",
+            "I002/070": "0304d20a808fff",
+            "I002/080": "8c",
+            "I002/090": "f804"
+          },
+          "items": {
+            "I002/000": {
+              "message_type": 2
+            },
+            "I002/010": {
+              "sac": 37,
+              "sic": 1
+            },
+            "I002/020": {
+              "sector_raw": 64
+            },
+            "I002/030": {
+              "time_of_day_raw": 2764800
+            },
+            "I002/041": {
+              "rotation_period_raw": 1536
+            },
+            "I002/050": {
+              "values": [
+                64,
+                3
+              ]
+            },
+            "I002/060": {
+              "values": [
+                17
+              ]
+            },
+            "I002/070": {
+              "counters": [
+                {
+                  "aerial": 0,
+                  "counter": 210,
+                  "ident": 1
+                },
+                {
+                  "aerial": 0,
+                  "counter": 640,
+                  "ident": 2
+                },
+                {
+                  "aerial": 1,
+                  "counter": 1023,
+                  "ident": 3
+                }
+              ]
+            },
+            "I002/080": {
+              "values": [
+                70
+              ]
+            },
+            "I002/090": {
+              "azimuth_error_raw": 4,
+              "range_error_raw": 248
+            }
+          },
+          "record_count": 2
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 002 \u2014 Monoradar Service Messages"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat002",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 002 \u2014 Monoradar Service Messages",
+      "format_version": "Edition 1.2",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 1,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT002",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2501",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:00.000Z",
+    "valid_to": null
+  },
+  {
+    "event_id": "9cf69006-f31e-5ea1-af69-80713c20c326",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "message_type": 9,
+      "message_type_text": "Stop of blind zone filtering",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I002/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2764800,
+        "time_of_day_s": 21600.0,
+        "what_it_times": "not stated for this message type (\u00a75.2.4 NOTE 3)"
+      },
+      "polar_window": null,
+      "record_count": 2,
+      "record_index": 0,
+      "sector": {
+        "begins_at_deg": 9.84375,
+        "raw": 7
+      },
+      "severity_basis": {
+        "basis": "INFO: the antenna passed an azimuth, or a filter somebody set was switched. `asterix_cat034.py` gives its own markers and filters the same",
+        "carried_and_not_raised": [
+          "I002/080 value 70"
+        ],
+        "why_not_raised": "the station reports a warning or an error of its own, and \u00a75.2.9 gives no value a meaning, so how bad it is cannot be read"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "1fbbc57b-e55a-52e8-aa02-10efa1afa394"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 2,
+          "length": 51,
+          "record_count": 2
+        },
+        "fspec": "ffb0",
+        "record_index": 0
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 002 \u2014 Monoradar Service Messages"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat002",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 002 \u2014 Monoradar Service Messages",
+      "format_version": "Edition 1.2",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT002",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2501",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "5e6ff78f-e060-5cac-aa0b-e3d509fe3263",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "message_type": 2,
+      "message_type_text": "Sector crossing message",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I002/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2764800,
+        "time_of_day_s": 21600.0,
+        "what_it_times": "the antenna crossing the azimuth at which the sector begins"
+      },
+      "polar_window": null,
+      "record_count": 2,
+      "record_index": 1,
+      "sector": {
+        "begins_at_deg": 90.0,
+        "raw": 64
+      },
+      "severity_basis": {
+        "basis": "INFO: the antenna passed an azimuth, or a filter somebody set was switched. `asterix_cat034.py` gives its own markers and filters the same",
+        "carried_and_not_raised": [
+          "I002/080 value 70"
+        ],
+        "why_not_raised": "the station reports a warning or an error of its own, and \u00a75.2.9 gives no value a meaning, so how bad it is cannot be read"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "1fbbc57b-e55a-52e8-aa02-10efa1afa394"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 2,
+          "length": 51,
+          "record_count": 2
+        },
+        "fspec": "ffb0",
+        "record_index": 1
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 002 \u2014 Monoradar Service Messages"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat002",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 002 \u2014 Monoradar Service Messages",
+      "format_version": "Edition 1.2",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 1,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT002",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2501",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

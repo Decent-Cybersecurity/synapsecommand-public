@@ -1,0 +1,99 @@
+{
+  "block": {
+    "category": 2,
+    "length": 39,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "fff6",
+      "index": 0,
+      "item_octets": {
+        "I002/000": "02",
+        "I002/010": "2501",
+        "I002/020": "00",
+        "I002/030": "2a3000",
+        "I002/041": "0600",
+        "I002/050": "8106",
+        "I002/060": "22",
+        "I002/070": "0304d20a808fff",
+        "I002/080": "8c",
+        "I002/090": "f804",
+        "I002/100": "0a001e0040006000",
+        "RFS": "00",
+        "SP": "03cafe"
+      },
+      "items": {
+        "I002/000": {
+          "message_type": 2
+        },
+        "I002/010": {
+          "sac": 37,
+          "sic": 1
+        },
+        "I002/020": {
+          "sector_raw": 0
+        },
+        "I002/030": {
+          "time_of_day_raw": 2764800
+        },
+        "I002/041": {
+          "rotation_period_raw": 1536
+        },
+        "I002/050": {
+          "values": [
+            64,
+            3
+          ]
+        },
+        "I002/060": {
+          "values": [
+            17
+          ]
+        },
+        "I002/070": {
+          "counters": [
+            {
+              "aerial": 0,
+              "counter": 210,
+              "ident": 1
+            },
+            {
+              "aerial": 0,
+              "counter": 640,
+              "ident": 2
+            },
+            {
+              "aerial": 1,
+              "counter": 1023,
+              "ident": 3
+            }
+          ]
+        },
+        "I002/080": {
+          "values": [
+            70
+          ]
+        },
+        "I002/090": {
+          "azimuth_error_raw": 4,
+          "range_error_raw": 248
+        },
+        "I002/100": {
+          "rho_end_raw": 7680,
+          "rho_start_raw": 2560,
+          "theta_end_raw": 24576,
+          "theta_start_raw": 16384
+        },
+        "RFS": {
+          "fields": []
+        },
+        "SP": {
+          "contents": "cafe",
+          "length": 3
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

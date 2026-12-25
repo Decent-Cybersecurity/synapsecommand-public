@@ -77,6 +77,7 @@ after that tag, is in no release and is in no figure above.
 | `cat063` | 36 (**post-3.10.0**, in no release) |
 | `cat065` | 38 (**post-3.10.0**, in no release) |
 | `cat001` | 48 (**post-3.10.0**, in no release) |
+| `cat002` | 36 (**post-3.10.0**, in no release) |
 | `cesmo_internal` | 12 |
 | `cog` | 20 |
 | `coops_csv` | 7 |

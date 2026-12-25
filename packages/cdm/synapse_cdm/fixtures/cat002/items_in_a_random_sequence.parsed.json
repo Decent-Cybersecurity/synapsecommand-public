@@ -1,0 +1,49 @@
+{
+  "block": {
+    "category": 2,
+    "length": 16,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "4102",
+      "index": 0,
+      "item_octets": {
+        "I002/000": "02",
+        "RFS": "03042a31800320012501"
+      },
+      "items": {
+        "I002/000": {
+          "message_type": 2
+        },
+        "RFS": {
+          "fields": [
+            {
+              "frn": 4,
+              "item": {
+                "time_of_day_raw": 2765184
+              },
+              "ref": "I002/030"
+            },
+            {
+              "frn": 3,
+              "item": {
+                "sector_raw": 32
+              },
+              "ref": "I002/020"
+            },
+            {
+              "frn": 1,
+              "item": {
+                "sac": 37,
+                "sic": 1
+              },
+              "ref": "I002/010"
+            }
+          ]
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

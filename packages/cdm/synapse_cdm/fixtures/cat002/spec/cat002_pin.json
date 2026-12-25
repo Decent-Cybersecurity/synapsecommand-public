@@ -1,0 +1,186 @@
+{
+  "what_this_is": "The pinned identity of the document the CAT002 row set in FORMAT_COVERAGE.md was read from, and every value taken from it that a ruling cites, each with its locus. A quotation with no pin behind it is a recollection.",
+  "adapter": {
+    "name": "cat002",
+    "ordinal": 45,
+    "phase": "shipped: adapters/asterix_cat002.py on the item catalogue in adapters/cat002_codec.py, the random field sequence in adapters/asterix_monoradar.py and the shared block and FSPEC rules in adapters/asterix_frame.py, bidirectional, octet-exact.",
+    "fixture_directory": "cat002",
+    "name_ruling": "The category number and nothing else, for the adapter and its fixture directory, as the other ASTERIX adapters are named. The module carries the family prefix, asterix_cat002, as theirs do."
+  },
+  "source": {
+    "document": "EUROCONTROL Specification for Surveillance Data Exchange, ASTERIX Part 2b: Category 002, Monoradar Service Messages",
+    "document_identifier": "EUROCONTROL-SPEC-0149-2b",
+    "edition": "1.2",
+    "edition_date_as_the_document_states_it": "15/03/2024",
+    "edition_date_where": "The cover.",
+    "edition_date_on_the_publication_page": "15 March 2024",
+    "status_on_the_cover": "Released Edition",
+    "class_on_the_cover": "General Public",
+    "retrieved_at": "2026-12-25",
+    "retrieved_from": "https://www.eurocontrol.int/sites/default/files/2024-03/cat002-asterix-monoradar-service-messages-part2b-042021-1-2.pdf, linked from https://www.eurocontrol.int/publication/cat002-eurocontrol-standard-document-radar-data-exchange-part-2b",
+    "bytes": 1385400,
+    "sha256": "cd9eb336eff05a3c550024fdd18a8c391010e799798fabd0ea972622dd1ebcb6",
+    "pages": 32,
+    "pdf_version": "1.7",
+    "local_path": "fixtures/cat002/spec/eurocontrol-asterix-cat002-pt2b-ed12.pdf",
+    "verification_performed": [
+      "SHA-256 and byte count computed from the file on disk at the path above.",
+      "Pages: the page objects reachable from the catalog's /Pages tree, walked in /Kids order, are 32, and the declared /Count is 32.",
+      "Identity read from the document and not from the filename, which holds the string 042021: the cover states Edition 1.2 and EUROCONTROL-SPEC-0149-2b.",
+      "Every item of section 5.2, Table 2, the encoding rules of section 5.3.2 and section 6 read from this copy."
+    ]
+  },
+  "licence": {
+    "class": "PUBLIC_GOVERNMENT",
+    "where": "PDF page 32, the last page",
+    "terms_in_substance": "Published for information purposes. It may be copied in whole or in part if EUROCONTROL is mentioned as the source and the copy is not used for commercial purposes, and it may not be modified without prior written permission from EUROCONTROL.",
+    "consequence": "The document is not redistributed here: the PDF is untracked and this record reproduces its identity. No EUROCONTROL text is carried beyond the short quotations a ruling needs."
+  },
+  "the_pin_IS_the_current_edition": {
+    "availability_check": {
+      "edition": "1.2",
+      "offered": true,
+      "checked_on": "2026-12-25",
+      "what_was_checked": "EUROCONTROL's publication page for the document, named in source.retrieved_from, and its list of ASTERIX categories and their statuses dated 22 October 2025.",
+      "result": "Edition 1.2 is the newest file on the page and the edition the list names.",
+      "what_is_NOT_claimed": "That no later edition exists unpublished."
+    }
+  },
+  "what_the_document_defines": {
+    "data_items": [
+      "I002/000",
+      "I002/010",
+      "I002/020",
+      "I002/030",
+      "I002/041",
+      "I002/050",
+      "I002/060",
+      "I002/070",
+      "I002/080",
+      "I002/090",
+      "I002/100"
+    ],
+    "count": 11,
+    "locus": "sections 5.2.1 to 5.2.11",
+    "message_types": {
+      "001": "North marker message",
+      "002": "Sector crossing message",
+      "003": "South marker message",
+      "008": "Activation of blind zone filtering",
+      "009": "Stop of blind zone filtering"
+    },
+    "message_types_locus": "section 5.2.1, NOTE 3"
+  },
+  "the_uap": {
+    "locus": "section 5.3.1, Table 2",
+    "single": true,
+    "order_by_frn": [
+      "I002/010",
+      "I002/000",
+      "I002/020",
+      "I002/030",
+      "I002/041",
+      "I002/050",
+      "I002/060",
+      "I002/070",
+      "I002/100",
+      "I002/090",
+      "I002/080",
+      "spare",
+      "SP",
+      "RFS"
+    ],
+    "frn_count": 14,
+    "spare_frns": [
+      12
+    ],
+    "fspec_octets_maximum": 2,
+    "maximum_locus": "section 5.3.1.2, and Table 2 sets the last FX to 0"
+  },
+  "the_successor": {
+    "stated_by": "EUROCONTROL's list of ASTERIX categories and their statuses dated 22 October 2025",
+    "what_it_says": "Category 002 is replaced by category 034.",
+    "what_this_document_says": "Nothing: category 034 is not named in it.",
+    "what_is_NOT_claimed": "No item-for-item mapping onto category 034, and no change to the strength at which cat034_pin.json records the lineage, which rests on a publisher's filename."
+  },
+  "the_encoding_rules": {
+    "locus": "section 5.3.2",
+    "compulsory": {
+      "every message": [
+        "I002/010",
+        "I002/000"
+      ],
+      "sector crossing": [
+        "I002/020"
+      ],
+      "activation of blind zone filtering": [
+        "I002/100"
+      ]
+    },
+    "allowed_only_in": {
+      "I002/020": {
+        "messages": "sector",
+        "locus": "§5.3.2.4"
+      },
+      "I002/041": {
+        "messages": "north",
+        "locus": "§5.3.2.6"
+      },
+      "I002/050": {
+        "messages": "antenna",
+        "locus": "§5.3.2.7"
+      },
+      "I002/060": {
+        "messages": "antenna",
+        "locus": "§5.3.2.8"
+      },
+      "I002/070": {
+        "messages": "north",
+        "locus": "§5.3.2.9"
+      },
+      "I002/090": {
+        "messages": "north",
+        "locus": "§5.3.2.11"
+      },
+      "I002/080": {
+        "messages": "antenna",
+        "locus": "§5.3.2.12"
+      }
+    },
+    "what_the_words_mean": {
+      "sector": "the sector crossing message",
+      "north": "the North marker message and the crossing of sector 0",
+      "antenna": "the North marker, the sector crossing and the South marker messages"
+    },
+    "ruling": "A missing compulsory item is refused. An item in a message it is not allowed in is carried and named. A message type NOTE 3 does not name has no rule applied to it."
+  },
+  "the_time_of_day": "I002/030, section 5.2.4: 24 bits, 1/128 s, UTC, reset to zero each day at midnight, and optional. No date. The date comes from the injected clock by the nearest-midnight rule; a value of 86400 s or more is refused.",
+  "the_azimuth_reference": "Sections 4.2.1.1.3 and 4.2.1.2.1: sector 0 is the crossing of the North azimuth, and the marker message signals the crossing of local geographical North.",
+  "the_dynamic_window": {
+    "locus": "sections 5.2.11 and 5.3.2.10",
+    "ruling": "Carried in NM and degrees. No geometry: it is measured from the station, whose position no item states. The ruling of asterix_cat034.py on its polar window."
+  },
+  "the_random_field_sequence": {
+    "locus": "section 6",
+    "layout": "One octet with the number of fields, then for each a one-octet FRN and the item's contents.",
+    "ruling": "As in Part 2a, whose chapter 6 is the same text: refused are an item held twice, the field inside itself, the spare number and the Special Purpose Field."
+  },
+  "the_special_purpose_field": "FRN 13. This part gives no length rule. The rule of Part 2a, section 5.3.2.16 NOTE 2, is used: the first octet is the length and counts itself. The octets are carried and never interpreted.",
+  "not_committed": {
+    "the_pdf_is_not_in_git": true,
+    "why": "No PDF is tracked in this repository. An edition, a byte count and a SHA-256 let any reader fetch the same file and check it."
+  },
+  "ambiguity_register": {
+    "convention": "Numbered from 1 within this row set.",
+    "entries": {
+      "1": "Section 4.2.2.1 speaks of two User Application Profiles and section 5.3.1 holds one. One is implemented.",
+      "2": "Section 4.1 marks the radar service messages 'not covered by this document', and they are what the document covers. The parenthesis is taken for one left over from Part 2a.",
+      "3": "Section 5.3.1.1 says the UAP is used 'for the transmission of primary, SSR or combined primary/SSR plots', and Table 2 is titled for radar service messages. The table is used.",
+      "4": "I002/041 is headed 'Antenna Rotation Speed' in section 5.2.5 and 'Antenna Rotation Period' in Table 2. Its definition and its unit are a period. It is read in seconds.",
+      "5": "Section 5.2.8 allows plot counts for 'the last full antenna scan or for the last sector processed' and section 5.3.2.9 for the time between two North crossings. The span is not claimed.",
+      "6": "Section 5.2.9 reserves the warning values 1 to 63 and gives none a text. All are carried raw.",
+      "7": "Section 5.2.10 gives the azimuth unit as 360/2^(16-f) with a default f of 2 and no item states f. Table 1 prints 360/2^16 for the same field, which is f = 0. The value at f = 2 is given and named as that.",
+      "8": "Section 5.3.2.10 makes I002/100 compulsory 'only' for an activation message and does not forbid it in another. It is not named as misplaced anywhere."
+    }
+  }
+}

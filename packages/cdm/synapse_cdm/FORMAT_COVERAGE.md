@@ -115,6 +115,9 @@ run is a guess with a table around it.
 | `cat001 1.0.0` | implemented by `adapters/asterix_cat001.py` on the item catalogue in `adapters/cat001_codec.py`, `adapters/asterix_monoradar.py` and the shared `adapters/asterix_frame.py`, with a binary fixture, its parsed twin and a golden file each (landed 2026-12-25) |
 | `cat001 1.0.0 · parked` | implemented, but the value lands in `attributes`/`payload` because the CDM has no field that means it |
 | `cat001 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual, in the shape of `cat020`'s |
+| `cat002 1.0.0` | implemented by `adapters/asterix_cat002.py` on the item catalogue in `adapters/cat002_codec.py`, `adapters/asterix_monoradar.py` and the shared `adapters/asterix_frame.py`, with a binary fixture, its parsed twin and a golden file each (landed 2026-12-25) |
+| `cat002 1.0.0 · parked` | implemented, but the value lands in `attributes`/`payload` because the CDM has no field that means it |
+| `cat002 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual, in the shape of `cat019`'s |
 
 **What `· provisional` qualifies, precisely.** It is a statement about the **XML element name**,
 not about the mapping. The normative XSD is distributed through NATO national representatives
@@ -344,6 +347,7 @@ friendly-force-tracking document to arrive. The next park gets the same treatmen
 | 42 | `cat063` | shipped | this document's CAT063 section and `fixtures/cat063/spec/cat063_pin.json`, which records it beside the adapter's name. ASTERIX Part 10 Category 063 sensor status reports |
 | 43 | `cat065` | shipped | this document's CAT065 section and `fixtures/cat065/spec/cat065_pin.json`, which records it beside the adapter's name. ASTERIX Part 15 Category 065 SDPS service status reports |
 | 44 | `cat001` | shipped | this document's CAT001 section and `fixtures/cat001/spec/cat001_pin.json`, which records it beside the adapter's name. ASTERIX Part 2a Category 001 monoradar target reports |
+| 45 | `cat002` | shipped | this document's CAT002 section and `fixtures/cat002/spec/cat002_pin.json`, which records it beside the adapter's name. ASTERIX Part 2b Category 002 monoradar service messages |
 
 `tests/test_cdm_ordinals.py` treats this table as the authority and checks every other site against
 it: one adapter per ordinal, one ordinal per adapter, and a Phase 1 ordinal permitted to have no
@@ -395,6 +399,8 @@ one change and never at Phase 1 here, so the count still stays at one.
 `cat065` at #43 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 `cat001` at #44 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
+one change and never at Phase 1 here, so the count still stays at one.
+`cat002` at #45 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 
 ## Cursor-on-Target (TAK) — ingest and egress
@@ -12027,7 +12033,9 @@ Four candidates are rejected, each on a stated ground:
   Still rejected: Category 002 is a different category number with a different UAP, no copy of it is
   in hand, and naming an adapter after the format it replaced would make the registered name
   disagree with the CAT octet the adapter reads. **The CAT048 family has the identical shape** —
-  its own history filenames say "next version of cat-001" — and it is named `cat048`.
+  its own history filenames say "next version of cat-001" — and it is named `cat048`. *Corrected
+  2026-12-25:* a copy of Category 002 is in hand since that date and `cat002` is the adapter that
+  reads it. The rejection of the name for this one stands.
 
 **Why the two names coincide here and differ for #7, #9 and #10.** A directory holds *payloads* and
 a payload is not a standard: that split is what puts `stanag4676`'s fixtures in `fixtures/nits`,
@@ -12213,7 +12221,10 @@ So EUROCONTROL names Part 4 the next version of Category 001 the same way, and t
 named `cat048` — the precedent for what to *do* with a lineage is in hand along with the lineage.
 
 **What is not claimed:** that Category 002 is withdrawn, that its UAP maps item-for-item onto this
-one's, that anything still emits it, or what its catalogue contains. No copy has been retrieved.
+one's, that anything still emits it, or what its catalogue contains. No copy had been retrieved when
+this was written. *Corrected 2026-12-25:* Edition 1.2 has been, and its catalogue is under "ASTERIX
+Category 002" below. It does not name Category 034, so this claim keeps the strength it has, and no
+item-for-item mapping is claimed there either.
 
 **The symmetry, because it is the cleanest statement of the scope boundary this repository has.**
 001 → 048 (Part 4, target reports) and 002 → 034 (Part 2b, service messages) is the same succession
@@ -12618,7 +12629,7 @@ current.
 | Out of scope | Why |
 |---|---|
 | **Edition 1.30** | Not in hand, and **not offered**: EUROCONTROL's Category 034 publication page was checked on 2026-08-24 and its newest file is Edition 1.29, the pin. Two sibling specifications cite the edition — CAT048 Edition 1.32 §2.2 reference 5 and CAT007 Edition 1.12 §2.2 — so it exists and is unpublished, which is a different state from a park. The pin section states what it is known to contain, as an inference |
-| **ASTERIX Category 002** | The predecessor the publication filename names. No copy retrieved, no clause in any document in hand describes it, and nothing about this row set depends on it |
+| **ASTERIX Category 002** | The predecessor the publication filename names. Nothing about this row set depends on it. No copy had been retrieved until 2026-12-25, when the adapter `cat002` landed with its own row set |
 | **The Reserved Expansion Field's contents** | This document defines none of it and lists no appendix that does. Parked whole, restored unchanged — CAT048 settlement 1's disposition with a stronger procedural reason |
 | **Deriving a `Geometry` from `I034/100`** | **Ruled out, permanently, by settlement 7.** Table 2 makes `I034/100` and `I034/120` mutually exclusive across all seven message types, so a conformant record carrying a polar window carries no station position — the derivation Phase 1 left open cannot arise. `Event.geometry` is `None` on every object this adapter emits |
 | **Handing `I034/120` to adapter #11** | Settlement 2. Cross-payload state, which is the fusion refusal, stated for the eighth time in settlement 6 |
@@ -16135,6 +16146,67 @@ the reason.
 **Out of scope, each with its reason.** Joining the reports of one track (a track number is unique
 only within one file). Completing a time from a category 002 message (state between payloads). The
 contents of SP and the application-dependent bits of I001/130 and I001/210 (agreed between users).
+
+## ASTERIX Category 002 — Monoradar Service Messages (Part 2b, Edition 1.2) — ingest and egress
+
+Implemented by `adapters/asterix_cat002.py` on the item catalogue and the encoding rules in
+`adapters/cat002_codec.py`, the random field sequence in `adapters/asterix_monoradar.py`, and the
+block, FSPEC and round-trip rules in `adapters/asterix_frame.py`. A radar station says that its
+antenna crossed north, south or the start of a sector, or that it switched a blind zone filter. One
+data block becomes one `Entity` and one `Event` per record, every Entity first.
+
+| | |
+|---|---|
+| Category | **002** — Monoradar Service Messages |
+| Specification | EUROCONTROL-SPEC-0149-2b, ASTERIX Part 2b Category 002, **Edition 1.2**, 15/03/2024, Released Edition |
+| SHA-256 | `cd9eb336eff05a3c550024fdd18a8c391010e799798fabd0ea972622dd1ebcb6`, 1 385 400 bytes, 32 pages, `fixtures/cat002/spec/eurocontrol-asterix-cat002-pt2b-ed12.pdf` |
+
+Edition 1.2 is the newest file on the publisher's page for the category and the edition its status
+list names, checked 2026-12-25. The same list says category 034 replaces it. No item-for-item mapping
+between the two is claimed. The pin record, `fixtures/cat002/spec/cat002_pin.json`, holds the UAP, the
+encoding rules, the loci and an eight-entry ambiguity register.
+
+**Four rulings decide the rows below.**
+
+1. **The Entity is the radar station**, with the `ASTERIX_SAC_SIC` identity `cat034` gives the same
+   pair, so one radar is one Entity whichever of the two categories it speaks.
+2. **§5.3.2 is applied as a table.** A missing compulsory item is refused. An item in a message it is
+   not allowed in is carried and named.
+3. **No defined message raises severity**, which is the ruling of `cat034` on its own markers and its
+   geographical filtering. A warning value has no text in the document, so how bad it is cannot be
+   read: it is carried and named beside the severity.
+4. **Nothing is handed to category 001.** §5.3.2.5 says these times could complete that category's.
+   It would be state carried between payloads.
+
+| CAT002 | CDM field | Status | Notes |
+|---|---|---|---|
+| CAT, LEN and the FSPEC | `Entity.residual` | `cat002 1.0.0 · residual` | §4.2.2.2. LEN must equal the buffer. The FSPEC octets are kept as read. FRN 12 is spare in Table 2: a record that sets it is refused, because a spare FRN has no length |
+| I002/010 Data Source Identifier | `Entity.entity_id`, `Entity.source_ids` | `cat002 1.0.0` | `ASTERIX_SAC_SIC`. Ruling 1. Compulsory: absent is refused |
+| I002/000 Message Type | `Event.payload`, `Event.severity` | `cat002 1.0.0` | 001, 002, 003, 008 and 009 give `INFO`. Any other value is translated with `ADVISORY` and listed as unresolved, and no rule of §5.3.2 is applied to it. Compulsory: absent is refused |
+| The encoding rules of §5.3.2 | `Entity.attributes` | `cat002 1.0.0` | Ruling 2. Named in `encoding_rule_disposition` with the clause |
+| I002/020 Sector Number | `Event.payload`, `Event.event_id` | `cat002 1.0.0 · parked` | With the azimuth at which the sector begins, from north. Compulsory in a sector crossing |
+| I002/030 Time of Day | `Event.observed_at`, `Entity.valid_from` | `cat002 1.0.0` | 1/128 s since midnight and never a date. The date is the injected clock's by the nearest-midnight rule. What the time is the time of is on the Event. Optional: absent, the injected clock is used and the Event says so. 86 400 s or more is refused |
+| I002/041 Antenna Rotation Speed | `Entity.attributes` | `cat002 1.0.0 · parked` | A period in seconds, whatever its title |
+| I002/050 Station Configuration Status | `Entity.attributes` | `cat002 1.0.0 · parked` | "It is felt impractical to attempt to define the individual bits". Raw |
+| I002/060 Station Processing Mode | `Entity.attributes` | `cat002 1.0.0 · parked` | "No attempt is made to standardise its contents". Raw |
+| I002/070 Plot Count Values | `Entity.attributes` | `cat002 1.0.0 · parked` | Antenna, plot category and count. A category outside 1 to 3 is kept raw. The span counted over is not claimed |
+| I002/080 Warning/Error Conditions | `Entity.attributes`, `Event.payload` | `cat002 1.0.0 · parked` | Ruling 3. Every value but zero is listed as unresolved |
+| I002/090 Collimation Error | `Entity.attributes` | `cat002 1.0.0 · parked` | The azimuth part has a factor `f` no item states: given at the default `f = 2` and named as that |
+| I002/100 Dynamic Window - Type 1 | `Event.payload`, `Event.event_id` | `cat002 1.0.0 · parked` | NM and degrees from the station. `Event.geometry` is None: no item states where the station is. Compulsory in an activation |
+| RFS, Random Field Sequencing | `Entity.attributes`, `Entity.residual` | `cat002 1.0.0` | Section 6, as in category 001 |
+| SP, Special Purpose Field | `Entity.attributes` | `cat002 1.0.0 · parked` | Octets carried verbatim and never interpreted. This part gives no length rule, so Part 2a's is used |
+| Every item as decoded, and its octets | `Entity.residual` | `cat002 1.0.0 · residual` | `residual.data.record` on the record's Entity and `residual.data.block` beside it. Each octet string is compared with its re-encoding on egress |
+
+**Values the format cannot state** are null or `UNKNOWN` with the reason on the object: position,
+motion, affiliation, confidence and the end of validity.
+
+**Egress** turns Entities this adapter made back into one data block, octet for octet, from the
+record in the residual. An Entity from another adapter, one whose residual is gone and one that was
+given a position are each refused with the reason.
+
+**Out of scope, each with its reason.** Completing a category 001 time (state between payloads). A
+polygon of the blind zone (no station position). The meaning of the station's configuration,
+processing and warning values and of SP (agreed between users).
 
 ## Gaps, and what each one costs
 

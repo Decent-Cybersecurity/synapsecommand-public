@@ -1,0 +1,35 @@
+{
+  "block": {
+    "category": 2,
+    "length": 12,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "d8",
+      "index": 0,
+      "item_octets": {
+        "I002/000": "01",
+        "I002/010": "2501",
+        "I002/030": "2a3000",
+        "I002/041": "0200"
+      },
+      "items": {
+        "I002/000": {
+          "message_type": 1
+        },
+        "I002/010": {
+          "sac": 37,
+          "sic": 1
+        },
+        "I002/030": {
+          "time_of_day_raw": 2764800
+        },
+        "I002/041": {
+          "rotation_period_raw": 512
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

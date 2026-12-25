@@ -78,7 +78,9 @@ NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, 
                 # Added 2026-12-25 (four ASTERIX categories landed that day): forty-two.
                 "forty-two": 42,
                 # Added 2026-12-25 (four ASTERIX categories landed that day): forty-three.
-                "forty-three": 43}
+                "forty-three": 43,
+                # Added 2026-12-25 (four ASTERIX categories landed that day): forty-four.
+                "forty-four": 44}
 _NUMBER_WORD = "|".join(sorted(NUMBER_WORDS, key=len, reverse=True))
 
 

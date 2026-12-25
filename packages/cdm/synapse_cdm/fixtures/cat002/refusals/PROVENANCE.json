@@ -1,0 +1,141 @@
+{
+  "directory": "cat002/refusals",
+  "fixtures": [
+    {
+      "classification": "PUBLIC",
+      "file": "filtering_activated_without_a_window.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "fspec_of_a_third_octet.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "item_runs_past_the_block.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "length_disagrees_with_buffer.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "missing_data_source_identifier.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "missing_message_type.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "no_record_in_the_block.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "plot_counts_of_no_counters.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "random_sequence_names_a_spare_number.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "random_sequence_repeats_the_records_item.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "sector_crossing_without_a_sector.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "spare_frn_12.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "special_field_of_length_zero.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "time_of_day_of_a_whole_day.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "wrong_category.cat002",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT002 data blocks that must be REFUSED, built by `cat002/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat002/spec/cat002_pin.json",
+      "synthetic": true
+    }
+  ],
+  "schema_id": "synapse.fixture-provenance/v1"
+}

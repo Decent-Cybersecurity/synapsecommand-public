@@ -246,15 +246,16 @@ def test_the_shipped_adapters_declare_legacy_and_the_sweep_says_so_rather_than_p
     # `cat063` (2026-12-25, ASTERIX category 063) is structured in `cat020`'s shape.
     # `cat065` (2026-12-25, ASTERIX category 065) is structured in `cat020`'s shape.
     # `cat001` (2026-12-25, ASTERIX category 001) is structured in `cat020`'s shape.
+    # `cat002` (2026-12-25, ASTERIX category 002) is structured in `cat020`'s shape.
     assert census[ResidualStance.STRUCTURED] == ["airnow_hourly", "aixm511", "aixm52",
                                                  "barentswatch_hais", "c2sim", "cat001",
-                                                 "cat010", "cat019", "cat020", "cat063",
-                                                 "cat065", "cesmo_internal", "cog", "coops_csv",
-                                                 "dis7", "frost_observations", "geojson",
-                                                 "geopackage", "grib2", "iem_n0q", "iwxxm",
-                                                 "link16_gateway", "ndbc_stdmet", "nexrad2",
-                                                 "readsb_trace", "tacticalapi"]
-    assert len(roster) == 43
+                                                 "cat002", "cat010", "cat019", "cat020",
+                                                 "cat063", "cat065", "cesmo_internal", "cog",
+                                                 "coops_csv", "dis7", "frost_observations",
+                                                 "geojson", "geopackage", "grib2", "iem_n0q",
+                                                 "iwxxm", "link16_gateway", "ndbc_stdmet",
+                                                 "nexrad2", "readsb_trace", "tacticalapi"]
+    assert len(roster) == 44
     swept = 0
     for cls in roster.values():
         adapter = cls.fixture_instance(synthetic=True)
