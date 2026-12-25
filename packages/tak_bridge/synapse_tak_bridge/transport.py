@@ -331,6 +331,12 @@ class Bridge:
             multicast = ipaddress.IPv4Address(ep.host).is_multicast
             if multicast:
                 sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+            # The wildcard bind for multicast is deliberate. This one socket also sends, and
+            # bound to the group address it cannot: macOS refuses the send with EADDRNOTAVAIL
+            # (measured 2026-12-25), and datagrams addressed to this host no longer arrive. The
+            # group is joined on ep.interface only, but the port does accept a datagram sent
+            # directly to any address of this host. Every datagram passes the same size and
+            # format checks, and UDP carries no sender authentication on any bind.
             sock.bind(
                 (
                     "" if multicast else ep.interface,
