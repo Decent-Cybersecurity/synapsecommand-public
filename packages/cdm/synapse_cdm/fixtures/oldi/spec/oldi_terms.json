@@ -1,0 +1,20 @@
+{
+  "adapter": "oldi",
+  "license_class_supported_by_these_readings": "PUBLIC_GOVERNMENT",
+  "mapping_rule_applied": "The mapping rule the ais terms record quotes (fixtures/ais/spec/ais_terms.json): a standard or data service that a public body offers the public free of charge -> PUBLIC_GOVERNMENT; an open licence released by its author -> OPEN. Applied: an intergovernmental organisation offers the specification on its public site with no account. Its terms forbid commercial copying and change, so the class is not OPEN.",
+  "not_committed": "This record is a reading of the publisher's page and document, not a pin and not legal advice. No page, table or example of the document is redistributed here.",
+  "read_at": "2026-12-25",
+  "standards": [
+    {
+      "fetched_at": "2026-12-25",
+      "http_status": 200,
+      "publisher": "EUROCONTROL",
+      "availability": "free_public_download",
+      "identifier": "EUROCONTROL-SPEC-106 Edition 6.0",
+      "name": "EUROCONTROL Specification for On-Line Data Interchange (OLDI), Edition 6.0",
+      "page_url": "https://www.eurocontrol.int/publication/eurocontrol-specification-line-data-interchange-oldi",
+      "summary": "No sign-in and no click-through. The last page says that the document is published for information, that it may be copied in whole or in part when the publisher is named as the source and the use is not commercial, and that changing it needs prior written permission.",
+      "notes": "Held outside the repository; its digest is in oldi_pin.json."
+    }
+  ]
+}

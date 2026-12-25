@@ -27,8 +27,8 @@ pattern that stops matching is a FAILURE with the path and the pattern quoted, a
 re-anchor it deliberately rather than to delete the row.
 
 The double-count sites are the ones this exists for most. `symbology.py` and
-`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that forty-seven adapters
-cannot grow forty-seven slightly different opinions" — and that is exactly the shape that half-edited
+`docs/docs/cdm/entity.mdx` both carry the count TWICE in one clause — "so that forty-eight adapters
+cannot grow forty-eight slightly different opinions" — and that is exactly the shape that half-edited
 last time: commit 94c000a had to repair "seven adapters cannot grow six slightly different
 opinions", a sentence that had been half-updated and read as prose either way.
 """
@@ -105,6 +105,10 @@ def spelled(word: str) -> int:
     # `and`, then one word below a hundred.
     if key.startswith("one thousand and ") and " " not in key[len("one thousand and "):]:
         return 1000 + spelled(key[len("one thousand and "):])
+    # `"one thousand one hundred and twenty-eight"` → 1128, needed the same day at forty-eight
+    # (48 × 47 / 2): `one thousand`, then the hundreds form above.
+    if key.startswith("one thousand ") and " hundred" in key[len("one thousand "):]:
+        return 1000 + spelled(key[len("one thousand "):])
     # `"one hundred and seventy-one"` → 171, the form the pair arithmetic first needed on
     # 2026-09-21 when the roster reached nineteen (19 × 18 / 2). Exactly one shape — a unit,
     # `hundred`, `and`, then a word this function already parses — and nothing else, for the

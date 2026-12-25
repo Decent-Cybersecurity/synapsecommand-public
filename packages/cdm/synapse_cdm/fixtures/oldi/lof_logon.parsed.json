@@ -1,0 +1,47 @@
+{
+  "message": {
+    "TITLE": "LOF",
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZU1"
+      },
+      "RECVR": {
+        "FAC": "XZZU2"
+      },
+      "SEQNUM": "010"
+    },
+    "ARCID": "EXRCS26",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "AF": "ATN",
+    "ARCADDR": "002921",
+    "ATNLOGON": {
+      "CMLTSP": "00000000000000000000000000000000000011",
+      "ADSQVLTSP": {
+        "AGAPPQUALIFIER": "0",
+        "AGAPPVERSION": "00"
+      },
+      "CPCQVLTSP": {
+        "AGAPPQUALIFIER": "22",
+        "AGAPPVERSION": "01",
+        "CPDLCADDRESS": "000000000000000000000000000000000022"
+      },
+      "ATIQV": {
+        "AGAPPQUALIFIER": "3",
+        "AGAPPVERSION": "00"
+      }
+    },
+    "ATNLOGONB2": {
+      "ADSQVLTSP": {
+        "AGAPPQUALIFIER": "0",
+        "AGAPPVERSION": "01",
+        "ADSADDRESS": "00000000000000000000000000000000000033"
+      },
+      "CPCQVLTSP": {
+        "AGAPPQUALIFIER": "22",
+        "AGAPPVERSION": "02",
+        "CPDLCADDRESS": "00000000000000000000000000000000000044"
+      }
+    }
+  }
+}

@@ -1,0 +1,141 @@
+[
+  {
+    "event_id": "27c28943-36b3-5d07-a316-4d5150a22aad",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "oldi": {
+        "aircraft_count": 1,
+        "aircraft_identification": "EXRCS22",
+        "aircraft_type": "B738",
+        "capabilities": [
+          {
+            "code": "W",
+            "state": "EQ"
+          },
+          {
+            "code": "Y",
+            "state": "EQ"
+          },
+          {
+            "code": "U",
+            "state": "NO"
+          },
+          {
+            "code": "S",
+            "state": "EQ"
+          }
+        ],
+        "contract": "oldi-message/1",
+        "coordination": {
+          "gate": "GATE1",
+          "level": "F290",
+          "supplementary_level": "F250A",
+          "time": "0821"
+        },
+        "departure": {
+          "indicator": "XZZA"
+        },
+        "destination": {
+          "indicator": "XZZB"
+        },
+        "flight_type": "N",
+        "message_name": "Activate",
+        "message_reference": {
+          "receiver": "XZZU2",
+          "sender": "XZZU1",
+          "sequence_number": "002"
+        },
+        "message_time_basis": "caller",
+        "previous_ssr_code": "A2001",
+        "role": "co-ordination",
+        "route_text": "N0450F330 XZZAA X901 XZZAB DCT XZZAC",
+        "sector": "XZE1",
+        "ssr_code": "A2345",
+        "title": "ACT",
+        "wake_category": "M"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ADEP": "XZZA",
+          "ADES": "XZZB",
+          "ARCID": "EXRCS22",
+          "ARCTYP": "B738",
+          "COORDATA": {
+            "GID": "GATE1",
+            "SFL": "F250A",
+            "TFL": "F290",
+            "TO": "0821"
+          },
+          "EQCST": [
+            {
+              "EQPT": "W/EQ"
+            },
+            {
+              "EQPT": "Y/EQ"
+            },
+            {
+              "EQPT": "U/NO"
+            },
+            {
+              "SUREQPT": "S/EQ"
+            }
+          ],
+          "FLTTYP": "N",
+          "NBARC": "1",
+          "PREVSSRCODE": "A2001",
+          "REFDATA": {
+            "RECVR": {
+              "FAC": "XZZU2"
+            },
+            "SENDER": {
+              "FAC": "XZZU1"
+            },
+            "SEQNUM": "002"
+          },
+          "ROUTE": "N0450F330 XZZAA X901 XZZAB DCT XZZAC",
+          "SECTOR": "XZE1",
+          "SSRCODE": "A2345",
+          "TITLE": "ACT",
+          "WKTRC": "M"
+        }
+      },
+      "namespace": "OLDI (On-Line Data Interchange)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "oldi",
+      "adapter_version": "1.0.0",
+      "format_name": "OLDI (On-Line Data Interchange)",
+      "format_version": "EUROCONTROL-SPEC-106 Edition 6.0",
+      "observed_at": "2026-12-28T06:00:00.000Z",
+      "original_id": "XZZU1>XZZU2#002",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "OLDI",
+      "transformations": [
+        "identity: REFDATA, the sender, the receiver and the message number; the call sign is data",
+        "observed_at: the message states no time with a day; the caller's as-of context: the hour the synthetic fixtures are set at"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZU1>XZZU2#002@2026-12-28T06:00:00.000Z",
+        "system": "OLDI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

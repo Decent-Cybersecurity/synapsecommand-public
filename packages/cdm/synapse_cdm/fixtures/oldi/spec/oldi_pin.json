@@ -1,0 +1,921 @@
+{
+  "what_this_is": "The pinned identity of the document the OLDI row set in FORMAT_COVERAGE.md was read from, plus what a later reader needs and cannot get from the row set.",
+  "adapter": {
+    "name": "oldi",
+    "phase": "Document, row set and code landed in one change: adapters/oldi.py on adapters/adexp_codec.py.",
+    "ordinal_is_held_elsewhere": "The table in FORMAT_COVERAGE.md, 'The adapter ordinals, and the reserved-ordinal rule'. Not repeated here, so it cannot disagree.",
+    "fixture_directory": "oldi"
+  },
+  "source": {
+    "document": "EUROCONTROL Specification for On-Line Data Interchange (OLDI)",
+    "document_identifier": "EUROCONTROL-SPEC-106",
+    "edition": "6.0",
+    "edition_date_as_the_document_states_it": "23/04/2026",
+    "status": "Released Issue",
+    "retrieved_at": "2026-12-25T13:46:52Z",
+    "retrieved_from": "https://www.eurocontrol.int/sites/default/files/2026-04/eurocontrol-oldi-specification-6-0.pdf, linked from https://www.eurocontrol.int/publication/eurocontrol-specification-line-data-interchange-oldi",
+    "bytes": 3800374,
+    "sha256": "39006b5aff087e3fcf22a49060a99e23aa7a1b626619ac0dbc11ec23c6d30f6c",
+    "pages": 223,
+    "local_path": "fixtures/oldi/spec/eurocontrol-spec-106-oldi-6.0.pdf",
+    "verification_performed": [
+      "SHA-256 and byte count computed from the file as downloaded.",
+      "Page count read from the page tree: 223.",
+      "Sections 5 to 16 read from this copy."
+    ]
+  },
+  "the_pin_IS_the_current_edition": {
+    "availability_check": {
+      "edition": "6.0",
+      "offered": true,
+      "checked_on": "2026-12-25",
+      "what_was_checked": "EUROCONTROL's publication page for the specification, the second URL in source.retrieved_from.",
+      "result": "Edition 6.0 is the newest file the page offers.",
+      "what_is_NOT_claimed": "That no later edition exists unpublished."
+    }
+  },
+  "licence_terms": {
+    "licence_class": "PUBLIC_GOVERNMENT",
+    "what_the_document_says": "Its last page: published for information; copying in whole or in part is allowed when the publisher is named as the source and the use is not commercial; no change without prior written permission.",
+    "what_the_publisher_offers": "A free download from its public library, with no account and no agreement.",
+    "consequence": "Not redistributed. The record of the terms is spec/oldi_terms.json."
+  },
+  "a_second_document_is_needed_to_read_a_message": {
+    "which": "ADEXP, EUROCONTROL-SPEC-107 Edition 4.0, for the grammar and the syntax of every field (OLDI-V6-RUL-10-M). It is pinned at fixtures/adexp/spec/adexp_pin.json."
+  },
+  "what_the_document_defines": {
+    "messages": {
+      "locus": "The type list of rule OLDI-V6-RUL-20-M, and for each message the section named here. `states` lists the mandatory contents; `A|B` is one item that either field states.",
+      "count": 41,
+      "contents": {
+        "ABI": {
+          "section": "6.1.2",
+          "role": "notification",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES",
+            "COORDATA",
+            "ARCTYP",
+            "FLTTYP",
+            "EQCST",
+            "ROUTE|RTEPTS"
+          ]
+        },
+        "ACT": {
+          "section": "6.2.2",
+          "role": "co-ordination",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES",
+            "COORDATA",
+            "ARCTYP",
+            "FLTTYP",
+            "EQCST",
+            "ROUTE|RTEPTS"
+          ]
+        },
+        "REV": {
+          "section": "6.3.2",
+          "role": "co-ordination",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "MSGREF",
+            "ADEP",
+            "ADES"
+          ]
+        },
+        "MAC": {
+          "section": "6.4.2",
+          "role": "cancellation",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "MSGREF",
+            "ADEP",
+            "ADES"
+          ]
+        },
+        "PAC": {
+          "section": "6.5.2",
+          "role": "co-ordination",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES",
+            "ETOT|COORDATA",
+            "ARCTYP",
+            "ROUTE|RTEPTS"
+          ]
+        },
+        "LAM": {
+          "section": "6.6.2",
+          "role": "answer",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "MSGREF"
+          ]
+        },
+        "BFD": {
+          "section": "7.2.2",
+          "role": "notification",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "SSRCODE"
+          ]
+        },
+        "CFD": {
+          "section": "7.3.2",
+          "role": "notification",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "MSGREF"
+          ]
+        },
+        "TFD": {
+          "section": "7.4.2",
+          "role": "notification",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "MSGREF"
+          ]
+        },
+        "COF": {
+          "section": "8.2.2",
+          "role": "transfer",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID"
+          ]
+        },
+        "MAS": {
+          "section": "8.3.2",
+          "role": "transfer",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID"
+          ]
+        },
+        "TIM": {
+          "section": "8.4.1",
+          "role": "transfer",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID"
+          ]
+        },
+        "ROF": {
+          "section": "8.5.2",
+          "role": "request",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID"
+          ]
+        },
+        "FDM": {
+          "section": "8.6.2",
+          "role": "transfer",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "FREQ"
+          ]
+        },
+        "LOF": {
+          "section": "9.1.2",
+          "role": "notification",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ARCADDR",
+            "ADEP",
+            "ADES",
+            "AF",
+            "ATNLOGON|ATNLOGONB2"
+          ]
+        },
+        "NAN": {
+          "section": "9.2.2",
+          "role": "notification",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES"
+          ]
+        },
+        "COD": {
+          "section": "10.1.2",
+          "role": "notification",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "SSRCODE",
+            "ADEP",
+            "ADES"
+          ]
+        },
+        "PNT": {
+          "section": "10.2.2",
+          "role": "notification",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES",
+            "SECTOR"
+          ]
+        },
+        "SDM": {
+          "section": "10.3.2",
+          "role": "notification",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID"
+          ]
+        },
+        "RST": {
+          "section": "10.4.2",
+          "role": "request",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES"
+          ]
+        },
+        "PST": {
+          "section": "10.5.2",
+          "role": "notification",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES",
+            "STAR",
+            "RWYARR"
+          ]
+        },
+        "SFP": {
+          "section": "10.6.2",
+          "role": "notification",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "SECLIST"
+          ]
+        },
+        "AMA": {
+          "section": "10.7.2",
+          "role": "notification",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES"
+          ]
+        },
+        "CRQ": {
+          "section": "11.2.2",
+          "role": "request",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES",
+            "ETOT",
+            "SSRCODE",
+            "SID|COP",
+            "RWYDEP",
+            "PROPFL"
+          ]
+        },
+        "CRP": {
+          "section": "11.3.2",
+          "role": "answer",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "MSGREF",
+            "ADEP",
+            "ADES",
+            "SSRCODE",
+            "SID|COP",
+            "CFL"
+          ]
+        },
+        "RAP": {
+          "section": "12.2.2",
+          "role": "proposal",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES",
+            "COORDATA",
+            "ARCTYP",
+            "FLTTYP",
+            "EQCST",
+            "ROUTE|RTEPTS"
+          ]
+        },
+        "RRV": {
+          "section": "12.3.2",
+          "role": "proposal",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "MSGREF",
+            "ADEP",
+            "ADES"
+          ]
+        },
+        "CDN": {
+          "section": "12.4.2",
+          "role": "proposal",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES",
+            "PROPFL|DCT|ROUTE"
+          ]
+        },
+        "SBY": {
+          "section": "12.5.2",
+          "role": "answer",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "MSGREF"
+          ]
+        },
+        "ACP": {
+          "section": "12.6.2",
+          "role": "answer",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "MSGREF"
+          ]
+        },
+        "RJC": {
+          "section": "12.7.2",
+          "role": "answer",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "MSGREF"
+          ]
+        },
+        "CCD": {
+          "section": "12.8.2",
+          "role": "cancellation",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "MSGREF"
+          ]
+        },
+        "RRQ": {
+          "section": "12.9.2",
+          "role": "request",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "RELEASE"
+          ]
+        },
+        "RLS": {
+          "section": "12.10.2",
+          "role": "transfer",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "RELEASE"
+          ]
+        },
+        "RTI": {
+          "section": "12.11.2",
+          "role": "request",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES",
+            "AHEAD|ASPEED|RATE"
+          ]
+        },
+        "TIP": {
+          "section": "12.12.2",
+          "role": "proposal",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES",
+            "AHEAD|ASPEED|RATE"
+          ]
+        },
+        "OCM": {
+          "section": "13.1.2",
+          "role": "notification",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES",
+            "ARCTYP",
+            "ASPEED",
+            "COORDATA",
+            "ROUTE|RTEPTS"
+          ]
+        },
+        "SCO": {
+          "section": "14.1.2",
+          "role": "transfer",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES",
+            "FREQ",
+            "SECTOR"
+          ]
+        },
+        "SKN": {
+          "section": "14.2.2",
+          "role": "notification",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES",
+            "FREQ",
+            "SKFREQ",
+            "SECTOR",
+            "SKSEC",
+            "UNITID"
+          ]
+        },
+        "BYP": {
+          "section": "14.3.2",
+          "role": "proposal",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "ADEP",
+            "ADES"
+          ]
+        },
+        "SKC": {
+          "section": "14.4.2",
+          "role": "cancellation",
+          "states": [
+            "TITLE",
+            "REFDATA",
+            "ARCID",
+            "MSGREF",
+            "ADEP",
+            "ADES"
+          ]
+        }
+      },
+      "role_is": "This package's word for what the message does, read from the purpose stated beside each section. It is not a term of the document."
+    },
+    "message_number": {
+      "locus": "Rules OLDI-V6-RUL-40-M to 90-M",
+      "read_as": "REFDATA: the sender, the receiver and three digits that run from 001 to 000 and start again."
+    },
+    "estimate": {
+      "locus": "Rules OLDI-V6-RUL-200-M to 250-M and section 15.1",
+      "read_as": "COORDATA: a point or a gate, UTC hours and minutes, a level and a supplementary level."
+    },
+    "primary_fields_beside_adexp": [
+      "CRFL1",
+      "CRFL2",
+      "GID",
+      "UNITID"
+    ]
+  },
+  "what_the_document_does_not_define": [
+    "ICAO field 15 (ROUTE): it refers to ICAO Doc 4444, which is sold and not pinned here. Carried as text.",
+    "A day, for any time in a message, and an identifier for the flight.",
+    "The items two units may agree between them beside the mandatory ones."
+  ],
+  "out_of_repository_reading": {
+    "what": "The examples of sections 6 to 14, cut from the held copy by a script outside the repository and handed to the adapter with an as-of context, on 2026-12-25. They name real operators and are not copied here.",
+    "result": {
+      "examples_cut": 91,
+      "translated": 65,
+      "refused": 26,
+      "translated_with_missing_items": 7
+    },
+    "refused_because": {
+      "a release limit written as a structure": 6,
+      "a gate name of six characters": 4,
+      "a route point list ended by another name": 2,
+      "a hyphen without a keyword": 2,
+      "a position whose level has no letter, or that holds text": 2,
+      "a runway designator ending in a letter ADEXP does not admit": 2,
+      "a runway or an arrival route outside its syntax": 2,
+      "seconds above 59, or six digits of longitude": 2,
+      "a rule change without its rules": 1,
+      "a field stated twice": 1,
+      "a data link address of 37 digits": 1,
+      "a message number of four digits": 1
+    },
+    "consequence": "No refusal is of a message that follows the grammar the edition requires."
+  },
+  "not_committed": {
+    "the_pdf_is_not_in_git": true,
+    "why": "Same rule as every pin here: .gitignore refuses `*.pdf`, the wheel excludes it, and a clone gets this record."
+  },
+  "ambiguity_register": {
+    "convention": "Numbered from 1 within this row set. A number here is not the same number in another section's register. `disposition` is what the adapter does.",
+    "entries": {
+      "1": {
+        "what": "Rule OLDI-V6-RUL-10-M requires ADEXP for every message, and many of the examples do not parse as ADEXP.",
+        "disposition": "The grammar of ADEXP Edition 4.0 decides. `out_of_repository_reading` counts the examples that break it, by reason."
+      },
+      "2": {
+        "what": "Rules OLDI-V6-RUL-590-M, 1210-M and 1220-M call CRFL1, CRFL2, GID and UNITID primary fields. ADEXP Edition 4.0 defines them as subfields only.",
+        "disposition": "Read as primary fields here (`oldi.EXTRA_PRIMARY`) and in no other adapter, with the syntax ADEXP gives them."
+      },
+      "3": {
+        "what": "The release examples write a limit as `-CRFL1 -FL` with a number. ADEXP defines CRFL1 and CRFL2 as basic fields that hold a level with its letter.",
+        "disposition": "The basic field. The structured spelling is refused (`bad-value`)."
+      },
+      "4": {
+        "what": "Examples name gates of six characters. ADEXP's `gate` has two to five.",
+        "disposition": "Two to five."
+      },
+      "5": {
+        "what": "Examples close a route point list with `-END RTEPS`.",
+        "disposition": "Refused (`bad-list`): a list is ended by its own name."
+      },
+      "6": {
+        "what": "Section 6 to 14 state the contents of each message as mandatory, and the edition's own examples omit such items (ADES, EQCST, FLTTYP).",
+        "disposition": "An absent item is named in `missing_items` and the message is read. Without its number, its ARCID or its reference it cannot be placed and is refused (`missing-item`)."
+      },
+      "7": {
+        "what": "Section 16.1.1 makes the route mandatory except when trajectory points are used.",
+        "disposition": "`ROUTE|RTEPTS` is one item."
+      },
+      "8": {
+        "what": "The contents of ABI, ACT, PAC and RAP list the SSR mode and code, and the edition lets it be omitted when none is assigned.",
+        "disposition": "Not counted as missing for these four."
+      },
+      "9": {
+        "what": "A co-ordination point in the contents may be a point, a gate, or a bearing and distance.",
+        "disposition": "`crossing` states which; two of them in one COORDATA are refused (`bad-structure`)."
+      },
+      "10": {
+        "what": "Rule OLDI-V6-RUL-40-M and those after it number messages 001 to 000 and start again. No rule says what a receiver does with a number it has seen.",
+        "disposition": "The number is part of the identity together with the time, and never an identity alone."
+      },
+      "11": {
+        "what": "Rule OLDI-V6-RUL-80-M limits a unit's identifier to eight characters. ADEXP allows more for `FAC`.",
+        "disposition": "Eight."
+      },
+      "12": {
+        "what": "Rule OLDI-V6-RUL-200-M and those after it state times as UTC hours and minutes with no day. The edition names no field for the time a message was sent.",
+        "disposition": "The caller states it. No day is inferred from the clock."
+      },
+      "13": {
+        "what": "The edition does not list TIMESTAMP, which ADEXP defines for any message.",
+        "disposition": "Used as the time of the message when it is stated."
+      },
+      "14": {
+        "what": "SECID is called a field in rules 1160 to 1180 and stands only inside ESEC.",
+        "disposition": "A subfield."
+      },
+      "15": {
+        "what": "Data link addresses are 36 or 38 hexadecimal digits; one example has 37.",
+        "disposition": "36 or 38."
+      },
+      "16": {
+        "what": "CDN is one title for a proposal, a counter-proposal and, in the edition's words, a co-ordination. LAM means that a message was received and processed, not that its content is agreed.",
+        "disposition": "CDN is a `proposal`; LAM is an `answer`. The adapter never derives an agreement."
+      },
+      "17": {
+        "what": "The answer to a dialogue message may be sent by the system or by the controller, and the message does not say which.",
+        "disposition": "Not stated in the block."
+      },
+      "18": {
+        "what": "ADEXP Edition 4.0 lists eight co-ordination titles that this edition does not define, and does not list eight that it does.",
+        "disposition": "The edition decides: the first eight are refused by name and the others are read."
+      }
+    }
+  },
+  "files": {
+    "PROVENANCE.json": {
+      "sha256": "91638fc49b4c86fc6184ff15ce6ac541088e80c135be16367f529bf2d590ada2",
+      "bytes": 17818
+    },
+    "abi_notification.oldi": {
+      "sha256": "f3f9aa50840426d87048b4465d1bde0e091c61ac60075300e116c2ce53211f1e",
+      "bytes": 365
+    },
+    "abi_notification.parsed.json": {
+      "sha256": "bbc1c72f2efff016bce9e1f35d5b6d602960735a4f0db0f171040470fb1d6a0f",
+      "bytes": 745
+    },
+    "acp_acceptance.oldi": {
+      "sha256": "311c04f7e3e1ffa555f6618d20d67eae57419762fccea6779be105c3cbf4f187",
+      "bytes": 126
+    },
+    "acp_acceptance.parsed.json": {
+      "sha256": "72296e44bb470a5ff191e1d75c52fc4ec92e93ff4eea2cd8f75f2367f11a89dc",
+      "bytes": 331
+    },
+    "act_activation_at_a_gate.oldi": {
+      "sha256": "cf4712392ca40269cbc7a78e41ba46ddc06ee62f30fb8a29113c79b76d412057",
+      "bytes": 360
+    },
+    "act_activation_at_a_gate.parsed.json": {
+      "sha256": "296e1372aa4825866c498a6bec529b0d15a7e9e8041567ec9567287b8e8ba6a6",
+      "bytes": 748
+    },
+    "act_items_missing.oldi": {
+      "sha256": "1cbca7f9a5cb0a3d293b3e19311e66ee47a13feaf28281120729af27e5939f46",
+      "bytes": 187
+    },
+    "act_items_missing.parsed.json": {
+      "sha256": "db333e3ab1ae523b991d38ccc8674563fced814de7367dbe1660a6a0b70ca3af",
+      "bytes": 425
+    },
+    "ama_time_to_lose.oldi": {
+      "sha256": "67deeacc54461593fccd877657e10123d4ad7ab35746176ebe9bc5bad45f55ca",
+      "bytes": 212
+    },
+    "ama_time_to_lose.parsed.json": {
+      "sha256": "33f95617c91e69e84aac5acd64fd2ffb81b820ad84bbab45c146c061e8ec3b2d",
+      "bytes": 429
+    },
+    "bfd_trajectory.oldi": {
+      "sha256": "e8558465a1861a476242900b0df8c25e637255e5c94750f1a00070d34ce6fd90",
+      "bytes": 481
+    },
+    "bfd_trajectory.parsed.json": {
+      "sha256": "c561a445e16be0cf1bcd11959ab8e4bc53e57dbecbf426922e0d00befb5476bf",
+      "bytes": 1045
+    },
+    "cof_change_of_frequency.oldi": {
+      "sha256": "83a07732d20a9b15c432dc703cecf5ff3dd59678b5660f9eb761e0d4e3c643f2",
+      "bytes": 218
+    },
+    "cof_change_of_frequency.parsed.json": {
+      "sha256": "3f4cb91a352c1a1b5570dbdc8c3b29e1c3b693324322215cfcb66ea304e5c0e2",
+      "bytes": 451
+    },
+    "crp_clearance.oldi": {
+      "sha256": "82d01f05190585575e6d52a230d5a421fe8b2c9fd45e68669e7ddc68a019febd",
+      "bytes": 216
+    },
+    "crp_clearance.parsed.json": {
+      "sha256": "821dbc6732c7cbcf64fcd7480ab1cb93a8407d8d827d75e1e20259bb02062dc0",
+      "bytes": 500
+    },
+    "lam_acknowledgement.oldi": {
+      "sha256": "f218ece8de3e9c455edc12fe0d496f1001a6e96091dc2a3d298770bb15362dbb",
+      "bytes": 126
+    },
+    "lam_acknowledgement.parsed.json": {
+      "sha256": "7bd60f61f5fcc3d44e4459c64568a9c950d88c08ce527e0d669f2e052ba83583",
+      "bytes": 331
+    },
+    "lof_logon.oldi": {
+      "sha256": "80b7e3e86a8294b81d4be0b7406490c49e123aba7316a7013f659e159f6969bc",
+      "bytes": 592
+    },
+    "lof_logon.parsed.json": {
+      "sha256": "caac8368fd25a62ab372a49c57e5c5b9f04dd394de2b9c02c14d644646636971",
+      "bytes": 1043
+    },
+    "mac_abrogation.oldi": {
+      "sha256": "e12f64fe446b73c4da643abbc31f882002f874fb160e72a94f6ea7f29623dbce",
+      "bytes": 198
+    },
+    "mac_abrogation.parsed.json": {
+      "sha256": "c79e9203e590d59dfaf362be4c0029728abe6e59c0aa67dec1ebeb156934962c",
+      "bytes": 466
+    },
+    "malformed/PROVENANCE.json": {
+      "sha256": "1c0caa280269a9a9572d3e6859bdee4f5c1f3965eaf1c5e11f4fd8bb4b3c7dd5",
+      "bytes": 9077
+    },
+    "malformed/a_line_of_two_messages.oldi": {
+      "sha256": "2df64a4a165b0db81ae929b582d4729d799581b4a823295f4db57bb358561d9c",
+      "bytes": 137
+    },
+    "malformed/answer_to_nothing.oldi": {
+      "sha256": "5a91d4461550c1bc94f0c7c5b03f21d777006a8c7a2e12ab35511622838af90f",
+      "bytes": 69
+    },
+    "malformed/estimate_at_a_point_and_a_gate.oldi": {
+      "sha256": "dc48936c5a6c236fe9eabd73aeb6f8b4893d1cb2e5d3186f87237a634fbc022e",
+      "bytes": 158
+    },
+    "malformed/estimate_at_minute_sixty.oldi": {
+      "sha256": "46db9629d30aa03080167140e60f59b5fb9acac0e437c67443c9133b9bfd52d2",
+      "bytes": 147
+    },
+    "malformed/estimate_at_no_place.oldi": {
+      "sha256": "413e149504108368cb909232f65861d5cc485e6a4fb64e05e655fd93a1266362",
+      "bytes": 135
+    },
+    "malformed/estimate_stated_twice.oldi": {
+      "sha256": "9c4eac7ee70aa8ccbb74a3baeb703810fad0f97a6ef784e916b7efd36f21d68d",
+      "bytes": 188
+    },
+    "malformed/estimate_without_a_time.oldi": {
+      "sha256": "b5e10eda1404db0006d789f9354c6cc66f5af1b7f0158b9bf641598326ee752e",
+      "bytes": 138
+    },
+    "malformed/frequency_of_five_digits.oldi": {
+      "sha256": "679f213dcd16282f903a3ccca2fd6775417a0acc0db08f960797589e4fbe58da",
+      "bytes": 118
+    },
+    "malformed/heading_of_zero.oldi": {
+      "sha256": "4dea790386252dbd328d633ce404ae438f79d45681ce67bd8d8aebe22c2bff78",
+      "bytes": 117
+    },
+    "malformed/level_without_its_unit.oldi": {
+      "sha256": "2befa41e5b08175b12743d17ac2719ca506832d5af3e1597bd1f8ebaa62a0214",
+      "bytes": 146
+    },
+    "malformed/message_number_of_two_digits.oldi": {
+      "sha256": "f01ea6ac301b3e9a9f7c6d3f9d337d13384d9d7e55ba2132de998578c27e066f",
+      "bytes": 125
+    },
+    "malformed/message_number_without_a_receiver.oldi": {
+      "sha256": "617c8dc5173d5efc532f03a0e6b6dd279a606a3d96e8776387eab75189ff9b18",
+      "bytes": 108
+    },
+    "malformed/network_address_of_an_odd_length.oldi": {
+      "sha256": "e219e01e8b54faa0b1d4481e734f7495eb4c0199265070b1d3945dd2b64b21da",
+      "bytes": 162
+    },
+    "malformed/no_aircraft_identification.oldi": {
+      "sha256": "5cc0abe5b2d2eaa3b7b28077009a790cc6ba99b9fd6046bbbef65915fe793640",
+      "bytes": 91
+    },
+    "malformed/no_message_number.oldi": {
+      "sha256": "9f3afc36f0543ad3fcdadecf93f80dd3ec9e853d0a188e467274451fe41ffef1",
+      "bytes": 48
+    },
+    "malformed/released_level_as_a_structure.oldi": {
+      "sha256": "092af0c20e52d2725174e354316732bde886a76c56be8c13657c6de223f8b348",
+      "bytes": 133
+    },
+    "malformed/sector_without_its_levels.oldi": {
+      "sha256": "2a94b25f8450c5b27e943a525a053948a7293f064ea310cc1b2057f953f7b0fc",
+      "bytes": 173
+    },
+    "malformed/ssr_code_with_an_eight.oldi": {
+      "sha256": "cce1924b7c9b6e9f489490239d504b15ab77379d47ac5330620bbc9e4cc44815",
+      "bytes": 121
+    },
+    "malformed/title_not_first.oldi": {
+      "sha256": "8c7d36c46184a88890c1156c058938c5a6a020d1752bd2a07ce387e55f25fbe5",
+      "bytes": 126
+    },
+    "malformed/unit_name_of_nine_characters.oldi": {
+      "sha256": "74e1ebd33ca7d56e5140af68cc312964395ba3c11176e5e0430341f84ff15101",
+      "bytes": 88
+    },
+    "ocm_oceanic.oldi": {
+      "sha256": "ec473bdd097f94f6d370e3d655690a111b5b9c1331ec240b0b01306b054e1f73",
+      "bytes": 273
+    },
+    "ocm_oceanic.parsed.json": {
+      "sha256": "700e9eea629da7bc414b94e0f26196eb74b4b9d532452321118ba519eb579dc5",
+      "bytes": 546
+    },
+    "pac_before_departure.oldi": {
+      "sha256": "422152ec60b9e878404252e75994c4687fa1c176b3aab3c60a58122a7ab44249",
+      "bytes": 317
+    },
+    "pac_before_departure.parsed.json": {
+      "sha256": "61080ffd7cffc4655a2415accbdc15d7a7f4394bff8b0ae3adce73a5186a2b5c",
+      "bytes": 656
+    },
+    "pnt_point.oldi": {
+      "sha256": "d0e18ae9b0612e29286ff091ee1ceaea0f06359c476f4f202789a0e9a36d7ebc",
+      "bytes": 203
+    },
+    "pnt_point.parsed.json": {
+      "sha256": "99a647723b3f5d639610ec0f502a4cb0211cae0925491da0aa9577517a730c35",
+      "bytes": 431
+    },
+    "rap_proposal.oldi": {
+      "sha256": "98a4796ab108b5d54fa44f1007d0027dc1f1895f04a68904f73bf1cf43f6182f",
+      "bytes": 332
+    },
+    "rap_proposal.parsed.json": {
+      "sha256": "6f8b8e684e9c12cfd2cdd4db4c15ae89c4dd9c0876a4ec68e3b227c3eb1dc31d",
+      "bytes": 691
+    },
+    "refusals/PROVENANCE.json": {
+      "sha256": "d0148e1cbd70a7e6e5a5aa3e72039f18faf1135c83e7145b0faf95c723be3bfa",
+      "bytes": 1447
+    },
+    "refusals/hop_not_in_the_edition.oldi": {
+      "sha256": "a9921a8d8c115ccecb4fd7f47712608ec6ddeaa4b2a992016fe11403b3242e05",
+      "bytes": 106
+    },
+    "refusals/icao_format_of_earlier_editions.oldi": {
+      "sha256": "993e47d8d778aa70ebad9061a199889f7092eb893c3e32dd33f2b16eb907a076",
+      "bytes": 59
+    },
+    "refusals/ifpl_flight_plan.oldi": {
+      "sha256": "cbbeb5408f3db30e658d746af9a2af3dfba1d09285f1114f6488a754eacdcc76",
+      "bytes": 68
+    },
+    "rev_revision.oldi": {
+      "sha256": "15ab6a41dbd3a512fe747d624fd78593ed6f087427bf055dbb0fdeebb0b71f75",
+      "bytes": 218
+    },
+    "rev_revision.parsed.json": {
+      "sha256": "df4f2747892b511527c133a66a6bd25c47e2e06446216c79484311be9178f2a8",
+      "bytes": 506
+    },
+    "rls_release.oldi": {
+      "sha256": "c5738c3da99ff3560a3f987cfcf6e903e78b6d48d043c989f642558372c3aebe",
+      "bytes": 164
+    },
+    "rls_release.parsed.json": {
+      "sha256": "9256b7548193802f0d61d93462de036c66616ff66b5ec081bad541ab5ed419e1",
+      "bytes": 396
+    },
+    "sfp_sector_plan.oldi": {
+      "sha256": "b8fbddbc77f7c1dcb43d178fbdd71bf9a5614b9dc6b72dcafb14d3d875b86518",
+      "bytes": 400
+    },
+    "sfp_sector_plan.parsed.json": {
+      "sha256": "85103bf8d9d244003cf70f93c8a757be7806907904ec5d43dfbd1db8eb86d95c",
+      "bytes": 1275
+    },
+    "skn_skip.oldi": {
+      "sha256": "2ccf1d49f06e8c4a582842b6052809af8090fa83619e219c46a53b432ef437b4",
+      "bytes": 173
+    },
+    "skn_skip.parsed.json": {
+      "sha256": "3e2971884b8ba1d91d5d0b23a3dd65c842446c3938525891daca2d6599f35356",
+      "bytes": 363
+    },
+    "tfd_termination.oldi": {
+      "sha256": "a6a70e64f8fe00484fd8dfbd150f0fc7b5435510e49ac5cc7f23f2191e16bc24",
+      "bytes": 233
+    },
+    "tfd_termination.parsed.json": {
+      "sha256": "f3c8cac9a2e3175c51f871ca35059f16829c9a66f32126f0179bdc10f426b15e",
+      "bytes": 510
+    }
+  },
+  "file_count": 66
+}

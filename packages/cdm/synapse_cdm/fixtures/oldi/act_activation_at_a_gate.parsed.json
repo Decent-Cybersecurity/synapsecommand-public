@@ -1,0 +1,45 @@
+{
+  "message": {
+    "TITLE": "ACT",
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZU1"
+      },
+      "RECVR": {
+        "FAC": "XZZU2"
+      },
+      "SEQNUM": "002"
+    },
+    "ARCID": "EXRCS22",
+    "SSRCODE": "A2345",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "COORDATA": {
+      "GID": "GATE1",
+      "TO": "0821",
+      "TFL": "F290",
+      "SFL": "F250A"
+    },
+    "ARCTYP": "B738",
+    "NBARC": "1",
+    "WKTRC": "M",
+    "FLTTYP": "N",
+    "EQCST": [
+      {
+        "EQPT": "W/EQ"
+      },
+      {
+        "EQPT": "Y/EQ"
+      },
+      {
+        "EQPT": "U/NO"
+      },
+      {
+        "SUREQPT": "S/EQ"
+      }
+    ],
+    "ROUTE": "N0450F330 XZZAA X901 XZZAB DCT XZZAC",
+    "SECTOR": "XZE1",
+    "PREVSSRCODE": "A2001"
+  }
+}

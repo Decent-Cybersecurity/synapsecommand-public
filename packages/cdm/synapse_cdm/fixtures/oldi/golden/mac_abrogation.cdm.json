@@ -1,0 +1,105 @@
+[
+  {
+    "event_id": "deb6b6fd-134a-5cd8-b7e2-033dd4bce15e",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "oldi": {
+        "aircraft_identification": "EXRCS23",
+        "contract": "oldi-message/1",
+        "coordination_status": {
+          "reason": "CAN",
+          "status": "INI"
+        },
+        "departure": {
+          "indicator": "XZZA"
+        },
+        "destination": {
+          "indicator": "XZZB"
+        },
+        "message_name": "Abrogation of Co-ordination",
+        "message_reference": {
+          "receiver": "XZZU2",
+          "sender": "XZZU1",
+          "sequence_number": "005"
+        },
+        "message_time_basis": "caller",
+        "referenced_messages": [
+          {
+            "receiver": "XZZU2",
+            "sender": "XZZU1",
+            "sequence_number": "003"
+          }
+        ],
+        "role": "cancellation",
+        "title": "MAC"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ADEP": "XZZA",
+          "ADES": "XZZB",
+          "ARCID": "EXRCS23",
+          "CSTAT": {
+            "STATID": "INI",
+            "STATREASON": "CAN"
+          },
+          "MSGREF": {
+            "RECVR": {
+              "FAC": "XZZU2"
+            },
+            "SENDER": {
+              "FAC": "XZZU1"
+            },
+            "SEQNUM": "003"
+          },
+          "REFDATA": {
+            "RECVR": {
+              "FAC": "XZZU2"
+            },
+            "SENDER": {
+              "FAC": "XZZU1"
+            },
+            "SEQNUM": "005"
+          },
+          "TITLE": "MAC"
+        }
+      },
+      "namespace": "OLDI (On-Line Data Interchange)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "oldi",
+      "adapter_version": "1.0.0",
+      "format_name": "OLDI (On-Line Data Interchange)",
+      "format_version": "EUROCONTROL-SPEC-106 Edition 6.0",
+      "observed_at": "2026-12-28T06:00:00.000Z",
+      "original_id": "XZZU1>XZZU2#005",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "OLDI",
+      "transformations": [
+        "identity: REFDATA, the sender, the receiver and the message number; the call sign is data",
+        "observed_at: the message states no time with a day; the caller's as-of context: the hour the synthetic fixtures are set at"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZU1>XZZU2#005@2026-12-28T06:00:00.000Z",
+        "system": "OLDI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

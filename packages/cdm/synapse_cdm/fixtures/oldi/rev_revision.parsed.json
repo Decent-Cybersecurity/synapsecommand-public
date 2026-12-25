@@ -1,0 +1,32 @@
+{
+  "message": {
+    "TITLE": "REV",
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZU1"
+      },
+      "RECVR": {
+        "FAC": "XZZU2"
+      },
+      "SEQNUM": "004"
+    },
+    "MSGREF": {
+      "SENDER": {
+        "FAC": "XZZU1"
+      },
+      "RECVR": {
+        "FAC": "XZZU2"
+      },
+      "SEQNUM": "002"
+    },
+    "ARCID": "EXRCS22",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "COORDATA": {
+      "GID": "GATE1",
+      "TO": "0826",
+      "TFL": "F270"
+    },
+    "SSRCODE": "A2346"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "message": {
+    "TITLE": "ACT",
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZU1"
+      },
+      "RECVR": {
+        "FAC": "XZZU2"
+      },
+      "SEQNUM": "003"
+    },
+    "ARCID": "EXRCS23",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "COORDATA": {
+      "PTID": "XZZAB",
+      "TO": "0830",
+      "TFL": "F310"
+    },
+    "ARCTYP": "A321",
+    "unrecognised": [
+      "-XZLOCAL KEPT AS IT STANDS"
+    ]
+  }
+}

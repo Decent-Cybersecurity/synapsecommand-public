@@ -160,7 +160,7 @@ behind it.
    stays a PRE-CHECK and does not become a sixth condition: the workflow checks condition 1
    already, and what a clone changes is only whether the finding arrives before the tag or after
    it.
-2. **All forty-seven harnesses are green**, and at least one of them run against the INSTALLED
+2. **All forty-eight harnesses are green**, and at least one of them run against the INSTALLED
    wheel rather than the source tree — `gates/wheel_install.py` does both halves and is the gate
    this condition means. The workflow runs it with `--mutation-check`, so the release build also
    proves the gate can still fail. Neither the count nor the roster is written down anywhere that a
@@ -952,7 +952,7 @@ now true of it.
 release tag is `v3.11.0`, and `3.11.0` is what the index serves (read from the index on 2026-12-25);
 the measurement of that upload belongs to `PUBLICATION.md`'s ledger and is not made here.
 
-**What moved inside the distribution: 174 shipped files**: `MIGRATIONS.md`, this section and the
+**What moved inside the distribution: 285 shipped files**: `MIGRATIONS.md`, this section and the
 roster count in the release procedure; and the files below. The rest of the landing ships in
 nothing: `manifests/`, the documentation pages, `gates/` and test modules.
 
@@ -1024,6 +1024,48 @@ For the `adexp` landing of 2026-12-25: the modules `adexp.py` and `adexp_codec.p
 `iafp_proposal.adexp`, `irpl_repetitive_plan.adexp`, `rrp_rerouting_proposal.adexp`; under `spec/`
 `adexp_pin.json`, `adexp_terms.json`, `build_fixtures.py`.
 
+For the `oldi` landing of 2026-12-25: the module `oldi.py`, on `adexp_codec.py` under `adapters/`;
+the roster counts and lists in `__init__.py`, `adapter.py`, `lossless.py`, `symbology.py`,
+`version.py`, `pyproject.toml` (comments only) and `README.md`; `FORMAT_COVERAGE.md`, with its
+status rows, ordinal row and section; and the fixture set under `fixtures/oldi/`: at the top level
+`PROVENANCE.json`, `README.md`, `abi_notification.oldi`, `abi_notification.parsed.json`,
+`acp_acceptance.oldi`, `acp_acceptance.parsed.json`, `act_activation_at_a_gate.oldi`,
+`act_activation_at_a_gate.parsed.json`, `act_items_missing.oldi`, `act_items_missing.parsed.json`,
+`ama_time_to_lose.oldi`, `ama_time_to_lose.parsed.json`, `bfd_trajectory.oldi`,
+`bfd_trajectory.parsed.json`, `cof_change_of_frequency.oldi`, `cof_change_of_frequency.parsed.json`,
+`crp_clearance.oldi`, `crp_clearance.parsed.json`, `lam_acknowledgement.oldi`,
+`lam_acknowledgement.parsed.json`, `lof_logon.oldi`, `lof_logon.parsed.json`, `mac_abrogation.oldi`,
+`mac_abrogation.parsed.json`, `ocm_oceanic.oldi`, `ocm_oceanic.parsed.json`,
+`pac_before_departure.oldi`, `pac_before_departure.parsed.json`, `pnt_point.oldi`,
+`pnt_point.parsed.json`, `rap_proposal.oldi`, `rap_proposal.parsed.json`, `rev_revision.oldi`,
+`rev_revision.parsed.json`, `rls_release.oldi`, `rls_release.parsed.json`, `sfp_sector_plan.oldi`,
+`sfp_sector_plan.parsed.json`, `skn_skip.oldi`, `skn_skip.parsed.json`, `tfd_termination.oldi`,
+`tfd_termination.parsed.json`; under `golden/` `abi_notification.cdm.json`,
+`abi_notification.parsed.cdm.json`, `acp_acceptance.cdm.json`, `acp_acceptance.parsed.cdm.json`,
+`act_activation_at_a_gate.cdm.json`, `act_activation_at_a_gate.parsed.cdm.json`,
+`act_items_missing.cdm.json`, `act_items_missing.parsed.cdm.json`, `ama_time_to_lose.cdm.json`,
+`ama_time_to_lose.parsed.cdm.json`, `bfd_trajectory.cdm.json`, `bfd_trajectory.parsed.cdm.json`,
+`cof_change_of_frequency.cdm.json`, `cof_change_of_frequency.parsed.cdm.json`,
+`crp_clearance.cdm.json`, `crp_clearance.parsed.cdm.json`, `lam_acknowledgement.cdm.json`,
+`lam_acknowledgement.parsed.cdm.json`, `lof_logon.cdm.json`, `lof_logon.parsed.cdm.json`,
+`mac_abrogation.cdm.json`, `mac_abrogation.parsed.cdm.json`, `ocm_oceanic.cdm.json`,
+`ocm_oceanic.parsed.cdm.json`, `pac_before_departure.cdm.json`,
+`pac_before_departure.parsed.cdm.json`, `pnt_point.cdm.json`, `pnt_point.parsed.cdm.json`,
+`rap_proposal.cdm.json`, `rap_proposal.parsed.cdm.json`, `rev_revision.cdm.json`,
+`rev_revision.parsed.cdm.json`, `rls_release.cdm.json`, `rls_release.parsed.cdm.json`,
+`sfp_sector_plan.cdm.json`, `sfp_sector_plan.parsed.cdm.json`, `skn_skip.cdm.json`,
+`skn_skip.parsed.cdm.json`, `tfd_termination.cdm.json`, `tfd_termination.parsed.cdm.json`; under
+`malformed/` `PROVENANCE.json`, `a_line_of_two_messages.oldi`, `answer_to_nothing.oldi`,
+`estimate_at_a_point_and_a_gate.oldi`, `estimate_at_minute_sixty.oldi`, `estimate_at_no_place.oldi`,
+`estimate_stated_twice.oldi`, `estimate_without_a_time.oldi`, `frequency_of_five_digits.oldi`,
+`heading_of_zero.oldi`, `level_without_its_unit.oldi`, `message_number_of_two_digits.oldi`,
+`message_number_without_a_receiver.oldi`, `network_address_of_an_odd_length.oldi`,
+`no_aircraft_identification.oldi`, `no_message_number.oldi`, `released_level_as_a_structure.oldi`,
+`sector_without_its_levels.oldi`, `ssr_code_with_an_eight.oldi`, `title_not_first.oldi`,
+`unit_name_of_nine_characters.oldi`; under `refusals/` `PROVENANCE.json`,
+`hop_not_in_the_edition.oldi`, `icao_format_of_earlier_editions.oldi`, `ifpl_flight_plan.oldi`;
+under `spec/` `build_fixtures.py`, `oldi_pin.json`, `oldi_terms.json`.
+
 **THE AIXM 4.5 ADAPTER LANDS, 2026-12-25: `aixm45` as #47, the roster moves forty-five to forty-six,
 and no wire contract moves.** `aixm45` 1.0.0 reads one `AIXM-Snapshot` or `AIXM-update` document of
 the Aeronautical Information Exchange Model 4.5 (schema release 4.5-r2), as its octets or its parsed
@@ -1088,6 +1130,35 @@ until a release attaches its records. Every fixture is synthetic. Outside the di
 moved, and `PACKAGE_VERSION` still reads `3.11.0`. **The version need is a MINOR**: an `Adapter`
 subclass, a module's public names and a fixture set appear and nothing is removed, so the next
 release is at least 3.12.0. No number is typed here.
+
+**THE OLDI ADAPTER LANDS, 2026-12-25: `oldi` as #49, the roster moves forty-seven to forty-eight,
+and no wire contract moves.** `oldi` 1.0.0 reads one message of EUROCONTROL-SPEC-106, On-Line Data
+Interchange, Edition 6.0 of 23 April 2026, as its text or its parsed twin, and writes one
+`STATUS_CHANGE` Event. Its `payload.oldi` is `oldi-message/1`, a typed model in the adapter's module
+on the terms of decision D32 (a named, versioned payload contract, no schema change). The edition
+writes all its messages in ADEXP, so the grammar, the field tables and the typed items are those of
+`adexp_codec.py`, which gains the item `gate` and the public name `level_block`; the output of
+`adexp` does not move. The block states what the message states, a transfer at a point or a gate, at
+a time and at a level, and its `role` says what the message does with it, so a proposal or a request
+never reads as agreed and an answer names the message it answers. No state is held between messages.
+A message without its number, its aircraft identification or the reference it needs is refused; any
+other mandatory item of the edition that is absent is named in `missing_items`. The times have no
+day, so the caller states an as-of context or the message is refused. No aircraft Entity and no
+PlanObject is made: a message has no identifier for the flight. The ICAO format of earlier editions,
+and eight titles that ADEXP lists and this edition does not define, are refused. Decision D100 of
+`docs/adapter-expansion-implementation.md` records the choices, on D91 to D94 and D99. The document
+is pinned at `fixtures/oldi/spec/oldi_pin.json` and not carried, the licence class is
+`PUBLIC_GOVERNMENT` on the readings of `fixtures/oldi/spec/oldi_terms.json`, the binding is
+`standard-encoding` with claim `VERIFIED`, maturity L3, ingest only, and `evidence.available` false
+until a release attaches its records. Every fixture is synthetic. Outside the distribution:
+`manifests/oldi.json`, the support matrix, the parser-safety and roster-count pages,
+`.gitattributes`, `gates/wheel_install.py`'s package-only list, the new test module
+`test_cdm_oldi_adapter.py`, the roster-pin tests, the number reader of the prose gate, which learns
+the hundreds form above a thousand, and the release notes' post-3.11.0 row. `SCHEMA_VERSION` stays
+at 3.2.0: no model, enum, published CDM schema or golden of the forty-seven moved, and
+`PACKAGE_VERSION` still reads `3.11.0`. **The version need is a MINOR**: an `Adapter` subclass, a
+module's public names and a fixture set appear and nothing is removed, so the next release is at
+least 3.12.0. No number is typed here.
 
 ### 3.11.0 — 2026-12-25 — five adapter modules land, `cat063` as #42, `cat065` as #43, `cat001` as #44, `cat002` as #45 and `fixm` as #46, a Release links the known limitations it repeated, the sibling distribution `synapse-swim-bridge` 0.1.0 lands in the tag and not on the index, the roster moves forty to forty-five, and no wire contract moves
 

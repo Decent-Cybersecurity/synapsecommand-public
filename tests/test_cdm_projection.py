@@ -586,7 +586,7 @@ _CAT010_SENSOR_POSITIONS = {
 
 
 def test_the_golden_census_is_what_the_tree_holds():
-    """1177 golden files (631 at R0, the 26 `readsb_trace` wrote on 2026-10-15, the 10 `nexrad2`
+    """1217 golden files (631 at R0, the 26 `readsb_trace` wrote on 2026-10-15, the 10 `nexrad2`
     wrote the same day, the 23 of the three station-text adapters the same day: 8 `ndbc_stdmet`,
     7 `coops_csv`, 8 `airnow_hourly`, the 26 `grib2` wrote on 2026-10-17, the 20 `cog` wrote the
     same day, the 8 `iem_n0q` wrote the same day, the 10 `barentswatch_hais` and the 10
@@ -595,7 +595,7 @@ def test_the_golden_census_is_what_the_tree_holds():
     translators, 3 each, wrote on 2026-10-24, whose Events state no 3.2.0 member and so reach no
     refusal, and the 46 `cat010` wrote on
     2026-12-24, which state no 3.2.0 member; the 58 `cat020` wrote on 2026-12-24; the 46 `cat019` wrote on 2026-12-24, whose positions are all `MANUAL` and so reach no refusal,
-    and the 16 `iwxxm` wrote on 2026-12-24; the 36 `cat063` wrote on 2026-12-25, which hold no position and so reach no refusal; the 38 `cat065` wrote on 2026-12-25, which hold no position and so reach no refusal; the 48 `cat001` wrote on 2026-12-25, which hold no position without an injected site and so reach no refusal; the 36 `cat002` wrote on 2026-12-25, which hold no position and so reach no refusal; the 22 `fixm` wrote on 2026-12-25; the 20 `aixm45` wrote on 2026-12-25, whose positions are all `MANUAL` and so reach no refusal; the 26 `adexp` wrote on 2026-12-25); the refusal branch
+    and the 16 `iwxxm` wrote on 2026-12-24; the 36 `cat063` wrote on 2026-12-25, which hold no position and so reach no refusal; the 38 `cat065` wrote on 2026-12-25, which hold no position and so reach no refusal; the 48 `cat001` wrote on 2026-12-25, which hold no position without an injected site and so reach no refusal; the 36 `cat002` wrote on 2026-12-25, which hold no position and so reach no refusal; the 22 `fixm` wrote on 2026-12-25; the 20 `aixm45` wrote on 2026-12-25, whose positions are all `MANUAL` and so reach no refusal; the 26 `adexp` wrote on 2026-12-25; the 40 `oldi` wrote on 2026-12-25); the refusal branch
     below is reached by six objects at a 3.1.0
     position source, an Entity and its Track in each of three `link16_gateway` goldens (counted
     with grep when this was written), by the 26 `readsb_trace` Tracks at their populated 3.2.0
@@ -614,7 +614,7 @@ def test_the_golden_census_is_what_the_tree_holds():
     at the 3.1.0 position source `UNKNOWN` of their first waypoint, one in each golden of the four
     messages whose route states coordinates at every element,
     and by the 4 `adexp` PlanObjects at the same place, one in each golden of its two drawn routes."""
-    assert len(GOLDENS) == 1177
+    assert len(GOLDENS) == 1217
     refused = []
     for path in GOLDENS:
         doc = json.loads(path.read_text(encoding="utf-8"))

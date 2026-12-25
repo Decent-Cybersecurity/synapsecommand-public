@@ -86,7 +86,9 @@ NUMBER_WORDS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, 
                 # Added 2026-12-25 (the `aixm45` landing, adapter #47): forty-six.
                 "forty-six": 46,
                 # Added 2026-12-25 (the `adexp` landing, adapter #48): forty-seven.
-                "forty-seven": 47}
+                "forty-seven": 47,
+                # Added 2026-12-25 (the `oldi` landing, adapter #49): forty-eight.
+                "forty-eight": 48}
 _NUMBER_WORD = "|".join(sorted(NUMBER_WORDS, key=len, reverse=True))
 
 

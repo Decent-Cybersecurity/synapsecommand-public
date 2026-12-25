@@ -1,0 +1,23 @@
+{
+  "message": {
+    "TITLE": "ACP",
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZU2"
+      },
+      "RECVR": {
+        "FAC": "XZZU1"
+      },
+      "SEQNUM": "004"
+    },
+    "MSGREF": {
+      "SENDER": {
+        "FAC": "XZZU1"
+      },
+      "RECVR": {
+        "FAC": "XZZU2"
+      },
+      "SEQNUM": "014"
+    }
+  }
+}

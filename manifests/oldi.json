@@ -1,0 +1,180 @@
+{
+  "adapter": {
+    "adapter_version": "1.0.0",
+    "binding": "standard-encoding",
+    "capabilities": {
+      "directions_exercised": [
+        "ingest"
+      ],
+      "limits": {
+        "absent_because": {
+          "max_decompressed_bytes": "this adapter inflates nothing",
+          "max_parse_seconds": "no wall-clock bound is enforced by this adapter; the conformance suite's parser worker kills a decode that overruns its deadline, and the byte and field bounds make every walk linear in a bounded input"
+        },
+        "declared_because": {
+          "max_depth": {
+            "enforced_at": "a parsed twin (a dict) is held to it by the base class's `enforce_depth_bound` before `to_cdm` runs; the parser of the text recurses only as deep as those tables",
+            "kind": "implementation_cap",
+            "source": "The field tables are the ADEXP reader's: the deepest twin they can give nests 10 containers, and 16 (`adexp_codec.MAX_DEPTH`) leaves room above it. This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_oldi_adapter.py::test_a_twin_past_the_depth_bound_is_refused"
+          },
+          "max_input_bytes": {
+            "enforced_at": "`Adapter.__init_subclass__` wraps this class's own `to_cdm` with `enforce_input_bound` at class-definition time, and `adexp_codec.decoded` reads the same bound off the text",
+            "kind": "implementation_cap",
+            "source": "The edition states no maximum message size. Its longest example, a sector list, is under 2 KB, so 1 MiB (`adexp_codec.MAX_INPUT_BYTES`) is over five hundred times that. A second cap the manifest has no field for stands beside it: 50 000 fields (`adexp_codec.MAX_FIELDS`). This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_input_bounds.py::test_every_adapter_refuses_one_octet_over_its_declared_bound"
+          },
+          "max_objects": {
+            "enforced_at": "`OldiAdapter.to_cdm` builds one Event and nothing else",
+            "kind": "implementation_cap",
+            "source": "One message is one Event. This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_oldi_adapter.py::test_every_message_is_one_status_event"
+          }
+        },
+        "max_decompressed_bytes": null,
+        "max_depth": 16,
+        "max_input_bytes": 1048576,
+        "max_objects": 1,
+        "max_parse_seconds": null
+      },
+      "message_types": [
+        "TITLE ABI, ACT, REV, MAC, PAC, LAM, BFD, CFD, TFD, COF, MAS, TIM, ROF, FDM, LOF, NAN, COD, PNT, SDM, RST, PST, SFP, AMA, CRQ, CRP, RAP, RRV, CDN, SBY, ACP, RJC, CCD, RRQ, RLS, RTI, TIP, OCM, SCO, SKN, BYP, SKC: one STATUS_CHANGE Event, whose block says whether the message notifies, co-ordinates, transfers, cancels, requests, proposes or answers"
+      ],
+      "unknown_fields": "preserved",
+      "unknown_fields_basis": "a field neither standard defines is parked verbatim, as section 4.3 of ADEXP bounds it, in the Event's structured residual (`residual.data.message.unrecognised`), and the block names it; any key a parsed twin holds that is no keyword is kept there too",
+      "wire": true
+    },
+    "claim_external_system": null,
+    "claim_status": "VERIFIED",
+    "constituents": [],
+    "direction": "ingest",
+    "evidence": {
+      "available": false
+    },
+    "format": {
+      "name": "OLDI (On-Line Data Interchange)",
+      "version": "EUROCONTROL-SPEC-106 Edition 6.0"
+    },
+    "id": "oldi",
+    "license_class": "PUBLIC_GOVERNMENT",
+    "limitations": [
+      {
+        "id": "edition-6-only",
+        "notes": null,
+        "severity": null,
+        "summary": "the 41 messages of Edition 6.0 are read, in ADEXP; the ICAO format of earlier editions and the messages those editions had are refused",
+        "unsupported_paths": []
+      },
+      {
+        "id": "as-of-context-required",
+        "notes": null,
+        "severity": null,
+        "summary": "a message states hours and minutes without a day, so it needs `OldiAdapter(as_of=AsOf(instant, basis))` unless it carries a TIMESTAMP, and no date is supplied for its times",
+        "unsupported_paths": []
+      },
+      {
+        "id": "no-flight-identifier",
+        "notes": null,
+        "severity": null,
+        "summary": "a message has no identifier for the flight, so the Events about one flight share only the call sign and the message numbers they state",
+        "unsupported_paths": []
+      },
+      {
+        "id": "message-number-repeats",
+        "notes": null,
+        "severity": null,
+        "summary": "a message number repeats after a thousand, so `referenced_messages` is carried as stated and not resolved to an Event",
+        "unsupported_paths": []
+      },
+      {
+        "id": "messages-not-merged",
+        "notes": null,
+        "severity": null,
+        "summary": "each message is translated alone: no co-ordination state is held, and nothing says whether a proposal was accepted but the answer itself",
+        "unsupported_paths": []
+      },
+      {
+        "id": "mandatory-items-reported",
+        "notes": null,
+        "severity": null,
+        "summary": "a message without its number, its aircraft identification or a mandatory reference is refused; any other absent mandatory item is named in `missing_items`",
+        "unsupported_paths": []
+      },
+      {
+        "id": "bilateral-items-not-checked",
+        "notes": null,
+        "severity": null,
+        "summary": "whether an item is allowed in a message is not checked, because the units may agree further items between them",
+        "unsupported_paths": []
+      },
+      {
+        "id": "field-15-not-parsed",
+        "notes": null,
+        "severity": null,
+        "summary": "ROUTE is carried as text: its syntax is defined in ICAO Doc 4444, which is not pinned here",
+        "unsupported_paths": []
+      },
+      {
+        "id": "no-plan-object",
+        "notes": null,
+        "severity": null,
+        "summary": "no PlanObject is made, not even for trajectory points with coordinates: without a flight identifier a later message could not replace the route",
+        "unsupported_paths": []
+      },
+      {
+        "id": "no-aircraft-entity",
+        "notes": null,
+        "severity": null,
+        "summary": "no Entity is made and no Event has a geometry: an estimate at a point is not an observation of the flight there",
+        "unsupported_paths": []
+      },
+      {
+        "id": "fields-in-the-residual",
+        "notes": null,
+        "severity": null,
+        "summary": "an ADEXP field the block does not type is carried in the residual only and is not checked against its syntax; `not_typed` names it",
+        "unsupported_paths": []
+      },
+      {
+        "id": "published-examples-refused",
+        "notes": null,
+        "severity": null,
+        "summary": "26 of the edition's 91 examples are refused, because they break the grammar the edition itself requires",
+        "unsupported_paths": []
+      },
+      {
+        "id": "synthetic-fixtures-only",
+        "notes": null,
+        "severity": null,
+        "summary": "every fixture is synthetic, written from the pinned document",
+        "unsupported_paths": []
+      },
+      {
+        "id": "evidence-availability",
+        "notes": null,
+        "severity": null,
+        "summary": "the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false until a published distribution carries this adapter",
+        "unsupported_paths": []
+      }
+    ],
+    "limitations_empty_reason": null,
+    "maturity": {
+      "basis": "L3 PROVENANCE VERIFIED, from evidence that runs today: `python -m synapse_cdm.harness --adapter oldi` reports translate, schema, provenance, lossless (basis: ledger, MAPPINGS declared, no LOST leaf) and golden PASS on every fixture. Every fixture is synthetic, and the standard has no machine-readable form to validate one against. L4 is NOT declared: the adapter is ingest-only, so the roundtrip check is inapplicable rather than passed.",
+      "external_exercise": null,
+      "level": "L3"
+    },
+    "name": "OLDI co-ordination message translator",
+    "payload_adapter": null,
+    "profiles": [],
+    "residual": "structured"
+  },
+  "api": {
+    "version": "3"
+  },
+  "cdm": {
+    "schema_version": "3.2.0",
+    "supported": "3.x"
+  },
+  "manifest_schema_version": "2.1.0",
+  "schema_id": "synapse.adapter-manifest/v1"
+}

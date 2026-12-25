@@ -372,6 +372,11 @@ PACKAGE_ONLY_TESTS = (
     # `fixtures/adexp/` and the packaged coverage page, and runs the packaged builder's `--check`,
     # all through `synapse_cdm.__file__`, writing only under `tmp_path`.
     "test_cdm_adexp_adapter.py",
+    # `test_cdm_oldi_adapter.py` is package-only (2026-12-25, the `oldi` landing): it reads the
+    # adapter, the `adexp` reader, its packaged fixtures, twins, goldens and refused texts under
+    # `fixtures/oldi/`, and runs the packaged builder's `--check`, all through
+    # `synapse_cdm.__file__`, writing only under `tmp_path`.
+    "test_cdm_oldi_adapter.py",
 )
 
 #: The other half, each with the repository fact it is about. Not "the rest" — naming the reason

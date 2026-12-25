@@ -1,0 +1,140 @@
+[
+  {
+    "event_id": "640a4120-8d9a-5b69-adca-0345984d45b8",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "oldi": {
+        "aircraft_identification": "EXRCS30",
+        "aircraft_type": "A320",
+        "capabilities": [
+          {
+            "code": "W",
+            "state": "EQ"
+          },
+          {
+            "code": "Y",
+            "state": "EQ"
+          },
+          {
+            "code": "U",
+            "state": "NO"
+          },
+          {
+            "code": "S",
+            "state": "EQ"
+          }
+        ],
+        "contract": "oldi-message/1",
+        "coordination": {
+          "level": "F350",
+          "point": "XZZAB",
+          "time": "0855"
+        },
+        "departure": {
+          "indicator": "XZZA"
+        },
+        "destination": {
+          "indicator": "XZZB"
+        },
+        "directs": [
+          {
+            "end": "XZZAC",
+            "start": "XZZAA"
+          }
+        ],
+        "flight_type": "S",
+        "message_name": "Referred Activate Proposal",
+        "message_reference": {
+          "receiver": "XZZU2",
+          "sender": "XZZU1",
+          "sequence_number": "014"
+        },
+        "message_time_basis": "caller",
+        "reason": "MANUAL",
+        "role": "proposal",
+        "route_text": "N0450F330 XZZAA X901 XZZAB DCT XZZAC",
+        "ssr_code": "A5002",
+        "title": "RAP"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ADEP": "XZZA",
+          "ADES": "XZZB",
+          "ARCID": "EXRCS30",
+          "ARCTYP": "A320",
+          "COORDATA": {
+            "PTID": "XZZAB",
+            "TFL": "F350",
+            "TO": "0855"
+          },
+          "DCT": "XZZAA XZZAC",
+          "EQCST": [
+            {
+              "EQPT": "W/EQ"
+            },
+            {
+              "EQPT": "Y/EQ"
+            },
+            {
+              "EQPT": "U/NO"
+            },
+            {
+              "SUREQPT": "S/EQ"
+            }
+          ],
+          "FLTTYP": "S",
+          "REASON": "MANUAL",
+          "REFDATA": {
+            "RECVR": {
+              "FAC": "XZZU2"
+            },
+            "SENDER": {
+              "FAC": "XZZU1"
+            },
+            "SEQNUM": "014"
+          },
+          "ROUTE": "N0450F330 XZZAA X901 XZZAB DCT XZZAC",
+          "SSRCODE": "A5002",
+          "TITLE": "RAP"
+        }
+      },
+      "namespace": "OLDI (On-Line Data Interchange)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "oldi",
+      "adapter_version": "1.0.0",
+      "format_name": "OLDI (On-Line Data Interchange)",
+      "format_version": "EUROCONTROL-SPEC-106 Edition 6.0",
+      "observed_at": "2026-12-28T06:00:00.000Z",
+      "original_id": "XZZU1>XZZU2#014",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "OLDI",
+      "transformations": [
+        "identity: REFDATA, the sender, the receiver and the message number; the call sign is data",
+        "observed_at: the message states no time with a day; the caller's as-of context: the hour the synthetic fixtures are set at"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZU1>XZZU2#014@2026-12-28T06:00:00.000Z",
+        "system": "OLDI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

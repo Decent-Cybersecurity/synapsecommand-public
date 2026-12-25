@@ -1,0 +1,111 @@
+[
+  {
+    "event_id": "560c638d-263d-535b-b3dc-9a9e81e27d5e",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "oldi": {
+        "aircraft_identification": "EXRCS31",
+        "aircraft_type": "B789",
+        "assigned_speed": "M085",
+        "contract": "oldi-message/1",
+        "coordination": {
+          "level": "F370",
+          "point": "XZZAE",
+          "time": "1010"
+        },
+        "departure": {
+          "indicator": "XZZA"
+        },
+        "destination": {
+          "indicator": "XZZB"
+        },
+        "message_name": "Oceanic Clearance",
+        "message_reference": {
+          "receiver": "XZZU1",
+          "sender": "XZZU2",
+          "sequence_number": "006"
+        },
+        "message_time_basis": "caller",
+        "not_after": "1020",
+        "not_before": "1005",
+        "role": "notification",
+        "route_text": "N0450F330 XZZAA X901 XZZAB DCT XZZAC",
+        "separations": [
+          {
+            "aircraft_identification": "EXRCS32",
+            "minutes": "10"
+          }
+        ],
+        "title": "OCM"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ADEP": "XZZA",
+          "ADES": "XZZB",
+          "ARCID": "EXRCS31",
+          "ARCTYP": "B789",
+          "ASPEED": "M085",
+          "COORDATA": {
+            "PTID": "XZZAE",
+            "TFL": "F370",
+            "TO": "1010"
+          },
+          "NBT": "1005",
+          "NLT": "1020",
+          "REFDATA": {
+            "RECVR": {
+              "FAC": "XZZU1"
+            },
+            "SENDER": {
+              "FAC": "XZZU2"
+            },
+            "SEQNUM": "006"
+          },
+          "ROUTE": "N0450F330 XZZAA X901 XZZAB DCT XZZAC",
+          "TIMESEP": {
+            "ARCID": "EXRCS32",
+            "TIMEINT": "10"
+          },
+          "TITLE": "OCM"
+        }
+      },
+      "namespace": "OLDI (On-Line Data Interchange)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "oldi",
+      "adapter_version": "1.0.0",
+      "format_name": "OLDI (On-Line Data Interchange)",
+      "format_version": "EUROCONTROL-SPEC-106 Edition 6.0",
+      "observed_at": "2026-12-28T06:00:00.000Z",
+      "original_id": "XZZU2>XZZU1#006",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "OLDI",
+      "transformations": [
+        "identity: REFDATA, the sender, the receiver and the message number; the call sign is data",
+        "observed_at: the message states no time with a day; the caller's as-of context: the hour the synthetic fixtures are set at"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZU2>XZZU1#006@2026-12-28T06:00:00.000Z",
+        "system": "OLDI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

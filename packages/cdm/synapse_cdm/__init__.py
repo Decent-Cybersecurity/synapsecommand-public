@@ -2,7 +2,7 @@
 
 WHY THIS EXISTS
 ---------------
-Forty-seven integration adapters are shipped (PNTMAP GNSS alerts, TAK / Cursor-on-Target, AIS, ADS-B
+Forty-eight integration adapters are shipped (PNTMAP GNSS alerts, TAK / Cursor-on-Target, AIS, ADS-B
 1090ES, Picogrid Legion, ASTERIX category 021, STANAG 4676 NITS, STANAG 4607 GMTI, STANAG 4609 UAS
 Datalink LS KLV, ASTERIX category 048, ASTERIX category 034, ASTERIX category 062, ASTERIX category
 023, ASTERIX category 002, ASTERIX category 001, ASTERIX category 065, ASTERIX category 063, ASTERIX
@@ -12,11 +12,11 @@ Gateway report, readsb trace JSON, NEXRAD Level II, NDBC standard meteorological
 data API responses, EPA AirNow hourly files, GRIB2 messages, Cloud Optimized GeoTIFF headers, IEM
 NEXRAD N0Q composites, BarentsWatch AIS tracks, MET Norway Frost observations, SC CESMO Internal
 Exchanges, SC ISR gateway catalogue records, SC ISR gateway stream records, SC ISR gateway workflow
-records, IWXXM aerodrome weather reports, FIXM flight messages, AIXM 4.5 documents and ADEXP flight
-plan messages). Without a canonical model in the middle, forty-seven adapters means one thousand and
-eighty-one translations and forty-seven private notions of "a contact", and the integration layer
-becomes the place where meaning is quietly lost. With one, an adapter is a thin translator and
-nothing else: external format in, CDM out.
+records, IWXXM aerodrome weather reports, FIXM flight messages, AIXM 4.5 documents, ADEXP flight
+plan messages and OLDI co-ordination messages). Without a canonical model in the middle, forty-eight
+adapters means one thousand one hundred and twenty-eight translations and forty-eight private
+notions of "a contact", and the integration layer becomes the place where meaning is quietly lost.
+With one, an adapter is a thin translator and nothing else: external format in, CDM out.
 
 The CDM is deliberately NOT the Track contract (`synapse-data/contracts/track.schema.json`,
 which lives in the SynapseCommand product repository, not here).

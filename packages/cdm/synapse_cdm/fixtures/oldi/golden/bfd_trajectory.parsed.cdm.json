@@ -1,0 +1,190 @@
+[
+  {
+    "event_id": "db34318e-5eab-5921-9bf7-cf0394de1345",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "oldi": {
+        "aircraft_identification": "EXRCS25",
+        "aircraft_type": "A332",
+        "contract": "oldi-message/1",
+        "departure": {
+          "indicator": "XZZA"
+        },
+        "destination": {
+          "indicator": "XZZB"
+        },
+        "directs": [
+          {
+            "end": "REF01",
+            "start": "XZZAA"
+          }
+        ],
+        "message_name": "Basic Flight Data",
+        "message_reference": {
+          "receiver": "XZZU2",
+          "sender": "XZZU1",
+          "sequence_number": "007"
+        },
+        "message_time_basis": "caller",
+        "named_points": [
+          {
+            "name": "GEO01",
+            "position": {
+              "lat": 57.1,
+              "lon": 21.4
+            }
+          },
+          {
+            "name": "GEO02",
+            "position": {
+              "lat": 57.7,
+              "lon": 23.4
+            }
+          },
+          {
+            "bearing_magnetic": "090",
+            "distance_nm": "15",
+            "name": "REF01",
+            "reference_point": "XZZAC"
+          }
+        ],
+        "no_plan_object": "no-flight-identifier",
+        "requested_levels": [
+          {
+            "level": "F350"
+          }
+        ],
+        "role": "notification",
+        "route_points": [
+          {
+            "estimated_time": "2026-12-28T08:10:00.000Z",
+            "index": 0,
+            "kind": "point",
+            "level": "F290",
+            "name": "GEO01",
+            "position": {
+              "lat": 57.1,
+              "lon": 21.4
+            }
+          },
+          {
+            "estimated_time": "2026-12-28T08:25:00.000Z",
+            "index": 1,
+            "kind": "point",
+            "level": "F330",
+            "name": "GEO02",
+            "position": {
+              "lat": 57.7,
+              "lon": 23.4
+            },
+            "requested_level": "F350",
+            "speed": "N0460"
+          }
+        ],
+        "sector": "XZE1",
+        "speeds": [
+          "N0460"
+        ],
+        "ssr_code": "A3456",
+        "title": "BFD"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ADEP": "XZZA",
+          "ADES": "XZZB",
+          "ARCID": "EXRCS25",
+          "ARCTYP": "A332",
+          "DCT": "XZZAA REF01",
+          "GEO": [
+            {
+              "GEOID": "GEO01",
+              "LATTD": "570600N",
+              "LONGTD": "0212400E"
+            },
+            {
+              "GEOID": "GEO02",
+              "LATTD": "574200N",
+              "LONGTD": "0232400E"
+            }
+          ],
+          "REF": {
+            "BRNG": "090",
+            "DISTNC": "15",
+            "PTID": "XZZAC",
+            "REFID": "REF01"
+          },
+          "REFDATA": {
+            "RECVR": {
+              "FAC": "XZZU2"
+            },
+            "SENDER": {
+              "FAC": "XZZU1"
+            },
+            "SEQNUM": "007"
+          },
+          "RFL": "F350",
+          "RTEPTS": [
+            {
+              "PT": {
+                "ETO": "261228081000",
+                "FL": "F290",
+                "PTID": "GEO01"
+              }
+            },
+            {
+              "PT": {
+                "ETO": "261228082500",
+                "FL": "F330",
+                "PTID": "GEO02",
+                "PTRFL": "F350",
+                "PTSPEED": "N0460"
+              }
+            }
+          ],
+          "SECTOR": "XZE1",
+          "SPEED": "N0460",
+          "SSRCODE": "A3456",
+          "TITLE": "BFD"
+        }
+      },
+      "namespace": "OLDI (On-Line Data Interchange)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "oldi",
+      "adapter_version": "1.0.0",
+      "format_name": "OLDI (On-Line Data Interchange)",
+      "format_version": "EUROCONTROL-SPEC-106 Edition 6.0",
+      "observed_at": "2026-12-28T06:00:00.000Z",
+      "original_id": "XZZU1>XZZU2#007",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "OLDI",
+      "transformations": [
+        "identity: REFDATA, the sender, the receiver and the message number; the call sign is data",
+        "observed_at: the message states no time with a day; the caller's as-of context: the hour the synthetic fixtures are set at",
+        "a two-digit year is read as 20YY: the edition states no century and was released in 2026"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZU1>XZZU2#007@2026-12-28T06:00:00.000Z",
+        "system": "OLDI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

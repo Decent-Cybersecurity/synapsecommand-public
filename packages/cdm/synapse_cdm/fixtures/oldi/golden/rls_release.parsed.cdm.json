@@ -1,0 +1,93 @@
+[
+  {
+    "event_id": "277266bf-e23d-5305-81a8-a38097943edd",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "oldi": {
+        "aircraft_identification": "EXRCS30",
+        "contract": "oldi-message/1",
+        "message_name": "Release",
+        "message_reference": {
+          "receiver": "XZZU2",
+          "sender": "XZZU1",
+          "sequence_number": "015"
+        },
+        "message_time_basis": "caller",
+        "referenced_messages": [
+          {
+            "receiver": "XZZU1",
+            "sender": "XZZU2",
+            "sequence_number": "005"
+          }
+        ],
+        "release": "D",
+        "released_level_lower": "F290",
+        "role": "transfer",
+        "title": "RLS"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ARCID": "EXRCS30",
+          "CRFL1": "F290",
+          "MSGREF": {
+            "RECVR": {
+              "FAC": "XZZU1"
+            },
+            "SENDER": {
+              "FAC": "XZZU2"
+            },
+            "SEQNUM": "005"
+          },
+          "REFDATA": {
+            "RECVR": {
+              "FAC": "XZZU2"
+            },
+            "SENDER": {
+              "FAC": "XZZU1"
+            },
+            "SEQNUM": "015"
+          },
+          "RELEASE": "D",
+          "TITLE": "RLS"
+        }
+      },
+      "namespace": "OLDI (On-Line Data Interchange)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "oldi",
+      "adapter_version": "1.0.0",
+      "format_name": "OLDI (On-Line Data Interchange)",
+      "format_version": "EUROCONTROL-SPEC-106 Edition 6.0",
+      "observed_at": "2026-12-28T06:00:00.000Z",
+      "original_id": "XZZU1>XZZU2#015",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "OLDI",
+      "transformations": [
+        "identity: REFDATA, the sender, the receiver and the message number; the call sign is data",
+        "observed_at: the message states no time with a day; the caller's as-of context: the hour the synthetic fixtures are set at"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZU1>XZZU2#015@2026-12-28T06:00:00.000Z",
+        "system": "OLDI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

@@ -695,6 +695,7 @@ class FlightItems(Contract):
     skipped_sector: str | None = None
     skipped_frequency: str | None = None
     unit: str | None = None
+    gate: str | None = None
     application_point: str | None = None
     metering_fix: str | None = None
     metering_fix_time: str | None = None
@@ -791,6 +792,7 @@ SINGLE = (
     ("skipped_sector", "SKSEC", r"[A-Z0-9]{1,8}"),
     ("skipped_frequency", "SKFREQ", r"[0-9]{6}"),
     ("unit", "UNITID", r"[A-Z0-9]{2,10}"),
+    ("gate", "GID", r"[A-Z0-9]{2,5}"),
     ("application_point", "APPLIPT", POINT),
     ("metering_fix", "MFX", POINT),
     ("metering_fix_time", "TOM", HHMMSS),
@@ -1013,7 +1015,7 @@ def _route_points(reader: Reader, positions: dict[str, Coordinates]) -> list[Rou
                 name=name,
                 position=positions.get(name) if kind == "PT" and name else None,
                 level=part(kind, node, "FL", LEVEL),
-                level_block=None if block is None else _level_block(kind, block),
+                level_block=None if block is None else level_block(kind, block),
                 supplementary_level=part(kind, node, "SFL", LEVEL + "[AB]"),
                 estimated_time=None if eto is None else instant_of(f"{kind}.ETO", eto),
                 time_over=part(kind, node, "TO" if "TO" in node else "STO", time_syntax),
@@ -1029,7 +1031,7 @@ def _route_points(reader: Reader, positions: dict[str, Coordinates]) -> list[Rou
     return points
 
 
-def _level_block(owner: str, node: dict) -> list[str]:
+def level_block(owner: str, node: dict) -> list[str]:
     levels = node.get("FL")
     if not isinstance(levels, list) or len(levels) != 2:
         raise AdexpRefused("bad-structure", f"{owner}.FLBLOCK does not state two levels")

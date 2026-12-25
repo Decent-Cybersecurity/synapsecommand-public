@@ -1,0 +1,114 @@
+[
+  {
+    "event_id": "85b067ac-57cb-5903-9d95-c672f6f0bbd2",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "oldi": {
+        "aircraft_identification": "EXRCS29",
+        "cleared_level": {
+          "level": "F090"
+        },
+        "contract": "oldi-message/1",
+        "departure": {
+          "indicator": "XZZA"
+        },
+        "departure_procedure": "XZZAA1A",
+        "destination": {
+          "indicator": "XZZB"
+        },
+        "message_name": "Clearance Response",
+        "message_reference": {
+          "receiver": "XZZU1",
+          "sender": "XZZU2",
+          "sequence_number": "003"
+        },
+        "message_time_basis": "caller",
+        "referenced_messages": [
+          {
+            "receiver": "XZZU2",
+            "sender": "XZZU1",
+            "sequence_number": "013"
+          }
+        ],
+        "role": "answer",
+        "ssr_code": "A5001",
+        "times": [
+          {
+            "kind": "estimated_off_block",
+            "time": "0930"
+          }
+        ],
+        "title": "CRP"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ADEP": "XZZA",
+          "ADES": "XZZB",
+          "ARCID": "EXRCS29",
+          "CFL": {
+            "FL": "F090"
+          },
+          "EOBT": "0930",
+          "MSGREF": {
+            "RECVR": {
+              "FAC": "XZZU2"
+            },
+            "SENDER": {
+              "FAC": "XZZU1"
+            },
+            "SEQNUM": "013"
+          },
+          "REFDATA": {
+            "RECVR": {
+              "FAC": "XZZU1"
+            },
+            "SENDER": {
+              "FAC": "XZZU2"
+            },
+            "SEQNUM": "003"
+          },
+          "SID": "XZZAA1A",
+          "SSRCODE": "A5001",
+          "TITLE": "CRP"
+        }
+      },
+      "namespace": "OLDI (On-Line Data Interchange)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "oldi",
+      "adapter_version": "1.0.0",
+      "format_name": "OLDI (On-Line Data Interchange)",
+      "format_version": "EUROCONTROL-SPEC-106 Edition 6.0",
+      "observed_at": "2026-12-28T06:00:00.000Z",
+      "original_id": "XZZU2>XZZU1#003",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "OLDI",
+      "transformations": [
+        "identity: REFDATA, the sender, the receiver and the message number; the call sign is data",
+        "observed_at: the message states no time with a day; the caller's as-of context: the hour the synthetic fixtures are set at"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZU2>XZZU1#003@2026-12-28T06:00:00.000Z",
+        "system": "OLDI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

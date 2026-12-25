@@ -1,0 +1,104 @@
+[
+  {
+    "event_id": "1de641f4-4ffb-5b43-8aa0-3e98936b096a",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "oldi": {
+        "aircraft_identification": "EXRCS23",
+        "aircraft_type": "A321",
+        "contract": "oldi-message/1",
+        "coordination": {
+          "level": "F310",
+          "point": "XZZAB",
+          "time": "0830"
+        },
+        "departure": {
+          "indicator": "XZZA"
+        },
+        "destination": {
+          "indicator": "XZZB"
+        },
+        "message_name": "Activate",
+        "message_reference": {
+          "receiver": "XZZU2",
+          "sender": "XZZU1",
+          "sequence_number": "003"
+        },
+        "message_time_basis": "caller",
+        "missing_items": [
+          "FLTTYP",
+          "EQCST",
+          "ROUTE or RTEPTS"
+        ],
+        "role": "co-ordination",
+        "title": "ACT",
+        "unrecognised": [
+          "XZLOCAL"
+        ]
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ADEP": "XZZA",
+          "ADES": "XZZB",
+          "ARCID": "EXRCS23",
+          "ARCTYP": "A321",
+          "COORDATA": {
+            "PTID": "XZZAB",
+            "TFL": "F310",
+            "TO": "0830"
+          },
+          "REFDATA": {
+            "RECVR": {
+              "FAC": "XZZU2"
+            },
+            "SENDER": {
+              "FAC": "XZZU1"
+            },
+            "SEQNUM": "003"
+          },
+          "TITLE": "ACT",
+          "unrecognised": [
+            "-XZLOCAL KEPT AS IT STANDS"
+          ]
+        }
+      },
+      "namespace": "OLDI (On-Line Data Interchange)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "oldi",
+      "adapter_version": "1.0.0",
+      "format_name": "OLDI (On-Line Data Interchange)",
+      "format_version": "EUROCONTROL-SPEC-106 Edition 6.0",
+      "observed_at": "2026-12-28T06:00:00.000Z",
+      "original_id": "XZZU1>XZZU2#003",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "OLDI",
+      "transformations": [
+        "identity: REFDATA, the sender, the receiver and the message number; the call sign is data",
+        "observed_at: the message states no time with a day; the caller's as-of context: the hour the synthetic fixtures are set at"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZU1>XZZU2#003@2026-12-28T06:00:00.000Z",
+        "system": "OLDI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

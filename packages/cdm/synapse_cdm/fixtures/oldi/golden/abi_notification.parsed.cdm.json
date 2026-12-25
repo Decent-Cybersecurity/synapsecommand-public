@@ -1,0 +1,147 @@
+[
+  {
+    "event_id": "1e129828-47cb-5110-9aad-e937c721375d",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T06:00:00.000Z",
+    "oes": null,
+    "payload": {
+      "oldi": {
+        "aircraft_identification": "EXRCS21",
+        "aircraft_type": "A320",
+        "alternates": [
+          {
+            "indicator": "XZZC"
+          },
+          {
+            "indicator": "XZZD"
+          }
+        ],
+        "capabilities": [
+          {
+            "code": "W",
+            "state": "EQ"
+          },
+          {
+            "code": "Y",
+            "state": "EQ"
+          },
+          {
+            "code": "U",
+            "state": "NO"
+          },
+          {
+            "code": "S",
+            "state": "EQ"
+          }
+        ],
+        "contract": "oldi-message/1",
+        "coordination": {
+          "level": "F330",
+          "point": "XZZAB",
+          "time": "0815"
+        },
+        "departure": {
+          "indicator": "XZZA"
+        },
+        "destination": {
+          "indicator": "XZZB"
+        },
+        "flight_rules": "I",
+        "flight_type": "S",
+        "message_name": "Advance Boundary Information",
+        "message_reference": {
+          "receiver": "XZZU2",
+          "sender": "XZZU1",
+          "sequence_number": "001"
+        },
+        "message_time_basis": "caller",
+        "navigation_capabilities": "A1B1D1",
+        "role": "notification",
+        "route_text": "N0450F330 XZZAA X901 XZZAB DCT XZZAC",
+        "ssr_code": "A1234",
+        "title": "ABI",
+        "wake_category": "M"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ADEP": "XZZA",
+          "ADES": "XZZB",
+          "ALTRNT1": "XZZC",
+          "ALTRNT2": "XZZD",
+          "ARCID": "EXRCS21",
+          "ARCTYP": "A320",
+          "COORDATA": {
+            "PTID": "XZZAB",
+            "TFL": "F330",
+            "TO": "0815"
+          },
+          "EQCST": [
+            {
+              "EQPT": "W/EQ"
+            },
+            {
+              "EQPT": "Y/EQ"
+            },
+            {
+              "EQPT": "U/NO"
+            },
+            {
+              "SUREQPT": "S/EQ"
+            }
+          ],
+          "FLTRUL": "I",
+          "FLTTYP": "S",
+          "PBN": "A1B1D1",
+          "REFDATA": {
+            "RECVR": {
+              "FAC": "XZZU2"
+            },
+            "SENDER": {
+              "FAC": "XZZU1"
+            },
+            "SEQNUM": "001"
+          },
+          "ROUTE": "N0450F330 XZZAA X901 XZZAB DCT XZZAC",
+          "SSRCODE": "A1234",
+          "TITLE": "ABI",
+          "WKTRC": "M"
+        }
+      },
+      "namespace": "OLDI (On-Line Data Interchange)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "oldi",
+      "adapter_version": "1.0.0",
+      "format_name": "OLDI (On-Line Data Interchange)",
+      "format_version": "EUROCONTROL-SPEC-106 Edition 6.0",
+      "observed_at": "2026-12-28T06:00:00.000Z",
+      "original_id": "XZZU1>XZZU2#001",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "OLDI",
+      "transformations": [
+        "identity: REFDATA, the sender, the receiver and the message number; the call sign is data",
+        "observed_at: the message states no time with a day; the caller's as-of context: the hour the synthetic fixtures are set at"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZU1>XZZU2#001@2026-12-28T06:00:00.000Z",
+        "system": "OLDI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

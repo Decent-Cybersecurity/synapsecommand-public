@@ -1,0 +1,59 @@
+{
+  "message": {
+    "TITLE": "BFD",
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZU1"
+      },
+      "RECVR": {
+        "FAC": "XZZU2"
+      },
+      "SEQNUM": "007"
+    },
+    "ARCID": "EXRCS25",
+    "SSRCODE": "A3456",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "ARCTYP": "A332",
+    "GEO": [
+      {
+        "GEOID": "GEO01",
+        "LATTD": "570600N",
+        "LONGTD": "0212400E"
+      },
+      {
+        "GEOID": "GEO02",
+        "LATTD": "574200N",
+        "LONGTD": "0232400E"
+      }
+    ],
+    "REF": {
+      "REFID": "REF01",
+      "PTID": "XZZAC",
+      "BRNG": "090",
+      "DISTNC": "15"
+    },
+    "RTEPTS": [
+      {
+        "PT": {
+          "PTID": "GEO01",
+          "FL": "F290",
+          "ETO": "261228081000"
+        }
+      },
+      {
+        "PT": {
+          "PTID": "GEO02",
+          "FL": "F330",
+          "ETO": "261228082500",
+          "PTRFL": "F350",
+          "PTSPEED": "N0460"
+        }
+      }
+    ],
+    "DCT": "XZZAA REF01",
+    "RFL": "F350",
+    "SPEED": "N0460",
+    "SECTOR": "XZE1"
+  }
+}

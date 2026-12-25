@@ -1,0 +1,22 @@
+{
+  "message": {
+    "TITLE": "SKN",
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZU2"
+      },
+      "RECVR": {
+        "FAC": "XZZU3"
+      },
+      "SEQNUM": "001"
+    },
+    "ARCID": "EXRCS33",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "FREQ": "118015",
+    "SKFREQ": "118020",
+    "SECTOR": "XZE1",
+    "SKSEC": "XZM1",
+    "UNITID": "XZZU1"
+  }
+}

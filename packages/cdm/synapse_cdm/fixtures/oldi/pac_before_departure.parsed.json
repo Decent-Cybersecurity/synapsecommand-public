@@ -1,0 +1,40 @@
+{
+  "message": {
+    "TITLE": "PAC",
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZU1"
+      },
+      "RECVR": {
+        "FAC": "XZZU2"
+      },
+      "SEQNUM": "006"
+    },
+    "ARCID": "EXRCS24",
+    "SSRCODE": "REQ",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "ETOT": "0905",
+    "ARCTYP": "A320",
+    "FLTTYP": "S",
+    "EQCST": [
+      {
+        "EQPT": "W/EQ"
+      },
+      {
+        "EQPT": "Y/EQ"
+      },
+      {
+        "EQPT": "U/NO"
+      },
+      {
+        "SUREQPT": "S/EQ"
+      }
+    ],
+    "ROUTE": "N0450F330 XZZAA X901 XZZAB DCT XZZAC",
+    "EOBT": "0850",
+    "EOBD": "261228",
+    "RWYDEP": "18L",
+    "SID": "XZZAA1A"
+  }
+}

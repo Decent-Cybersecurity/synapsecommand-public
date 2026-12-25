@@ -124,6 +124,8 @@ run is a guess with a table around it.
 | `aixm45 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: each Entity holds its own feature element verbatim (`residual.data.member`), the first one the document's attributes and groups too (`residual.data.document`), and each PlanObject the key of its border (landed 2026-12-25) |
 | `adexp 1.0.0` | implemented by `adapters/adexp.py` on `adapters/adexp_codec.py`, with an ADEXP message fixture as its text, its parsed twin and a golden file each (landed 2026-12-25) |
 | `adexp 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the Event holds the whole message verbatim, field by field (`residual.data.message`), what the standard tells a receiver to ignore included (landed 2026-12-25) |
+| `oldi 1.0.0` | implemented by `adapters/oldi.py` on `adapters/adexp_codec.py`, with an OLDI message fixture as its text, its parsed twin and a golden file each (landed 2026-12-25) |
+| `oldi 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the Event holds the whole message verbatim, field by field (`residual.data.message`), fields neither standard defines included (landed 2026-12-25) |
 
 **What `· provisional` qualifies, precisely.** It is a statement about the **XML element name**,
 not about the mapping. The normative XSD is distributed through NATO national representatives
@@ -357,6 +359,7 @@ friendly-force-tracking document to arrive. The next park gets the same treatmen
 | 46 | `fixm` | shipped | `adapters/fixm.py`, whose docstring claims the ordinal, `fixtures/fixm/README.md` and `fixtures/fixm/spec/fixm_pin.json`, which records it beside the adapter's name. One FF-ICE message of FIXM (FF-ICE Message 1.1.0 over FIXM Core 4.3.0) becomes one `PLAN_INJECT` or `STATUS_CHANGE` Event carrying the `fixm-flight/1` block, and one ROUTE PlanObject for each route whose every element states coordinates; ingest only, the twenty-eighth `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 | 47 | `aixm45` | shipped | `adapters/aixm45.py`, whose docstring claims the ordinal, `fixtures/aixm45/README.md` and `fixtures/aixm45/spec/aixm45_pin.json`, which records it beside the adapter's name. One AIXM 4.5 snapshot or update document becomes one Entity per feature carrying the `aixm45-feature/1` block, and one CONTROL_MEASURE PlanObject for each airspace border drawn from straight paths in WGS-84; ingest only, the twenty-ninth `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 | 48 | `adexp` | shipped | `adapters/adexp.py`, whose docstring claims the ordinal, `fixtures/adexp/README.md` and `fixtures/adexp/spec/adexp_pin.json`. One message of EUROCONTROL-SPEC-107 Edition 4.0 about one flight becomes one `PLAN_INJECT` or `STATUS_CHANGE` Event carrying the `adexp-message/1` block, and one ROUTE PlanObject when the message states IFPLID and coordinates for every route point; ingest only, the thirtieth `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
+| 49 | `oldi` | shipped | `adapters/oldi.py`, whose docstring claims the ordinal, `fixtures/oldi/README.md` and `fixtures/oldi/spec/oldi_pin.json`. One message of EUROCONTROL-SPEC-106 Edition 6.0 becomes one `STATUS_CHANGE` Event carrying the `oldi-message/1` block, whose role says whether the message notifies, co-ordinates, transfers, cancels, requests, proposes or answers; ingest only, on the reader of `adexp`, the thirty-first `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 
 `tests/test_cdm_ordinals.py` treats this table as the authority and checks every other site against
 it: one adapter per ordinal, one ordinal per adapter, and a Phase 1 ordinal permitted to have no
@@ -416,6 +419,8 @@ one change and never at Phase 1 here, so the count still stays at one.
 `aixm45` at #47 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 `adexp` at #48 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
+one change and never at Phase 1 here, so the count still stays at one.
+`oldi` at #49 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 
 ## Cursor-on-Target (TAK) — ingest and egress
@@ -16424,6 +16429,56 @@ Annex B; a subfield is named where its field is.
 **The composition of a message is not checked.** The standard leaves it to other documents, so a
 message that omits a field is read as it stands, and `fixtures/adexp/spec/adexp_pin.json` records the
 open readings (`ambiguity_register`).
+
+## EUROCONTROL OLDI, On-Line Data Interchange Edition 6.0 (EUROCONTROL-SPEC-106) — ingest only
+
+`oldi` is #49 in the ordinal table: `adapters/oldi.py` on the reader of `adexp`, ingest only, the
+thirty-first adapter to declare `residual: structured`, landed 2026-12-25. It reads one co-ordination message
+between two ATC units, as its text or as the parsed twin `oldi.twin_of` builds, and writes one
+`STATUS_CHANGE` Event whose `payload.oldi` is `oldi-message/1`, a typed block in the adapter's module.
+No CDM field was added for it.
+
+**A message is not an agreement.** The block's `role` says what the message does: a `proposal` or a
+`request` has not been agreed, and an `answer` names the message it answers and restates nothing. No
+state is held between messages.
+
+**An estimate is not an observation.** No Entity is made and no Event has a geometry. No PlanObject is
+made either, because no field identifies the flight whose route it would replace.
+
+The document is not in this repository; `fixtures/oldi/spec/oldi_pin.json` records it by digest and
+`fixtures/oldi/spec/oldi_terms.json` the publisher's terms. Fixtures: `fixtures/oldi/`, written by its
+`spec/build_fixtures.py`.
+
+| OLDI | CDM field | Status | Notes |
+|---|---|---|---|
+| `TITLE` | `Event.event_type`, `Event.payload` | `oldi 1.0.0` | `STATUS_CHANGE` and INFO for all 41. By role: notification: `ABI`, `BFD`, `CFD`, `TFD`, `LOF`, `NAN`, `COD`, `PNT`, `SDM`, `PST`, `SFP`, `AMA`, `OCM`, `SKN`; co-ordination: `ACT`, `REV`, `PAC`; cancellation: `MAC`, `CCD`, `SKC`; answer: `LAM`, `CRP`, `SBY`, `ACP`, `RJC`; transfer: `COF`, `MAS`, `TIM`, `FDM`, `RLS`, `SCO`; request: `ROF`, `RST`, `CRQ`, `RRQ`, `RTI`; proposal: `RAP`, `RRV`, `CDN`, `TIP`, `BYP` |
+| `REFDATA` with `SENDER`, `RECVR`, `SEQNUM` | `Event.source_ids`, `Event.event_id`, `SourceRef.original_id`, `Event.payload` | `oldi 1.0.0` | The message. A number repeats after a thousand, so the key has the time too. Mandatory: without it `missing-item` |
+| `MSGREF` | `Event.payload` | `oldi 1.0.0` | The messages it answers or changes, as stated and never looked up. Mandatory where the edition says so |
+| the caller's as-of context; `TIMESTAMP` | `Event.observed_at`, `SourceRef.observed_at` | `oldi 1.0.0` | The edition's times have no day: `OldiAdapter(as_of=AsOf(instant, basis))`, or the message is refused `no-message-time`. A `TIMESTAMP`, which ADEXP defines, is used when stated |
+| `ARCID` | `Event.payload` | `oldi 1.0.0` | The call sign: data, and never a key. Mandatory in every message about a flight |
+| `PREVARCID`, `ARCADDR`, `SSRCODE`, `PREVSSRCODE`, `NEXTSSRCODE`, `FLTRUL`, `CHGRUL`, `FLTTYP`, `STS`, `REG`, `ARCTYP`, `TYPZ`, `NBARC`, `WKTRC`, `CEQPT`, `SEQPT`, `PBN`, `EQCST` | `Event.payload` | `oldi 1.0.0` | As stated, held to the syntax of ADEXP. A code of `REQ` asks the other unit for one |
+| `ADEP`, `ADES`, `ADESOLD`, `DEPZ`, `DESTZ`, `ALTRNT1`, `ALTRNT2`, `SID`, `STAR`, `RWYDEP`, `RWYARR` | `Event.payload` | `oldi 1.0.0` | An indicator or a name; nothing is looked up |
+| `COORDATA`, `ESTDATA`, `COP`, `POSITION`, `APPLIPT` | `Event.payload` | `oldi 1.0.0` | The transfer: a point or, in `COORDATA`, a gate (`GID`), a time and a level with its supplementary level. Hours and minutes stay hours and minutes |
+| `EOBD`, `EOBT`, `ETOT`, `ATOT`, `ATA`, `NBT`, `NLT`, `AMANTIME`, `TTL`, `TTG`, `TOM`, `TIMESEP`, `DLE` | `Event.payload` | `oldi 1.0.0` | Times and intervals, each by its kind; an instant only when the message states a date |
+| `CFL`, `PROPFL`, `RFL`, `CRFL1`, `CRFL2`, `AHEAD`, `ASPEED`, `SPEEDLIMIT`, `RATE`, `RATELIMIT`, `SPEED`, `DCT` | `Event.payload` | `oldi 1.0.0` | Cleared, proposed, requested and released levels, headings, speeds, rates and direct routes. The two release limits are primary fields here (OLDI-V6-RUL-590-M) |
+| `RELEASE`, `CSTAT`, `REASON`, `FREQ`, `SKFREQ`, `SECTOR`, `PNTSECTOR`, `SKSEC`, `UNITID`, `MFX`, `ARRSEQNUMBER`, `AF` | `Event.payload` | `oldi 1.0.0` | The release, the state of the co-ordination, its reason, and the units, sectors and frequencies it names |
+| `ROUTE` | `Event.payload` | `oldi 1.0.0` | Text, verbatim but for its line breaks. Its syntax is ICAO Doc 4444's, which is not pinned, so it is not decomposed |
+| `RTEPTS` with `PT`, `AD`, `VEC`; `GEO`, `REF`, `ATSRT` | `Event.payload` | `oldi 1.0.0` | Every element, with the coordinates a `GEO` field states. No PlanObject: `no_plan_object` is `no-flight-identifier` |
+| `ATNLOGON`, `ATNLOGONB2` | `Event.payload` | `oldi 1.0.0` | `logons`: each data link application with the codes of its qualifier and version, and its address of 36 or 38 hexadecimal digits |
+| `SECLIST` with `ASEC`, `ESLIST`, `ESEC` | `Event.payload` | `oldi 1.0.0` | `sectorisation`: each sector, its elementary sectors, their level block and frequency |
+| a mandatory item that is absent | `Event.payload` | `oldi 1.0.0` | `missing_items` names it by the section that lists the contents of the message; the pin record holds the list for all 41 |
+| any other field that the `adexp` section types | `Event.payload` | `oldi 1.0.0` | Typed as there when a message states it; this edition gives it no use of its own |
+| any field that ADEXP defines and neither section types | `Event.residual` | `oldi 1.0.0 · residual` | Known, carried verbatim and not checked against a syntax; `not_typed` names it |
+| a field neither standard defines, and one the units agreed between them | `Event.residual` | `oldi 1.0.0 · residual` | Verbatim, as section 4.3 of ADEXP delimits it (`residual.data.message.unrecognised`); the block names it |
+| a key of a parsed twin that is no keyword | `Event.residual` | `oldi 1.0.0 · residual` | Kept where it stands, or at `residual.data.beside_message`, and never read |
+| `HOP`, `INF`, `LRM`, `RCL`, `XAP`, `XCM`, `XIN`, `XRQ` | — | refused | `out-of-scope`: ADEXP lists the title and Edition 6.0 of OLDI does not define the message |
+| a title of another standard, or none; a message in the ICAO format of earlier editions | — | refused | `unknown-title`, `no-title`, `not-a-message` |
+| a message that breaks the grammar or the syntax of a value | — | refused | The names of the `adexp` section, whose reader this is |
+| a message number outside three digits, a unit named in more than eight characters | — | refused | `bad-value` (OLDI-V6-RUL-80-M) |
+| egress | — | refused | Ingest only: `from_cdm` is the base class's refusal and the manifest advertises no egress |
+
+**The edition's own examples do not all follow the grammar it requires.** The pin record counts those
+refused and names the reasons (`out_of_repository_reading`, `ambiguity_register`).
 
 ## Gaps, and what each one costs
 

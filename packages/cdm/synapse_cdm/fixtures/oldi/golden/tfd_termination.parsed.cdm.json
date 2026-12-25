@@ -1,0 +1,118 @@
+[
+  {
+    "event_id": "c1a46b34-a8f1-544c-96be-1061a5f358bb",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T09:12:30.000Z",
+    "oes": null,
+    "payload": {
+      "oldi": {
+        "aircraft_identification": "EXRCS25",
+        "contract": "oldi-message/1",
+        "departure": {
+          "indicator": "XZZA"
+        },
+        "destination": {
+          "indicator": "XZZB"
+        },
+        "message_name": "Terminate Flight Data",
+        "message_reference": {
+          "receiver": "XZZU2",
+          "sender": "XZZU1",
+          "sequence_number": "008"
+        },
+        "message_time": "2026-12-28T09:12:30.000Z",
+        "message_time_basis": "TIMESTAMP",
+        "referenced_messages": [
+          {
+            "receiver": "XZZU2",
+            "sender": "XZZU1",
+            "sequence_number": "007"
+          }
+        ],
+        "role": "notification",
+        "times": [
+          {
+            "at": "2026-12-28T06:55:00.000Z",
+            "date": "2026-12-28",
+            "kind": "estimated_off_block",
+            "time": "0655"
+          },
+          {
+            "at": "2026-12-28T09:12:00.000Z",
+            "date": "2026-12-28",
+            "kind": "actual_arrival",
+            "time": "0912"
+          }
+        ],
+        "title": "TFD"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "message": {
+          "ADA": "261228",
+          "ADEP": "XZZA",
+          "ADES": "XZZB",
+          "ARCID": "EXRCS25",
+          "ATA": "0912",
+          "EOBD": "261228",
+          "EOBT": "0655",
+          "MSGREF": {
+            "RECVR": {
+              "FAC": "XZZU2"
+            },
+            "SENDER": {
+              "FAC": "XZZU1"
+            },
+            "SEQNUM": "007"
+          },
+          "REFDATA": {
+            "RECVR": {
+              "FAC": "XZZU2"
+            },
+            "SENDER": {
+              "FAC": "XZZU1"
+            },
+            "SEQNUM": "008"
+          },
+          "TIMESTAMP": "261228091230",
+          "TITLE": "TFD"
+        }
+      },
+      "namespace": "OLDI (On-Line Data Interchange)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "oldi",
+      "adapter_version": "1.0.0",
+      "format_name": "OLDI (On-Line Data Interchange)",
+      "format_version": "EUROCONTROL-SPEC-106 Edition 6.0",
+      "observed_at": "2026-12-28T09:12:30.000Z",
+      "original_id": "XZZU1>XZZU2#008",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "OLDI",
+      "transformations": [
+        "identity: REFDATA, the sender, the receiver and the message number; the call sign is data",
+        "observed_at is TIMESTAMP, the time at which the event occurred",
+        "a two-digit year is read as 20YY: the edition states no century and was released in 2026"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZU1>XZZU2#008@2026-12-28T09:12:30.000Z",
+        "system": "OLDI"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

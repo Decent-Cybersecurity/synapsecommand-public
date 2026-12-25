@@ -1,0 +1,33 @@
+{
+  "schema_id": "synapse.fixture-provenance/v1",
+  "directory": "oldi/refusals",
+  "fixtures": [
+    {
+      "file": "hop_not_in_the_edition.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "icao_format_of_earlier_editions.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "ifpl_flight_plan.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    }
+  ]
+}

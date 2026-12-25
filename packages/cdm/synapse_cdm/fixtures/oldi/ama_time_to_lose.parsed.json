@@ -1,0 +1,25 @@
+{
+  "message": {
+    "TITLE": "AMA",
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZU2"
+      },
+      "RECVR": {
+        "FAC": "XZZU1"
+      },
+      "SEQNUM": "002"
+    },
+    "ARCID": "EXRCS28",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "MFX": "XZZAC",
+    "TOM": "085230",
+    "TTL": "0430",
+    "ASPEED": "M078",
+    "APPLIPT": "XZZAB",
+    "ARRSEQNUMBER": "07",
+    "COP": "XZZAB",
+    "AMANTIME": "083600"
+  }
+}

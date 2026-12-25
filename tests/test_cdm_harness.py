@@ -553,6 +553,7 @@ SHIPPED_FIXTURE_DIRS = {"adsb": "adsb", "aixm45": "aixm45", "aixm511": "aixm511"
                         "stanag4559_stream": "stanag4559_stream",
                         "stanag4559_workflow": "stanag4559_workflow",
                         "adexp": "adexp",
+                        "oldi": "oldi",
                         "fixm": "fixm",
                         "iwxxm": "iwxxm",
                         "readsb_trace": "readsb_trace",

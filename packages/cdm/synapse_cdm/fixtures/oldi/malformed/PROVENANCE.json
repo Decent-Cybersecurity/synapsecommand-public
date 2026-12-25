@@ -1,0 +1,186 @@
+{
+  "schema_id": "synapse.fixture-provenance/v1",
+  "directory": "oldi/malformed",
+  "fixtures": [
+    {
+      "file": "a_line_of_two_messages.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "answer_to_nothing.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "estimate_at_a_point_and_a_gate.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "estimate_at_minute_sixty.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "estimate_at_no_place.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "estimate_stated_twice.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "estimate_without_a_time.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "frequency_of_five_digits.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "heading_of_zero.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "level_without_its_unit.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "message_number_of_two_digits.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "message_number_without_a_receiver.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "network_address_of_an_odd_length.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "no_aircraft_identification.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "no_message_number.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "released_level_as_a_structure.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "sector_without_its_levels.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "ssr_code_with_an_eight.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "title_not_first.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    },
+    {
+      "file": "unit_name_of_nine_characters.oldi",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned EUROCONTROL-SPEC-106 Edition 6.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "oldi/spec/oldi_pin.json"
+    }
+  ]
+}

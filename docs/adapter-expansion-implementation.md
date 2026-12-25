@@ -2915,6 +2915,32 @@ document with room — the deepest XML nests 15 elements and the deepest JSON tw
   outside this repository, and the pin records which were read and why each other one was refused.
 - **Covering tests.** `tests/test_cdm_adexp_adapter.py`.
 
+### D100 — `oldi`: OLDI Edition 6.0 in ADEXP, all 41 messages, and what a message does is stated beside what it says
+
+- **What.** The `oldi` adapter reads one message of EUROCONTROL-SPEC-106, On-Line Data Interchange,
+  Edition 6.0 of 23 April 2026, on the reader of `adexp`. D91 to D94 and D99 bind it, and four things are its
+  own:
+  - **One Event and nothing else.** Every message is a `STATUS_CHANGE`. The block's `role` says
+    whether it notifies, co-ordinates, transfers, cancels, requests, proposes or answers. No message
+    has an identifier for the flight, so even trajectory points with coordinates draw no
+    `PlanObject`: nothing would tie a later message to the route it replaces.
+  - **Identity.** `REFDATA`, the two units and a number that repeats after a thousand, together with
+    the time of the message.
+  - **Time.** No time in a message has a day, so the caller states an `AsOf` (D93).
+  - **Composition.** The number, the `ARCID` and a mandatory `MSGREF` place a message, and one
+    without them is refused. Any other mandatory item that is absent is named in `missing_items`.
+- **Why.** A co-ordination is a dialogue, and an adapter that holds no state sees one line of it. The
+  role keeps a proposal from being read as an agreement, and `missing_items` keeps an omission visible
+  without losing the message; the edition's own examples omit such items.
+- **Alternatives.** Pairing a proposal with its answer (refused: the result would depend on what was
+  delivered). Keying on `ARCID` with the aerodromes (refused: D92). Refusing every incomplete message
+  (refused: the edition's own examples would fail).
+- **Compatibility evidence.** Rule OLDI-V6-RUL-10-M requires ADEXP, so the ICAO format of earlier
+  editions is refused. Four fields that ADEXP has as subfields are primary fields here
+  (`oldi.EXTRA_PRIMARY`). 26 of the edition's 91 examples break the grammar and are refused; the pin
+  record lists the reasons.
+- **Covering tests.** `tests/test_cdm_oldi_adapter.py`.
+
 ## Progress
 
 ### Phase 0 — Baseline, source pins and normative resources — COMPLETE (2026-09-20)

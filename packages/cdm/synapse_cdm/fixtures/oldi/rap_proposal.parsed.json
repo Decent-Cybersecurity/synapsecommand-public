@@ -1,0 +1,42 @@
+{
+  "message": {
+    "TITLE": "RAP",
+    "REFDATA": {
+      "SENDER": {
+        "FAC": "XZZU1"
+      },
+      "RECVR": {
+        "FAC": "XZZU2"
+      },
+      "SEQNUM": "014"
+    },
+    "ARCID": "EXRCS30",
+    "SSRCODE": "A5002",
+    "ADEP": "XZZA",
+    "ADES": "XZZB",
+    "COORDATA": {
+      "PTID": "XZZAB",
+      "TO": "0855",
+      "TFL": "F350"
+    },
+    "ARCTYP": "A320",
+    "FLTTYP": "S",
+    "EQCST": [
+      {
+        "EQPT": "W/EQ"
+      },
+      {
+        "EQPT": "Y/EQ"
+      },
+      {
+        "EQPT": "U/NO"
+      },
+      {
+        "SUREQPT": "S/EQ"
+      }
+    ],
+    "ROUTE": "N0450F330 XZZAA X901 XZZAB DCT XZZAC",
+    "DCT": "XZZAA XZZAC",
+    "REASON": "MANUAL"
+  }
+}
