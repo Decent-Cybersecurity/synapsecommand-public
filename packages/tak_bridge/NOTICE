@@ -105,3 +105,15 @@ not part of the Work: they are named, with their commit and their terms, in
 packages/cdm/synapse_cdm/fixtures/tacticalapi/spec/tacticalapi_pin.json, and
 are not carried. No tracked file carries a notice of theirs, so the list of
 third-party notice carriers above is unchanged.
+
+Added 2026-12-25, the netrid adapter. The member tables of
+packages/cdm/synapse_cdm/adapters/netrid.py, and the row set of
+packages/cdm/synapse_cdm/fixtures/netrid/spec/netrid_pin.json, are derived from
+two interface definition files, rid/v1/observation.yaml and rid/v1/commons.yaml
+of github.com/interuss/automated_testing_interfaces at commit 1d90915b, which
+that repository's licence file puts under the Apache License 2.0. They hold
+member names, types, bounds, enumeration values and line numbers only. No
+description, comment or other text of those files is in this repository, the
+files are not carried, and that repository has no NOTICE file. The readings are
+in packages/cdm/synapse_cdm/fixtures/netrid/spec/netrid_terms.json. The list of
+third-party notice carriers above is unchanged.
