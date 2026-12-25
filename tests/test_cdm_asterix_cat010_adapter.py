@@ -616,7 +616,8 @@ def test_every_object_says_it_is_synthetic():
 
 def test_the_packaged_record_matches_the_adapter():
     metadata = AsterixCat010Adapter.metadata
-    assert metadata.evidence.available is False
+    # The 3.10.0 release commit (2026-12-25) flips the evidence declaration it landed with.
+    assert metadata.evidence.available is True
     assert PIN["adapter"]["name"] == AsterixCat010Adapter.name == "cat010"
     assert PIN["source"]["edition"] == "1.1" and metadata.format.version == "Edition 1.1"
     assert PIN["licence_terms"]["licence_class"] == metadata.license_class.value

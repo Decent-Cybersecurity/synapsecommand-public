@@ -40,7 +40,7 @@
     "constituents": [],
     "direction": "bidirectional",
     "evidence": {
-      "available": false
+      "available": true
     },
     "format": {
       "name": "EUROCONTROL ASTERIX Category 020 \u2014 Multilateration Target Reports",
@@ -55,7 +55,7 @@
       "the BDS registers of I020/250, the Resolution Advisory of I020/260 and the Gray-coded Mode-C reply of I020/100 are carried undecoded, because their layouts are in documents this repository does not pin",
       "the time of day carries no date: the date comes from the injected clock by the nearest-midnight rule, so a record received more than twelve hours after it was stamped is dated wrongly",
       "every packaged fixture is synthetic; no recorded traffic and no other implementation has been read or exercised",
-      "`evidence.available` is false because no published Release carries this adapter's records yet; it becomes true at the first release that attaches them"
+      "the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains"
     ],
     "limitations_empty_reason": null,
     "maturity": {

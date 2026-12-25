@@ -291,7 +291,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - heights reach no canonical field: I010/091 is above a local plane and I010/090 is a pressure level, and neither is metres above the ellipsoid. `Position.accuracy_m` is null as well, because I010/500 states two axes and a covariance, not one radius
 - `from_cdm` emits Entities this adapter produced and refuses any other object: no other object states a data source, a message type or an FSPEC
 - every packaged fixture is synthetic; nothing here was compared with another decoder or with recorded traffic
-- `evidence.available` is false because no published Release carries this adapter's records yet; it becomes true at the first release that attaches them
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains
 
 ### `cat019` — ASTERIX CAT019
 
@@ -310,7 +310,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - the Reserved Expansion and Special Purpose fields are carried verbatim and never interpreted: the pinned document defines the contents of neither
 - the time of day carries no date: the date comes from the injected clock by the nearest-midnight rule, so a record received more than twelve hours after it was stamped is dated wrongly
 - every packaged fixture is synthetic; no recorded traffic and no other implementation has been read or exercised
-- `evidence.available` is false because no published Release carries this adapter's records yet; it becomes true at the first release that attaches them
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains
 
 ### `cat020` — ASTERIX CAT020
 
@@ -328,7 +328,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - the BDS registers of I020/250, the Resolution Advisory of I020/260 and the Gray-coded Mode-C reply of I020/100 are carried undecoded, because their layouts are in documents this repository does not pin
 - the time of day carries no date: the date comes from the injected clock by the nearest-midnight rule, so a record received more than twelve hours after it was stamped is dated wrongly
 - every packaged fixture is synthetic; no recorded traffic and no other implementation has been read or exercised
-- `evidence.available` is false because no published Release carries this adapter's records yet; it becomes true at the first release that attaches them
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains
 
 ### `cat021` — ASTERIX CAT021
 
@@ -638,7 +638,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - the release's Schematron rules are not executed. The rules whose breach would make a report misread are refused in this module (content beside a failed translation or a cancellation, CAVOK beside visibility or cloud, a report with no content and no stated reason); the others are not checked
 - `permissibleUsage` does not set `SourceRef.synthetic`: a test or exercise report from a live feed is marked by its permissible usage, in the payload, the quality flags and the Entity, and the layer it is filed in is the caller's
 - every fixture is synthetic, written from the pinned schema; WMO's published examples are used outside the repository to prove the schema closure and are not part of it
-- `evidence.available` is false: no published release carries this adapter yet, so no evidence record of it is retrievable by a third party
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains
 
 ### `legion` — Picogrid Legion
 

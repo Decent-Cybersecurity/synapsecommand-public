@@ -10,7 +10,7 @@ readme = "README.md"
 requires-python = ">=3.11"
 license = "Apache-2.0"
 license-files = ["LICENSE", "NOTICE"]
-dependencies = ["synapse-cdm>=3.9.1,<4", "protobuf>=6.33.5,<8"]
+dependencies = ["synapse-cdm>=3.10.0,<4", "protobuf>=6.33.5,<8"]
 
 [project.optional-dependencies]
 enrollment = ["cryptography>=46"]

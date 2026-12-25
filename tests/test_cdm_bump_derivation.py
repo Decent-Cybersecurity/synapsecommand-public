@@ -737,6 +737,38 @@ UNRULED_HISTORICAL_ARCS = {
     # is outside the distribution the gate reads — so `.get(..., set())` below is the empty set
     # this table would otherwise have to spell. The arc's one signal (PATCH) derives the PATCH the
     # number types; the schema did not move.
+    # The nineteenth row, written IN the 3.10.0 release commit (2026-12-25) from the gate's own
+    # `derive(snapshot_at("v3.9.1"), snapshot_at(None))` on that tree — the 3.4.0 to 3.9.0 route, so
+    # that the tag needs no re-tag for it. Twenty units, each ruled in MIGRATIONS.md's `### 3.10.0`
+    # section: the four of `adapters/geopackage.py` that the SQLite 3.54 correction changed (PATCH,
+    # ruled by the release); `normative_validation.py`'s `BINDINGS`, which gained `iwxxm` (MINOR,
+    # ruled by that landing); and the fifteen of the TAK 1.1.0 update, thirteen of `adapters/tak.py`
+    # and two of `lossless.py` (four MINOR and eleven PATCH, ruled by its landing). The four adapter modules, their codec modules, `asterix_frame.py` and
+    # the four fixture sets are units the arc ADDED — the release's evidence flips among them — and
+    # `version.py` moves by its assignment, which the gate excludes, and by comment and docstring
+    # lines. The arc's 379 signals (182 MINOR, 197 PATCH) derive the MINOR the number types; the
+    # schema did not move.
+    ("v3.9.1", "v3.10.0"): {
+        "synapse_cdm/adapters/geopackage.py:_Snapshot",
+        "synapse_cdm/adapters/geopackage.py:_core_rows",
+        "synapse_cdm/adapters/geopackage.py:_describe_layer",
+        "synapse_cdm/adapters/geopackage.py:_rows",
+        "synapse_cdm/adapters/tak.py:<statement 2>",
+        "synapse_cdm/adapters/tak.py:<statement 3>",
+        "synapse_cdm/adapters/tak.py:<statement 4>",
+        "synapse_cdm/adapters/tak.py:<statement 5>",
+        "synapse_cdm/adapters/tak.py:<statement 6>",
+        "synapse_cdm/adapters/tak.py:<statement 7>",
+        "synapse_cdm/adapters/tak.py:<statement 8>",
+        "synapse_cdm/adapters/tak.py:<statement 9>",
+        "synapse_cdm/adapters/tak.py:TakAdapter",
+        "synapse_cdm/adapters/tak.py:_element_to_dict",
+        "synapse_cdm/adapters/tak.py:_graft_extras",
+        "synapse_cdm/adapters/tak.py:_parse_cot",
+        "synapse_cdm/adapters/tak.py:_render_number",
+        "synapse_cdm/lossless.py:_rule_absent_if",
+        "synapse_cdm/lossless.py:_rule_numeric_text",
+        "synapse_cdm/normative_validation.py:BINDINGS"},
 }
 
 

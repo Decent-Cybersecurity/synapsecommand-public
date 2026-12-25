@@ -1057,6 +1057,34 @@ not written here, for the reason the section's first paragraph gives. The tag th
 be placed on it after `main` is fast-forwarded to it, and contains every commit named in this
 paragraph.
 
+**Re-qualification, 2026-12-25, the 3.10.0 release commit.** `v3.9.1` was placed on **`551afa6`** and
+published (`PUBLICATION.md` entry 32). `main` then moved by fast-forward through twelve commits, the
+last of them the tip of `main` and of `origin/main` at the time of writing, and this report describes
+all twelve and one more that sits between them and the release commit: the 3.9.1 witness round **`6df3586`**; the docs-deploy commit **`28b1213`**; the baseline repair
+of 2026-12-24 in three commits, **`f07e877`** (the GeoPackage reader's authorizer under SQLite 3.54),
+**`ea866a5`** (the `braces` exception deleted because its advisory was withdrawn) and **`93628f2`**
+(npm floors under `docs/`); the `cat010` landing **`3e178c6`**; the security exceptions for two
+`domutils` advisories, in force until 2027-02-22, **`b6e0e0f`**; the `cat020` landing **`f7050b1`**;
+the `cat019` landing **`10940c5`**; the `iwxxm` landing **`302f502`**, the roster thirty-six to forty;
+the landing of `tak` 1.1.0 and of the sibling distribution `synapse-tak-bridge` 0.1.0 **`238a0c3`**;
+and that landing's fifteen bump rulings **`c35c08576d13fe00481302c4a60644797a57f5ab`**. The one more is
+**`60e5eb8`**, which rewords two headings of the audit register and two docstrings and moves no code. On `b6e0e0f` `CI` run
+51675067725 (a `push` event) read `success` on all 11 of its jobs, `CodeQL` run 51675067717 on both
+languages and `Gateway bridge package` run 51675067741 on its four. The `CI` runs of `3e178c6`,
+`10940c5`, `302f502` and `238a0c3` were cancelled by the next push to `main`, so none of the four has a
+suite verdict of its own. `CodeQL` read `success` on `302f502` (run 51687479001) and on `238a0c3` (run
+51692123604), and so did `TAK bridge package` run 51692123470 on `238a0c3`. The `CI` and `CodeQL` runs
+of `c35c085` (51694105622 and 51694105686) had not finished when this paragraph was written, and their
+verdicts are not claimed here. On the release tree without its tag the tag-conditional set is nine tests:
+the six bump tests of `tests/test_cdm_bump_derivation.py` that read this arc's rulings under the
+pending heading the roll removed, `tests/test_cdm_evidence.py`'s availability test, which reads the
+newest tag's tree, the empty-blocked-list test of `tests/test_cdm_readiness.py` and the rehearsal
+plan's own test in `tests/test_cdm_release_ref_rehearsal.py`. The release commit sits on
+`60e5eb8`, which sits on `c35c085`, so `main` can be fast-forwarded to it; its subject begins `Release 3.10.0` and its hash is
+deliberately not written here, for the reason the section's first paragraph gives. The tag that names
+3.10.0 is to be placed on it after `main` is fast-forwarded to it, and contains every commit named in
+this paragraph.
+
 ## 19. Release status
 
 **The verdict is `ready for PR` (corrective 2.1.2)** — §57's own phrase for an empty blocker list,
@@ -1626,6 +1654,39 @@ evidence is `DEV-macOS-arm64` and `DEV-linux-aarch64` only, and `external_custom
 reads `NOT_TESTED`; and either sibling on the package index — both reach the Release as source in
 the tag. No §58 line and no blocker.
 
+**Re-qualification, 2026-12-25, the 3.10.0 release: the verdict is `ready for PR` (3.10.0), read on
+the arc section 18's paragraph of this date names.** The release commit types `PACKAGE_VERSION`
+**3.10.0** (MINOR, derived: on `c35c085`, before the number was typed, `gates/bump_derivation.py` read
+the arc since `v3.9.1` as MINOR, the next release at least 3.10.0, with four units unruled), and the
+wire contract does not move: `SCHEMA_VERSION` stays **3.2.0**, because no model, enum or published CDM
+schema changed (`schemas --check` CURRENT at 3.2.0; `git diff v3.9.1 -- schemas/` is empty). The four
+units are the GeoPackage reader's, left by `f07e877` for this round, and `MIGRATIONS.md`'s 3.10.0
+section rules each of them PATCH beside the `iwxxm` landing's one ruling and the TAK landing's fifteen. `KNOWN_CONTRACTS`, the
+frozen contracts and the version matrix do not move. `ADAPTER_API_VERSION` 3.1.0, the manifest schema
+2.1.0 and the evidence schema 2.0.0 stay where they were, and so do the sibling distributions
+`synapse-link16-bridge` 1.1.0 and `synapse-hla` 1.0.0, nothing under either having moved. The third
+sibling, `synapse-tak-bridge` 0.1.0, takes its floor at `synapse-cdm` 3.10.0 in this commit and is in
+the tag and not on the index. **One adapter changes what a consumer reads:** `tak` 1.1.0 returns a
+`PlanObject` and a `PLAN_INJECT` event for a drawing, a rectangle, a route or a point marker, refuses
+a malformed one, and reads UNKNOWN for a type that is not an atom; its landing rules that a MINOR in
+`MIGRATIONS.md`, and the release notes state it before anything else. What was
+read on the release tree: `schemas --check`, `manifests --check` for the forty shipped adapters, the
+support-matrix and current-contracts checks CURRENT; ruff 0.16.9, the pin; the harness over all forty,
+931 fixture verdicts and 0 failed; the conformance sweep with the release workflow's required set, all
+forty CONFORMANT; the wheel gate with `--mutation-check`, `13 checks, 0 failed`, whose `resources` and
+`harness` readings are `40 adapters, 971 fixture files` and `40 adapters x 2 schema modes, 1862 fixture
+verdicts, 0 failed`; and the release notes rendered the pipeline's way, whose length was measured
+against GitHub's 125,000-character limit on a Release body, the limit that refused the 3.9.0 Release. The suite's counts, untagged and at a local annotated
+`v3.10.0` in a throwaway clone, are the release commit's and the release round's to state. Not read
+here: `CI` and `CodeQL` on the pushed release commit, and everything about the upload. **What is NOT
+claimed:** that any of the four new adapters has met anything but this repository's own fixtures —
+every one is synthetic, and no recorded traffic, no operational report and no other implementation was
+read or exercised; a position from `cat010`'s relative items without the sensor's position, or from
+`cat020`'s Cartesian item at all; for `iwxxm`, any report type but METAR, SPECI and TAF, any
+release but 2025-2, or a Schematron run; and, for `tak` 1.1.0 and the bridge, interoperability with a
+particular ATAK or TAK Server release, the bridge's reference tests being skipped without material
+this repository does not hold and the maintainer's live test having left no record in it. No §58 line and no blocker.
+
 ## 20. Blockers
 
 ```text
@@ -1811,6 +1872,20 @@ nothing in this repository has exercised; the index project for `synapse-hla`, w
 publisher registered on pypi.org by the account owner and an upload job in `publish.yml`, beside the
 bridge's, which has waited for the same act since 3.4.0; and the owner points the evidence report
 records. The machine-readable statement below is unchanged.
+
+**Re-qualification, 2026-12-25, the 3.10.0 release: none.** On the arc section 18's paragraph of this
+date names and on the release tree, the arc's rulings are complete, every check read on the release
+tree is green outside the tag-conditional set, which a tag on the tree resolves, and nothing in section
+15 or in the arc's own open items rises to a blocker. Point L-15 of the 3.9.0 paragraph above, the
+Homebrew SQLite 3.54.1 behaviour of the `geopackage` authorizer, is closed by `f07e877`. The open items
+are listed for the maintainer and not argued here: the length of the Release body, whose Known
+limitations section grows with the roster and leaves a few thousand characters under GitHub's limit
+at forty adapters, so the release job needs a bounded body before a further batch of adapters is
+released; the two `domutils` exceptions, which expire on 2027-02-22; recorded traffic or a second
+implementation for each of the four adapters, which nothing in this repository has exercised; the
+external reference material for the bridge's skipped tests; and the
+index projects for the three sibling distributions, of which two have waited for the account owner
+since 3.4.0 and 3.9.1. The machine-readable statement below is unchanged.
 
 ## Appendix — §58's definition of done, line by line
 

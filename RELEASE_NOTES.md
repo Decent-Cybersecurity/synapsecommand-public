@@ -1,163 +1,115 @@
-# synapse-cdm 3.9.1
+# synapse-cdm 3.10.0
 
-**The HLA sibling release.** Between the 3.9.0 release of 2026-10-25 and this one the tree gained a
-third distribution beside the package: `synapse-hla` 1.0.0 under `packages/hla/`, the receive-only
-HLA Evolved observer of profile `SC-HLA-RPR2-OBS-1`. It is not an adapter of this package — it
-has no manifest and no registry entry, and nothing of it is in the `synapse-cdm` wheel. Inside
-this distribution one shipped document moved, `MIGRATIONS.md`, and nothing importable: no
-adapter, no flag, no model, no enum, no published CDM schema and no golden. `MIGRATIONS.md`'s
-3.9.1 section is the record.
+**Four adapters land, `tak` reads drawings and routes as plans, and the GeoPackage reader works
+under SQLite 3.54.** `cat010`, `cat020` and `cat019` read and write three EUROCONTROL ASTERIX
+categories, `iwxxm` reads aviation weather reports, and the roster moves thirty-six to forty.
+`MIGRATIONS.md`'s 3.10.0 section is the record.
 
-**If you are upgrading from 3.9.0, nothing you read or write changes.** A 3.9.0 reader reads a
-3.9.1 object unchanged, no member of the `Adapter` contract moved, and no adapter's output,
-verdict or declaration moved.
+**If you upgrade from 3.9.1 and use `tak`, read the next section first.** Every other
+adapter's objects keep their shape. No model, enum, published CDM schema or member of the `Adapter`
+contract moved, and a 3.9.1 reader parses every 3.10.0 object.
 
-## Why the number is 3.9.1
+**Package version 3.10.0 · CDM `schema_version` 3.2.0 · Adapter API 3.1.0 · manifest schema 2.1.0 ·
+evidence schema 2.0.0.** `gates/bump_derivation.py` derives the MINOR from the arc since `v3.9.1`.
 
-**The number is the derived floor: a PATCH from `v3.9.0`.** `gates/bump_derivation.py`, run on the
-landing commit before any number was typed, reported the pending arc as `{"kind": "PATCH",
-"number": "3.9.1", "unruled": []}`. Over the arc its table decides one signal — `MIGRATIONS.md`
-on the shipped-document row, PATCH — and there is no unit it cannot decide, so no ruling is
-needed or recorded.
+## What changes in `TakAdapter.to_cdm` (`tak` 1.1.0)
 
-**Package version 3.9.1 · CDM `schema_version` 3.2.0 · Adapter API 3.1.0 · manifest schema 2.1.0
-· evidence schema 2.0.0.** The first two are seven MINORs and a PATCH apart. `python -m
-synapse_cdm.schemas --check --out schemas` reads `CURRENT: schemas vs models at 3.2.0` and
-`python -m synapse_cdm.manifests --check` reads `CURRENT: manifests vs 36 shipped adapters at
-manifest schema 2.1.0`. SC-OES is still `0.1.0` and still a Draft.
+* **Drawings, rectangles, routes and point markers are plans.** `u-d-f`, `u-d-r`, `b-m-r` and the
+  markers `b-m-p-s-m`, `b-m-p-w`, `b-m-p-c` and `b-m-p-i` return a `PlanObject` and a `PLAN_INJECT`
+  `Event`; 1.0.0 returned an `Entity` and a `TRACK_UPDATE`. Dispatch on the first object's kind and
+  keep the event: it carries the source details.
+* **A message of those seven types must describe a valid plan, or it is refused.** 1.0.0 returned a
+  generic `Entity` unchecked. Common causes: missing points, unreadable coordinates, a rectangle
+  without four distinct corners, a route marked closed, a repeated `detail` or `contact`, over 8192
+  links.
+* **Two new limits for every type:** 32768 XML elements and two seconds to translate.
+* **A type that is not an atom reads UNKNOWN** affiliation and entity type; the type string stays in
+  `attributes.cot_type`. 1.0.0 read `t-h-A` as a HOSTILE PLATFORM.
+* **Contact atoms are unchanged, with one exception:** for every type, a decoded payload (dict or
+  JSON) whose `uid` is not a string is refused. Their twelve goldens, like stored objects, differ only
+  in `adapter_version` (1.1.0) and `format_version` (2.0).
 
-## What `synapse-hla` is measured to do
+`synapse-tak-bridge` 0.1.0, a client for TAK Server and mesh transport, is a separate distribution
+under `packages/tak_bridge/`. **It is in the tag and not on the package index (PyPI)**: install it
+from the tag's tree. No interoperability is claimed for it or for `tak`.
 
-The native worker `sc-hla-federate` (C++14, built from the tree against the pinned OpenRTI)
-joins an existing federation through OpenRTI's rti1516e API, subscribes to four RPR FOM 2.0
-physical-entity attributes and copies every callback, bytes unchanged, to its host; the host
-writes a durable, hash-chained capture and reduces each frame as it is written; the projector
-writes CDM 3.0.0 `Entity` objects, each validated against the packaged contract; the offline
-replay writes the same records from the same capture byte for byte; `synapse-hla` is the command
-line, and `sc-hla-publisher`, the synthetic publisher of its demo, is not part of the
-receive-only runtime. Its evidence report (`packages/hla/docs/evidence/`), written by the
-package's own tool from the runs of one session, reads the offline group `3181 passed` on Python
-3.11, 3.12 and 3.14 each, the `rti` group `213 passed`, and the 147 acceptance cases PASS 140,
-FAIL 0, BLOCKED 7; the handoff's capture, packaged as a fixture, replays to its 7 expected
-observation records byte for byte. Its one allowed claim, verbatim: "Receives and replays the
-tested RPR FOM 2.0 physical-entity attribute subset through the pinned OpenRTI baseline and
-projects externally timed state into CDM."
+## The four adapters
 
-## External interoperability is a separate conclusion, and it is NOT claimed
+* **`cat010`** — ASTERIX category 010, monosensor surface movement data (Part 7, Edition 1.1). A polar
+  or Cartesian position is resolved only when you pass the sensor's position.
+* **`cat020`** — category 020, multilateration target reports (Part 14, Edition 1.11). A
+  Cartesian position is carried in metres and not converted: no record states its origin.
+* **`cat019`** — category 019, multilateration system status (Part 18, Edition 1.3).
+* **`iwxxm`** — METAR, SPECI and TAF of IWXXM 2025-2, alone or in a WMO Collect 1.2 bulletin, ingest
+  only. Other reports, other releases and the text forms are refused by name.
 
-OpenRTI is the tested reference. The evidence report's own terms:
+Every fixture of the four is synthetic: no recorded traffic, operational report or other
+implementation was read.
 
-* **Overall status: BLOCKED.**
-* **external_customer_interoperability: NOT_TESTED** — no customer simulator and no second RTI
-  implementation was tested, and no compatibility with any named simulator, RTI product or
-  installation is claimed.
-* Every release gate that needs the reference platform (Linux x86_64, Ubuntu 24.04, GCC 13) reads
-  BLOCKED: reference encoding and geodesy, the local OpenRTI lifecycle exercise, the reproducible
-  build and licence review.
-* The performance gate (R42) reads BLOCKED on "R42's recorded 4-vCPU x86_64 machine with 8 GiB on
-  the reference platform": R42 was not measured there.
-* The evidence is of the classes `DEV-macOS-arm64` and `DEV-linux-aarch64` only, development
-  evidence; no run was made on `REFERENCE-linux-x86_64`.
-* The gate "no unresolved severity-high defects" reads BLOCKED: the reviews of the tree are kept
-  outside it.
+## The GeoPackage correction
 
-## The sibling distributions, on GitHub only
+SQLite 3.54 asks a reader's authorizer about functions in a column's DEFAULT clause, so `geopackage`
+refused every conforming package there. It now admits these for the statement that reads that table.
 
-`synapse-hla` 1.0.0 (import `synapse_hla`, command `synapse-hla`, runtime dependency
-`synapse-cdm>=3.8.0,<4`) and `synapse-link16-bridge`, still 1.1.0 (`synapse-cdm>=3.5.0,<4`;
-nothing under `packages/link16_bridge/` moved since `v3.9.0`), are part of the tag `v3.9.1` and of
-the GitHub Release's source archives, and not part of this wheel or of the package index: no
-second project is created there in this release, which is an act for the account owner. Each
-installs from the tag with `pip install` of a `git+` URL naming its `#subdirectory=packages/…`,
-after `synapse-cdm` from the index; `synapse-hla`'s native worker is built from the tree as its
-README says, and no workflow runs its tests.
+## Forty adapters, all harness-verified
 
-## What changed for a 3.9.0 consumer
+`python -m synapse_cdm.harness --adapter <name> --schemas schemas` over the roster: **931 fixture
+verdicts, 0 failed**, against the published 3.2.0 schemas.
 
-* **Nothing importable.** No adapter, module, flag or exit code was added or removed;
-  `--list-adapters` still reports thirty-six.
-* **One shipped document,** `MIGRATIONS.md`: the 3.9.0 witness record and the `synapse-hla`
-  landing paragraph, now this release's section.
-* **The wire contract is still 3.2.0.** Every object this package writes is stamped `3.2.0`, as at
-  3.9.0, except what the compatibility projections of `link16_gateway` and `cesmo_internal`
-  (`cdm_schema="3.0.0"`) write.
+| Adapter | Verdicts |
+|---|---|
+| `adsb` | 32 |
+| `airnow_hourly` | 8 |
+| `ais` | 22 |
+| `aixm511` | 10 |
+| `aixm52` | 10 |
+| `barentswatch_hais` | 10 |
+| `c2sim` | 10 |
+| `cat010` | 46 |
+| `cat019` | 46 |
+| `cat020` | 58 |
+| `cat021` | 40 |
+| `cat023` | 34 |
+| `cat034` | 34 |
+| `cat048` | 82 |
+| `cat062` | 56 |
+| `cesmo_internal` | 12 |
+| `cog` | 20 |
+| `coops_csv` | 7 |
+| `dis7` | 6 |
+| `frost_observations` | 10 |
+| `geojson` | 4 |
+| `geopackage` | 8 |
+| `gmti` | 32 |
+| `grib2` | 26 |
+| `iem_n0q` | 8 |
+| `iwxxm` | 16 |
+| `legion` | 6 |
+| `link16_gateway` | 15 |
+| `ndbc_stdmet` | 8 |
+| `nexrad2` | 10 |
+| `pntmap` | 4 |
+| `readsb_trace` | 26 |
+| `stanag4559_catalog` | 3 |
+| `stanag4559_stream` | 3 |
+| `stanag4559_workflow` | 3 |
+| `stanag4586` | 24 |
+| `stanag4609` | 126 |
+| `stanag4676` | 34 |
+| `tacticalapi` | 10 |
+| `tak` | 12 |
 
-## Thirty-six adapters at 3.9.1, all harness-verified
+## Published by CI over OIDC
 
-`python -m synapse_cdm.harness --adapter <name> --schemas schemas`, run over the roster with no
-`--fixtures` on this tree, every verdict read from the run; declared maturity and claim status
-are read from `manifests/<name>.json`. The rows marked **post-3.9.1** landed in the tree
-after that tag and are in no release. At `v3.9.1` `python -m synapse_cdm.harness --list-adapters` prints `36
-adapters registered`.
-
-| Adapter | Direction | Fixture verdicts | Declared maturity | Claim |
-|---|---|---|---|---|
-| `adsb` | bidirectional | 32 | L3 | VERIFIED |
-| `ais` | bidirectional | 22 | L3 | VERIFIED |
-| `cat021` | bidirectional | 40 | L3 | VERIFIED |
-| `cat020` | bidirectional | 58 | L4 | VERIFIED (**post-3.9.1**, in no release) |
-| `cat019` | bidirectional | 46 | L4 | VERIFIED (**post-3.9.1**, in no release) |
-| `cat023` | bidirectional | 34 | L3 | VERIFIED |
-| `cat034` | bidirectional | 34 | L3 | VERIFIED |
-| `cat048` | bidirectional | 82 | L3 | VERIFIED |
-| `cat062` | bidirectional | 56 | L3 | VERIFIED |
-| `gmti` | bidirectional | 32 | L3 | VERIFIED |
-| `legion` | ingest | 6 | L3 | VERIFIED |
-| `pntmap` | ingest | 4 | L3 | VERIFIED |
-| `stanag4586` | ingest | 24 | L3 | VERIFIED |
-| `stanag4609` | bidirectional | 126 | L3 | VERIFIED |
-| `stanag4676` | bidirectional | 34 | L3 | PROVISIONAL |
-| `tak` | bidirectional | 12 | L3 | VERIFIED |
-| `geojson` | bidirectional | 4 | L4 | VERIFIED |
-| `geopackage` | ingest | 8 | L3 | VERIFIED |
-| `c2sim` | bidirectional | 10 | L4 | VERIFIED |
-| `aixm511` | ingest | 10 | L3 | VERIFIED |
-| `aixm52` | ingest | 10 | L3 | VERIFIED |
-| `dis7` | bidirectional | 6 | L4 | VERIFIED |
-| `tacticalapi` | ingest | 10 | L3 | VERIFIED |
-| `link16_gateway` | bidirectional | 15 | L4 | PROVISIONAL |
-| `readsb_trace` | ingest | 26 | L3 | VERIFIED |
-| `nexrad2` | ingest | 10 | L3 | VERIFIED |
-| `ndbc_stdmet` | ingest | 8 | L3 | VERIFIED |
-| `coops_csv` | ingest | 7 | L3 | VERIFIED |
-| `airnow_hourly` | ingest | 8 | L3 | VERIFIED |
-| `grib2` | ingest | 26 | L3 | VERIFIED |
-| `cog` | ingest | 20 | L3 | VERIFIED |
-| `iem_n0q` | ingest | 8 | L3 | VERIFIED |
-| `barentswatch_hais` | ingest | 10 | L3 | VERIFIED |
-| `frost_observations` | ingest | 10 | L3 | VERIFIED |
-| `cesmo_internal` | ingest | 12 | L3 | PROVISIONAL |
-| `stanag4559_catalog` | ingest | 3 | L3 | PROVISIONAL |
-| `stanag4559_stream` | ingest | 3 | L3 | PROVISIONAL |
-| `stanag4559_workflow` | ingest | 3 | L3 | PROVISIONAL |
-| `cat010` | bidirectional | 46 | L4 | VERIFIED (**post-3.9.1**, in no release) |
-| `iwxxm` | ingest | 16 | L3 | VERIFIED (**post-3.9.1**, in no release) |
-
-**765 fixture verdicts, 0 failed** across the thirty-six, against the published 3.2.0
-schemas, every golden byte for byte as 3.9.0 shipped it. The wheel gate's `resources` and
-`harness` readings, taken on this tree, are `36 adapters, 801 fixture files` and `36 adapters x 2 schema modes, 1530 fixture verdicts, 0 failed`. The evidence
-generator (`python -m synapse_cdm.evidence generate --all`) reads `internal_fixture` PRESENT for
-all thirty-six, `self_round_trip` PRESENT for 15 and NOT_APPLICABLE for 21, and
-`independent_expected`, `normative_schema` and `independent_endpoint` ABSENT for all thirty-six.
-The nine schema files did not move: `git diff v3.9.0 -- schemas/` is empty.
-
-## Published by CI over OIDC, as 1.1.0 through 3.9.0 were
-
-No API token. `.github/workflows/publish.yml` builds on the tagged tree, gates that build with
-`gates/wheel_install.py --mutation-check`, runs `twine check --strict`, checks that the tag names
-the tree's `PACKAGE_VERSION`, and uploads those same files through PyPI Trusted Publishing after a
-required reviewer approves the `pypi` environment. `PUBLICATION.md` ledger entry 6 records the
-configuration and entry 31 the 3.9.0 upload. The workflow builds and uploads `synapse-cdm` only.
+No API token. `.github/workflows/publish.yml` builds the tagged tree, gates that build and uploads
+those files through PyPI Trusted Publishing once a reviewer approves. It uploads `synapse-cdm` only;
+the siblings under `packages/` stay in the tag.
 
 ## Artefacts
 
-An sdist and a wheel, built once by the workflow, gated as that build, and uploaded as those same
-files. Their **SHA-256 digests are recorded in `PUBLICATION.md`'s ledger** with the workflow run
-that produced them, not here: a digest is a property of one build rather than of the tree. The
-GitHub Release also carries both SBOMs, the evidence set, the conformance report, the witness
-record and these notes.
+An sdist and a wheel, with **SHA-256 digests in `PUBLICATION.md`'s ledger**. The GitHub Release adds
+both SBOMs, the evidence set, conformance report and witness record.
 
 ```bash
-pip install synapse-cdm==3.9.1
-python -m synapse_cdm.harness --list-adapters
+pip install synapse-cdm==3.10.0
 ```

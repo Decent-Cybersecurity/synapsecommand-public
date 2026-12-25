@@ -2528,21 +2528,10 @@ TREE_EXEMPT: tuple[tuple[str, str, str], ...] = (
      'and `harness --update-golden` over the thirty-three adapters moved no golden), and the two axes',
      "a dated round record in the history: the 3.8.0 release commit's reading of the goldens over the roster of its own day, kept as written because a later round annotates rather than tidies"),
     # ADDED 2026-12-24 (`cat010`, landed after `v3.9.1`), the STANAG 4559 landing's shape again:
-    # the RELEASE_NOTES.md rows exempt roster counts of a document that still describes the 3.9.1
-    # artefact, and retire with the release commit that rewrites the notes; the readiness, history
-    # and ledger rows are dated readings and stay.
-    ('RELEASE_NOTES.md',
-     '`CURRENT: manifests vs 36 shipped adapters at manifest schema 2.1.0`',
-     "the 3.9.1 notes describe the 3.9.1 artefact, a roster of thirty-six, beside the rows marked post-3.9.1; a reading of the released tree, which the release round that rewrites the notes retires"),
-    ('RELEASE_NOTES.md',
-     'Thirty-six adapters at 3.9.1, all harness-verified',
-     "the 3.9.1 notes describe the 3.9.1 artefact, a roster of thirty-six, beside the rows marked post-3.9.1; a reading of the released tree, which the release round that rewrites the notes retires"),
-    ('RELEASE_NOTES.md',
-     'At `v3.9.1` `python -m synapse_cdm.harness --list-adapters` prints `36 adapters registered`',
-     "the 3.9.1 notes describe the 3.9.1 artefact, a roster of thirty-six, beside the rows marked post-3.9.1; a reading of the released tree, which the release round that rewrites the notes retires"),
-    ('RELEASE_NOTES.md',
-     'are `36 adapters, 801 fixture files` and `36 adapters x 2 schema modes, 1530 fixture verdicts, 0 failed`',
-     "the 3.9.1 notes describe the 3.9.1 artefact, a roster of thirty-six, beside the rows marked post-3.9.1; a reading of the released tree, which the release round that rewrites the notes retires"),
+    # four rows exempted RELEASE_NOTES.md's roster counts while the notes described the 3.9.1
+    # artefact, a roster of thirty-six, beside the rows marked as postdating it. They retired
+    # 2026-12-25 with the 3.10.0 release commit, which rewrote the notes for a roster of forty; the
+    # readiness, history and ledger rows are dated readings and stay.
     ('docs/soif-part1-release-readiness.md',
      '`manifests --check` CURRENT for the thirty-six shipped adapters, the support-matrix',
      "the 3.9.0 and 3.9.1 readiness reports' readings of the release trees they certified, when the roster was thirty-six; dated certifications, kept as written"),

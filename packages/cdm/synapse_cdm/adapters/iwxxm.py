@@ -1014,15 +1014,18 @@ class IwxxmAdapter(Adapter):
             ),
             Limitation(
                 id="evidence-availability",
-                summary="`evidence.available` is false: no published release carries this adapter "
-                "yet, so no evidence record of it is retrievable by a third party",
+                summary="the evidence record for this adapter is not in the distribution: the "
+                "release pipeline generates it and attaches it to the GitHub Release of each "
+                "version. `evidence.available` is true because every published distribution that "
+                "carries this adapter has that Release, and it says nothing about what the wheel "
+                "contains",
             ),
         ],
         limitations_empty_reason=None,
         residual=ResidualStance.STRUCTURED,
         payload_adapter=None,
         constituents=[],
-        evidence=Evidence(available=False),
+        evidence=Evidence(available=True),
     )
 
     #: The ledger. The whole report is the residual of its first Event, so every leaf binds there;

@@ -41,7 +41,7 @@
     "constituents": [],
     "direction": "bidirectional",
     "evidence": {
-      "available": false
+      "available": true
     },
     "format": {
       "name": "EUROCONTROL ASTERIX Category 010 \u2014 Monosensor Surface Movement Data",
@@ -81,7 +81,7 @@
       "heights reach no canonical field: I010/091 is above a local plane and I010/090 is a pressure level, and neither is metres above the ellipsoid. `Position.accuracy_m` is null as well, because I010/500 states two axes and a covariance, not one radius",
       "`from_cdm` emits Entities this adapter produced and refuses any other object: no other object states a data source, a message type or an FSPEC",
       "every packaged fixture is synthetic; nothing here was compared with another decoder or with recorded traffic",
-      "`evidence.available` is false because no published Release carries this adapter's records yet; it becomes true at the first release that attaches them"
+      "the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is true because every published distribution that carries this adapter has that Release, and it says nothing about what the wheel contains"
     ],
     "limitations_empty_reason": null,
     "maturity": {

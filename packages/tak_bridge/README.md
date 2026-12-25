@@ -6,8 +6,9 @@ The bridge is a Python process, separate from the Android app. No APK is require
 
 ## Install from this checkout
 
-Use Python 3.11 or later. Install both directories together because the published CDM 3.9.1
-predates the `tak` 1.1.0 adapter in this tree.
+Use Python 3.11 or later. This package is not on the package index. It needs `synapse-cdm` 3.10.0 or
+later, the first release with the `tak` 1.1.0 adapter. Installing both directories together takes
+that adapter from this tree.
 
 ```sh
 python3 -m venv packages/tak_bridge/.venv
