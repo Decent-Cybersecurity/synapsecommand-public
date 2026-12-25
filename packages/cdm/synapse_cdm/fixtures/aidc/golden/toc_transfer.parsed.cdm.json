@@ -1,0 +1,77 @@
+[
+  {
+    "event_id": "ee59eea2-2ea2-51be-98ba-ffc8d9f12950",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T07:12:15.000Z",
+    "oes": null,
+    "payload": {
+      "aidc": {
+        "aircraft_identification": "EXRCS53",
+        "contract": "aidc-message/1",
+        "crc": "186D",
+        "departure": "XZZA",
+        "destination": "XZZB",
+        "filing_time": "280712",
+        "message_id": "000012",
+        "message_name": "Transfer of Control",
+        "message_type": "TOC",
+        "originator": "XZZUZQZX",
+        "role": "transfer",
+        "ssr_code": "A2345",
+        "time_stamp": "2026-12-28T07:12:15.000Z"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "fields": {
+          "13": "XZZA",
+          "16": "XZZB",
+          "3": "TOC",
+          "7": "EXRCS53/A2345"
+        },
+        "header": {
+          "crc": "186D",
+          "filing_time": "280712",
+          "message_id": "000012",
+          "originator": "XZZUZQZX",
+          "time_stamp": "261228071215"
+        },
+        "text": "(TOC-EXRCS53/A2345-XZZA-XZZB)"
+      },
+      "namespace": "AIDC (ATS Interfacility Data Communications)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "aidc",
+      "adapter_version": "1.0.0",
+      "format_name": "AIDC (ATS Interfacility Data Communications)",
+      "format_version": "Pan Regional (NAT and APAC) ICD for AIDC, Version 1.0, September 2014",
+      "observed_at": "2026-12-28T07:12:15.000Z",
+      "original_id": "XZZUZQZX#000012",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIDC",
+      "transformations": [
+        "identity: the originator, the message identification number and the time stamp; the call sign is data",
+        "observed_at is the time stamp of the header, the time the sending system released the message",
+        "a two-digit year is read as 20YY: the document states no century and dates from 2014"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZUZQZX#000012@2026-12-28T07:12:15.000Z",
+        "system": "AIDC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

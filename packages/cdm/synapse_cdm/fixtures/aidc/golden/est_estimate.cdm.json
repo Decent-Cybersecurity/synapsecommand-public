@@ -1,0 +1,94 @@
+[
+  {
+    "event_id": "94dc9edd-5bbe-5424-a0e6-c840c0c5d2aa",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T07:04:15.000Z",
+    "oes": null,
+    "payload": {
+      "aidc": {
+        "aircraft_identification": "EXRCS54",
+        "contract": "aidc-message/1",
+        "crc": "FFB9",
+        "departure": "XZZA",
+        "destination": "XZZB",
+        "estimate": {
+          "deviation": {
+            "distance_nm": 30,
+            "kind": "offset",
+            "side": "right"
+          },
+          "level": {
+            "crossing_condition": "B",
+            "crossing_level": "F330",
+            "level": "F310"
+          },
+          "position": {
+            "text": "XZZAB"
+          },
+          "time": "085530"
+        },
+        "filing_time": "280704",
+        "message_id": "000004",
+        "message_name": "Coordination Estimate",
+        "message_type": "EST",
+        "originator": "XZZUZQZX",
+        "role": "co-ordination",
+        "ssr_code": "A3456",
+        "time_stamp": "2026-12-28T07:04:15.000Z"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "fields": {
+          "13": "XZZA",
+          "14": "XZZAB/085530F310F330B/O30R",
+          "16": "XZZB",
+          "3": "EST",
+          "7": "EXRCS54/A3456"
+        },
+        "header": {
+          "crc": "FFB9",
+          "filing_time": "280704",
+          "message_id": "000004",
+          "originator": "XZZUZQZX",
+          "time_stamp": "261228070415"
+        },
+        "text": "(EST-EXRCS54/A3456-XZZA-XZZAB/085530F310F330B/O30R-XZZB)"
+      },
+      "namespace": "AIDC (ATS Interfacility Data Communications)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "aidc",
+      "adapter_version": "1.0.0",
+      "format_name": "AIDC (ATS Interfacility Data Communications)",
+      "format_version": "Pan Regional (NAT and APAC) ICD for AIDC, Version 1.0, September 2014",
+      "observed_at": "2026-12-28T07:04:15.000Z",
+      "original_id": "XZZUZQZX#000004",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIDC",
+      "transformations": [
+        "identity: the originator, the message identification number and the time stamp; the call sign is data",
+        "observed_at is the time stamp of the header, the time the sending system released the message",
+        "a two-digit year is read as 20YY: the document states no century and dates from 2014"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZUZQZX#000004@2026-12-28T07:04:15.000Z",
+        "system": "AIDC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

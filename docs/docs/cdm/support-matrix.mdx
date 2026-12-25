@@ -22,6 +22,7 @@ Every row below is read off one adapter's `metadata` — the same declaration `m
 |---|---|---|---|---|---|---|---|
 | `adexp` | ADEXP (ATS Data Exchange Presentation) | EUROCONTROL-SPEC-107 Edition 4.0 | `standard-encoding` | `ingest` (ingest) | `.adexp`, `.parsed.json` | `L3` | `PUBLIC_GOVERNMENT` |
 | `adsb` | ADS-B 1090ES Extended Squitter (Mode S DF17/DF18) | not stated — see the limitations | `standard-encoding` | `bidirectional` (ingest, egress) | `.adsb`, `.parsed.json` | `L3` | `LICENSED` |
+| `aidc` | AIDC (ATS Interfacility Data Communications) | Pan Regional (NAT and APAC) ICD for AIDC, Version 1.0, September 2014 | `standard-encoding` | `ingest` (ingest) | `.aidc`, `.parsed.json` | `L3` | `PUBLIC_GOVERNMENT` |
 | `airnow_hourly` | EPA AirNow hourly observation files (HourlyData, HourlyAQObs) | AirNow Hourly Data File fact sheet (last updated August 2025) and Hourly AQ Obs File fact sheet (updated March 2023) | `standard-encoding` | `ingest` (ingest) | `.dat`, `.parsed.json` | `L3` | `PUBLIC_GOVERNMENT` |
 | `ais` | AIS (NMEA 0183 AIVDM/AIVDO) | not stated — see the limitations | `standard-encoding` | `bidirectional` (ingest, egress) | `.nmea`, `.parsed.json` | `L3` | `LICENSED` |
 | `aixm45` | AIXM | 4.5-r2 | `standard-encoding` | `ingest` (ingest) | `.parsed.json`, `.xml` | `L3` | `OPEN` |
@@ -79,6 +80,7 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 |---|---|---|---|---|---|
 | `adexp` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | NOT_APPLICABLE — ingest only, no egress leg to round-trip | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
 | `adsb` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | internal — check E, this package encoding and decoding on both legs; not independence | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
+| `aidc` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | NOT_APPLICABLE — ingest only, no egress leg to round-trip | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
 | `airnow_hourly` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | NOT_APPLICABLE — ingest only, no egress leg to round-trip | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
 | `ais` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | internal — check E, this package encoding and decoding on both legs; not independence | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
 | `aixm45` | internal — the suite's checks A/B/C over the packaged synthetic fixtures | NOT_APPLICABLE — ingest only, no egress leg to round-trip | ABSENT — no expected result derived by another implementation: every golden in this repository was written by the code under test | ABSENT — check B validates the CDM's own published schema, which this repository wrote; no authorised normative schema of the source format is held offline (F05) | ABSENT — no exchange with an independently implemented endpoint has been recorded; `external_exercise` is null and L6 is not awardable from this repository's own evidence (ARCHITECTURE.md §3.3) |
@@ -174,6 +176,31 @@ The five evidence categories of `evidence.EvidenceCategory`, per adapter. The fi
 - leftovers are parked in `Entity.attributes` / `Event.payload` under `source_extras` (`lossless.residual()`), not in the origin-identifying container ARCHITECTURE.md §5 gives to P3 — the Part 1 stance that section rules for the adapters already shipped
 - the evidence RECORD for this adapter is not IN the distribution: `evidence/` is untracked and unpackaged, CI generates the set on every run and the release pipeline attaches it to the GitHub Release. `evidence.available` is true because the records for 2.1.2 are attached to the `v2.1.2` Release and retrievable by a third party, and it says nothing about what the wheel contains
 - of §3.5's five resource limits this adapter enforces ONE — `max_input_bytes`, declared in `capabilities.limits` with its basis beside it and refused before decode by the base class (round P5). The other four are still absent, each with its own reason in `capabilities.limits.absent_because`; a depth, object-count, decompression or wall-clock bound is not enforced here today
+
+### `aidc` — AIDC message translator
+
+**Format.** AIDC (ATS Interfacility Data Communications), Pan Regional (NAT and APAC) ICD for AIDC, Version 1.0, September 2014. **Binding** `standard-encoding`. No profile declared.
+
+**Message families implemented.**
+
+- CPL: one PLAN_INJECT Event
+- ABI, EST, PAC, MAC, CDN, ACP, REJ, PCM, PCA, TRU, TOC, AOC, EMG, MIS, LAM, LRM, ASM, FAN, FCN, ADS: one STATUS_CHANGE Event, a WARNING for EMG
+
+**Exclusions and limitations, as declared.**
+
+- the PAN ICD Version 1.0 is read; the regional documents before it and what a bilateral agreement changes are not
+- Fields 8, 9, 10, 15c and 18 are carried as text and not checked: their inner syntax is defined in ICAO Doc 4444, which is not pinned here
+- a text without its header is refused, because only the header states the sender, the number, the time and the checksum
+- the control characters and the transmission line that a fixed network puts around a message are refused, and so is optional data field 1
+- the year of the time stamp is read as 20YY, and a time in a message stays hours and minutes: no date is supplied
+- a message has no identifier for the flight, so the Events about one flight share only the call sign and the message references they state
+- each message is translated alone: no dialogue is held, and nothing says whether a proposal was accepted but the answer itself
+- a message sent again keeps its number, so it is the same Event only when it also keeps its time stamp
+- no PlanObject is made, not even for a CPL: its route is text, and no message identifies the flight whose route it would replace
+- no Entity is made and no Event has a geometry: an estimate is no observation, and a FAN position is one the sending unit determined
+- the encoded ADS-C report of an ADS message is carried in the residual only
+- every fixture is synthetic, written from the pinned document
+- the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false until a published distribution carries this adapter
 
 ### `airnow_hourly` — EPA AirNow hourly observation file (HourlyData, HourlyAQObs) translator
 

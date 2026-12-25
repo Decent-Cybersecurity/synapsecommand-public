@@ -120,6 +120,7 @@ after that tag, is in no release and is in no figure above.
 | `aixm45` | 20 (**post-3.11.0**, in no release) |
 | `adexp` | 26 (**post-3.11.0**, in no release) |
 | `oldi` | 40 (**post-3.11.0**, in no release) |
+| `aidc` | 44 (**post-3.11.0**, in no release) |
 
 ## Published by CI over OIDC
 

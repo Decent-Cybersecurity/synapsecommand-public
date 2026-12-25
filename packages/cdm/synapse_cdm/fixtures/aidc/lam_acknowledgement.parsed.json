@@ -1,0 +1,14 @@
+{
+  "header": {
+    "filing_time": "280743",
+    "originator": "XZZVZQZX",
+    "message_id": "000103",
+    "reference": "XZZU000003",
+    "time_stamp": "261228074315",
+    "crc": "CF71"
+  },
+  "text": "(LAM)",
+  "fields": {
+    "3": "LAM"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "header": {
+    "filing_time": "280703",
+    "originator": "XZZUZQZX",
+    "message_id": "000003",
+    "time_stamp": "261228070315",
+    "crc": "3F71"
+  },
+  "text": "(CPL-EXRCS53/A2345-IS\n-B789/H-SDE2FGIJ1RWY/LB1\n-XZZA-XZZAB/0841F370\n-N0450F350 XZZAA X901 XZZAB DCT XZZAC\n-XZZB\n-PBN/A1L1 REG/0000053 RMK/SYNTHETIC FLIGHT)",
+  "fields": {
+    "3": "CPL",
+    "7": "EXRCS53/A2345",
+    "8": "IS",
+    "9": "B789/H",
+    "10": "SDE2FGIJ1RWY/LB1",
+    "13": "XZZA",
+    "14": "XZZAB/0841F370",
+    "15": "N0450F350 XZZAA X901 XZZAB DCT XZZAC",
+    "16": "XZZB",
+    "18": "PBN/A1L1 REG/0000053 RMK/SYNTHETIC FLIGHT"
+  }
+}

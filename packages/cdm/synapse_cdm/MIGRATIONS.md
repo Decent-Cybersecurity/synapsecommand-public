@@ -160,7 +160,7 @@ behind it.
    stays a PRE-CHECK and does not become a sixth condition: the workflow checks condition 1
    already, and what a clone changes is only whether the finding arrives before the tag or after
    it.
-2. **All forty-eight harnesses are green**, and at least one of them run against the INSTALLED
+2. **All forty-nine harnesses are green**, and at least one of them run against the INSTALLED
    wheel rather than the source tree — `gates/wheel_install.py` does both halves and is the gate
    this condition means. The workflow runs it with `--mutation-check`, so the release build also
    proves the gate can still fail. Neither the count nor the roster is written down anywhere that a
@@ -952,7 +952,7 @@ now true of it.
 release tag is `v3.11.0`, and `3.11.0` is what the index serves (read from the index on 2026-12-25);
 the measurement of that upload belongs to `PUBLICATION.md`'s ledger and is not made here.
 
-**What moved inside the distribution: 285 shipped files**: `MIGRATIONS.md`, this section and the
+**What moved inside the distribution: 415 shipped files**: `MIGRATIONS.md`, this section and the
 roster count in the release procedure; and the files below. The rest of the landing ships in
 nothing: `manifests/`, the documentation pages, `gates/` and test modules.
 
@@ -1066,6 +1066,57 @@ status rows, ordinal row and section; and the fixture set under `fixtures/oldi/`
 `hop_not_in_the_edition.oldi`, `icao_format_of_earlier_editions.oldi`, `ifpl_flight_plan.oldi`;
 under `spec/` `build_fixtures.py`, `oldi_pin.json`, `oldi_terms.json`.
 
+For the `aidc` landing of 2026-12-25: the module `aidc.py` under `adapters/`; the roster counts and
+lists in `__init__.py`, `adapter.py`, `lossless.py`, `symbology.py`, `version.py`, `pyproject.toml`
+(comments only) and `README.md`; `FORMAT_COVERAGE.md`, with its status rows, ordinal row and
+section; and the fixture set under `fixtures/aidc/`: at the top level `PROVENANCE.json`,
+`README.md`, `abi_block_level.aidc`, `abi_block_level.parsed.json`, `abi_notification.aidc`,
+`abi_notification.parsed.json`, `acp_acceptance.aidc`, `acp_acceptance.parsed.json`,
+`ads_no_more.aidc`, `ads_no_more.parsed.json`, `ads_report.aidc`, `ads_report.parsed.json`,
+`cdn_new_destination.aidc`, `cdn_new_destination.parsed.json`, `cdn_new_level.aidc`,
+`cdn_new_level.parsed.json`, `cpl_current_flight_plan.aidc`, `cpl_current_flight_plan.parsed.json`,
+`emg_emergency.aidc`, `emg_emergency.parsed.json`, `est_estimate.aidc`, `est_estimate.parsed.json`,
+`fan_logon.aidc`, `fan_logon.parsed.json`, `fcn_connected.aidc`, `fcn_connected.parsed.json`,
+`lam_acknowledgement.aidc`, `lam_acknowledgement.parsed.json`, `lrm_error.aidc`,
+`lrm_error.parsed.json`, `mac_diverted.aidc`, `mac_diverted.parsed.json`, `mis_to_a_function.aidc`,
+`mis_to_a_function.parsed.json`, `pac_preliminary_activate.aidc`,
+`pac_preliminary_activate.parsed.json`, `pcm_profile.aidc`, `pcm_profile.parsed.json`,
+`rej_rejection.aidc`, `rej_rejection.parsed.json`, `toc_transfer.aidc`, `toc_transfer.parsed.json`,
+`tru_cancelled.aidc`, `tru_cancelled.parsed.json`, `tru_track_update.aidc`,
+`tru_track_update.parsed.json`; under `golden/` `abi_block_level.cdm.json`,
+`abi_block_level.parsed.cdm.json`, `abi_notification.cdm.json`, `abi_notification.parsed.cdm.json`,
+`acp_acceptance.cdm.json`, `acp_acceptance.parsed.cdm.json`, `ads_no_more.cdm.json`,
+`ads_no_more.parsed.cdm.json`, `ads_report.cdm.json`, `ads_report.parsed.cdm.json`,
+`cdn_new_destination.cdm.json`, `cdn_new_destination.parsed.cdm.json`, `cdn_new_level.cdm.json`,
+`cdn_new_level.parsed.cdm.json`, `cpl_current_flight_plan.cdm.json`,
+`cpl_current_flight_plan.parsed.cdm.json`, `emg_emergency.cdm.json`,
+`emg_emergency.parsed.cdm.json`, `est_estimate.cdm.json`, `est_estimate.parsed.cdm.json`,
+`fan_logon.cdm.json`, `fan_logon.parsed.cdm.json`, `fcn_connected.cdm.json`,
+`fcn_connected.parsed.cdm.json`, `lam_acknowledgement.cdm.json`,
+`lam_acknowledgement.parsed.cdm.json`, `lrm_error.cdm.json`, `lrm_error.parsed.cdm.json`,
+`mac_diverted.cdm.json`, `mac_diverted.parsed.cdm.json`, `mis_to_a_function.cdm.json`,
+`mis_to_a_function.parsed.cdm.json`, `pac_preliminary_activate.cdm.json`,
+`pac_preliminary_activate.parsed.cdm.json`, `pcm_profile.cdm.json`, `pcm_profile.parsed.cdm.json`,
+`rej_rejection.cdm.json`, `rej_rejection.parsed.cdm.json`, `toc_transfer.cdm.json`,
+`toc_transfer.parsed.cdm.json`, `tru_cancelled.cdm.json`, `tru_cancelled.parsed.cdm.json`,
+`tru_track_update.cdm.json`, `tru_track_update.parsed.cdm.json`; under `malformed/`
+`PROVENANCE.json`, `acknowledgement_with_a_flight.aidc`, `amended_field_twice.aidc`,
+`checksum_of_another_text.aidc`, `connection_status_of_three.aidc`,
+`cruise_climb_into_a_block.aidc`, `degrees_with_minutes_on_one_side.aidc`,
+`departure_with_a_time.aidc`, `destination_before_another_field.aidc`,
+`deviation_before_the_mach_number.aidc`, `deviation_with_a_leading_zero.aidc`,
+`error_code_with_a_leading_zero.aidc`, `estimate_at_minute_sixty.aidc`,
+`estimate_beyond_the_pole.aidc`, `estimate_without_a_destination.aidc`,
+`field_the_message_does_not_have.aidc`, `filing_time_of_day_zero.aidc`, `heading_of_zero.aidc`,
+`logon_without_an_application.aidc`, `no_closing_parenthesis.aidc`, `no_time_stamp.aidc`,
+`notification_without_a_route.aidc`, `offset_to_both_sides.aidc`,
+`remark_without_its_indicator.aidc`, `route_without_a_speed.aidc`, `ssr_code_with_an_eight.aidc`,
+`time_stamp_of_month_thirteen.aidc`, `track_update_out_of_order.aidc`,
+`track_update_with_nothing.aidc`, `two_messages.aidc`; under `refusals/` `PROVENANCE.json`,
+`doc_4444_message.aidc`, `envelope_of_a_fixed_network.aidc`, `message_number_in_the_text.aidc`,
+`optional_data_field_1.aidc`, `text_without_a_header.aidc`; under `spec/` `aidc_pin.json`,
+`aidc_terms.json`, `build_fixtures.py`.
+
 **THE AIXM 4.5 ADAPTER LANDS, 2026-12-25: `aixm45` as #47, the roster moves forty-five to forty-six,
 and no wire contract moves.** `aixm45` 1.0.0 reads one `AIXM-Snapshot` or `AIXM-update` document of
 the Aeronautical Information Exchange Model 4.5 (schema release 4.5-r2), as its octets or its parsed
@@ -1159,6 +1210,33 @@ at 3.2.0: no model, enum, published CDM schema or golden of the forty-seven move
 `PACKAGE_VERSION` still reads `3.11.0`. **The version need is a MINOR**: an `Adapter` subclass, a
 module's public names and a fixture set appear and nothing is removed, so the next release is at
 least 3.12.0. No number is typed here.
+
+**THE AIDC ADAPTER LANDS, 2026-12-25: `aidc` as #50, the roster moves forty-eight to forty-nine, and
+no wire contract moves.** `aidc` 1.0.0 reads one message of the Pan Regional (NAT and APAC)
+Interface Control Document for ATS Interfacility Data Communications, Version 1.0 of September 2014,
+as its text with its header or as its parsed twin, and writes one Event: `PLAN_INJECT` for CPL, the
+current flight plan, and `STATUS_CHANGE` for the other twenty messages. EMG is a WARNING and every
+other message INFO. Its `payload.aidc` is `aidc-message/1`, a typed model in the adapter's module on
+the terms of decision D32 (a named, versioned payload contract, no schema change). What the document
+defines is read item by item: the header, Field 14 with its block level, crossing condition, Mach
+number and deviation, the elements of TRU, FAN and FCN, and the error report of LRM. Fields 8, 9,
+10, 15c and 18 are carried as text, because their syntax is ICAO Doc 4444's, which is not pinned.
+Identity is the originator, the message identification number and the time stamp, and never the call
+sign. A text without its header is refused, and so is one whose checksum does not match. The block's
+`role` says what the message does, so a proposal never reads as agreed, and no state is held between
+messages. No aircraft Entity and no PlanObject is made: a message has no identifier for the flight.
+Decision D101 of `docs/adapter-expansion-implementation.md` records the choices, on D91 to D94. The
+document is pinned at `fixtures/aidc/spec/aidc_pin.json` and not carried, the licence class is
+`PUBLIC_GOVERNMENT` on the readings of `fixtures/aidc/spec/aidc_terms.json`, the binding is
+`standard-encoding` with claim `VERIFIED`, maturity L3, ingest only, and `evidence.available` false
+until a release attaches its records. Every fixture is synthetic. Outside the distribution:
+`manifests/aidc.json`, the support matrix, the parser-safety and roster-count pages,
+`.gitattributes`, `gates/wheel_install.py`'s package-only list, the new test module
+`test_cdm_aidc_adapter.py`, the roster-pin tests and the release notes' post-3.11.0 row.
+`SCHEMA_VERSION` stays at 3.2.0: no model, enum, published CDM schema or golden of the forty-eight
+moved, and `PACKAGE_VERSION` still reads `3.11.0`. **The version need is a MINOR**: an `Adapter`
+subclass, a module's public names and a fixture set appear and nothing is removed, so the next
+release is at least 3.12.0. No number is typed here.
 
 ### 3.11.0 — 2026-12-25 — five adapter modules land, `cat063` as #42, `cat065` as #43, `cat001` as #44, `cat002` as #45 and `fixm` as #46, a Release links the known limitations it repeated, the sibling distribution `synapse-swim-bridge` 0.1.0 lands in the tag and not on the index, the roster moves forty to forty-five, and no wire contract moves
 

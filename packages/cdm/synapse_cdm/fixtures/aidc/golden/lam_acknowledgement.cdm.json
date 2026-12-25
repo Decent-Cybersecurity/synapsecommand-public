@@ -1,0 +1,75 @@
+[
+  {
+    "event_id": "254b2b03-73c2-5d9e-be79-914663af597b",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T07:43:15.000Z",
+    "oes": null,
+    "payload": {
+      "aidc": {
+        "contract": "aidc-message/1",
+        "crc": "CF71",
+        "filing_time": "280743",
+        "message_id": "000103",
+        "message_name": "Logical Acknowledgement Message",
+        "message_type": "LAM",
+        "originator": "XZZVZQZX",
+        "referenced_message": {
+          "location": "XZZU",
+          "message_id": "000003"
+        },
+        "role": "answer",
+        "time_stamp": "2026-12-28T07:43:15.000Z"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "fields": {
+          "3": "LAM"
+        },
+        "header": {
+          "crc": "CF71",
+          "filing_time": "280743",
+          "message_id": "000103",
+          "originator": "XZZVZQZX",
+          "reference": "XZZU000003",
+          "time_stamp": "261228074315"
+        },
+        "text": "(LAM)"
+      },
+      "namespace": "AIDC (ATS Interfacility Data Communications)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "aidc",
+      "adapter_version": "1.0.0",
+      "format_name": "AIDC (ATS Interfacility Data Communications)",
+      "format_version": "Pan Regional (NAT and APAC) ICD for AIDC, Version 1.0, September 2014",
+      "observed_at": "2026-12-28T07:43:15.000Z",
+      "original_id": "XZZVZQZX#000103",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIDC",
+      "transformations": [
+        "identity: the originator, the message identification number and the time stamp; the call sign is data",
+        "observed_at is the time stamp of the header, the time the sending system released the message",
+        "a two-digit year is read as 20YY: the document states no century and dates from 2014"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZVZQZX#000103@2026-12-28T07:43:15.000Z",
+        "system": "AIDC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

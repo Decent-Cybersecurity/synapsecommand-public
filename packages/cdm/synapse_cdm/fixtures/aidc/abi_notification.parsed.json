@@ -1,0 +1,29 @@
+{
+  "header": {
+    "priority": "FF",
+    "addressees": [
+      "XZZVZQZX",
+      "XZZWZQZX"
+    ],
+    "filing_time": "280701",
+    "originator": "XZZUZQZX",
+    "message_id": "000001",
+    "time_stamp": "261228070115",
+    "crc": "30C5"
+  },
+  "text": "(ABI-EXRCS51/A1234-XZZA-XZZAB/0815F350-XZZB\n-8/IS\n-9/B77W/H\n-10/SDE2FGIJ1RWY/LB1D1\n-15/N0450F350 XZZAA X901 XZZAB DCT XZZAC T\n-18/PBN/A1L1 REG/0000051 OPR/XZZ RMK/SYNTHETIC)",
+  "fields": {
+    "3": "ABI",
+    "7": "EXRCS51/A1234",
+    "13": "XZZA",
+    "14": "XZZAB/0815F350",
+    "16": "XZZB",
+    "amendment": {
+      "8": "IS",
+      "9": "B77W/H",
+      "10": "SDE2FGIJ1RWY/LB1D1",
+      "15": "N0450F350 XZZAA X901 XZZAB DCT XZZAC T",
+      "18": "PBN/A1L1 REG/0000051 OPR/XZZ RMK/SYNTHETIC"
+    }
+  }
+}

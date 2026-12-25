@@ -1,0 +1,17 @@
+{
+  "header": {
+    "filing_time": "280704",
+    "originator": "XZZUZQZX",
+    "message_id": "000004",
+    "time_stamp": "261228070415",
+    "crc": "FFB9"
+  },
+  "text": "(EST-EXRCS54/A3456-XZZA-XZZAB/085530F310F330B/O30R-XZZB)",
+  "fields": {
+    "3": "EST",
+    "7": "EXRCS54/A3456",
+    "13": "XZZA",
+    "14": "XZZAB/085530F310F330B/O30R",
+    "16": "XZZB"
+  }
+}

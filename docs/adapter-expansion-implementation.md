@@ -2941,6 +2941,32 @@ document with room — the deepest XML nests 15 elements and the deepest JSON tw
   record lists the reasons.
 - **Covering tests.** `tests/test_cdm_oldi_adapter.py`.
 
+### D101 — `aidc`: the Pan Regional ICD 1.0 read without ICAO Doc 4444, and only with its header
+
+- **What.** The `aidc` adapter reads one message of the Pan Regional (NAT and APAC) Interface Control
+  Document for AIDC, Version 1.0 of September 2014. D91 to D94 bind it, as D100 applies them, and four
+  things are its own:
+  - **Where it stops.** The document takes the inside of Fields 8, 9, 10, 15c and 18 from ICAO Doc
+    4444, which is sold and not pinned. Those fields are carried as text. The adapter types what the
+    document defines itself: the header, Field 14, the elements of TRU, FAN and FCN, and the error
+    report of LRM.
+  - **The header is part of the message.** It alone holds the sender, the number, the time stamp and
+    the checksum, so a text without it is refused, and so is one whose checksum does not match.
+  - **Identity and time.** The originator, the message identification number and the time stamp.
+    `observed_at` is that time stamp, so no as-of context is needed.
+  - **Types.** CPL, the current flight plan, is a `PLAN_INJECT`; the other twenty messages are a
+    `STATUS_CHANGE`. EMG is a WARNING.
+- **Why.** A field whose syntax is in a document that is not held can be carried and cannot be checked;
+  saying which is which is worth more than a guess. A checksum that is not compared would let a text
+  that was changed on the way pass as the sender's.
+- **Alternatives.** Decomposing Field 18 or 15c from what is generally known (refused: no pinned
+  document says it). Reading a bare text with an as-of context (refused: the document requires the
+  header, and the text has no identifier). Reading a FAN position as an aircraft (refused: the sending
+  unit determined it, and D91).
+- **Compatibility evidence.** The four checksum vectors of section 3.2.8.3 are reproduced. 66 of the
+  73 examples of chapters 4 and 6 are read; the pin record gives the reason for each other one.
+- **Covering tests.** `tests/test_cdm_aidc_adapter.py`.
+
 ## Progress
 
 ### Phase 0 — Baseline, source pins and normative resources — COMPLETE (2026-09-20)

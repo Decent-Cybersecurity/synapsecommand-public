@@ -1,0 +1,22 @@
+{
+  "header": {
+    "filing_time": "280741",
+    "originator": "XZZVZQZX",
+    "message_id": "000101",
+    "reference": "XZZU000007",
+    "time_stamp": "261228074115",
+    "crc": "8DEB"
+  },
+  "text": "(CDN-EXRCS53/A2345-XZZA-XZZB-14/XZZAB/0843F350\n-15/N0450F350 XZZAA X901 XZZAB DCT XZZAC-DEST/5742N02324E)",
+  "fields": {
+    "3": "CDN",
+    "7": "EXRCS53/A2345",
+    "13": "XZZA",
+    "16": "XZZB",
+    "amendment": {
+      "14": "XZZAB/0843F350",
+      "15": "N0450F350 XZZAA X901 XZZAB DCT XZZAC",
+      "DEST": "5742N02324E"
+    }
+  }
+}

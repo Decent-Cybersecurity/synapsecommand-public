@@ -217,18 +217,18 @@ def residual_block(adapter: "Adapter", raw: Any, consumed: Iterable[str]) -> Res
     that returned `None` for "nothing left" would make every call site write the same branch. An
     adapter that wants the field absent tests `block.data` and passes `None`.
 
-    SEVENTEEN OF THE FORTY-EIGHT ADAPTERS SHIPPED IN THIS REPOSITORY DO NOT USE THE CONTAINER THIS
+    SEVENTEEN OF THE FORTY-NINE ADAPTERS SHIPPED IN THIS REPOSITORY DO NOT USE THE CONTAINER THIS
     RETURNS, and that is ARCHITECTURE.md §5's ruling rather than an oversight: the fourteen of
     Part 1 keep their `attributes` / `payload` parking under `source_extras` and declare
     `residual: legacy`, and the three STANAG 4559 translators (2026-10-24, a dated ruling in the
     same section) carry the whole source record verbatim under `Event.payload.record`, the
     specification's golden form, and declare `residual: legacy` as well. This exists for the Part 2
     adapters, which declare `residual: structured`.
-    Of the thirty-one that do, `geojson`, `geopackage` and `cat010` (2026-12-24) call it; `c2sim`, `aixm511` and `aixm52`
+    Of the thirty-two that do, `geojson`, `geopackage` and `cat010` (2026-12-24) call it; `c2sim`, `aixm511` and `aixm52`
     (2026-09-20/21), `dis7` and `tacticalapi` (2026-10-06), `link16_gateway` (2026-10-10),
     `readsb_trace`, `nexrad2`, `ndbc_stdmet`, `coops_csv` and `airnow_hourly` (2026-10-15), and `grib2`,
     `cog` and `iem_n0q` (2026-10-17), `barentswatch_hais` and `frost_observations` (2026-10-22),
-    `cesmo_internal` (2026-10-24), `cat020`, `cat019` and `iwxxm` (2026-12-24) and `cat063`, `cat065`, `cat001`, `cat002`, `fixm`, `aixm45`, `adexp` and `oldi` (2026-12-25) build their `Residual` directly under the same namespace (`dis7` because its residual is the fixed
+    `cesmo_internal` (2026-10-24), `cat020`, `cat019` and `iwxxm` (2026-12-24) and `cat063`, `cat065`, `cat001`, `cat002`, `fixm`, `aixm45`, `adexp`, `oldi` and `aidc` (2026-12-25) build their `Residual` directly under the same namespace (`dis7` because its residual is the fixed
     six-key record of its residual schema, not raw-minus-consumed leftovers; `tacticalapi` because
     its residual records the unknown fields its wire reader kept, on every Entity and every Event
     and with a `data` that is never empty; `link16_gateway` because its Entity's residual is the
@@ -252,7 +252,8 @@ def residual_block(adapter: "Adapter", raw: Any, consumed: Iterable[str]) -> Res
     because each Entity's residual is its own feature element, the first one's the document's attributes as
     well, and each PlanObject's the key of its border; `adexp`
     because its Event's residual is the whole message, field by field, and its PlanObject's the route points; `oldi`
-    because its Event's residual is the whole message, field by field). It existed BEFORE the first of them so that it was written against a helper
+    because its Event's residual is the whole message, field by field; `aidc`
+    because its Event's residual is the whole message: header, text and fields). It existed BEFORE the first of them so that it was written against a helper
     rather than against a shape it invents.
     """
     return Residual(namespace=adapter.metadata.format.name, data=residual(raw, consumed))

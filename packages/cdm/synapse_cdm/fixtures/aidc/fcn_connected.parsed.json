@@ -1,0 +1,17 @@
+{
+  "header": {
+    "filing_time": "280745",
+    "originator": "XZZVZQZX",
+    "message_id": "000105",
+    "time_stamp": "261228074515",
+    "crc": "A035"
+  },
+  "text": "(FCN-EXRCS53/A2345-XZZA-XZZB-CPD/2 FREQ/118.005)",
+  "fields": {
+    "3": "FCN",
+    "7": "EXRCS53/A2345",
+    "13": "XZZA",
+    "16": "XZZB",
+    "text": "CPD/2 FREQ/118.005"
+  }
+}

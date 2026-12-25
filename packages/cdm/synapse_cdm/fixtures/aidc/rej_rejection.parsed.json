@@ -1,0 +1,17 @@
+{
+  "header": {
+    "filing_time": "280742",
+    "originator": "XZZVZQZX",
+    "message_id": "000102",
+    "reference": "XZZU000002",
+    "time_stamp": "261228074215",
+    "crc": "D0D7"
+  },
+  "text": "(REJ-EXRCS52-XZZA-XZZB)",
+  "fields": {
+    "3": "REJ",
+    "7": "EXRCS52",
+    "13": "XZZA",
+    "16": "XZZB"
+  }
+}

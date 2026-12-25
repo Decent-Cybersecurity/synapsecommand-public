@@ -1,0 +1,111 @@
+[
+  {
+    "event_id": "bbf50205-4923-5395-a877-36e5b2da16c5",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T07:02:15.000Z",
+    "oes": null,
+    "payload": {
+      "aidc": {
+        "aircraft_identification": "EXRCS52",
+        "contract": "aidc-message/1",
+        "crc": "ADE1",
+        "departure": "XZZA",
+        "destination": "XZZB",
+        "estimate": {
+          "deviation": {
+            "distance_nm": 20,
+            "kind": "weather",
+            "side": "left"
+          },
+          "level": {
+            "block_upper": "F350",
+            "crossing_condition": "A",
+            "crossing_level": "F290",
+            "level": "F310"
+          },
+          "mach_restriction": {
+            "limit": "or greater",
+            "mach": "M084"
+          },
+          "position": {
+            "lat": 57.1,
+            "lon": 21.4,
+            "text": "5706N02124E"
+          },
+          "time": "0822"
+        },
+        "field_9": "A359/H",
+        "filing_time": "280702",
+        "message_id": "000002",
+        "message_name": "Advance Boundary Information",
+        "message_type": "ABI",
+        "originator": "XZZUZQZX",
+        "role": "notification",
+        "route": {
+          "level": "F330",
+          "route": "57N021E 5706N02124E XZZAC",
+          "speed": "M084",
+          "truncated": false
+        },
+        "time_stamp": "2026-12-28T07:02:15.000Z"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "fields": {
+          "13": "XZZA",
+          "14": "5706N02124E/0822F310F350F290A/GM084/W20L",
+          "16": "XZZB",
+          "3": "ABI",
+          "7": "EXRCS52",
+          "amendment": {
+            "15": "M084F330 57N021E 5706N02124E XZZAC",
+            "9": "A359/H"
+          }
+        },
+        "header": {
+          "crc": "ADE1",
+          "filing_time": "280702",
+          "message_id": "000002",
+          "originator": "XZZUZQZX",
+          "time_stamp": "261228070215"
+        },
+        "text": "(ABI-EXRCS52-XZZA-5706N02124E/0822F310F350F290A/GM084/W20L-XZZB-9/A359/H-15/M084F330 57N021E 5706N02124E XZZAC)"
+      },
+      "namespace": "AIDC (ATS Interfacility Data Communications)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "aidc",
+      "adapter_version": "1.0.0",
+      "format_name": "AIDC (ATS Interfacility Data Communications)",
+      "format_version": "Pan Regional (NAT and APAC) ICD for AIDC, Version 1.0, September 2014",
+      "observed_at": "2026-12-28T07:02:15.000Z",
+      "original_id": "XZZUZQZX#000002",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIDC",
+      "transformations": [
+        "identity: the originator, the message identification number and the time stamp; the call sign is data",
+        "observed_at is the time stamp of the header, the time the sending system released the message",
+        "a two-digit year is read as 20YY: the document states no century and dates from 2014"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZUZQZX#000002@2026-12-28T07:02:15.000Z",
+        "system": "AIDC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

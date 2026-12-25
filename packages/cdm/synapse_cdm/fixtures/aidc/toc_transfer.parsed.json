@@ -1,0 +1,16 @@
+{
+  "header": {
+    "filing_time": "280712",
+    "originator": "XZZUZQZX",
+    "message_id": "000012",
+    "time_stamp": "261228071215",
+    "crc": "186D"
+  },
+  "text": "(TOC-EXRCS53/A2345-XZZA-XZZB)",
+  "fields": {
+    "3": "TOC",
+    "7": "EXRCS53/A2345",
+    "13": "XZZA",
+    "16": "XZZB"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "header": {
+    "filing_time": "280709",
+    "originator": "XZZUZQZX",
+    "message_id": "000009",
+    "time_stamp": "261228070915",
+    "crc": "B0C1"
+  },
+  "text": "(PCM-EXRCS53/A2345-XZZA-XZZAC057030/0844F350-XZZB\n-10/SDE2FGIJ1RWY/LB1)",
+  "fields": {
+    "3": "PCM",
+    "7": "EXRCS53/A2345",
+    "13": "XZZA",
+    "14": "XZZAC057030/0844F350",
+    "16": "XZZB",
+    "amendment": {
+      "10": "SDE2FGIJ1RWY/LB1"
+    }
+  }
+}

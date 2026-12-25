@@ -1,0 +1,19 @@
+{
+  "header": {
+    "priority": "SS",
+    "addressees": [
+      "XZZVZQZX"
+    ],
+    "filing_time": "280713",
+    "originator": "XZZUZQZX",
+    "message_id": "000013",
+    "time_stamp": "261228071315",
+    "crc": "70EC"
+  },
+  "text": "(EMG-EXRCS56-RMK/SYNTHETIC EXERCISE - NOT AN EMERGENCY)",
+  "fields": {
+    "3": "EMG",
+    "7": "EXRCS56",
+    "18": "RMK/SYNTHETIC EXERCISE - NOT AN EMERGENCY"
+  }
+}

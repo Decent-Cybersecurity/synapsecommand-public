@@ -1,0 +1,74 @@
+[
+  {
+    "event_id": "0391b5b7-f6cd-584d-bcf9-dca2deb99c31",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T07:14:15.000Z",
+    "oes": null,
+    "payload": {
+      "aidc": {
+        "contract": "aidc-message/1",
+        "crc": "2D47",
+        "filing_time": "280714",
+        "functional_address": "ASUP",
+        "message_id": "000014",
+        "message_name": "Miscellaneous",
+        "message_type": "MIS",
+        "originator": "XZZUZQZX",
+        "remark": "SYNTHETIC TEXT FOR THE SUPERVISOR",
+        "role": "information",
+        "time_stamp": "2026-12-28T07:14:15.000Z"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "fields": {
+          "18": "RMK/SYNTHETIC TEXT FOR THE SUPERVISOR",
+          "3": "MIS",
+          "7": "/ASUP"
+        },
+        "header": {
+          "crc": "2D47",
+          "filing_time": "280714",
+          "message_id": "000014",
+          "originator": "XZZUZQZX",
+          "time_stamp": "261228071415"
+        },
+        "text": "(MIS-/ASUP-RMK/SYNTHETIC TEXT FOR THE SUPERVISOR)"
+      },
+      "namespace": "AIDC (ATS Interfacility Data Communications)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "aidc",
+      "adapter_version": "1.0.0",
+      "format_name": "AIDC (ATS Interfacility Data Communications)",
+      "format_version": "Pan Regional (NAT and APAC) ICD for AIDC, Version 1.0, September 2014",
+      "observed_at": "2026-12-28T07:14:15.000Z",
+      "original_id": "XZZUZQZX#000014",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIDC",
+      "transformations": [
+        "identity: the originator, the message identification number and the time stamp; the call sign is data",
+        "observed_at is the time stamp of the header, the time the sending system released the message",
+        "a two-digit year is read as 20YY: the document states no century and dates from 2014"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZUZQZX#000014@2026-12-28T07:14:15.000Z",
+        "system": "AIDC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

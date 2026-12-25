@@ -1,0 +1,17 @@
+{
+  "header": {
+    "filing_time": "280710",
+    "originator": "XZZUZQZX",
+    "message_id": "000010",
+    "time_stamp": "261228071015",
+    "crc": "4BDE"
+  },
+  "text": "(TRU-EXRCS53/A2345-XZZA-XZZB\n-RFL/F390F370C PRL/F340 HDG/045 CFL/F310F330F290A SPD/I0250 DCT/XZZAC OTD/W25E)",
+  "fields": {
+    "3": "TRU",
+    "7": "EXRCS53/A2345",
+    "13": "XZZA",
+    "16": "XZZB",
+    "text": "RFL/F390F370C PRL/F340 HDG/045 CFL/F310F330F290A SPD/I0250 DCT/XZZAC OTD/W25E"
+  }
+}

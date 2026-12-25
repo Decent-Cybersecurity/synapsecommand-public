@@ -1,0 +1,15 @@
+{
+  "header": {
+    "filing_time": "280744",
+    "originator": "XZZVZQZX",
+    "message_id": "000104",
+    "reference": "XZZU000005",
+    "time_stamp": "261228074415",
+    "crc": "F036"
+  },
+  "text": "(LRM-RMK/17/16/SYNTHETIC ERROR TEXT WITH A / IN IT)",
+  "fields": {
+    "3": "LRM",
+    "18": "RMK/17/16/SYNTHETIC ERROR TEXT WITH A / IN IT"
+  }
+}

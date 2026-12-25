@@ -1,0 +1,21 @@
+{
+  "header": {
+    "filing_time": "280702",
+    "originator": "XZZUZQZX",
+    "message_id": "000002",
+    "time_stamp": "261228070215",
+    "crc": "ADE1"
+  },
+  "text": "(ABI-EXRCS52-XZZA-5706N02124E/0822F310F350F290A/GM084/W20L-XZZB-9/A359/H-15/M084F330 57N021E 5706N02124E XZZAC)",
+  "fields": {
+    "3": "ABI",
+    "7": "EXRCS52",
+    "13": "XZZA",
+    "14": "5706N02124E/0822F310F350F290A/GM084/W20L",
+    "16": "XZZB",
+    "amendment": {
+      "9": "A359/H",
+      "15": "M084F330 57N021E 5706N02124E XZZAC"
+    }
+  }
+}

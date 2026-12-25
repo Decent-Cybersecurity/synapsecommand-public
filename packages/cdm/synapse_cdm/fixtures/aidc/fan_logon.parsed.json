@@ -1,0 +1,17 @@
+{
+  "header": {
+    "filing_time": "280715",
+    "originator": "XZZUZQZX",
+    "message_id": "000015",
+    "time_stamp": "261228071515",
+    "crc": "4E91"
+  },
+  "text": "(FAN-EXRCS53/A2345-XZZA-XZZB\n-SMI/FML FMH/EXRCS53 REG/00-00053 CODE/002951 FPO/5706N02124E FCO/ATC01 FCO/ADS01)",
+  "fields": {
+    "3": "FAN",
+    "7": "EXRCS53/A2345",
+    "13": "XZZA",
+    "16": "XZZB",
+    "text": "SMI/FML FMH/EXRCS53 REG/00-00053 CODE/002951 FPO/5706N02124E FCO/ATC01 FCO/ADS01"
+  }
+}

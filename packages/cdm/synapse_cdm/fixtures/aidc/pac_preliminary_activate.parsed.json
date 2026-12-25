@@ -1,0 +1,21 @@
+{
+  "header": {
+    "filing_time": "280705",
+    "originator": "XZZUZQZX",
+    "message_id": "000005",
+    "time_stamp": "261228070515",
+    "crc": "46BF"
+  },
+  "text": "(PAC-EXRCS55-XZZC-XZZAD/0903F330F110A-XZZB-8/IS-9/B738/M)",
+  "fields": {
+    "3": "PAC",
+    "7": "EXRCS55",
+    "13": "XZZC",
+    "14": "XZZAD/0903F330F110A",
+    "16": "XZZB",
+    "amendment": {
+      "8": "IS",
+      "9": "B738/M"
+    }
+  }
+}

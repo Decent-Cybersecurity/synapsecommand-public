@@ -126,6 +126,8 @@ run is a guess with a table around it.
 | `adexp 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the Event holds the whole message verbatim, field by field (`residual.data.message`), what the standard tells a receiver to ignore included (landed 2026-12-25) |
 | `oldi 1.0.0` | implemented by `adapters/oldi.py` on `adapters/adexp_codec.py`, with an OLDI message fixture as its text, its parsed twin and a golden file each (landed 2026-12-25) |
 | `oldi 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the Event holds the whole message verbatim, field by field (`residual.data.message`), fields neither standard defines included (landed 2026-12-25) |
+| `aidc 1.0.0` | implemented by `adapters/aidc.py`, with an AIDC message fixture as its text, its parsed twin and a golden file each (landed 2026-12-25) |
+| `aidc 1.0.0 · residual` | implemented, and the value lands in the STRUCTURED residual: the Event holds the header, the text and its fields verbatim (`residual.data`) (landed 2026-12-25) |
 
 **What `· provisional` qualifies, precisely.** It is a statement about the **XML element name**,
 not about the mapping. The normative XSD is distributed through NATO national representatives
@@ -360,6 +362,7 @@ friendly-force-tracking document to arrive. The next park gets the same treatmen
 | 47 | `aixm45` | shipped | `adapters/aixm45.py`, whose docstring claims the ordinal, `fixtures/aixm45/README.md` and `fixtures/aixm45/spec/aixm45_pin.json`, which records it beside the adapter's name. One AIXM 4.5 snapshot or update document becomes one Entity per feature carrying the `aixm45-feature/1` block, and one CONTROL_MEASURE PlanObject for each airspace border drawn from straight paths in WGS-84; ingest only, the twenty-ninth `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 | 48 | `adexp` | shipped | `adapters/adexp.py`, whose docstring claims the ordinal, `fixtures/adexp/README.md` and `fixtures/adexp/spec/adexp_pin.json`. One message of EUROCONTROL-SPEC-107 Edition 4.0 about one flight becomes one `PLAN_INJECT` or `STATUS_CHANGE` Event carrying the `adexp-message/1` block, and one ROUTE PlanObject when the message states IFPLID and coordinates for every route point; ingest only, the thirtieth `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 | 49 | `oldi` | shipped | `adapters/oldi.py`, whose docstring claims the ordinal, `fixtures/oldi/README.md` and `fixtures/oldi/spec/oldi_pin.json`. One message of EUROCONTROL-SPEC-106 Edition 6.0 becomes one `STATUS_CHANGE` Event carrying the `oldi-message/1` block, whose role says whether the message notifies, co-ordinates, transfers, cancels, requests, proposes or answers; ingest only, on the reader of `adexp`, the thirty-first `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
+| 50 | `aidc` | shipped | `adapters/aidc.py`, whose docstring claims the ordinal, `fixtures/aidc/README.md` and `fixtures/aidc/spec/aidc_pin.json`. One message of the Pan Regional (NAT and APAC) ICD for AIDC, Version 1.0, with its header becomes one Event carrying the `aidc-message/1` block, `PLAN_INJECT` for a current flight plan and `STATUS_CHANGE` for the other twenty; ingest only, the thirty-second `residual: structured` adapter. The class, the fixture set, its goldens and its tests landed together on 2026-12-25, so the row had no Phase 1 in this table |
 
 `tests/test_cdm_ordinals.py` treats this table as the authority and checks every other site against
 it: one adapter per ordinal, one ordinal per adapter, and a Phase 1 ordinal permitted to have no
@@ -421,6 +424,8 @@ one change and never at Phase 1 here, so the count still stays at one.
 `adexp` at #48 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 `oldi` at #49 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
+one change and never at Phase 1 here, so the count still stays at one.
+`aidc` at #50 landed on 2026-12-25 the same way, with its class, fixtures, goldens and tests in
 one change and never at Phase 1 here, so the count still stays at one.
 
 ## Cursor-on-Target (TAK) — ingest and egress
@@ -16479,6 +16484,58 @@ The document is not in this repository; `fixtures/oldi/spec/oldi_pin.json` recor
 
 **The edition's own examples do not all follow the grammar it requires.** The pin record counts those
 refused and names the reasons (`out_of_repository_reading`, `ambiguity_register`).
+
+## AIDC, ATS Interfacility Data Communications (Pan Regional ICD Version 1.0, September 2014) — ingest only
+
+`aidc` is #50 in the ordinal table: `adapters/aidc.py`, ingest only, the thirty-second adapter to
+declare `residual: structured`, landed 2026-12-25. It reads one message between two ATS units, a header and
+a text in parentheses, as octets or as the parsed twin `aidc.twin_of` builds, and writes one Event whose
+`payload.aidc` is `aidc-message/1`, a typed block in the adapter's module. No CDM field was added for it.
+
+**A message is not an agreement.** The block's `role` says what the message does: a `proposal` has not
+been agreed, and an `answer` names the message it answers and restates nothing. No state is held between
+messages.
+
+**Where the document ends.** It takes the inside of several fields from ICAO Doc 4444, which is sold and
+not pinned here. Those fields are carried as text, and no rule of that document is claimed.
+
+**An estimate is not an observation.** No Entity is made and no Event has a geometry. No PlanObject is
+made either, because no field identifies the flight whose route it would replace.
+
+The document is not in this repository; `fixtures/aidc/spec/aidc_pin.json` records it by digest and
+`fixtures/aidc/spec/aidc_terms.json` the publisher's terms. Fixtures: `fixtures/aidc/`, written by its
+`spec/build_fixtures.py`.
+
+| AIDC | CDM field | Status | Notes |
+|---|---|---|---|
+| Field 3, the message type | `Event.event_type`, `Event.severity`, `Event.payload` | `aidc 1.0.0` | `CPL` is `PLAN_INJECT` and the other twenty are `STATUS_CHANGE`; `EMG` is a WARNING and every other message INFO. By role: notification: `ABI`; co-ordination: `CPL`, `EST`, `PAC`, `TRU`; cancellation: `MAC`; proposal: `CDN`; answer: `ACP`, `REJ`, `PCA`, `LAM`, `LRM`; confirmation: `PCM`; transfer: `TOC`, `AOC`; information: `EMG`, `MIS`, `ASM`, `FAN`, `FCN`, `ADS` |
+| header: originator; data field 2, message identification number | `Event.source_ids`, `Event.event_id`, `SourceRef.original_id`, `Event.payload` | `aidc 1.0.0` | The message, together with its time stamp |
+| header: data field 4, time stamp | `Event.observed_at`, `SourceRef.observed_at`, `Event.source_ids`, `Event.event_id`, `Event.payload` | `aidc 1.0.0` | When the sending system released the message. A two-digit year is read as 20YY |
+| header: data field 3, reference | `Event.payload` | `aidc 1.0.0` | `referenced_message`: a location and a message number, as stated and never looked up |
+| header: data field 5, checksum | `Event.payload` | `aidc 1.0.0` | CRC-CCITT (XModem) over the text; one that does not match is refused `crc-mismatch` |
+| header: priority, addressees, filing time | `Event.payload` | `aidc 1.0.0` | As stated. A filing time is a day of a month that is not stated, so it stays text |
+| Field 7: aircraft identification, SSR mode and code; a functional address | `Event.payload` | `aidc 1.0.0` | The call sign: data, and never a key. A functional address stands there in `EMG` and `MIS` only |
+| Fields 13 and 16: departure and destination | `Event.payload` | `aidc 1.0.0` | An indicator or `ZZZZ`; nothing is looked up. A time behind it is refused, as section 4.2.3.1 leaves it out |
+| Field 14: position, time, level, block level, supplementary crossing data, crossing condition, Mach number, offset, weather deviation | `Event.payload` | `aidc 1.0.0` | `estimate`, item by item. A latitude and longitude also in decimal degrees at seven places; from a place with a bearing and a distance nothing is computed. The time stays hours and minutes |
+| Field 15: speed, level, route, truncation indicator | `Event.payload` | `aidc 1.0.0` | `route`: the route is text, `truncated` when it ends in `T`. No name in it is resolved |
+| Fields 8, 9 and 10; Field 18 | `Event.payload` | `aidc 1.0.0` | `field_8`, `field_9`, `field_10`, `field_18`: text. Their inner syntax is ICAO Doc 4444's, which is not pinned |
+| Field 18 of `MAC`, `EMG`, `MIS`: the remark; of `LRM`: error code, field number, text | `Event.payload` | `aidc 1.0.0` | `remark`; `error`, whose code is held to its form and not to Table 5-1 |
+| Field 22 with `8/` `9/` `10/` `14/` `15/` `18/`, and `DEST/` of a `CDN` | `Event.payload` | `aidc 1.0.0` | Each lands as the field it amends; a new destination is `amended_destination`, a proposal like the rest of the message |
+| text of `TRU`: `RFL` `PRL` `HDG` `CFL` `SPD` `DCT` `OTD` | `Event.payload` | `aidc 1.0.0` | `track_update`; a zero that cancels is `speed_cancelled` or `deviation_cancelled` |
+| text of `FAN`: `SMI` `FMH` `REG` `CODE` `FPO` `FCO` | `Event.payload` | `aidc 1.0.0` | `data_link_logon`. The position is an item of the Event: no Entity is made |
+| text of `FCN`: `CPD` `FREQ` | `Event.payload` | `aidc 1.0.0` | `connection`: the code as stated, because its meaning depends on which unit sent it |
+| text of `ADS`: the encoded ADS-C report | `Event.residual` | `aidc 1.0.0 · residual` | Not decoded; the block says that it is there, or that a zero ended the reports |
+| the text as a whole, with its line breaks | `Event.residual` | `aidc 1.0.0 · residual` | Verbatim: the checksum is over it |
+| a key of a parsed twin that is no field | `Event.residual` | `aidc 1.0.0 · residual` | Kept where it stands and never read |
+| a text without its header; a header with data field 1, or without 2, 4 or 5; the envelope of a fixed network | — | refused | `no-header`, `bad-header`, `bad-character` |
+| a message of ICAO Doc 4444 that this document does not list; a message number inside the text (Fields 3b and 3c) | — | refused | `unknown-message-type`, `bad-message-type` |
+| more or fewer fields than the format of the message; a field Field 22 may not add, or adds twice; a text element out of order | — | refused | `not-a-message`, `bad-composition`, `bad-amendment`, `repeated-field`, `bad-element` |
+| a value outside its syntax; a day or a place that does not exist; a twin its own text does not give; more than 64 KiB | — | refused | `bad-value`, `bad-date`, `bad-position`, `bad-twin`, `too-large` |
+| egress | — | refused | Ingest only: `from_cdm` is the base class's refusal and the manifest advertises no egress |
+
+**Which elements two units use is their bilateral agreement.** The adapter reads every element the
+document defines and says nothing about an agreement; `fixtures/aidc/spec/aidc_pin.json` records the
+open readings (`ambiguity_register`).
 
 ## Gaps, and what each one costs
 

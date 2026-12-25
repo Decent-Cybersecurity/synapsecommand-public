@@ -1,0 +1,15 @@
+{
+  "header": {
+    "filing_time": "280714",
+    "originator": "XZZUZQZX",
+    "message_id": "000014",
+    "time_stamp": "261228071415",
+    "crc": "2D47"
+  },
+  "text": "(MIS-/ASUP-RMK/SYNTHETIC TEXT FOR THE SUPERVISOR)",
+  "fields": {
+    "3": "MIS",
+    "7": "/ASUP",
+    "18": "RMK/SYNTHETIC TEXT FOR THE SUPERVISOR"
+  }
+}

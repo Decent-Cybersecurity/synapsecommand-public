@@ -1,0 +1,800 @@
+{
+  "what_this_is": "The pinned identity of the document the AIDC row set in FORMAT_COVERAGE.md was read from, plus what a later reader needs and cannot get from the row set.",
+  "adapter": {
+    "name": "aidc",
+    "phase": "Document, row set and code landed in one change: adapters/aidc.py.",
+    "ordinal_is_held_elsewhere": "The table in FORMAT_COVERAGE.md, 'The adapter ordinals, and the reserved-ordinal rule'. Not repeated here, so it cannot disagree.",
+    "fixture_directory": "aidc"
+  },
+  "source": {
+    "document": "Pan Regional (NAT and APAC) Interface Control Document for ATS Interfacility Data Communications (PAN AIDC ICD)",
+    "document_identifier": "PAN AIDC ICD",
+    "edition": "1.0",
+    "edition_date_as_the_document_states_it": "September 2014",
+    "status": "Issued by the Inter-Regional AIDC Task Force for APANPIRG and the NAT SPG, as its cover states",
+    "retrieved_at": "2026-12-25T13:46:52Z",
+    "retrieved_from": "https://www.icao.int/sites/default/files/APAC/Documents/edocs/PAN_ICD_AIDC_v1-0.pdf, linked from https://www.icao.int/APAC/apac-electronic-documents",
+    "bytes": 2403722,
+    "sha256": "6adad96244d3c6253cc3aed47356c5623704e9e32e3532b13ff404ed1939d05f",
+    "pages": 178,
+    "local_path": "fixtures/aidc/spec/icao-pan-icd-aidc-1.0.pdf",
+    "verification_performed": [
+      "SHA-256 and byte count computed from the file as downloaded.",
+      "Page count read from the page tree: 178.",
+      "Chapters 2 to 6 read from this copy."
+    ]
+  },
+  "the_pin_IS_the_current_edition": {
+    "availability_check": {
+      "edition": "1.0",
+      "offered": true,
+      "checked_on": "2026-12-25",
+      "what_was_checked": "The electronic documents page of the ICAO Asia and Pacific Office, the second URL in source.retrieved_from.",
+      "result": "Edition 1.0, which the document calls Version 1.0, is the only one of the Pan Regional document the page offers. It also offers Version 3.0 of the older Asia/Pacific document, which this one replaces.",
+      "what_is_NOT_claimed": "That no later version exists unpublished, or on the site of another ICAO office."
+    }
+  },
+  "licence_terms": {
+    "licence_class": "PUBLIC_GOVERNMENT",
+    "what_the_document_says": "Nothing on its use: it holds no statement of terms.",
+    "what_the_publisher_offers": "A free download from its public site, with no account and no agreement.",
+    "consequence": "Not redistributed. The record of the terms is spec/aidc_terms.json."
+  },
+  "what_the_document_defines": {
+    "messages": {
+      "locus": "Table 4-3 lists them, Table 4-6 their fields, and for each message the section named here its format.",
+      "count": 21,
+      "contents": {
+        "ABI": {
+          "section": "4.4.1",
+          "role": "notification",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "14",
+            "16"
+          ],
+          "field_22_must_add": [
+            "9",
+            "15"
+          ],
+          "field_22_may_add": [
+            "8",
+            "10",
+            "18"
+          ]
+        },
+        "CPL": {
+          "section": "4.5.1",
+          "role": "co-ordination",
+          "fields": [
+            "3",
+            "7",
+            "8",
+            "9",
+            "10",
+            "13",
+            "14",
+            "15",
+            "16",
+            "18"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "EST": {
+          "section": "4.5.2",
+          "role": "co-ordination",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "14",
+            "16"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "PAC": {
+          "section": "4.5.3",
+          "role": "co-ordination",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "14",
+            "16"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": [
+            "8",
+            "9",
+            "10",
+            "15",
+            "18"
+          ]
+        },
+        "MAC": {
+          "section": "4.5.4",
+          "role": "cancellation",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "16"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": [
+            "14",
+            "18"
+          ]
+        },
+        "CDN": {
+          "section": "4.5.5",
+          "role": "proposal",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "16"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": [
+            "10",
+            "14",
+            "15",
+            "18",
+            "DEST"
+          ]
+        },
+        "ACP": {
+          "section": "4.5.6",
+          "role": "answer",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "16"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "REJ": {
+          "section": "4.5.7",
+          "role": "answer",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "16"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "PCM": {
+          "section": "4.5.8",
+          "role": "confirmation",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "14",
+            "16"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": [
+            "8",
+            "9",
+            "10",
+            "15",
+            "18"
+          ]
+        },
+        "PCA": {
+          "section": "4.5.9",
+          "role": "answer",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "16"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "TRU": {
+          "section": "4.5.10",
+          "role": "co-ordination",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "16",
+            "text"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "TOC": {
+          "section": "4.6.1",
+          "role": "transfer",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "16"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "AOC": {
+          "section": "4.6.2",
+          "role": "transfer",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "16"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "EMG": {
+          "section": "4.7.1",
+          "role": "information",
+          "fields": [
+            "3",
+            "7",
+            "18"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "MIS": {
+          "section": "4.7.2",
+          "role": "information",
+          "fields": [
+            "3",
+            "7",
+            "18"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "LAM": {
+          "section": "4.8.1",
+          "role": "answer",
+          "fields": [
+            "3"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "LRM": {
+          "section": "4.8.2",
+          "role": "answer",
+          "fields": [
+            "3",
+            "18"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "ASM": {
+          "section": "4.8.3",
+          "role": "information",
+          "fields": [
+            "3"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "FAN": {
+          "section": "4.8.4",
+          "role": "information",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "16",
+            "text"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "FCN": {
+          "section": "4.8.5",
+          "role": "information",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "16",
+            "text"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        },
+        "ADS": {
+          "section": "4.9.1",
+          "role": "information",
+          "fields": [
+            "3",
+            "7",
+            "13",
+            "16",
+            "text"
+          ],
+          "field_22_must_add": [],
+          "field_22_may_add": []
+        }
+      },
+      "role_is": "This package's word for what the message does, read from the purpose stated in its section. It is not a term of the document."
+    },
+    "header": {
+      "locus": "Section 3.2",
+      "read_as": "An optional priority and addressees, the filing time and the originator, then data fields 2 (message identification number), 3 (reference), 4 (time stamp) and 5 (checksum)."
+    },
+    "checksum": {
+      "locus": "Section 3.2.8",
+      "read_as": "CRC-CCITT (XModem): polynomial 1021, initial value 0, over the text from its first parenthesis to its last."
+    },
+    "estimate": {
+      "locus": "Section 4.2.4 and Table 4-1",
+      "read_as": "Position, time and level, then a Mach number restriction and an offset or weather deviation."
+    },
+    "text_elements": {
+      "TRU": "Section 4.5.10.2.2",
+      "FAN": "Sections 4.8.4.2.4 to 4.8.4.2.9",
+      "FCN": "Section 4.8.5.2",
+      "LRM": "Section 4.8.2.2",
+      "ADS": "Section 4.9.1.2"
+    }
+  },
+  "what_the_document_does_not_define": [
+    "The syntax of Fields 8, 9, 10, 15c and 18, which it takes from ICAO Doc 4444. Restrictions in Field 15 (section 2.4) are defined here and stay inside the route text.",
+    "A day, for any time in a text, and an identifier for the flight.",
+    "What two units agree between them: section 4.1.3 leaves the use of optional elements to bilateral agreement."
+  ],
+  "out_of_repository_reading": {
+    "what": "The examples of chapter 4 (pages 52 to 75) and of the dialogues in chapter 6 (pages 86 to 90), cut from the held copy by a script outside the repository and read with a header, on 2026-12-25. They name real operators and are not copied here.",
+    "result": {
+      "examples_cut": 73,
+      "translated": 66,
+      "refused": 7
+    },
+    "refused_because": {
+      "Field 15 without its speed and level": 2,
+      "a destination after the amended fields, without its indicator": 2,
+      "no closing parenthesis": 1,
+      "a level without its letter": 1,
+      "a position whose latitude has minutes and whose longitude does not": 1
+    },
+    "checksum_vectors": "The four messages of the table in section 3.2.8.3 give the four values it prints, and the text of an acknowledgement gives the value that the headers of chapter 6 carry."
+  },
+  "not_committed": {
+    "the_pdf_is_not_in_git": true,
+    "why": "Same rule as every pin here: .gitignore refuses `*.pdf`, the wheel excludes it, and a clone gets this record."
+  },
+  "ambiguity_register": {
+    "convention": "Numbered from 1 within this row set. A number here is not the same number in another section's register. `disposition` is what the adapter does.",
+    "entries": {
+      "1": {
+        "what": "Section 4.1.1 says that fields conform to PANS-ATM Appendix 3 except Fields 14 and 15 and the Text field. ICAO Doc 4444 is sold and not pinned here.",
+        "disposition": "What this document defines is read. Fields 8, 9, 10, 15c and 18 are carried as text and not decomposed. No rule here cites Doc 4444."
+      },
+      "2": {
+        "what": "No sentence says how the fields of a text are separated. The examples put a hyphen between them, and section 3.2.10 calls the hyphen after the checksum the separator of header and text.",
+        "disposition": "A hyphen separates the numbered fields of the format."
+      },
+      "3": {
+        "what": "Field 22 introduces an amended field by its number and an oblique stroke. No rule says whether a hyphen may stand inside such a field.",
+        "disposition": "A part that opens with no field number the message may state is refused (`bad-amendment`), so a hyphen inside an amended field is refused too."
+      },
+      "4": {
+        "what": "The last field of EMG, MIS and LRM and the text of TRU, FAN, FCN and ADS have nothing behind them.",
+        "disposition": "Everything after the last separator belongs to it, hyphens included: a FAN registration keeps its hyphen (section 4.8.4.2.6)."
+      },
+      "5": {
+        "what": "Section 3.2.3.3 requires the optional data fields. Many examples print the text alone.",
+        "disposition": "A text without its header is refused (`no-header`)."
+      },
+      "6": {
+        "what": "Section 3.2.3.2 leaves optional data field 1 to ICAO Annex 10, which is not pinned here.",
+        "disposition": "A header that uses it is refused (`bad-header`)."
+      },
+      "7": {
+        "what": "Section 3.2.8.1 leaves characters that do not print out of the checksum and names line feed and carriage return.",
+        "disposition": "CR and LF are left out. Every other control character is refused before the checksum (`bad-character`)."
+      },
+      "8": {
+        "what": "The examples break lines after hyphens and between words.",
+        "disposition": "A line break is a space, and none after a hyphen. The text is kept as it stands."
+      },
+      "9": {
+        "what": "Section 3.2.7.1 writes the year with two digits and names no century.",
+        "disposition": "20YY. The document dates from 2014, so no message written to it is older."
+      },
+      "10": {
+        "what": "A retransmission keeps its message identification number (section 3.2.9.1). No rule says whether it keeps its time stamp.",
+        "disposition": "Identity is the originator, the number and the time stamp. The same three are the same Event."
+      },
+      "11": {
+        "what": "The reference holds the location of the last message in the dialogue and the number of the first one (section 3.2.6.2), so it may name no single message.",
+        "disposition": "Carried as `location` and `message_id`, and never resolved."
+      },
+      "12": {
+        "what": "Section 4.2.5.3 requires Fields 15a, 15b and 15c together, and two CDN examples state 15c alone.",
+        "disposition": "The section decides (`bad-value`)."
+      },
+      "13": {
+        "what": "Section 4.2.4.1 allows a block level, supplementary crossing data and a condition in Field 14, one behind the other with no separator.",
+        "disposition": "The condition letter tells them apart: a level right before a letter is the crossing level, and a second level without one closes a block."
+      },
+      "14": {
+        "what": "Section 4.2.4.3.2 says that the format does not support a cruise climb into a block.",
+        "disposition": "Refused (`bad-value`)."
+      },
+      "15": {
+        "what": "Section 2.3.9.1 allows one to three digits of offset without leading zeros, and names no maximum.",
+        "disposition": "1 to 999."
+      },
+      "16": {
+        "what": "Sections 2.3.3.1 and 2.3.4.1 refer to PANS-ATM for positions and levels, and section 4.2.4 and the units of section 2.3 show the forms in use.",
+        "disposition": "The forms shown are read: a name, whole degrees, degrees and minutes, a place with bearing and distance; F or A with three digits."
+      },
+      "17": {
+        "what": "Section 4.2.2 says that Field 7a is an aircraft identification and 7b and 7c an SSR mode and code, and sections 4.2.3 and 4.2.6 that 13a and 16a are aerodromes. The syntax of each is in PANS-ATM.",
+        "disposition": "The forms the examples of this document show: two to seven capitals and digits, `A` with four digits from 0 to 7, four letters. A reading of this package, and no quotation of Doc 4444."
+      },
+      "18": {
+        "what": "The codes 0, 1 and 2 of an FCN mean different things for the sending and the receiving unit (Table 4-4), and the message does not say which of the two sent it.",
+        "disposition": "The code is carried, with no meaning put on it."
+      },
+      "19": {
+        "what": "LRM examples leave out the field number, or write a space for it.",
+        "disposition": "Both are read as no field number."
+      },
+      "20": {
+        "what": "Table 5-1 lists the error codes, and a unit may use codes of its own by agreement.",
+        "disposition": "The code is held to its form, one to three digits, and not to the table."
+      },
+      "21": {
+        "what": "The text of an ADS message is an encoded ACARS report whose decoding is in ARINC 622 and in chapter 6.",
+        "disposition": "Carried in the residual and not decoded."
+      },
+      "22": {
+        "what": "ADS-C and FAN positions are determined by a ground system or reported by the aircraft, for another unit's use.",
+        "disposition": "An item of the Event. No Entity is made."
+      }
+    }
+  },
+  "files": {
+    "PROVENANCE.json": {
+      "sha256": "51ba5f94c9b1e90e920da1515b413014fef08e4722cff5627b7383f9a3d467c4",
+      "bytes": 19444
+    },
+    "abi_block_level.aidc": {
+      "sha256": "4dae43ffdbbad8decd80c945fefb7ea95266dd58cdf638ea9fe8f4974db17c63",
+      "bytes": 160
+    },
+    "abi_block_level.parsed.json": {
+      "sha256": "4dbb23733f276080a2e7056e7ffc6475c17867b0c55b3fef601e9da028eb3325",
+      "bytes": 526
+    },
+    "abi_notification.aidc": {
+      "sha256": "5ef6c75b84f68351a6cac3a0865b0dbef4ae0d1113170be114e1cef85ea5c81a",
+      "bytes": 243
+    },
+    "abi_notification.parsed.json": {
+      "sha256": "c601f10c58d95e940405d4f91fe0a65cab827107812953679a14ff5b41b88c4b",
+      "bytes": 770
+    },
+    "acp_acceptance.aidc": {
+      "sha256": "8f2a84dd35e1c1e8fba1add031cb44366e1ebd01444e669e35cf91ecdc213513",
+      "bytes": 91
+    },
+    "acp_acceptance.parsed.json": {
+      "sha256": "aea6db85b4086bbd99d9e7f56fef2e7e40bc1f0266308edec651353d12bd1af7",
+      "bytes": 331
+    },
+    "ads_no_more.aidc": {
+      "sha256": "df6241405facce7441658d6b9ef5734811748e9fbd5ae5646ed838e3c17715e1",
+      "bytes": 84
+    },
+    "ads_no_more.parsed.json": {
+      "sha256": "b9c39314373cd473fc16b954c02c77b72688a781cd0dbdd929694d2979545f19",
+      "bytes": 327
+    },
+    "ads_report.aidc": {
+      "sha256": "1e0893416c77b572a781f089e21aa210c6d8bbb6685033c8abbac3d1bd8def2e",
+      "bytes": 110
+    },
+    "ads_report.parsed.json": {
+      "sha256": "6f7020c14cdf2a110ca893931e8f0c84f0d8acbb6e63e5fd3df8e680806da502",
+      "bytes": 379
+    },
+    "cdn_new_destination.aidc": {
+      "sha256": "b8147f98fa79a7d10393f3cd0055f360f5858cbd2173f372bb5e682812529518",
+      "bytes": 167
+    },
+    "cdn_new_destination.parsed.json": {
+      "sha256": "1d43c503eb5810e9a9b8ca5c98e1634f174202402e4ff4693b63017155607688",
+      "bytes": 544
+    },
+    "cdn_new_level.aidc": {
+      "sha256": "de54b86bbaf65c86378eaf06d013ef2771833b2498fb7c5608cc85fe8cdc9360",
+      "bytes": 107
+    },
+    "cdn_new_level.parsed.json": {
+      "sha256": "75893ec0cba656dda2f3df6044136691895c1aec7c17d055687b4764191c57ba",
+      "bytes": 395
+    },
+    "cpl_current_flight_plan.aidc": {
+      "sha256": "b5662440e8425131368384eeeb6e606461d2c9b59e8e93f65615ac34fde202de",
+      "bytes": 204
+    },
+    "cpl_current_flight_plan.parsed.json": {
+      "sha256": "19cd761fe46e371f0dfd399289719f682cd83ee7234781040f32acc8392e5461",
+      "bytes": 628
+    },
+    "emg_emergency.aidc": {
+      "sha256": "93401f568c6f670da60bcf5f3eee7f4bd0a191a8034ae7a867a403dddbd809c8",
+      "bytes": 116
+    },
+    "emg_emergency.parsed.json": {
+      "sha256": "7b16770a71bb31913125210c4e2b180ccc4fb89c4bf15d09f0317e2d8e212e10",
+      "bytes": 405
+    },
+    "est_estimate.aidc": {
+      "sha256": "3e105e2423d6566ed56d950f73d33d869ae66f590b25e294a466e3d49740e26a",
+      "bytes": 105
+    },
+    "est_estimate.parsed.json": {
+      "sha256": "10419115ab67175eb353216884ebbde53b42830c6e7d8c192988a0202b0b7467",
+      "bytes": 367
+    },
+    "fan_logon.aidc": {
+      "sha256": "c9f1bbdc5bf0542ebf208c8790c4ba6cd4957274d5fcfdc684485089c19991c7",
+      "bytes": 160
+    },
+    "fan_logon.parsed.json": {
+      "sha256": "aac33a5e1e921e016e209b731293eee61f9a8cf1dc8b0952becf59cc2e2c8627",
+      "bytes": 479
+    },
+    "fcn_connected.aidc": {
+      "sha256": "84266d745326abf82ea97857ffa2a0cf53fc889d5952f55c0f52587191321938",
+      "bytes": 97
+    },
+    "fcn_connected.parsed.json": {
+      "sha256": "1a0002f2e72302c323772680f0fb1781e1878f40192994cf4b4ce080e5031b7f",
+      "bytes": 353
+    },
+    "lam_acknowledgement.aidc": {
+      "sha256": "6fa87c5d31b5d74723479fd23e9f28fecb43b6da0dce8aba017e0466e9baddb9",
+      "bytes": 67
+    },
+    "lam_acknowledgement.parsed.json": {
+      "sha256": "d76f487c640085e7247e1527c682766bfc8c9ea40be25ccf59c97a5c7c1ef47e",
+      "bytes": 245
+    },
+    "lrm_error.aidc": {
+      "sha256": "5d70e77be2e79a449ff101f034d635f9f04bc0b780a6baa6018d0dba37960b67",
+      "bytes": 113
+    },
+    "lrm_error.parsed.json": {
+      "sha256": "6af1c5d2b4826616459ff966e7d7770738df3cc084db305ddf097db5610cd115",
+      "bytes": 350
+    },
+    "mac_diverted.aidc": {
+      "sha256": "613bee36382336c4bbe084e89a5d13e39a51df2d9fbad5eae5595e2d5adc14b7",
+      "bytes": 102
+    },
+    "mac_diverted.parsed.json": {
+      "sha256": "0f08fe8b48e30ebca45c0cd7ebe9376c89b90fa9f9cf1eb2c96ab16b277a5cbb",
+      "bytes": 385
+    },
+    "malformed/PROVENANCE.json": {
+      "sha256": "5c05a12f7a56b70dd47c6cd3d977a7101705281e21b0a6b7952720067845b452",
+      "bytes": 13060
+    },
+    "malformed/acknowledgement_with_a_flight.aidc": {
+      "sha256": "c8bafce5755c11527fbdb739e7113cebb99b695dd82442df0770b1bd82d41afa",
+      "bytes": 62
+    },
+    "malformed/amended_field_twice.aidc": {
+      "sha256": "2737375f5e257124ec55cf4180e6ca071dfeab14656b9680ad4e055323e9410c",
+      "bytes": 82
+    },
+    "malformed/checksum_of_another_text.aidc": {
+      "sha256": "8ff24fec7e762f1966c1379a5e64d564db289fe72af16413f51269b2a11037c4",
+      "bytes": 87
+    },
+    "malformed/connection_status_of_three.aidc": {
+      "sha256": "07e46fbf2ea377a997b2440e44abacc0db7dc46332417482aa31128959884d35",
+      "bytes": 78
+    },
+    "malformed/cruise_climb_into_a_block.aidc": {
+      "sha256": "c1cfde4c2dca547a7e3f8bb089b336791e353a249a0a5b13140e51989c8b0d8f",
+      "bytes": 96
+    },
+    "malformed/degrees_with_minutes_on_one_side.aidc": {
+      "sha256": "ecbe2ad2ef5a20a36ec3be223fa5f6c48103e1035408e8136330939dd5733406",
+      "bytes": 91
+    },
+    "malformed/departure_with_a_time.aidc": {
+      "sha256": "e6982eb4dc40d2ab6e3b0c42b4a083a06b17a3b8663afccb4798466a44302403",
+      "bytes": 91
+    },
+    "malformed/destination_before_another_field.aidc": {
+      "sha256": "8ce5d958578c53076e43308d0e127c3e5ba3e1d32f592440fee1193d9f03c93b",
+      "bytes": 87
+    },
+    "malformed/deviation_before_the_mach_number.aidc": {
+      "sha256": "41ba8ea9409d719252866a908c0346ff22e0736d550da843d6fa906e13c5b5a2",
+      "bytes": 98
+    },
+    "malformed/deviation_with_a_leading_zero.aidc": {
+      "sha256": "277a1f819ad3960e4a7d9c862fd60d36aa8587131bf9a3546bfbe4b28d870724",
+      "bytes": 93
+    },
+    "malformed/error_code_with_a_leading_zero.aidc": {
+      "sha256": "33e600d0ad496af99a6e4c9a0c1a540bd631bf644b791b1ca3c4df02798628e1",
+      "bytes": 75
+    },
+    "malformed/estimate_at_minute_sixty.aidc": {
+      "sha256": "ae649e8f310054938089b663dabc31d68b0e807e1905147250f80edc654eb4f4",
+      "bytes": 87
+    },
+    "malformed/estimate_beyond_the_pole.aidc": {
+      "sha256": "e073276527ca3fce73259c642c178f03f141d215c19e016e29634f53555cf352",
+      "bytes": 93
+    },
+    "malformed/estimate_without_a_destination.aidc": {
+      "sha256": "b0d41da7df6e0d514c92de85ae7ffc08d208a59fcd92a5f02b3114b2e9a90258",
+      "bytes": 82
+    },
+    "malformed/field_the_message_does_not_have.aidc": {
+      "sha256": "005227a473b94815a3c06a6731a812617d465db55d95315ab2bef68c8271f04c",
+      "bytes": 81
+    },
+    "malformed/filing_time_of_day_zero.aidc": {
+      "sha256": "ae8c79b0e3cd002ed58ab92ba07c758f7394bb405d438cdb88678cba742ce14f",
+      "bytes": 87
+    },
+    "malformed/heading_of_zero.aidc": {
+      "sha256": "99e4520ac98edc7e211e7ee35c481251473363bd4355605ff7b6fa61848bc0d0",
+      "bytes": 80
+    },
+    "malformed/logon_without_an_application.aidc": {
+      "sha256": "35fb52b5c36e45344ab76ce83c5ed44fa03d9aa8e5ad6167324aa9707e5007fd",
+      "bytes": 104
+    },
+    "malformed/no_closing_parenthesis.aidc": {
+      "sha256": "490d4842d1cf5cac889856fc8cb71492af6ab5e4d6d71c72e8b470b23e1833ad",
+      "bytes": 86
+    },
+    "malformed/no_time_stamp.aidc": {
+      "sha256": "18332063696175a8cd345c83dffbe517488601144f2c5c48d6b02f6311728f9e",
+      "bytes": 72
+    },
+    "malformed/notification_without_a_route.aidc": {
+      "sha256": "0ddf2db84206692539be64b5de003b9042bb5b604f8d57a1f65058dc71d43cc6",
+      "bytes": 96
+    },
+    "malformed/offset_to_both_sides.aidc": {
+      "sha256": "3c3aec1b5dd7323646bbaf1b11da94cc5247b586d1a1e7855fa2bef2878fdf67",
+      "bytes": 92
+    },
+    "malformed/remark_without_its_indicator.aidc": {
+      "sha256": "bb39cdc45cbbdab11ec5640f5a89655b04df0b9d51aca97592d2c7929ffa8751",
+      "bytes": 72
+    },
+    "malformed/route_without_a_speed.aidc": {
+      "sha256": "59cbbc5d5fc1ca1c26d449c52a5989268ff2129e829b4e9df5762b899b362833",
+      "bytes": 92
+    },
+    "malformed/ssr_code_with_an_eight.aidc": {
+      "sha256": "0e42de589da421e1ace4dbca38c726bd3765ca2df4a8565013ff4e041ba98452",
+      "bytes": 93
+    },
+    "malformed/time_stamp_of_month_thirteen.aidc": {
+      "sha256": "a491a5353258a8d6887ae4c6bdc7287845b63c8d63a8269b85aba54364f78479",
+      "bytes": 87
+    },
+    "malformed/track_update_out_of_order.aidc": {
+      "sha256": "3e5e58f434ca8ff37fb160a7202787ab917905af9767b5c4ea801b9923d1ef75",
+      "bytes": 89
+    },
+    "malformed/track_update_with_nothing.aidc": {
+      "sha256": "3fd2aac9c287fcbcb7f4038d467ecf50f594f28905afaba632cbce77ddb75659",
+      "bytes": 72
+    },
+    "malformed/two_messages.aidc": {
+      "sha256": "f200b86fb175c12e7d6a05e6375a9788dd4377ec57213003be388f7f526bbe0d",
+      "bytes": 59
+    },
+    "mis_to_a_function.aidc": {
+      "sha256": "ed2d1b8bcea9badc61d7eb5a63dac923836aa851f76fda1a7464545c3f8d9e95",
+      "bytes": 98
+    },
+    "mis_to_a_function.parsed.json": {
+      "sha256": "1775f2b9e6c562a7ecf60572717b63ab5d0508c70609a1a7faf60cd8f4e3478e",
+      "bytes": 327
+    },
+    "pac_preliminary_activate.aidc": {
+      "sha256": "6c53957f54565fe84be16f488463224be86d4d1e6fae32d3326d5114d397dd62",
+      "bytes": 106
+    },
+    "pac_preliminary_activate.parsed.json": {
+      "sha256": "70859638bd6482dfa5840912f2f253008a5bc9924212819b91303e622ec40483",
+      "bytes": 418
+    },
+    "pcm_profile.aidc": {
+      "sha256": "b2d853d5286735cf3ad1b0f8dfadc62b25b2e97523258951519517cfe030c731",
+      "bytes": 120
+    },
+    "pcm_profile.parsed.json": {
+      "sha256": "6a4a2e75971a843dba58b64d30a02ed04a5e654f9dfe3c5b13ef84b635a51cc1",
+      "bytes": 434
+    },
+    "refusals/PROVENANCE.json": {
+      "sha256": "aacb851d0cda471ddeb72f0aad9ed8d267ed40bafcb0e30cb1b39049e1a607fd",
+      "bytes": 2324
+    },
+    "refusals/doc_4444_message.aidc": {
+      "sha256": "7c40426364fcce2815ebbcd4d4bb48342522106c6b5a9d7bad81bb861fe323b1",
+      "bytes": 76
+    },
+    "refusals/envelope_of_a_fixed_network.aidc": {
+      "sha256": "392b313114a6f83aea06cdf54866e2d8a4f4cc9f7492ec0c1b3248f1c5fae1fc",
+      "bytes": 105
+    },
+    "refusals/message_number_in_the_text.aidc": {
+      "sha256": "9ae6c29534d609766dc14f75c36615f617301134a88fbb76ae7b4dca3b1447d6",
+      "bytes": 99
+    },
+    "refusals/optional_data_field_1.aidc": {
+      "sha256": "104f6e070bd71d2affe437b2c8e648b9e4791a658487c47724385e542b5d648c",
+      "bytes": 92
+    },
+    "refusals/text_without_a_header.aidc": {
+      "sha256": "148d7eab289bdb473501b95c9ece0bf2aeb13e36c76923445e8a3a33060681a9",
+      "bytes": 39
+    },
+    "rej_rejection.aidc": {
+      "sha256": "a9759b6eed801939105951075626865485e2d97838405fcdcc107e31f4315986",
+      "bytes": 85
+    },
+    "rej_rejection.parsed.json": {
+      "sha256": "f3b80320e023a6d6b1537445481ade36345de2267c3fd8a82a5c94dc6821f66d",
+      "bytes": 319
+    },
+    "toc_transfer.aidc": {
+      "sha256": "2c9835468337e093cf1e01ff82f2d55bff364fb6e8fd8be6c301c016ae0f00a9",
+      "bytes": 78
+    },
+    "toc_transfer.parsed.json": {
+      "sha256": "017a29685d2b88ee729cf74a88d0499f62ccb9cc9d47ed38df0a86aff46fcc55",
+      "bytes": 300
+    },
+    "tru_cancelled.aidc": {
+      "sha256": "88199105120fa7a50e2930f79189f6deb08fa6adbf1739b89dc574268b156478",
+      "bytes": 90
+    },
+    "tru_cancelled.parsed.json": {
+      "sha256": "9ce2f3c43e917839ae2f46efcbccefaccb883df9c94b51cec0a6e44de060c156",
+      "bytes": 339
+    },
+    "tru_track_update.aidc": {
+      "sha256": "457761174e0217e202aa5e403ed81899577ae05c7e528e440107b427dc291993",
+      "bytes": 157
+    },
+    "tru_track_update.parsed.json": {
+      "sha256": "7683db3610c4bb738e969e5f3b9ee2a7c4c673abe843e1d8ce06b4319832f21e",
+      "bytes": 473
+    }
+  },
+  "file_count": 81
+}

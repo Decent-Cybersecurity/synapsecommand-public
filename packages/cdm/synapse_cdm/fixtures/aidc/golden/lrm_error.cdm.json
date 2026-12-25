@@ -1,0 +1,81 @@
+[
+  {
+    "event_id": "8cbfd5ef-90a3-5bee-abbc-ca8ad0e3f048",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T07:44:15.000Z",
+    "oes": null,
+    "payload": {
+      "aidc": {
+        "contract": "aidc-message/1",
+        "crc": "F036",
+        "error": {
+          "error_code": "17",
+          "error_text": "SYNTHETIC ERROR TEXT WITH A / IN IT",
+          "field_number": "16"
+        },
+        "filing_time": "280744",
+        "message_id": "000104",
+        "message_name": "Logical Rejection Message",
+        "message_type": "LRM",
+        "originator": "XZZVZQZX",
+        "referenced_message": {
+          "location": "XZZU",
+          "message_id": "000005"
+        },
+        "role": "answer",
+        "time_stamp": "2026-12-28T07:44:15.000Z"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "fields": {
+          "18": "RMK/17/16/SYNTHETIC ERROR TEXT WITH A / IN IT",
+          "3": "LRM"
+        },
+        "header": {
+          "crc": "F036",
+          "filing_time": "280744",
+          "message_id": "000104",
+          "originator": "XZZVZQZX",
+          "reference": "XZZU000005",
+          "time_stamp": "261228074415"
+        },
+        "text": "(LRM-RMK/17/16/SYNTHETIC ERROR TEXT WITH A / IN IT)"
+      },
+      "namespace": "AIDC (ATS Interfacility Data Communications)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "aidc",
+      "adapter_version": "1.0.0",
+      "format_name": "AIDC (ATS Interfacility Data Communications)",
+      "format_version": "Pan Regional (NAT and APAC) ICD for AIDC, Version 1.0, September 2014",
+      "observed_at": "2026-12-28T07:44:15.000Z",
+      "original_id": "XZZVZQZX#000104",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIDC",
+      "transformations": [
+        "identity: the originator, the message identification number and the time stamp; the call sign is data",
+        "observed_at is the time stamp of the header, the time the sending system released the message",
+        "a two-digit year is read as 20YY: the document states no century and dates from 2014"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZVZQZX#000104@2026-12-28T07:44:15.000Z",
+        "system": "AIDC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

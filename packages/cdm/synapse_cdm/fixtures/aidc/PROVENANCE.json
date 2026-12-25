@@ -1,0 +1,402 @@
+{
+  "schema_id": "synapse.fixture-provenance/v1",
+  "directory": "aidc",
+  "fixtures": [
+    {
+      "file": "abi_block_level.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "abi_block_level.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "abi_notification.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "abi_notification.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "acp_acceptance.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "acp_acceptance.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "ads_no_more.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "ads_no_more.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "ads_report.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "ads_report.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "cdn_new_destination.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "cdn_new_destination.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "cdn_new_level.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "cdn_new_level.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "cpl_current_flight_plan.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "cpl_current_flight_plan.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "emg_emergency.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "emg_emergency.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "est_estimate.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "est_estimate.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "fan_logon.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "fan_logon.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "fcn_connected.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "fcn_connected.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "lam_acknowledgement.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "lam_acknowledgement.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "lrm_error.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "lrm_error.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "mac_diverted.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "mac_diverted.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "mis_to_a_function.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "mis_to_a_function.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "pac_preliminary_activate.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "pac_preliminary_activate.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "pcm_profile.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "pcm_profile.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "rej_rejection.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "rej_rejection.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "toc_transfer.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "toc_transfer.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "tru_cancelled.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "tru_cancelled.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "tru_track_update.aidc",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    },
+    {
+      "file": "tru_track_update.parsed.json",
+      "synthetic": true,
+      "classification": "PUBLIC",
+      "operational_data": false,
+      "personal_data": false,
+      "origin": "Written by spec/build_fixtures.py from the literals in that script, to the pinned PAN ICD for AIDC, Version 1.0. No published example, no real flight, aircraft, unit, aerodrome or route is copied.",
+      "standard_ref": "aidc/spec/aidc_pin.json"
+    }
+  ]
+}

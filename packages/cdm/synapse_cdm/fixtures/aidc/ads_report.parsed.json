@@ -1,0 +1,17 @@
+{
+  "header": {
+    "filing_time": "280716",
+    "originator": "XZZUZQZX",
+    "message_id": "000016",
+    "time_stamp": "261228071615",
+    "crc": "54FF"
+  },
+  "text": "(ADS-EXRCS53/A2345-XZZA-XZZB\n-ADS/.00-0000530300000000000000)",
+  "fields": {
+    "3": "ADS",
+    "7": "EXRCS53/A2345",
+    "13": "XZZA",
+    "16": "XZZB",
+    "text": "ADS/.00-0000530300000000000000"
+  }
+}

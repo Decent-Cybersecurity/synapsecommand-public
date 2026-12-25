@@ -1,0 +1,19 @@
+{
+  "header": {
+    "filing_time": "280707",
+    "originator": "XZZUZQZX",
+    "message_id": "000007",
+    "time_stamp": "261228070715",
+    "crc": "21A3"
+  },
+  "text": "(CDN-EXRCS53/A2345-XZZA-XZZB-14/XZZAB/0843F390F370C/EM082)",
+  "fields": {
+    "3": "CDN",
+    "7": "EXRCS53/A2345",
+    "13": "XZZA",
+    "16": "XZZB",
+    "amendment": {
+      "14": "XZZAB/0843F390F370C/EM082"
+    }
+  }
+}

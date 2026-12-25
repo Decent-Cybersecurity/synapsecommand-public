@@ -2,7 +2,7 @@
 title: Parser safety
 sidebar_label: Parser safety
 sidebar_position: 2
-description: The five bounds and where they live, the rules an adapter MUST follow for XML, JSON, archives and SQLite, and the audit of every parser call in the forty-eight shipped adapters.
+description: The five bounds and where they live, the rules an adapter MUST follow for XML, JSON, archives and SQLite, and the audit of every parser call in the forty-nine shipped adapters.
 ---
 
 # Parser safety
@@ -10,7 +10,7 @@ description: The five bounds and where they live, the rules an adapter MUST foll
 Every adapter in this repository is handed bytes somebody else produced. This page is the policy
 those parsers are held to. It is written for the formats **Part 2** brings — AIXM and KML (XML),
 KMZ (a zip), GeoPackage (a zip and a SQLite database) — because those are the ones where a
-parser's default behaviour is dangerous, and it is enforced today on the forty-eight adapters that
+parser's default behaviour is dangerous, and it is enforced today on the forty-nine adapters that
 ship — since 2026-09-20/21 that roster includes the Part 2 formats it was written for: AIXM 5.1.1
 and 5.2 and C2SIM (XML), GeoPackage (a SQLite database) and GeoJSON.
 
@@ -39,7 +39,7 @@ hardened against a figure the report does not print.
 > `enforced_at` point, and the `test` that proves the refusal.
 
 > A bound **MUST NOT** be described as the format's normative maximum unless the specification
-> actually says so. Thirty-six of the forty-eight adapters declare an implementation cap and say so in
+> actually says so. Thirty-seven of the forty-nine adapters declare an implementation cap and say so in
 > the enum and in the prose; the twelve ASTERIX categories declare the normative `LEN` field.
 
 Which bound runs before which allocation — size before the depth scan, the depth scan before
@@ -51,7 +51,7 @@ worker and the hosting application each add on top is the subject of
 
 ### What is enforced today
 
-`max_input_bytes` is declared and enforced on **all forty-eight**. `max_depth` is declared and
+`max_input_bytes` is declared and enforced on **all forty-nine**. `max_depth` is declared and
 enforced on the **five XML readers** — `tak` and `stanag4676` since 2026-09-16, and `c2sim`,
 `aixm511` and `aixm52` since 2026-09-21, the last three inside expat's start-element handler
 through `secure_xml` — on the **five that decode JSON** — `adsb`, `ais`, `legion` and `pntmap`
@@ -82,8 +82,8 @@ decodes anything; 96 is eight times the deepest JSON document shipped beside the
 rounded up, because a record's graph attribute `value` and a stream's `replay_capabilities` are
 open JSON), and on `iwxxm` (since 2026-12-24: 128, inside
 expat's start-element handler through `secure_xml` on a document's octets, and the base class on a
-parsed twin), on `fixm` (since 2026-12-25: 64, in the same two places), on `aixm45` (since 2026-12-25: 32, in the same two places), on `adexp` (since 2026-12-25: 16, the base class on the parsed twin; the text recurses only as deep as the field tables, 10), and on
-`oldi` (since 2026-12-25: 16, the base class on the parsed twin; the text recurses only as deep as the ADEXP field tables, 10).
+parsed twin), on `fixm` (since 2026-12-25: 64, in the same two places), on `aixm45` (since 2026-12-25: 32, in the same two places), on `adexp` (since 2026-12-25: 16, the base class on the parsed twin; the text recurses only as deep as the field tables, 10), on `oldi` (since 2026-12-25: 16, the base class on the parsed twin; the text recurses only as deep as the ADEXP field tables, 10), and on
+`aidc` (since 2026-12-25: 8, the base class on the parsed twin; the text has no nesting).
 `max_objects` is declared and enforced on the five of the adapter expansion (`geojson`,
 `geopackage`, `c2sim`, `aixm511`, `aixm52`), on `tacticalapi` (since 2026-10-06) and on `nexrad2`
 (since 2026-10-15: 33, Table XVII-A's 32 elevation numbers and the site, held by refusing an
@@ -98,8 +98,9 @@ on `iwxxm` (since 2026-12-24: 20 000, the groups and reports counted on the pars
 drawn; the schema admits each group once), on
 `aixm45` (since 2026-12-25: 40 000, twice the 20 000
 feature elements a document may hold, because a border makes one Entity and at most one PlanObject), on
-`adexp` (since 2026-12-25: 2, one Event and one PlanObject, because a second route point list is refused), and on
-`oldi` (since 2026-12-25: 1, one Event),
+`adexp` (since 2026-12-25: 2, one Event and one PlanObject, because a second route point list is refused), on
+`oldi` (since 2026-12-25: 1, one Event), and on
+`aidc` (since 2026-12-25: 1, one Event),
 each before the objects it bounds are built, and declared absent with a reason on
 the other thirty-one.
 `max_decompressed_bytes` is declared and enforced on `readsb_trace` (since 2026-10-15: 64 MiB,
@@ -114,8 +115,8 @@ decoded size compared with the bound before an octet is decompressed and LZW, De
 each held to exactly the block's size) and on `iem_n0q` (since 2026-10-17: 80 MiB, above the 65,885,400
 octets of rows the product's 12200 x 5400 grid inflates to; IHDR is held to that grid before an octet
 is inflated, and the image data is inflated into a buffer of exactly its rows, the first octet past
-them refused) and declared absent with a reason on the other forty-three.
-`max_parse_seconds` is declared absent with a reason on all forty-eight, and `max_depth` on the other sixteen; none of those absences is
+them refused) and declared absent with a reason on the other forty-four.
+`max_parse_seconds` is declared absent with a reason on all forty-nine, and `max_depth` on the other sixteen; none of those absences is
 enforced, and no page here says otherwise.
 
 Enforcement of `max_input_bytes` is in the base class, at class-definition time:
@@ -169,7 +170,7 @@ nested one thousand deep, so check **H** records the refusal on every run.
 > same number — `stanag4676`'s included, although that reader never descends past what the class
 > model names.
 
-### The forty-eight declarations
+### The forty-nine declarations
 
 | adapter | `max_input_bytes` | kind | where the figure comes from |
 |---|---|---|---|
@@ -221,6 +222,7 @@ nested one thousand deep, so check **H** records the refusal on every run.
 | `aixm45` | 16 777 216 | implementation cap | XML, one AIXM 4.5 document; AIXM 4.5 states no maximum document size, and this is the figure of `aixm511` (`aixm45.MAX_INPUT_BYTES`, 2026-12-25) |
 | `adexp` | 1 048 576 | implementation cap | text, one ADEXP message; the edition states no maximum message size, and its own flight plan with 21 route points is about 2 KB (`adexp_codec.MAX_INPUT_BYTES`, 2026-12-25) |
 | `oldi` | 1 048 576 | implementation cap | text, one OLDI message; the edition states no maximum message size, and its longest example is under 2 KB (`adexp_codec.MAX_INPUT_BYTES`, 2026-12-25) |
+| `aidc` | 65 536 | implementation cap | text, one AIDC message with its header; the document states no maximum message size, and its longest example is under 1 KB (`aidc.MAX_INPUT_BYTES`, 2026-12-25) |
 
 ## 2. XML
 
@@ -464,7 +466,7 @@ Linux-only and is refused where it cannot be enforced — `docs/docs/security/de
 no adapter declared a bound to check; it is now in the required set for every adapter in the
 sweep, which is what would notice a bound being quietly removed from a manifest.
 
-## 7. The audit: every parser call in the forty-eight
+## 7. The audit: every parser call in the forty-nine
 
 Taken with
 `grep -rn "ET.fromstring\|xml\.\|zipfile\|sqlite3\|gzip\|zlib\|json.loads" packages/cdm/synapse_cdm/adapters/`.
@@ -505,6 +507,7 @@ Line numbers are as at round P5 and move; the grep is the durable form.
 | `aixm45` | `secure_xml.parse` → `pyexpat` (`aixm45.py`, `twin_of`) | the octets of one AIXM 4.5 document | **yes** — 16 MiB in the base class before the module runs and again by `secure_xml` before a parser exists; `max_depth` 32 and 500 000 elements in expat's StartElementHandler, on the element that crosses the bound; a DOCTYPE, an entity, an external reference and XInclude refused in the handlers; no schema is fetched; a parsed twin is held to the same depth by the base class and to text leaves as it is read; `max_objects` 40 000, held by refusing the feature after the 20 000th before any object is built |
 | `adexp` | `re.Pattern.match` at one place at a time (`adexp_codec.py`, `_Parser`) | the text of one ADEXP message | **yes** — 1 MiB in the base class before the module runs and again in `decoded`; IA-5 graphics, space, CR and LF only; 50 000 fields; each field is matched once at its own hyphen, so the walk is linear; the recursion follows the field tables of the standard, which admit no field inside itself; an unknown field is kept as text and not read; a parsed twin is held to `max_depth` 16 by the base class and is accepted only when its own text parses back to it |
 | `oldi` | the ADEXP reader (`adexp_codec.py`, `_Parser`) | the text of one OLDI message | **yes** — the bounds of the `adexp` row above: 1 MiB, IA-5 graphics, space, CR and LF only, 50 000 fields, and a recursion that follows the field tables; the four fields OLDI adds are basic fields; a parsed twin is held to `max_depth` 16 by the base class and is accepted only when its own text parses back to it |
+| `aidc` | `re.fullmatch` and `str.split` over one line of text (`aidc.py`, `_HEADER` and `_fields`) | the text of one AIDC message | **yes** — 64 KiB in the base class before the module runs and again in `_decoded`; IA-5 graphics, space, CR and LF only; the header pattern is anchored and its parts have fixed lengths; the text is split at most as often as its message type has fields, and nothing recurses; the checksum is a table-free loop over the bounded text; a parsed twin is held to `max_depth` 8 by the base class and is accepted only when its own text gives it |
 | the rest of the roster | none | — | the ASTERIX, GMTI and KLV families decode octets with their own codecs and call no general-purpose parser |
 | all fourteen | `zipfile`, `sqlite3`, `gzip`, `zlib` | — | **no hit anywhere** — a reading from before 2026-09-20; `sqlite3` now hits in `geopackage` and its row is above |
 

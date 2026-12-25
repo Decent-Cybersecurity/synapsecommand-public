@@ -1,0 +1,17 @@
+{
+  "header": {
+    "filing_time": "280711",
+    "originator": "XZZUZQZX",
+    "message_id": "000011",
+    "time_stamp": "261228071115",
+    "crc": "5724"
+  },
+  "text": "(TRU-EXRCS53/A2345-XZZA-XZZB-SPD/0 OTD/0)",
+  "fields": {
+    "3": "TRU",
+    "7": "EXRCS53/A2345",
+    "13": "XZZA",
+    "16": "XZZB",
+    "text": "SPD/0 OTD/0"
+  }
+}

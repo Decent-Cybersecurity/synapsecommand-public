@@ -1,0 +1,82 @@
+[
+  {
+    "event_id": "ccac183c-a9a8-533c-84f3-e3316da62afa",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-12-28T07:13:15.000Z",
+    "oes": null,
+    "payload": {
+      "aidc": {
+        "addressees": [
+          "XZZVZQZX"
+        ],
+        "aircraft_identification": "EXRCS56",
+        "contract": "aidc-message/1",
+        "crc": "70EC",
+        "filing_time": "280713",
+        "message_id": "000013",
+        "message_name": "Emergency",
+        "message_type": "EMG",
+        "originator": "XZZUZQZX",
+        "priority": "SS",
+        "remark": "SYNTHETIC EXERCISE - NOT AN EMERGENCY",
+        "role": "information",
+        "time_stamp": "2026-12-28T07:13:15.000Z"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [],
+    "residual": {
+      "data": {
+        "fields": {
+          "18": "RMK/SYNTHETIC EXERCISE - NOT AN EMERGENCY",
+          "3": "EMG",
+          "7": "EXRCS56"
+        },
+        "header": {
+          "addressees": [
+            "XZZVZQZX"
+          ],
+          "crc": "70EC",
+          "filing_time": "280713",
+          "message_id": "000013",
+          "originator": "XZZUZQZX",
+          "priority": "SS",
+          "time_stamp": "261228071315"
+        },
+        "text": "(EMG-EXRCS56-RMK/SYNTHETIC EXERCISE - NOT AN EMERGENCY)"
+      },
+      "namespace": "AIDC (ATS Interfacility Data Communications)"
+    },
+    "schema_version": "3.2.0",
+    "severity": "WARNING",
+    "source": {
+      "adapter": "aidc",
+      "adapter_version": "1.0.0",
+      "format_name": "AIDC (ATS Interfacility Data Communications)",
+      "format_version": "Pan Regional (NAT and APAC) ICD for AIDC, Version 1.0, September 2014",
+      "observed_at": "2026-12-28T07:13:15.000Z",
+      "original_id": "XZZUZQZX#000013",
+      "record_index": null,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "AIDC",
+      "transformations": [
+        "identity: the originator, the message identification number and the time stamp; the call sign is data",
+        "observed_at is the time stamp of the header, the time the sending system released the message",
+        "a two-digit year is read as 20YY: the document states no century and dates from 2014"
+      ]
+    },
+    "source_ids": [
+      {
+        "external_id": "XZZUZQZX#000013@2026-12-28T07:13:15.000Z",
+        "system": "AIDC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

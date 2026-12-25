@@ -1,0 +1,20 @@
+{
+  "adapter": "aidc",
+  "license_class_supported_by_these_readings": "PUBLIC_GOVERNMENT",
+  "mapping_rule_applied": "The mapping rule the ais terms record quotes (fixtures/ais/spec/ais_terms.json): a standard or data service that a public body offers the public free of charge -> PUBLIC_GOVERNMENT; an open licence released by its author -> OPEN. Applied: a United Nations agency offers the document on its public site with no account. It states no licence, so the class is not OPEN.",
+  "not_committed": "This record is a reading of the publisher's page and document, not a pin and not legal advice. No page, table or example of the document is redistributed with this package. The adapter's code and the fixtures were written from what the document defines.",
+  "read_at": "2026-12-25",
+  "standards": [
+    {
+      "fetched_at": "2026-12-25",
+      "http_status": 200,
+      "publisher": "International Civil Aviation Organization (ICAO)",
+      "availability": "free_public_download",
+      "identifier": "PAN AIDC ICD Version 1.0",
+      "name": "Pan Regional (NAT and APAC) Interface Control Document for ATS Interfacility Data Communications, Version 1.0",
+      "page_url": "https://www.icao.int/APAC/apac-electronic-documents",
+      "summary": "No sign-in and no click-through. Page ii names the ICAO regional sites as the places where the document is available. The document holds no statement of terms.",
+      "notes": "Held outside the repository; its digest is in aidc_pin.json. The general terms page of the site answered an automated request with HTTP 403 and is not claimed as read."
+    }
+  ]
+}

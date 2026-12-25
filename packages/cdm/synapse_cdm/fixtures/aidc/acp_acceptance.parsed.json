@@ -1,0 +1,17 @@
+{
+  "header": {
+    "filing_time": "280708",
+    "originator": "XZZUZQZX",
+    "message_id": "000008",
+    "reference": "XZZV000007",
+    "time_stamp": "261228070815",
+    "crc": "BADB"
+  },
+  "text": "(ACP-EXRCS53/A2345-XZZA-XZZB)",
+  "fields": {
+    "3": "ACP",
+    "7": "EXRCS53/A2345",
+    "13": "XZZA",
+    "16": "XZZB"
+  }
+}

@@ -1,0 +1,174 @@
+{
+  "adapter": {
+    "adapter_version": "1.0.0",
+    "binding": "standard-encoding",
+    "capabilities": {
+      "directions_exercised": [
+        "ingest"
+      ],
+      "limits": {
+        "absent_because": {
+          "max_decompressed_bytes": "this adapter inflates nothing",
+          "max_parse_seconds": "no wall-clock bound is enforced by this adapter; the conformance suite's parser worker kills a decode that overruns its deadline, and the byte bound makes every walk linear in a bounded input"
+        },
+        "declared_because": {
+          "max_depth": {
+            "enforced_at": "a parsed twin (a dict) is held to it by the base class's `enforce_depth_bound` before `to_cdm` runs; the text has no nesting",
+            "kind": "implementation_cap",
+            "source": "The deepest twin nests 3 containers (`fields.amendment`), and 8 (`aidc.MAX_DEPTH`) leaves room above it. This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_aidc_adapter.py::test_a_twin_past_the_depth_bound_is_refused"
+          },
+          "max_input_bytes": {
+            "enforced_at": "`Adapter.__init_subclass__` wraps this class's own `to_cdm` with `enforce_input_bound` at class-definition time, and `aidc._decoded` reads the same bound off the text",
+            "kind": "implementation_cap",
+            "source": "The document states no maximum message size, and its longest example is under 1 KB. 64 KiB (`aidc.MAX_INPUT_BYTES`) is over sixty times that. This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_input_bounds.py::test_every_adapter_refuses_one_octet_over_its_declared_bound"
+          },
+          "max_objects": {
+            "enforced_at": "`AidcAdapter.to_cdm` builds one Event and nothing else",
+            "kind": "implementation_cap",
+            "source": "One message is one Event. This is an IMPLEMENTATION CAP chosen on 2026-12-25 and is NOT the format's normative maximum.",
+            "test": "tests/test_cdm_aidc_adapter.py::test_every_message_is_one_event"
+          }
+        },
+        "max_decompressed_bytes": null,
+        "max_depth": 8,
+        "max_input_bytes": 65536,
+        "max_objects": 1,
+        "max_parse_seconds": null
+      },
+      "message_types": [
+        "CPL: one PLAN_INJECT Event",
+        "ABI, EST, PAC, MAC, CDN, ACP, REJ, PCM, PCA, TRU, TOC, AOC, EMG, MIS, LAM, LRM, ASM, FAN, FCN, ADS: one STATUS_CHANGE Event, a WARNING for EMG"
+      ],
+      "unknown_fields": "preserved",
+      "unknown_fields_basis": "a text has no unknown field: its parts are the fields of its message type, and any other part is refused. A key a parsed twin holds that this adapter does not know is kept in the Event's structured residual and never read",
+      "wire": true
+    },
+    "claim_external_system": null,
+    "claim_status": "VERIFIED",
+    "constituents": [],
+    "direction": "ingest",
+    "evidence": {
+      "available": false
+    },
+    "format": {
+      "name": "AIDC (ATS Interfacility Data Communications)",
+      "version": "Pan Regional (NAT and APAC) ICD for AIDC, Version 1.0, September 2014"
+    },
+    "id": "aidc",
+    "license_class": "PUBLIC_GOVERNMENT",
+    "limitations": [
+      {
+        "id": "one-document",
+        "notes": null,
+        "severity": null,
+        "summary": "the PAN ICD Version 1.0 is read; the regional documents before it and what a bilateral agreement changes are not",
+        "unsupported_paths": []
+      },
+      {
+        "id": "doc-4444-fields-are-text",
+        "notes": null,
+        "severity": null,
+        "summary": "Fields 8, 9, 10, 15c and 18 are carried as text and not checked: their inner syntax is defined in ICAO Doc 4444, which is not pinned here",
+        "unsupported_paths": []
+      },
+      {
+        "id": "header-required",
+        "notes": null,
+        "severity": null,
+        "summary": "a text without its header is refused, because only the header states the sender, the number, the time and the checksum",
+        "unsupported_paths": []
+      },
+      {
+        "id": "envelope-not-read",
+        "notes": null,
+        "severity": null,
+        "summary": "the control characters and the transmission line that a fixed network puts around a message are refused, and so is optional data field 1",
+        "unsupported_paths": []
+      },
+      {
+        "id": "two-digit-years",
+        "notes": null,
+        "severity": null,
+        "summary": "the year of the time stamp is read as 20YY, and a time in a message stays hours and minutes: no date is supplied",
+        "unsupported_paths": []
+      },
+      {
+        "id": "no-flight-identifier",
+        "notes": null,
+        "severity": null,
+        "summary": "a message has no identifier for the flight, so the Events about one flight share only the call sign and the message references they state",
+        "unsupported_paths": []
+      },
+      {
+        "id": "messages-not-merged",
+        "notes": null,
+        "severity": null,
+        "summary": "each message is translated alone: no dialogue is held, and nothing says whether a proposal was accepted but the answer itself",
+        "unsupported_paths": []
+      },
+      {
+        "id": "retransmissions-repeat",
+        "notes": null,
+        "severity": null,
+        "summary": "a message sent again keeps its number, so it is the same Event only when it also keeps its time stamp",
+        "unsupported_paths": []
+      },
+      {
+        "id": "no-plan-object",
+        "notes": null,
+        "severity": null,
+        "summary": "no PlanObject is made, not even for a CPL: its route is text, and no message identifies the flight whose route it would replace",
+        "unsupported_paths": []
+      },
+      {
+        "id": "no-aircraft-entity",
+        "notes": null,
+        "severity": null,
+        "summary": "no Entity is made and no Event has a geometry: an estimate is no observation, and a FAN position is one the sending unit determined",
+        "unsupported_paths": []
+      },
+      {
+        "id": "ads-c-report-not-decoded",
+        "notes": null,
+        "severity": null,
+        "summary": "the encoded ADS-C report of an ADS message is carried in the residual only",
+        "unsupported_paths": []
+      },
+      {
+        "id": "synthetic-fixtures-only",
+        "notes": null,
+        "severity": null,
+        "summary": "every fixture is synthetic, written from the pinned document",
+        "unsupported_paths": []
+      },
+      {
+        "id": "evidence-availability",
+        "notes": null,
+        "severity": null,
+        "summary": "the evidence record for this adapter is not in the distribution: the release pipeline generates it and attaches it to the GitHub Release of each version. `evidence.available` is false until a published distribution carries this adapter",
+        "unsupported_paths": []
+      }
+    ],
+    "limitations_empty_reason": null,
+    "maturity": {
+      "basis": "L3 PROVENANCE VERIFIED, from evidence that runs today: `python -m synapse_cdm.harness --adapter aidc` reports translate, schema, provenance, lossless (basis: ledger, MAPPINGS declared, no LOST leaf) and golden PASS on every fixture. Every fixture is synthetic, and the document has no machine-readable form to validate one against. L4 is NOT declared: the adapter is ingest-only, so the roundtrip check is inapplicable rather than passed.",
+      "external_exercise": null,
+      "level": "L3"
+    },
+    "name": "AIDC message translator",
+    "payload_adapter": null,
+    "profiles": [],
+    "residual": "structured"
+  },
+  "api": {
+    "version": "3"
+  },
+  "cdm": {
+    "schema_version": "3.2.0",
+    "supported": "3.x"
+  },
+  "manifest_schema_version": "2.1.0",
+  "schema_id": "synapse.adapter-manifest/v1"
+}

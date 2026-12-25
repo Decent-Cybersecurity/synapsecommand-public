@@ -1,0 +1,19 @@
+{
+  "header": {
+    "filing_time": "280706",
+    "originator": "XZZUZQZX",
+    "message_id": "000006",
+    "time_stamp": "261228070615",
+    "crc": "F277"
+  },
+  "text": "(MAC-EXRCS54/A3456-XZZA-XZZB-18/RMK/DIVERTED TO XZZC)",
+  "fields": {
+    "3": "MAC",
+    "7": "EXRCS54/A3456",
+    "13": "XZZA",
+    "16": "XZZB",
+    "amendment": {
+      "18": "RMK/DIVERTED TO XZZC"
+    }
+  }
+}
