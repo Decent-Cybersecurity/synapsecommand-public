@@ -26,6 +26,9 @@ from __future__ import annotations
 
 import json
 import pathlib
+import re
+import shutil
+import tomllib
 
 import pytest
 
@@ -91,6 +94,13 @@ def test_every_one_of_the_ten_fields_appears_in_the_rendered_document(notes, swe
     text = render(notes, sweep).lower()
     for field in release_notes.SECTION_52:
         assert field.lower() in text, f"§52 requires `{field}` and the rendered notes have no such"
+    # Tightened 2026-12-25: a field named in passing is not a section. The five axes are rows of
+    # the first table and the other five are headings of their own, each once and in §52's order.
+    axes, sections = release_notes.SECTION_52[:5], release_notes.SECTION_52[5:]
+    assert all(f"\n| {axis.lower()} | `" in text for axis in axes)
+    places = [text.index(f"\n## {name}\n") for name in sections]
+    assert places == sorted(places)
+    assert all(text.count(f"\n## {name}\n") == 1 for name in sections)
 
 
 def test_the_five_version_axes_are_the_constants_and_not_copies(notes, sweep):
@@ -249,6 +259,199 @@ def test_a_structured_limitation_renders_as_its_summary_and_never_as_a_dict(tmp_
         for text in entry["limitations"]:
             assert "{'" not in text, (entry["id"], text[:80])
     assert "{'id'" not in render(notes, sweep)
+
+
+# ------------------------------------------- the limitations are counted and linked, and in reach
+#
+# CONTRACT CHANGE, 2026-12-25. Until this date the body repeated every limitation of every manifest
+# in full. No test required it: the two above read `known_limitations`, and the ten-field test looks
+# for the field's name. It was the behaviour of every body published, though, so what replaces it is
+# held here more tightly than it ever was. The body must name every shipped adapter that states a
+# limitation, give the exact count, and link a file that exists at that path in this tree and
+# carries every text whole; the page it links for all of them must carry every text too.
+
+def _limitations_section(text: str) -> str:
+    start = text.index("\n## Known limitations\n")
+    return text[start:text.index("\n## ", start + 4)]
+
+
+_ROW = re.compile(r"^\| `(?P<id>[^`]+)` \| (?P<count>\d+) \| "
+                  r"\[`(?P<label>[^`]+)`\]\((?P<url>[^)]+)\) \|$", re.MULTILINE)
+
+
+def _source_url() -> str:
+    """The repository, as the distribution's own metadata names it."""
+    project = tomllib.loads((REPO / "packages" / "cdm" / "pyproject.toml").read_text("utf-8"))
+    return project["project"]["urls"]["Source"]
+
+
+def test_every_adapters_limitations_are_counted_and_linked_at_the_releases_own_tag(notes, sweep):
+    """Every shipped manifest, its exact count, and a link to the file that holds the full text."""
+    section = _limitations_section(render(notes, sweep))
+    rows = {m["id"]: m for m in _ROW.finditer(section)}
+    stated = {}
+    for path in sorted(MANIFESTS.glob("*.json")):
+        adapter = json.loads(path.read_text(encoding="utf-8"))["adapter"]
+        if adapter.get("limitations"):
+            stated[adapter["id"]] = len(adapter["limitations"])
+    assert stated and {name: int(m["count"]) for name, m in rows.items()} == stated
+    prefix = f"{_source_url()}/blob/v{DECLARED}/"
+    for name, row in rows.items():
+        assert row["url"].startswith(prefix), (
+            f"{name} is linked at {row['url']}, which is not this release's tag; a link to a branch "
+            "shows a reader whatever the file says later")
+        relative = row["url"].removeprefix(prefix)
+        assert relative == row["label"] and (REPO / relative).is_file(), (
+            f"{name}'s link names {relative}, which this tree does not hold, so it would be a 404")
+        linked = json.loads((REPO / relative).read_text(encoding="utf-8"))["adapter"]
+        assert linked["id"] == name and len(linked["limitations"]) == int(row["count"])
+    assert f"{sum(stated.values())} limitations are stated, by {len(stated)} of the " in section
+
+
+def test_the_body_says_where_the_full_text_is_and_that_page_carries_all_of_it(notes, sweep):
+    """The one-page link is a claim that every text is on it, so every text is looked for."""
+    section = _limitations_section(render(notes, sweep))
+    assert "Their text is not repeated here" in section and "source archives" in section
+    page = "docs/docs/cdm/support-matrix.mdx"
+    assert f"({_source_url()}/blob/v{DECLARED}/{page})" in section
+    text = (REPO / page).read_text(encoding="utf-8")
+    for mark, plain in (("&lt;", "<"), ("&gt;", ">"), ("&#123;", "{"), ("&#125;", "}"),
+                        ("\\|", "|"), ("&amp;", "&")):
+        text = text.replace(mark, plain)
+    flat = " ".join(text.split())
+    for entry in release_notes.known_limitations(MANIFESTS):
+        for limitation in entry["limitations"]:
+            assert " ".join(limitation.split()) in flat, (
+                f"{entry['id']}'s limitation is not on {page}, which the notes say carries every "
+                f"one of them: {limitation[:90]}")
+
+
+def test_a_document_no_manifest_carries_is_still_quoted_in_full(tmp_path, notes, sweep):
+    """§57's extra document has no home at the tag to link, so nothing about it changed."""
+    extra = tmp_path / "BLOCKERS.md"
+    extra.write_text("Nothing here has met a partner system.\n", encoding="utf-8")
+    section = _limitations_section(render(notes, sweep, limitations_extra=extra))
+    assert "**`BLOCKERS.md`**\n\n* Nothing here has met a partner system.\n" in section
+    assert "`BLOCKERS.md` |" not in section, "the extra document is linked as if it were a manifest"
+
+
+# ------------------------------------------------------------------------- the length of the body
+#
+# GitHub refuses a Release body over 125,000 characters, and it does so AFTER the index has taken
+# the files: 3.9.0's Release was refused at 133,865 and made by hand. Until 2026-12-25 nothing in
+# this repository measured the body. These run in the suite, which is condition 1 of the gate job,
+# so a body that outgrows its budget stops a release before anything is uploaded.
+
+#: The budget, in characters. Under half of GitHub's figure, so that a roster can double and a long
+#: `RELEASE_NOTES.md` can be written without anybody looking at the limit during a release.
+BODY_BUDGET = 60_000
+
+#: What one more adapter may add: a row in each of the three tables.
+PER_ADAPTER_BUDGET = 400
+
+
+def _full_sweep(manifests: pathlib.Path) -> dict:
+    """A sweep that covers every manifest and every check the suite declares, as `--all` writes."""
+    from synapse_cdm import suite
+    return {path.stem: {"adapter": {"id": path.stem}, "result": "NONCONFORMANT",
+                        "maturity_eligible": "L5",
+                        "checks": {check.letter: {"verdict": "PASS"} for check in suite.CHECKS}}
+            for path in manifests.glob("*.json")}
+
+
+def _published_body(manifests: pathlib.Path, notes_path: pathlib.Path = REPO / "RELEASE_NOTES.md",
+                    ) -> str:
+    """The body the pipeline would publish: the live prose, the live controls, a whole sweep.
+
+    The two verdict lines are the gate job's outputs and no test can have them, so each is given
+    1,000 characters, several times what 3.10.0's were.
+    """
+    return release_notes.render(
+        DECLARED, notes_path=notes_path, manifests_dir=manifests,
+        conformance=_full_sweep(manifests), security_path=SECURITY, exceptions_dir=EXCEPTIONS,
+        codeql="c" * 1000, pip_audit="p" * 1000)
+
+
+def _add(manifests: pathlib.Path, source: pathlib.Path, name: str, **adapter) -> None:
+    payload = json.loads(source.read_text(encoding="utf-8"))
+    payload["adapter"] |= {"id": name, **adapter}
+    (manifests / f"{name}.json").write_text(json.dumps(payload), encoding="utf-8")
+
+
+@pytest.fixture
+def roster(tmp_path) -> pathlib.Path:
+    """A copy of the live manifests that a test may add to."""
+    copy = tmp_path / "roster"
+    copy.mkdir()
+    for path in MANIFESTS.glob("*.json"):
+        shutil.copy(path, copy / path.name)
+    return copy
+
+
+def test_this_trees_own_release_body_is_under_the_budget():
+    body = _published_body(MANIFESTS)
+    assert len(body) < BODY_BUDGET, (
+        f"the Release body is {len(body)} characters and the budget is {BODY_BUDGET}. GitHub "
+        "refuses one over 125,000 after the files are on the index. Shorten RELEASE_NOTES.md or "
+        "the table that grew; the budget is not the thing to move")
+
+
+def test_twice_todays_roster_is_still_under_the_budget(roster):
+    """Every shipped adapter again under a second, longer name, limitations and all."""
+    live = sorted(MANIFESTS.glob("*.json"))
+    before = len(_published_body(roster))
+    for path in live:
+        _add(roster, path, f"{path.stem}_second")
+    assert len(list(roster.glob("*.json"))) == 2 * len(live)
+    after = _published_body(roster)
+    assert len(_ROW.findall(_limitations_section(after))) == 2 * len(live), "the doubling is vacuous"
+    assert len(after) < BODY_BUDGET, f"{len(after)} characters at {2 * len(live)} adapters"
+    assert (after_each := (len(after) - before) / len(live)) <= PER_ADAPTER_BUDGET, (
+        f"one more adapter adds {after_each:.0f} characters to the body")
+
+
+def test_the_length_does_not_depend_on_how_much_an_adapter_admits_to(roster):
+    """A budget that a long limitation could break would be a reason to write a short one."""
+    source = MANIFESTS / "tak.json"
+    before = len(_published_body(roster))
+    _add(roster, source, "candid", limitations=[{"id": f"l{n}", "summary": "x" * 5000}
+                                                for n in range(400)])
+    body = _published_body(roster)
+    assert "| `candid` | 400 | " in body and "xxxxx" not in body
+    assert len(body) - before <= PER_ADAPTER_BUDGET, "a limitation's text reaches the body"
+
+
+def test_the_budget_refuses_the_body_that_repeated_every_limitation():
+    """The gate can fail: with the texts back in, today's roster is far over the budget."""
+    texts = sum(len(f"* {text}\n") for entry in release_notes.known_limitations(MANIFESTS)
+                for text in entry["limitations"])
+    assert len(_published_body(MANIFESTS)) + texts > BODY_BUDGET
+
+
+def _notes_of(tmp_path: pathlib.Path, length: int) -> pathlib.Path:
+    path = tmp_path / "RELEASE_NOTES.md"
+    path.write_text(f"# synapse-cdm {DECLARED}\n\n{'y' * length}\n", encoding="utf-8")
+    return path
+
+
+def test_a_body_github_would_refuse_is_refused_by_the_renderer_at_the_exact_character(tmp_path):
+    """`gh release create` answered 3.9.0's with HTTP 422. The limit itself is a body it accepts."""
+    room = 125_000 - len(_published_body(MANIFESTS, _notes_of(tmp_path, 0)))
+    assert len(_published_body(MANIFESTS, _notes_of(tmp_path, room))) == 125_000
+    with pytest.raises(release_notes.NotesRefused) as refusal:
+        _published_body(MANIFESTS, _notes_of(tmp_path, room + 1))
+    assert "125001 characters" in str(refusal.value) and "125000" in str(refusal.value)
+
+
+def test_an_oversized_body_exits_non_zero_and_writes_no_file(tmp_path, capsys):
+    from synapse_cdm import suite
+    out = tmp_path / "notes.md"
+    code = suite.main(["release-notes", "--version", DECLARED, "--from",
+                       str(_notes_of(tmp_path, 130_000)), "--manifests", str(MANIFESTS),
+                       "--security", str(SECURITY), "--exceptions", str(EXCEPTIONS),
+                       "--evidence", str(tmp_path / "absent"), "--out", str(out)])
+    assert code == 2 and "125000" in capsys.readouterr().err
+    assert not out.exists(), "a refused body was left where the next step would publish it"
 
 
 def test_the_conformance_summary_covers_every_adapter_in_the_sweep(sweep):

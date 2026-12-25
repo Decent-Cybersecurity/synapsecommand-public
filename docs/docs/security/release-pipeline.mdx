@@ -34,7 +34,7 @@ gate ──► build ──► attest ──► publish ──► release ──
 | `build` | `gates/wheel_install.py --mutation-check --export-dist` (**condition 2**, and the ONE build); `twine check --strict`; a clean install from the built wheel into a fresh venv; a package test run from that install; SPDX and CycloneDX SBOMs over that install; one `SHA256SUMS`; **condition 4**'s derivations | a wheel that fails its own gate, metadata `twine` rejects, an installed wheel whose adapters are not conformant, a `dist/` that does not hold exactly the two expected artefacts, an SBOM with no components or one that does not name `synapse-cdm` at `PACKAGE_VERSION` |
 | `attest` | Sigstore build provenance over the wheel, the sdist, both SBOMs and the evidence bundle, then `gh attestation verify` on each | a digest that changed in the hand-off between jobs; an attestation that does not verify |
 | `publish` | the `pypi` environment's hold, then an OIDC upload with no credential in the file | everything, until a person approves |
-| `release` | `gh release create` with notes rendered by `synapse release-notes` and the full asset set | notes that describe another version |
+| `release` | `gh release create` with notes rendered by `synapse release-notes` and the full asset set | notes that describe another version, or a body longer than GitHub accepts |
 | `witness` | builds `witness-<version>.json` from PyPI, the Release API, the deployment's status history and the attestation store, verifies it against the assets on disk and against the index and the Release, attaches it — **and has never succeeded on a tag push**: it ran on `v2.1.2` and failed at its own verification step on a missing instant, and on `v2.2.0` (run 35200069387, 2026-09-17) it built the record and failed at the same step on an empty approval comment; §6 says what that run did | a record whose digests disagree with the index, with the assets, or with the Release's `SHA256SUMS`; an approval or an attestation with no instant; an approval whose comment names nothing |
 
 **`workflow_dispatch` runs the first three and stops.** `publish`, `release` and `witness` each
@@ -217,6 +217,15 @@ SOIF §52 requires ten things in a release's notes. Nine are derived from the tr
 `synapse release-notes`: the five version axes, the adapter status table, the security controls,
 the adapters' stated limitations, and the conformance summary. The tenth — **major changes** — is
 quoted from `RELEASE_NOTES.md`, which is written by a person.
+
+**The limitations are counted and linked, and their text is not repeated (since 2026-12-25).** The
+notes are the body of a GitHub Release, and GitHub refuses a body over 125,000 characters. Repeating
+every limitation in full took 105,945 of the 3.10.0 body's 121,998, and 3.9.0's Release was refused.
+For each adapter the notes now state how many limitations its manifest states, and link the manifest
+at the release's own tag, whose `limitations` list is the full text. They also link the support
+matrix at that tag, which carries the same text on one page. `tests/test_cdm_release_notes.py` holds
+the body under 60,000 characters, for this roster and for twice this roster, before anything is
+uploaded.
 
 That split is deliberate and it is not a loophole in `MIGRATIONS.md`'s condition 4. "Derived, not
 remembered" is a claim about what the **writer** read, and a generated file does not satisfy it. So

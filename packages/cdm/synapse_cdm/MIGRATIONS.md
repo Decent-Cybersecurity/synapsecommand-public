@@ -950,11 +950,56 @@ now true of it.
 release tag is `v3.10.0`, and `3.10.0` is what the index serves — `PUBLICATION.md` entry 33 is the
 measurement.
 
-**What moved inside the distribution: one shipped document** — `MIGRATIONS.md`, this section, the
+**What moved inside the distribution: two shipped files** — `MIGRATIONS.md`, this section, the
 dated witness paragraphs in the release procedure and the pipeline section, the release's dated
-account in the pipeline section, and the index note in the 3.10.0 section being what moved in it.
-Everything else the round touched ships in nothing: the ledger, the witness record and its README,
-the release-pipeline and changelog pages, and two test modules.
+account in the pipeline section, and the index note in the 3.10.0 section being what moved in it;
+and `release_notes.py`, whose known limitations section links the text it used to repeat.
+Everything else touched since the release ships in nothing: the ledger, the witness record and its
+README, the release-pipeline and changelog pages, and test modules.
+
+**THE RELEASE BODY STOPS REPEATING EVERY LIMITATION, 2026-12-25 — contract change: yes.** `synapse
+release-notes` renders a GitHub Release's body, and GitHub refuses one over 125,000 characters, after
+the index has already taken the files. The section §52 calls *known limitations* carried every
+limitation of every manifest whole: 105,945 of the 3.10.0 body's 121,998 characters, 3,002 under the
+limit, and 3.9.0's Release was refused at 133,865 and made by hand. The section now states, for each
+adapter, how many limitations its manifest states, and links `manifests/<id>.json` at the release's
+own tag, whose `limitations` list is the full text, and `docs/docs/cdm/support-matrix.mdx` at the same
+tag, which carries all of them on one page. Both are in the Release's source archives. The section
+says that the text is not repeated and asks a reader to read it before relying on an adapter. The
+same inputs that rendered 3.10.0's body render 22,829 characters.
+
+*Why this is allowed.* §52 requires a release's notes to contain the known limitations, and every
+body published so far read that as their text. No gate or test required the text: the ten-field test
+looked for the field's name. What a reader is owed is the full statement, unedited, at the version
+they are reading about, and a link to the manifest at the tag gives exactly that, where a body that
+GitHub refuses gives nothing. Nothing is summarised or shortened, because choosing which part of a
+limitation a reader sees would be this package's judgement and not the adapter's statement. The
+length no longer depends on how much an adapter admits to, so no budget is a reason to write a
+shorter limitation. A document passed with `--limitations` is in no manifest, so it is still quoted
+in full.
+
+*What replaces the behaviour, in `tests/test_cdm_release_notes.py`.* Every shipped manifest that
+states a limitation has a row with its exact count and a link at this release's tag to a file this
+tree holds, whose `limitations` list has that many entries; the one-page link names a page on which
+every text of every manifest is found whole; and the ten-field test now requires the five axes as
+table rows and the other five fields as headings, each once and in §52's order. **Nothing measured
+the body before this**, so its gate is new and not a loosened one: the live body, with the live
+`RELEASE_NOTES.md` and a sweep of every adapter and every check, is held under 60,000 characters;
+so is the body of twice today's roster, at no more than 400 characters for each adapter added; an
+adapter with 400 limitations of 5,000 characters each adds no more than any other; the body with the
+texts put back is shown to break the budget; and `render` refuses a body over GitHub's figure at the
+exact character, with exit code 2 and no file written. The suite is condition 1 of the gate job, so
+the budget stops a release before anything is uploaded, which the refusal in the `release` job
+cannot do. `publish.yml` is unchanged: no asset is added, and the `release-notes` asset is still the
+body byte for byte.
+
+**Bump ruling.** `synapse_cdm/release_notes.py:render` — MINOR: one refusal is added, a body over
+GitHub's 125,000 characters, and the known limitations section counts and links each adapter's
+limitations where it repeated them. The signature, the return type, the ten fields and their order
+are unchanged, and the text that left the section is in the file the section links, at the tag.
+
+**Bump ruling.** `synapse_cdm/release_notes.py:main` — PATCH: the wording of the printed line. It
+called a count of characters "bytes", and now names characters and states the limit beside them.
 
 **THE 3.10.0 WITNESS ROUND's RECORD, 2026-12-25 — the record is the pipeline's own, for the tenth
 time.** Run 51726062332's `witness` job built `witness-3.10.0.json`, its verify step read `VERIFIED`
@@ -971,7 +1016,8 @@ release commit among them; the dated witness paragraphs say what this run did;
 `SELF` provenance: 3.10.0 froze no contract — the CDM schema stays 3.2.0 — so
 `tests/frozen/cdm/MANIFEST.json` does not move, and the 3.2.0 row still names
 `da2e197d9c0612322ed9763e29f3ea4e2fa70132`, the commit `v3.5.0` names.
-Nothing in the distribution moved except this file, and `PACKAGE_VERSION` still reads `3.10.0`.
+That witness round changed only this file in the distribution. `PACKAGE_VERSION` still reads
+`3.10.0`.
 
 ### 3.10.0 — 2026-12-25 — four adapter modules land, `cat010` as #38, `cat020` as #39, `cat019` as #40 and `iwxxm` as #41, `tak` 1.1.0 reads drawings and routes as plans, the GeoPackage reader reads a conforming package under SQLite 3.54, the roster moves thirty-six to forty, and no wire contract moves
 

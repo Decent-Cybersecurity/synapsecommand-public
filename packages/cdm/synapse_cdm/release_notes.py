@@ -27,6 +27,26 @@ of the rendered file could detect, since the rendered file would carry the right
 heading and the wrong prose underneath. `PUBLICATION.md` entry 10 is what that class of mistake
 costs once it reaches an index: a permanent filename stating something nobody meant.
 
+WHAT THE BODY LINKS INSTEAD OF REPEATING (2026-12-25)
+-----------------------------------------------------
+The rendered document is a GitHub Release's body, and GitHub refuses a body over 125,000
+characters. Until this date **known limitations** repeated every limitation of every manifest in
+full, so the body grew with every sentence an adapter added: the 3.9.0 Release was refused at
+133,865 characters after its files were on the index, and the 3.10.0 body passed with 3,002 to
+spare, 105,945 of its characters being that one section. §52 requires the notes to CONTAIN the
+known limitations, and this is the reading of that word the renderer now takes: the section states,
+for every adapter, how many limitations its manifest states, and links the manifest at the
+release's own tag, where their full text is, and the support matrix at the same tag, which carries
+the same text on one page. Nothing is summarised, because choosing which half of a limitation a
+reader sees would be this module's judgement and not the adapter's statement.
+
+What that buys is a length that does not depend on how much an adapter admits to, which matters
+beyond the limit: a budget that punished a long limitation would be a reason to write a short one.
+The body still grows by a row per adapter in three tables, and by `RELEASE_NOTES.md`'s prose, so it
+is measured twice. `tests/test_cdm_release_notes.py` holds the tree's own body under 60,000
+characters, and twice today's roster under the same figure, in the suite the gate job runs before
+anything is uploaded; and `render` refuses a body GitHub would refuse, by name and count.
+
 DETERMINISM
 -----------
 Same tree, same inputs, same bytes — no clock is read, nothing is ordered by dictionary insertion,
@@ -71,6 +91,14 @@ VERSION_AXES = (
     ("Adapter API version", "ADAPTER_API_VERSION"),
     ("manifest schema version", "MANIFEST_SCHEMA_VERSION"),
 )
+
+#: GitHub's own limit on a Release body, in characters: `gh release create` answers a longer one
+#: with `HTTP 422`, *body is too long (maximum is 125000 characters)*, as it did to 3.9.0's.
+_GITHUB_BODY_LIMIT = 125_000
+
+#: Where the full text of a limitation is public at a tag. `packages/cdm/pyproject.toml`'s
+#: `Source` names the same repository and the tests hold the two together.
+_BLOB = "https://github.com/Decent-Cybersecurity/synapsecommand-public/blob"
 
 _H1 = re.compile(r"^#\s+synapse-cdm\s+(?P<version>\S+)\s*$", re.MULTILINE)
 _CONTROL_ROW = re.compile(r"^\|\s*(?P<control>[^|]+?)\s*\|\s*(?P<state>[^|]+?)\s*\|")
@@ -189,10 +217,10 @@ def security_status(security_path: pathlib.Path, exceptions_dir: pathlib.Path,
 
 def known_limitations(manifests_dir: pathlib.Path,
                       extra: pathlib.Path | None = None) -> list[dict]:
-    """Every limitation the fourteen state about themselves, plus whatever §57 adds.
+    """Every limitation the adapters state about themselves, plus whatever §57 adds.
 
     These are not this module's judgement about the package. Each one is a sentence an adapter's
-    own manifest carries, and it is reproduced under the adapter that carries it.
+    own manifest carries, whole. `render` counts the adapters' and links them; it quotes `extra`.
 
     A structured limitation (`{"id", "summary"}`, the manifest's form since the ruling of
     2026-09-07) is rendered as its `summary` — REPAIRED 2026-10-10: this read only a `statement`
@@ -252,7 +280,8 @@ def render(declared: str, *, notes_path: pathlib.Path, manifests_dir: pathlib.Pa
     changes = major_changes(notes_path, declared)
     adapters = adapter_status(manifests_dir, conformance)
     security = security_status(security_path, exceptions_dir, codeql=codeql, pip_audit=pip_audit)
-    limits = known_limitations(manifests_dir, limitations_extra)
+    limits = known_limitations(manifests_dir)
+    extra = known_limitations(manifests_dir, limitations_extra)[len(limits):]
     letters, sweep = conformance_summary(conformance)
 
     lines: list[str] = [f"# synapse-cdm {declared}", ""]
@@ -296,8 +325,20 @@ def render(declared: str, *, notes_path: pathlib.Path, manifests_dir: pathlib.Pa
 
     lines += ["## Known limitations", "",
               "Stated by the adapters themselves, in their manifests. This is not a survey of what",
-              "the package cannot do; it is what each adapter says it does not do.", ""]
-    for entry in limits:
+              "the package cannot do; it is what each adapter says it does not do.", "",
+              "**Their text is not repeated here; read it before you rely on an adapter.** Each row",
+              "links the adapter's manifest at this release's tag, whose `limitations` list is the",
+              "full text, and the [support matrix at the same "
+              f"tag]({_BLOB}/v{declared}/docs/docs/cdm/support-matrix.mdx) carries every",
+              "one of them on one page. Both files are in this Release's source archives too.", "",
+              f"{sum(len(entry['limitations']) for entry in limits)} limitations are stated, by "
+              f"{len(limits)} of the {len(adapters)} adapters.", ""]
+    lines += ["| adapter | limitations stated | full text, at this tag |", "| --- | --- | --- |"]
+    lines += [f"| `{entry['id']}` | {len(entry['limitations'])} | [`manifests/{entry['id']}.json`]"
+              f"({_BLOB}/v{declared}/manifests/{entry['id']}.json) |" for entry in limits]
+    lines += [""]
+    # §57's extra document is in no manifest, so there is nothing at the tag to link: it is quoted.
+    for entry in extra:
         lines += [f"**`{entry['id']}`**", ""]
         lines += [f"* {item}" for item in entry["limitations"]]
         lines += [""]
@@ -315,7 +356,14 @@ def render(declared: str, *, notes_path: pathlib.Path, manifests_dir: pathlib.Pa
         lines += ["No conformance sweep was supplied to the renderer, so this section states that",
                   "rather than a verdict. `--conformance` is how the pipeline supplies it."]
     lines += [""]
-    return "\n".join(lines)
+    body = "\n".join(lines)
+    if len(body) > _GITHUB_BODY_LIMIT:
+        raise NotesRefused(
+            f"the rendered body is {len(body)} characters and GitHub refuses a Release body over "
+            f"{_GITHUB_BODY_LIMIT}. No limitation's text is in it, so what grew is a table or "
+            f"{notes_path.name}'s prose; shorten that, and do not raise the figure, which is "
+            "GitHub's and not this module's.")
+    return body
 
 
 def load_conformance(path: pathlib.Path | None) -> dict[str, Any]:
@@ -392,7 +440,8 @@ def main(argv: list[str] | None = None) -> int:
         print(text)
     else:
         args.out.write_text(text, encoding="utf-8")
-        print(f"wrote {args.out} ({len(text)} bytes, {len(conformance)} adapters in the sweep)")
+        print(f"wrote {args.out} ({len(text)} of at most {_GITHUB_BODY_LIMIT} characters, "
+              f"{len(conformance)} adapters in the sweep)")
     return 0
 
 
