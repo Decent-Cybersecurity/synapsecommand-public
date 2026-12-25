@@ -49,7 +49,7 @@ def chat(sender, callsign, room, text, lat, lon, *, message_id=None, room_name=N
         id=room,
         senderCallsign=callsign,
     )
-    ET.SubElement(node, "chatgrp", uid0=sender, uid1=room)
+    ET.SubElement(node, "chatgrp", id=room, uid0=sender, uid1=room)
     ET.SubElement(detail, "link", uid=sender, type="a-f-G", relation="p-p")
     ET.SubElement(
         detail, "remarks", source="BAO.F.ATAK." + sender, to=room, time=root.get("time")
@@ -121,6 +121,10 @@ def incoming(data, *, synthetic=True):
         "cot_type": typ,
         "access": root.get("access", "Undefined"),
     }
+    if marks := root.findall("./detail/" + wire.UNDECODED):
+        result["undecoded_extensions"] = sorted(
+            {int(n) for mark in marks for n in mark.get("extensions", "").split()}
+        )
     if typ.startswith("a-") or typ in DRAWINGS:
         objects = TakAdapter(synthetic=synthetic).to_cdm(data)
         result.update(kind="cdm", objects=[obj.model_dump(mode="json") for obj in objects])

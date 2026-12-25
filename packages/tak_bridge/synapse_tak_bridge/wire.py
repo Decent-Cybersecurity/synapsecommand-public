@@ -17,6 +17,12 @@ MESH = b"\xbf\x01\xbf"
 EPOCH = datetime(1970, 1, 1, tzinfo=UTC)
 TIMES = {"time": "sendTime", "start": "startTime", "stale": "staleTime"}
 POINT = ("lat", "lon", "hae", "ce", "le")
+UNKNOWN = "9999999.0"
+# The v1 definitions document 999999 as unknown for these three, while TAK clients write 9999999.
+# Compared for equality, and in v1 only: XML documents the single value 9999999.
+V1_UNKNOWN = {"hae": 999999.0, "ce": 999999.0, "le": 999999.0}
+# The bridge's own mark on an event whose binary detail extensions it could not read.
+UNDECODED = "synapse_undecoded"
 STRINGS = {
     "type": "type",
     "uid": "uid",
@@ -35,6 +41,10 @@ TYPED = {
     "takv": "takv",
     "track": "track",
 }
+
+
+class BadMessage(ValueError):
+    """One message cannot be used, but its frame was complete, so the next one can be read."""
 
 
 def parse(data: bytes, expected="event"):
@@ -200,11 +210,18 @@ def decode(payload: bytes):
             root.set(key, times.render(EPOCH + timedelta(milliseconds=getattr(event, field))))
     except OverflowError as exc:
         raise ValueError("invalid TAK v1 timestamp") from exc
-    ET.SubElement(root, "point", {k: format(Decimal(str(getattr(event, k))), "f") for k in POINT})
+    ET.SubElement(
+        root,
+        "point",
+        {
+            k: UNKNOWN
+            if getattr(event, k) == V1_UNKNOWN.get(k)
+            else format(Decimal(str(getattr(event, k))), "f")
+            for k in POINT
+        },
+    )
     if event.HasField("detail"):
         d = event.detail
-        if d.extensionDetails:
-            raise ValueError("unnegotiated binary detail extension")
         detail = parse(("<detail>" + d.xmlDetail + "</detail>").encode(), "detail")
         for tag, field in TYPED.items():
             if not d.HasField(field) or detail.find(tag) is not None:
@@ -219,6 +236,11 @@ def decode(payload: bytes):
                     if key not in ("endpoint", "altendpoints") or getattr(item, key)
                 },
             )
+        if d.extensionDetails:
+            # protocol.txt: expect extensions that were never advertised, and report the message
+            # as incompletely decoded. The mark is in the event so that it is stored with it.
+            numbers = sorted({item.extensionId for item in d.extensionDetails})
+            ET.SubElement(detail, UNDECODED, extensions=" ".join(map(str, numbers)))
         root.append(detail)
     return xml(root), control
 
@@ -248,9 +270,15 @@ def frame(data: bytes, *, binary: bool, mesh: bool = False):
 
 
 async def read_frame(reader, binary):
-    """StreamReader must have limit=MAX_SIZE. Consume exactly one frame per call."""
+    """StreamReader must have limit=MAX_SIZE. Consume exactly one frame per call.
+
+    BadMessage means the frame was complete and only its content is unusable. Any other error
+    means the frame boundary is lost, and the connection with it.
+    """
     if not binary:
-        return await reader.readuntil(b"</event>")
+        # An XML declaration must be the first thing in a document, and some peers put a newline
+        # between two events.
+        return (await reader.readuntil(b"</event>")).lstrip(b" \t\r\n")
     if await reader.readexactly(1) != b"\xbf":
         raise ValueError("missing TAK stream magic")
     length = 0
@@ -260,5 +288,9 @@ async def read_frame(reader, binary):
         if byte < 128:
             if not 0 < length <= MAX_SIZE:
                 raise ValueError("invalid TAK frame size")
-            return decode(await reader.readexactly(length))[0]
+            payload = await reader.readexactly(length)
+            try:
+                return decode(payload)[0]
+            except ValueError as exc:
+                raise BadMessage("undecodable TAK v1 message") from exc
     raise ValueError("invalid TAK frame length")

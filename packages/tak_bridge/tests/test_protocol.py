@@ -53,10 +53,55 @@ def test_unrepresentable_extensions_are_refused():
     root.set("unmodelled", "value")
     with pytest.raises(ValueError):
         wire.encode(wire.xml(root))
+
+
+def test_an_unknown_detail_extension_is_delivered_and_marked_incomplete():
+    # Until 2026-12-25 decoding refused such a message. TAK's protocol.txt says a receiver should
+    # expect extensions it never advertised and report the message as incompletely decoded.
     msg = TakMessage.FromString(wire.encode(sample()))
-    msg.cotEvent.detail.extensionDetails.add(extensionId=42, data=b"new")
-    with pytest.raises(ValueError):
-        wire.decode(msg.SerializeToString())
+    for number in (42, 7, 42):
+        msg.cotEvent.detail.extensionDetails.add(extensionId=number, data=b"new")
+    data = wire.decode(msg.SerializeToString())[0]
+    record = events.incoming(data)
+    assert record["undecoded_extensions"] == [7, 42]
+    assert record["objects"][0]["attributes"]["callsign"] == "NARVA-2"
+    # The mark stays with the event when it is stored or forwarded.
+    assert events.incoming(wire.decode(wire.encode(data))[0])["undecoded_extensions"] == [7, 42]
+    assert "undecoded_extensions" not in events.incoming(sample())
+    # A second bridge adds its own mark to the one already there.
+    msg = TakMessage.FromString(wire.encode(data))
+    msg.cotEvent.detail.extensionDetails.add(extensionId=9, data=b"new")
+    again = events.incoming(wire.decode(msg.SerializeToString())[0])
+    assert again["undecoded_extensions"] == [7, 9, 42]
+
+
+def test_both_documented_unknown_values_decode_to_unknown():
+    msg = TakMessage.FromString(wire.encode(sample()))
+    for unknown in (999999, 9999999):
+        msg.cotEvent.hae = msg.cotEvent.ce = msg.cotEvent.le = unknown
+        entity = events.incoming(wire.decode(msg.SerializeToString())[0])["objects"][0]
+        assert entity["position"]["alt_m"] is None
+        assert entity["position"]["accuracy_m"] is None
+        assert "vertical_error_m" not in entity["attributes"]
+    # Equality, not a threshold: the neighbours are measurements.
+    for known in (999998, 1000000):
+        msg.cotEvent.hae = known
+        entity = events.incoming(wire.decode(msg.SerializeToString())[0])["objects"][0]
+        assert entity["position"]["alt_m"] == known
+    # XML documents a single unknown value, so 999999 stays a number there.
+    root = wire.parse(sample())
+    root.find("point").set("hae", "999999")
+    assert events.incoming(wire.xml(root))["objects"][0]["position"]["alt_m"] == 999999
+
+
+def test_chat_group_carries_the_conversation_id():
+    root = wire.parse(events.chat("Lake", "L1", "Room", "hello", 1, 2))
+    assert root.find("./detail/__chat").get("id") == "Room"
+    assert root.find("./detail/__chat/chatgrp").attrib == {
+        "id": "Room",
+        "uid0": "Lake",
+        "uid1": "Room",
+    }
 
 
 @pytest.mark.parametrize("data", [b"", b"\xbf\0", b"bad", b"\xbf\xff\xff\xff", b"\xbf\x05abc"])
