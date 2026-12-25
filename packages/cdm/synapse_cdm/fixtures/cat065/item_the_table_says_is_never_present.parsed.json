@@ -1,0 +1,48 @@
+{
+  "block": {
+    "category": 65,
+    "length": 13,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "fc",
+      "index": 0,
+      "item_octets": {
+        "I065/000": "01",
+        "I065/010": "2525",
+        "I065/015": "04",
+        "I065/020": "07",
+        "I065/030": "2a3000",
+        "I065/040": "00"
+      },
+      "items": {
+        "I065/000": {
+          "message_type": 1
+        },
+        "I065/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I065/015": {
+          "service_identification": 4
+        },
+        "I065/020": {
+          "batch_number": 7
+        },
+        "I065/030": {
+          "time_of_day_raw": 2764800
+        },
+        "I065/040": {
+          "nogo": 0,
+          "ovl": 0,
+          "pss": 0,
+          "spare_1": 0,
+          "sttn": 0,
+          "tsv": 0
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

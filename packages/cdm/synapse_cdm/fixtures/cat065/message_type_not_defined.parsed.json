@@ -1,0 +1,27 @@
+{
+  "block": {
+    "category": 65,
+    "length": 7,
+    "record_count": 1
+  },
+  "records": [
+    {
+      "fspec": "c0",
+      "index": 0,
+      "item_octets": {
+        "I065/000": "09",
+        "I065/010": "2525"
+      },
+      "items": {
+        "I065/000": {
+          "message_type": 9
+        },
+        "I065/010": {
+          "sac": 37,
+          "sic": 37
+        }
+      },
+      "record_count": 1
+    }
+  ]
+}

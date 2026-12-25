@@ -1,0 +1,2866 @@
+[
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 1,
+        "text": "service degradation"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 0,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3080",
+            "I065/050": "01"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2764928
+            },
+            "I065/050": {
+              "report": 1
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:01.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 2,
+        "text": "service degradation ended"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 1,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3100",
+            "I065/050": "02"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2765056
+            },
+            "I065/050": {
+              "report": 2
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 1,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:02.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 3,
+        "text": "main radar out of service"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 2,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3180",
+            "I065/050": "03"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2765184
+            },
+            "I065/050": {
+              "report": 3
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 2,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:03.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 4,
+        "text": "service interrupted by the operator"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 3,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3200",
+            "I065/050": "04"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2765312
+            },
+            "I065/050": {
+              "report": 4
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 3,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:04.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 5,
+        "text": "service interrupted due to contingency"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 4,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3280",
+            "I065/050": "05"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2765440
+            },
+            "I065/050": {
+              "report": 5
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 4,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:05.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 6,
+        "text": "ready for service restart after contingency"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 5,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3300",
+            "I065/050": "06"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2765568
+            },
+            "I065/050": {
+              "report": 6
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 5,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:06.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 7,
+        "text": "service ended by the operator"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 6,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3380",
+            "I065/050": "07"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2765696
+            },
+            "I065/050": {
+              "report": 7
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 6,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:07.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 8,
+        "text": "failure of user main radar"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 7,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3400",
+            "I065/050": "08"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2765824
+            },
+            "I065/050": {
+              "report": 8
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 7,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:08.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 9,
+        "text": "service restarted by the operator"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 8,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3480",
+            "I065/050": "09"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2765952
+            },
+            "I065/050": {
+              "report": 9
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 8,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:09.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 10,
+        "text": "main radar becoming operational"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 9,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3500",
+            "I065/050": "0a"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2766080
+            },
+            "I065/050": {
+              "report": 10
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 9,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:10.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 11,
+        "text": "main radar becoming degraded"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 10,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3580",
+            "I065/050": "0b"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2766208
+            },
+            "I065/050": {
+              "report": 11
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 10,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:11.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 12,
+        "text": "service continuity interrupted due to disconnection with adjacent unit"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 11,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3600",
+            "I065/050": "0c"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2766336
+            },
+            "I065/050": {
+              "report": 12
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 11,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:12.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 13,
+        "text": "service continuity restarted"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 12,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3680",
+            "I065/050": "0d"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2766464
+            },
+            "I065/050": {
+              "report": 13
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 12,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:13.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 14,
+        "text": "service synchronised on backup radar"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 13,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3700",
+            "I065/050": "0e"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2766592
+            },
+            "I065/050": {
+              "report": 14
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 13,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:14.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 15,
+        "text": "service synchronised on main radar"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 14,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3780",
+            "I065/050": "0f"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2766720
+            },
+            "I065/050": {
+              "report": 15
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 14,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:15.000Z",
+    "valid_to": null
+  },
+  {
+    "affiliation": "UNKNOWN",
+    "attributes": {
+      "affiliation_basis": "UNKNOWN, always: a status report states no allegiance",
+      "data_source_identifier": {
+        "basis": "I065/010, 'Identification of the SDPS sending the data'",
+        "sac": 37,
+        "sic": 37
+      },
+      "entity_type_basis": "UNKNOWN: the object is a surveillance data processing system. It is no sensor, and no member of the CDM's entity types means one",
+      "integrity_basis": "ASTERIX carries no checksum at any level. What passed is the structure: LEN matched the buffer, the records tiled it, every FSPEC bit named a defined item, every item ended inside the block and the mandatory items were present. A bit flipped inside a fixed-length field passes all of that",
+      "item_table_disposition": {
+        "message_type": 3,
+        "present_and_never_present_by_the_table": []
+      },
+      "message_type": {
+        "raw": 3,
+        "text": "Service Status Report"
+      },
+      "service_identification": {
+        "basis": "I065/015. NOTE: 'the service identification is allocated by the SDPS'",
+        "raw": 4
+      },
+      "service_report": {
+        "raw": 16,
+        "text": "main and backup radar, if any, failed"
+      },
+      "unavailable_fields": [
+        "position (the category has no position item)"
+      ],
+      "unresolved_raw": {}
+    },
+    "confidence": null,
+    "entity_id": "5baa6467-4aac-5d2d-8ce1-e569d08f8365",
+    "entity_type": "UNKNOWN",
+    "integrity": null,
+    "kinematics": null,
+    "object_kind": "entity",
+    "ontology_types": [],
+    "position": null,
+    "quality": null,
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "record": {
+          "fspec": "f2",
+          "index": 15,
+          "item_octets": {
+            "I065/000": "03",
+            "I065/010": "2525",
+            "I065/015": "04",
+            "I065/030": "2a3800",
+            "I065/050": "10"
+          },
+          "items": {
+            "I065/000": {
+              "message_type": 3
+            },
+            "I065/010": {
+              "sac": 37,
+              "sic": 37
+            },
+            "I065/015": {
+              "service_identification": 4
+            },
+            "I065/030": {
+              "time_of_day_raw": 2766848
+            },
+            "I065/050": {
+              "report": 16
+            }
+          },
+          "record_count": 16
+        }
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 15,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "symbol": "10210000000000000000",
+    "valid_from": "2026-04-29T06:00:16.000Z",
+    "valid_to": null
+  },
+  {
+    "event_id": "de7327f3-ace4-59cd-9908-d56d6bc0d634",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:01.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2764928,
+        "time_of_day_s": 21601.0
+      },
+      "record_count": 16,
+      "record_index": 0,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 1,
+        "text": "service degradation"
+      },
+      "severity_basis": {
+        "basis": "WARNING: I065/050 REPORT = 1: the service runs with less than it should have",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 0
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "WARNING",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 0,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "6f8ba2a7-7b96-5076-a414-73c7fe285a04",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:02.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2765056,
+        "time_of_day_s": 21602.0
+      },
+      "record_count": 16,
+      "record_index": 1,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 2,
+        "text": "service degradation ended"
+      },
+      "severity_basis": {
+        "basis": "INFO: I065/050 REPORT = 2: the service runs",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 1
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 1,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "66482680-111d-5e47-8cba-1686758d17d5",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:03.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2765184,
+        "time_of_day_s": 21603.0
+      },
+      "record_count": 16,
+      "record_index": 2,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 3,
+        "text": "main radar out of service"
+      },
+      "severity_basis": {
+        "basis": "WARNING: I065/050 REPORT = 3: a radar the service uses is lost and the service is not said to be",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 2
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "WARNING",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 2,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "7ddbbf3b-9bd4-567a-a20c-fd8c73320d12",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:04.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2765312,
+        "time_of_day_s": 21604.0
+      },
+      "record_count": 16,
+      "record_index": 3,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 4,
+        "text": "service interrupted by the operator"
+      },
+      "severity_basis": {
+        "basis": "WARNING: I065/050 REPORT = 4: a consumer is not receiving the service, by an operator's act, so neither routine nor a failure",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 3
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "WARNING",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 3,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "2a1cdbd4-0873-53a3-a119-ddab36845d71",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:05.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2765440,
+        "time_of_day_s": 21605.0
+      },
+      "record_count": 16,
+      "record_index": 4,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 5,
+        "text": "service interrupted due to contingency"
+      },
+      "severity_basis": {
+        "basis": "CRITICAL: I065/050 REPORT = 5: a consumer is not receiving the service, and not by an operator's act",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 4
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "CRITICAL",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 4,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "b9b5b538-98d1-545f-8376-e996df19fd66",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:06.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2765568,
+        "time_of_day_s": 21606.0
+      },
+      "record_count": 16,
+      "record_index": 5,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 6,
+        "text": "ready for service restart after contingency"
+      },
+      "severity_basis": {
+        "basis": "WARNING: I065/050 REPORT = 6: the service is still not running, and can be restarted",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 5
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "WARNING",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 5,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "10bfd538-752b-555d-a7aa-63471eab02c5",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:07.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2765696,
+        "time_of_day_s": 21607.0
+      },
+      "record_count": 16,
+      "record_index": 6,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 7,
+        "text": "service ended by the operator"
+      },
+      "severity_basis": {
+        "basis": "WARNING: I065/050 REPORT = 7: a consumer is not receiving the service, by an operator's act, so neither routine nor a failure",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 6
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "WARNING",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 6,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "9093b202-69a9-52ad-843c-0938fda701ce",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:08.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2765824,
+        "time_of_day_s": 21608.0
+      },
+      "record_count": 16,
+      "record_index": 7,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 8,
+        "text": "failure of user main radar"
+      },
+      "severity_basis": {
+        "basis": "WARNING: I065/050 REPORT = 8: a radar the service uses is lost and the service is not said to be",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 7
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "WARNING",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 7,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "ddc72b25-dcd8-5be2-ab7b-ef4b48401c29",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:09.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2765952,
+        "time_of_day_s": 21609.0
+      },
+      "record_count": 16,
+      "record_index": 8,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 9,
+        "text": "service restarted by the operator"
+      },
+      "severity_basis": {
+        "basis": "INFO: I065/050 REPORT = 9: the service runs",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 8
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 8,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "244abc0a-f122-51b4-990d-f5d4e2bad65b",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:10.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2766080,
+        "time_of_day_s": 21610.0
+      },
+      "record_count": 16,
+      "record_index": 9,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 10,
+        "text": "main radar becoming operational"
+      },
+      "severity_basis": {
+        "basis": "INFO: I065/050 REPORT = 10: a radar the service uses returns",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 9
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 9,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "fa3b29ab-bf5d-5587-bc38-1d9b4b4ba52d",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:11.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2766208,
+        "time_of_day_s": 21611.0
+      },
+      "record_count": 16,
+      "record_index": 10,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 11,
+        "text": "main radar becoming degraded"
+      },
+      "severity_basis": {
+        "basis": "WARNING: I065/050 REPORT = 11: the service runs with less than it should have",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 10
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "WARNING",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 10,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "48a36a38-97ed-59fb-bbca-54481df99f57",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:12.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2766336,
+        "time_of_day_s": 21612.0
+      },
+      "record_count": 16,
+      "record_index": 11,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 12,
+        "text": "service continuity interrupted due to disconnection with adjacent unit"
+      },
+      "severity_basis": {
+        "basis": "WARNING: I065/050 REPORT = 12: the link to an adjacent unit is lost and the service is not said to be",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 11
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "WARNING",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 11,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "c528e054-f7ef-5ca9-b604-f4f8acf87e5a",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:13.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2766464,
+        "time_of_day_s": 21613.0
+      },
+      "record_count": 16,
+      "record_index": 12,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 13,
+        "text": "service continuity restarted"
+      },
+      "severity_basis": {
+        "basis": "INFO: I065/050 REPORT = 13: the service runs",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 12
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 12,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "6212c330-a6d2-5ba3-a157-49dc3b9e658d",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:14.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2766592,
+        "time_of_day_s": 21614.0
+      },
+      "record_count": 16,
+      "record_index": 13,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 14,
+        "text": "service synchronised on backup radar"
+      },
+      "severity_basis": {
+        "basis": "ADVISORY: I065/050 REPORT = 14: the service runs, on its backup radar",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 13
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "ADVISORY",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 13,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "461d873c-6e7d-54a4-a4da-e48e322f3629",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:15.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2766720,
+        "time_of_day_s": 21615.0
+      },
+      "record_count": 16,
+      "record_index": 14,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 15,
+        "text": "service synchronised on main radar"
+      },
+      "severity_basis": {
+        "basis": "INFO: I065/050 REPORT = 15: the service runs",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 14
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "INFO",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 14,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  },
+  {
+    "event_id": "d5689b27-3ab2-5935-afef-7c473eb272c0",
+    "event_type": "STATUS_CHANGE",
+    "geometry": null,
+    "integrity": null,
+    "object_kind": "event",
+    "observed_at": "2026-04-29T06:00:16.000Z",
+    "oes": null,
+    "payload": {
+      "batch_number": null,
+      "message_type": 3,
+      "message_type_text": "Service Status Report",
+      "observed_at_basis": {
+        "date_from": "the receipt date, the nearest of the three candidate days",
+        "item": "I065/030",
+        "lsb_seconds": 0.0078125,
+        "time_of_day_raw": 2766848,
+        "time_of_day_s": 21616.0
+      },
+      "record_count": 16,
+      "record_index": 15,
+      "service_identification": 4,
+      "service_report": {
+        "raw": 16,
+        "text": "main and backup radar, if any, failed"
+      },
+      "severity_basis": {
+        "basis": "CRITICAL: I065/050 REPORT = 16: no radar is left to the service",
+        "carried_and_not_raised": [],
+        "why_not_raised": "I065/040 is the system describing itself. NOGO governs what a consumer does with the system's track reports, and this record is none of them"
+      }
+    },
+    "quality": null,
+    "received_at": "2026-04-29T06:15:00.000Z",
+    "related_entities": [
+      "5baa6467-4aac-5d2d-8ce1-e569d08f8365"
+    ],
+    "residual": {
+      "data": {
+        "block": {
+          "category": 65,
+          "length": 147,
+          "record_count": 16
+        },
+        "fspec": "f2",
+        "record_index": 15
+      },
+      "namespace": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports"
+    },
+    "schema_version": "3.2.0",
+    "severity": "CRITICAL",
+    "source": {
+      "adapter": "cat065",
+      "adapter_version": "1.0.0",
+      "format_name": "EUROCONTROL ASTERIX Category 065 \u2014 SDPS Service Status Reports",
+      "format_version": "Edition 1.6",
+      "observed_at": null,
+      "original_id": null,
+      "record_index": 15,
+      "source_hash": null,
+      "synthetic": true,
+      "system": "ASTERIX_CAT065",
+      "transformations": []
+    },
+    "source_ids": [
+      {
+        "external_id": "2525",
+        "system": "ASTERIX_SAC_SIC"
+      }
+    ],
+    "status": null,
+    "validity": null
+  }
+]

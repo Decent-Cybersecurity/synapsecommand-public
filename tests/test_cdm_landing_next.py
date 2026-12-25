@@ -78,7 +78,8 @@ SELF = "tests/test_cdm_landing_next.py"
 #: A member here is now a former member. The categories below the first line were never on the
 #: published roadmap: a declines table deferred each of them, and each has shipped since.
 LANDED = {"062": "cat062", "023": "cat023",
-          "019": "cat019", "020": "cat020", "063": "cat063"}
+          "019": "cat019", "020": "cat020", "063": "cat063",
+          "065": "cat065"}
 
 #: One per site, kept verbatim from when they matched. They must now match ZERO times each.
 CLAUSES = {
@@ -173,7 +174,7 @@ def test_the_deferred_check_can_fail():
     CAT023 declines table names as another category of the CNS/ATM domain — so a mutation that
     stopped reading the document, or that narrowed the phrase past matching, shows up here rather
     than as a clean run. The control was categories 063 and 065 until 2026-12-25, when `cat063`
-    shipped; 063 is in LANDED since.
+    and `cat065` shipped; both are in LANDED since.
     """
     deferred = [line for line in _table_lines() if DEFERRAL_PHRASE in line.lower()]
     assert deferred, (

@@ -1,0 +1,141 @@
+{
+  "directory": "cat065/refusals",
+  "fixtures": [
+    {
+      "classification": "PUBLIC",
+      "file": "end_of_batch_without_a_batch_number.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "fspec_of_a_third_octet.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "item_runs_past_the_block.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "length_disagrees_with_buffer.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "missing_data_source_identifier.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "missing_message_type.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "missing_service_identification.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "missing_time_of_message.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "no_record_in_the_block.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "reserved_field_of_length_zero.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "service_report_without_a_report.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "spare_frn_8.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "system_status_without_a_status.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "time_of_day_of_a_whole_day.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    },
+    {
+      "classification": "PUBLIC",
+      "file": "wrong_category.cat065",
+      "operational_data": false,
+      "origin": "Synthetic ASTERIX CAT065 data blocks that must be REFUSED, built by `cat065/spec/build_fixtures.py`'s `refusals()`.",
+      "personal_data": false,
+      "standard_ref": "cat065/spec/cat065_pin.json",
+      "synthetic": true
+    }
+  ],
+  "schema_id": "synapse.fixture-provenance/v1"
+}

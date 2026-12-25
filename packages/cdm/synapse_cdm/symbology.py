@@ -1,8 +1,8 @@
 """MIL-STD-2525 standard identity, and the wire vocabularies that carry it.
 
 The CDM's `affiliation` is four members wide (§enums.Affiliation) and the formats it must
-speak are wider. This module holds the mappings in ONE place so that forty-one adapters cannot
-grow forty-one slightly different opinions about what CoT's `a-s-` prefix means.
+speak are wider. This module holds the mappings in ONE place so that forty-two adapters cannot
+grow forty-two slightly different opinions about what CoT's `a-s-` prefix means.
 
 MIL-STD-2525D SIDC, 20 digits, positions that concern us (1-indexed as the standard numbers
 them):

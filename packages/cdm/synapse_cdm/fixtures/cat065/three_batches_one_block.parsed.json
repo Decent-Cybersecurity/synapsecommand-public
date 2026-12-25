@@ -1,0 +1,99 @@
+{
+  "block": {
+    "category": 65,
+    "length": 30,
+    "record_count": 3
+  },
+  "records": [
+    {
+      "fspec": "f8",
+      "index": 0,
+      "item_octets": {
+        "I065/000": "02",
+        "I065/010": "2525",
+        "I065/015": "04",
+        "I065/020": "00",
+        "I065/030": "2a3000"
+      },
+      "items": {
+        "I065/000": {
+          "message_type": 2
+        },
+        "I065/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I065/015": {
+          "service_identification": 4
+        },
+        "I065/020": {
+          "batch_number": 0
+        },
+        "I065/030": {
+          "time_of_day_raw": 2764800
+        }
+      },
+      "record_count": 3
+    },
+    {
+      "fspec": "f8",
+      "index": 1,
+      "item_octets": {
+        "I065/000": "02",
+        "I065/010": "2525",
+        "I065/015": "04",
+        "I065/020": "01",
+        "I065/030": "2a3080"
+      },
+      "items": {
+        "I065/000": {
+          "message_type": 2
+        },
+        "I065/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I065/015": {
+          "service_identification": 4
+        },
+        "I065/020": {
+          "batch_number": 1
+        },
+        "I065/030": {
+          "time_of_day_raw": 2764928
+        }
+      },
+      "record_count": 3
+    },
+    {
+      "fspec": "f8",
+      "index": 2,
+      "item_octets": {
+        "I065/000": "02",
+        "I065/010": "2525",
+        "I065/015": "04",
+        "I065/020": "02",
+        "I065/030": "2a3100"
+      },
+      "items": {
+        "I065/000": {
+          "message_type": 2
+        },
+        "I065/010": {
+          "sac": 37,
+          "sic": 37
+        },
+        "I065/015": {
+          "service_identification": 4
+        },
+        "I065/020": {
+          "batch_number": 2
+        },
+        "I065/030": {
+          "time_of_day_raw": 2765056
+        }
+      },
+      "record_count": 3
+    }
+  ]
+}

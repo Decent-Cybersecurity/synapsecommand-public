@@ -1,0 +1,167 @@
+{
+  "what_this_is": "The pinned identity of the document the CAT065 row set in FORMAT_COVERAGE.md was read from, and every value taken from it that a ruling cites, each with its locus. A quotation with no pin behind it is a recollection.",
+  "adapter": {
+    "name": "cat065",
+    "ordinal": 43,
+    "phase": "shipped: adapters/asterix_cat065.py on the item catalogue in adapters/cat065_codec.py and the shared block and FSPEC rules in adapters/asterix_frame.py, bidirectional, octet-exact.",
+    "fixture_directory": "cat065",
+    "name_ruling": "The category number and nothing else, for the adapter and its fixture directory, as the other ASTERIX adapters are named. The module carries the family prefix, asterix_cat065, as theirs do."
+  },
+  "source": {
+    "document": "EUROCONTROL Specification for Surveillance Data Exchange, ASTERIX Part 15: Category 065, SDPS Service Status Reports",
+    "document_identifier": "EUROCONTROL-SPEC-0149-15",
+    "edition": "1.6",
+    "edition_date_as_the_document_states_it": "21/03/2023",
+    "edition_date_where": "The cover and the document characteristics sheet on PDF page 2 both state 21/03/2023.",
+    "edition_date_on_the_publication_page": "21 March 2023",
+    "status_on_the_cover": "Released Issue",
+    "class_on_the_cover": "General Public",
+    "retrieved_at": "2026-12-25",
+    "retrieved_from": "https://www.eurocontrol.int/sites/default/files/2023-03/eurocontrol-cat065-p15-ed16.pdf, linked from https://www.eurocontrol.int/publication/cat065-eurocontrol-specification-surveillance-data-exchange-asterix-part-15-category-65",
+    "bytes": 1096442,
+    "sha256": "5acad6d68b77e06e9984e6ca9dd6103b7fcaab7f2b07bb020b5afed807e8ebb1",
+    "pages": 22,
+    "pdf_version": "1.6",
+    "local_path": "fixtures/cat065/spec/eurocontrol-asterix-cat065-pt15-ed16.pdf",
+    "verification_performed": [
+      "SHA-256 and byte count computed from the file on disk at the path above.",
+      "Pages: the page objects reachable from the catalog's /Pages tree, walked in /Kids order, are 22, and the declared /Count is 22.",
+      "Identity read from the document and not from the filename: the cover and the characteristics sheet both state Edition 1.6 and EUROCONTROL-SPEC-0149-15.",
+      "Every item of section 5.2, its item table and Table 1 of section 5.3 read from this copy."
+    ]
+  },
+  "licence": {
+    "class": "PUBLIC_GOVERNMENT",
+    "where": "PDF page 22, the last page",
+    "terms_in_substance": "Published for information purposes. It may be copied in whole or in part if EUROCONTROL is mentioned as the source and the copy is not used for commercial purposes, and it may not be modified without prior written permission from EUROCONTROL.",
+    "consequence": "The document is not redistributed here: the PDF is untracked and this record reproduces its identity. No EUROCONTROL text is carried beyond the short quotations a ruling needs."
+  },
+  "the_pin_IS_the_current_edition": {
+    "availability_check": {
+      "edition": "1.6",
+      "offered": true,
+      "checked_on": "2026-12-25",
+      "what_was_checked": "EUROCONTROL's publication page for the document, named in source.retrieved_from, and its list of ASTERIX categories and their statuses dated 22 October 2025.",
+      "result": "Edition 1.6 is the newest file on the page and the edition the list names.",
+      "what_is_NOT_claimed": "That no later edition exists unpublished."
+    }
+  },
+  "what_the_document_defines": {
+    "data_items": [
+      "I065/000",
+      "I065/010",
+      "I065/015",
+      "I065/020",
+      "I065/030",
+      "I065/040",
+      "I065/050"
+    ],
+    "count": 7,
+    "locus": "sections 5.2.1 to 5.2.7",
+    "message_types": {
+      "001": "SDPS Status",
+      "002": "End of Batch",
+      "003": "Service Status Report"
+    }
+  },
+  "the_uap": {
+    "locus": "section 5.3, Table 1",
+    "single": true,
+    "order_by_frn": [
+      "I065/010",
+      "I065/000",
+      "I065/015",
+      "I065/030",
+      "I065/020",
+      "I065/040",
+      "I065/050",
+      "spare",
+      "spare",
+      "spare",
+      "spare",
+      "spare",
+      "RE",
+      "SP"
+    ],
+    "frn_count": 14,
+    "spare_frns": [
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "fspec_octets_maximum": 2,
+    "how_the_maximum_is_derived": "Table 1 prints an FX row after FRN 7 and after FRN 14. No FRN 15 exists, so an FX bit set in the second octet leads nowhere and the block is refused."
+  },
+  "the_item_table": {
+    "locus": "section 5.2.1, PDF page 16, an unnumbered table",
+    "legend": "M mandatory, O optional, X never present. No O appears.",
+    "001": {
+      "M": [
+        "I065/000",
+        "I065/010",
+        "I065/015",
+        "I065/030",
+        "I065/040"
+      ],
+      "X": [
+        "I065/020",
+        "I065/050"
+      ]
+    },
+    "002": {
+      "M": [
+        "I065/000",
+        "I065/010",
+        "I065/015",
+        "I065/020",
+        "I065/030"
+      ],
+      "X": [
+        "I065/040",
+        "I065/050"
+      ]
+    },
+    "003": {
+      "M": [
+        "I065/000",
+        "I065/010",
+        "I065/015",
+        "I065/030",
+        "I065/050"
+      ],
+      "X": [
+        "I065/020",
+        "I065/040"
+      ]
+    },
+    "ruling": "A missing M is refused, the time of message included, because the table states no exception. A present X is carried and named."
+  },
+  "the_service_reports": {
+    "locus": "section 5.2.7",
+    "defined_values": "1 to 16",
+    "undefined": "0 and 17 to 255",
+    "ruling": "One severity per value, by the reasoning of asterix_cat023.py on a ground station's service status. An undefined value is ADVISORY and kept raw."
+  },
+  "the_time_of_day": "I065/030, section 5.2.5: 24 bits, 1/128 s, UTC, reset to zero at every midnight. No date and no printed range. The date comes from the injected clock by the nearest-midnight rule; a value of 86400 s or more is refused.",
+  "the_reserved_expansion_field": {
+    "locus": "sections 4.4 and 5.3",
+    "what_it_says": "I065/REF/ARL is no longer to be used and stays in the REF's own specification for compatibility.",
+    "ruling": "That specification is not pinned here. The field's octets are carried and nothing in it is read, the system reference point category 062 mentions included."
+  },
+  "not_committed": {
+    "the_pdf_is_not_in_git": true,
+    "why": "No PDF is tracked in this repository. An edition, a byte count and a SHA-256 let any reader fetch the same file and check it."
+  },
+  "ambiguity_register": {
+    "convention": "Numbered from 1 within this row set.",
+    "entries": {
+      "1": "The document's part title is 'SDPS Service Status Reports' and it speaks of 'SDPS Service Status Messages' and 'SDPS status messages' elsewhere. The title is used.",
+      "2": "Section 5.3 says the Reserved Expansion Field 'is mandatory for systems that support the REF following Edition 1.1 or higher', and the item table of section 5.2.1 has no row for it. A record without it is accepted.",
+      "3": "Section 5.2.6 names STTN and gives no text for its two values, only that it toggles. It is carried raw.",
+      "4": "Section 5.2.7 does not say whether 'main radar out of service' and 'failure of user main radar' differ in consequence. Both take the same severity.",
+      "5": "Section 5.2.4 defines the batch number as running from 0 to N-1 and no item states N, so the last batch of a cycle cannot be recognised."
+    }
+  }
+}
