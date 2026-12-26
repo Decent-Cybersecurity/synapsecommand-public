@@ -441,6 +441,12 @@ nothing unruled. No wire field, no published CDM schema and no golden of the fif
 arc moved, so a 3.12.0 reader parses every 3.13.0 object. **What the index serves is still a separate
 fact from what this tree says** — at the time of writing it is `3.12.0` — and `PUBLICATION.md`'s
 ledger is where it is measured.
+
+**Measured 2026-12-26 after the upload: the index serves `3.13.0`.** `PUBLICATION.md` entry 36 is the
+measurement — the wheel and sdist digests read off the index agree with the gate's, the served bytes
+re-hash to them, and the witness record is committed as `releases/witness/3.13.0.json`, the Release
+asset the pipeline built, verified and attached, byte for byte. The 3.13.0 paragraph's sentence that
+the index serves `3.12.0` stopped being true at 03:24:38Z on 2026-12-26 and is kept as written.
 :::
 
 :::note[1.2.0 added output and did not move this number, deliberately]

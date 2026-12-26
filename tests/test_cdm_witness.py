@@ -790,6 +790,19 @@ def test_every_witness_path_the_documents_quote_exists():
 # witness round downloaded that asset, verified it again offline and online, and committed it as
 # `releases/witness/3.12.0.json` — the same bytes, held below by digest. The hand-built roster does
 # not move, and the three paragraphs each also say what run 51826310471 did.
+#
+# 2026-12-26: THE SEVENTEENTH RECORD LANDED, AND IT IS THE PIPELINE'S FOR THE THIRTEENTH TIME. Run
+# 51874212006 (`v3.13.0`) was the job's sixteenth execution on a tag push and its thirteenth success
+# end to end: the build step wrote `witness-3.13.0.json for v3.13.0 (2 files, 1 approval(s))` off an
+# approval whose comment says that it rests on the maintainer's standing instruction of 2026-12-24
+# and carries the readiness report's URL at the tagged commit, the verify step read `VERIFIED` with
+# `--download --assets assets` and a token, and the attach step put the record on the Release as its
+# ninth asset. It is the fourteenth approval since the rule about the approval comment was written
+# down (2026-09-17) that followed it at the approval. `review_file` is the URL that comment carries;
+# the record does not say that the maintainer had read the document, and the README says so. The
+# witness round downloaded that asset, verified it again offline and online, and committed it as
+# `releases/witness/3.13.0.json` — the same bytes, held below by digest. The hand-built roster does
+# not move, and the three paragraphs each also say what run 51874212006 did.
 
 #: The release-procedure paragraph, the README paragraph and the release-pipeline bullet, each by
 #: a phrase it carries and nothing else in the file does. Since 2026-09-20 each says what run
@@ -821,7 +834,7 @@ ADDITIONS_NAMED = ("`actions: read`", "`deployments: read`", "`--attestation-bun
 HAND_BUILT = ["2.1.2.json", "2.2.0.json", "3.1.1.json", "3.9.0.json"]
 
 #: The records the paragraphs describe as the pipeline's own, by the digest of the Release asset
-#: each run attached — run 35514833652 for 3.0.1, run 37459980438 for 3.2.0, run 37618296352 for 3.3.0, run 38840201037 for 3.4.0, run 38993508970 for 3.5.0, run 39190348178 for 3.6.0, run 40119805634 for 3.7.0, run 40178105604 for 3.8.0, run 40338462124 for 3.9.1, run 51726062332 for 3.10.0, run 51774795418 for 3.11.0, run 51826310471 for 3.12.0 — so a re-built or edited file under this name is refused, and the
+#: each run attached — run 35514833652 for 3.0.1, run 37459980438 for 3.2.0, run 37618296352 for 3.3.0, run 38840201037 for 3.4.0, run 38993508970 for 3.5.0, run 39190348178 for 3.6.0, run 40119805634 for 3.7.0, run 40178105604 for 3.8.0, run 40338462124 for 3.9.1, run 51726062332 for 3.10.0, run 51774795418 for 3.11.0, run 51826310471 for 3.12.0, run 51874212006 for 3.13.0 — so a re-built or edited file under this name is refused, and the
 #: word "pipeline's" in three documents is a claim about bytes and not about intent.
 PIPELINE_BUILT = {"3.0.1.json": "32cd277e2f68157de29188a0d59ef136ebe19dc63b3b37788934ea5049292acd",
                   "3.2.0.json": "b0bf6661ab519ff7bdcc87cdf34daa0d2c3d0af77c5b92e387d6c65f9f7277d8",
@@ -834,7 +847,8 @@ PIPELINE_BUILT = {"3.0.1.json": "32cd277e2f68157de29188a0d59ef136ebe19dc63b3b377
                   "3.9.1.json": "b8985f6d0caac271858055eaf3061dace4324e382ec910a709c12c0390e246d5",
                   "3.10.0.json": "7423c9f96543f165f601e104d6905628c9e34735031743ec774604753cd4e73b",
                   "3.11.0.json": "b206397949033f0cae0e94d5863d7e064dd3935d141f58aee4620f2489db2947",
-                  "3.12.0.json": "4a24d9368d2c965fe55bc34e0e925df37377d3db38ef81c269433c655ed4f752"}
+                  "3.12.0.json": "4a24d9368d2c965fe55bc34e0e925df37377d3db38ef81c269433c655ed4f752",
+                  "3.13.0.json": "2db1db20df20b0c038287cac1e31e0a8a2b8d36b620a074ee741c03971396d99"}
 
 #: The run whose witness job succeeded first, and the one it was refused on before it.
 FIRST_SUCCESS_RUN = "35514833652"
