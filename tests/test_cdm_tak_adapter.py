@@ -16,6 +16,7 @@ remain the adapter's own statement of the claim.
 import json
 import pathlib
 import uuid
+import xml.etree.ElementTree as ET
 
 import pytest
 
@@ -194,8 +195,17 @@ def test_a_ground_installation_is_a_facility_and_not_a_unit():
 
 @pytest.mark.parametrize("how,expected", [
     ("m-g", PositionSource.GNSS),
-    ("m-i", PositionSource.INERTIAL),
+    ("m-g-d", PositionSource.GNSS),            # differential GPS
+    ("m-g-n", PositionSource.GNSS),            # GPS with inertial aiding
+    ("m-n", PositionSource.INERTIAL),
+    ("m-i", PositionSource.SENSOR),            # mensurated, measured in imagery; NOT inertial
+    ("m-a", PositionSource.SENSOR),            # a tracker
+    ("m-r", PositionSource.SENSOR),            # radio positioning
+    ("m-r-e", PositionSource.SENSOR),
+    ("M-R-E", PositionSource.SENSOR),
     ("m-f", PositionSource.ESTIMATED),
+    ("m-p", PositionSource.ESTIMATED),
+    ("m", PositionSource.ESTIMATED),
     ("h-e", PositionSource.MANUAL),
     ("h-t", PositionSource.MANUAL),
     ("h-g-i-g-o", PositionSource.MANUAL),      # unrecognised, but human -> MANUAL
@@ -211,6 +221,85 @@ def test_how_maps_to_position_source_and_understates_when_unsure(how, expected):
     own word is kept at `attributes.cot_how` either way, so nothing is lost by being careful.
     """
     assert tak._position_source(how) is expected
+
+
+def test_a_mensurated_position_is_a_sensor_position_and_goes_out_unchanged():
+    """`m-i` is measured in imagery. Read as INERTIAL, it looked immune to GNSS jamming."""
+    document = (FIXTURES / "air_track_due_north.xml").read_bytes().replace(
+        b'       how="m-n">', b'       how="m-i">')
+    entity, event = _adapter().to_cdm(document)
+    assert entity.position.position_source is PositionSource.SENSOR
+    assert entity.attributes["cot_how"] == event.payload["cot_how"] == "m-i"
+    assert _wire_event(entity, live=False).get("how") == "m-i"
+
+
+def _derived(entity_type=EntityType.UNIT, position_source=PositionSource.GNSS, **changes):
+    """An Entity that never came from CoT, so nothing holds a CoT type or `how`."""
+    entity, _ = _translate("narva_patrol.xml")
+    attributes = {k: v for k, v in entity.attributes.items() if not k.startswith("cot_")}
+    position = entity.position.model_copy(update={"position_source": position_source})
+    return entity.model_copy(update={
+        "entity_type": entity_type, "position": position, "attributes": attributes, **changes})
+
+
+def _wire_event(entity, live):
+    adapter = _adapter()
+    return ET.fromstring(adapter.to_wire([entity]) if live else adapter.from_cdm([entity]))
+
+
+@pytest.mark.parametrize("live", [False, True], ids=["record", "live"])
+@pytest.mark.parametrize("source,expected", [
+    (PositionSource.GNSS, "m-g"),
+    (PositionSource.INERTIAL, "m-n"),
+    (PositionSource.MANUAL, "h-e"),
+    (PositionSource.ESTIMATED, "m"),
+    (PositionSource.SENSOR, "m"),
+    (PositionSource.UNKNOWN, "m"),
+])
+def test_outgoing_how_follows_the_position_source(source, expected, live):
+    """Without a held `how`, only a GNSS position goes out as a GPS fix.
+
+    Until 1.2.0 every one of them did, so an estimate reached a commander as a measurement.
+    """
+    how = _wire_event(_derived(position_source=source), live).get("how")
+    assert how == expected
+    read_back = tak._position_source(how)
+    assert read_back in (source, PositionSource.ESTIMATED), "never a stronger claim than was held"
+
+
+def test_every_position_source_has_an_outgoing_how_test():
+    cases = test_outgoing_how_follows_the_position_source.pytestmark
+    listed = {case[0] for mark in cases if mark.args[0] == "source,expected" for case in mark.args[1]}
+    assert listed == set(PositionSource)
+
+
+def test_an_unknown_position_never_goes_out_as_a_gps_fix():
+    assert _wire_event(_derived(position=None), live=False).get("how") == "m"
+
+
+@pytest.mark.parametrize("live", [False, True], ids=["record", "live"])
+def test_the_held_how_wins_over_a_derived_one(live):
+    """`h-t` and `m-i` say more than the CDM's member does, so the parked original is used."""
+    entity = _derived(position_source=PositionSource.SENSOR)
+    entity.attributes["cot_how"] = "m-i"
+    assert _wire_event(entity, live).get("how") == "m-i"
+
+
+@pytest.mark.parametrize("live", [False, True], ids=["record", "live"])
+@pytest.mark.parametrize("entity_type", list(EntityType))
+def test_outgoing_type_states_no_domain_nobody_reported(entity_type, live):
+    """Without a held type, a PLATFORM is a vessel as often as an aircraft: the CDM does not say.
+
+    Until 1.2.0 it went out as air, so a ship from an AIS feed was drawn as an aircraft.
+    """
+    expected = {EntityType.UNIT: "a-f-G", EntityType.FACILITY: "a-f-G-I"}.get(entity_type, "a-f-Z")
+    assert _wire_event(_derived(entity_type=entity_type), live).get("type") == expected
+
+
+@pytest.mark.parametrize("entity_type", [EntityType.UNIT, EntityType.FACILITY])
+def test_a_derived_type_reads_back_as_the_same_entity_type(entity_type):
+    entity, _ = _adapter().to_cdm(_adapter().from_cdm([_derived(entity_type=entity_type)]))
+    assert entity.entity_type is entity_type
 
 
 def test_the_sentinel_becomes_null_and_never_a_measurement():

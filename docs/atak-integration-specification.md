@@ -2,8 +2,8 @@
 
 | | |
 | --- | --- |
-| Date | 25 December 2026 |
-| Describes | `synapse-cdm` 3.12.0 (`b34276b`), `tak` adapter 1.1.0, and `synapse-tak-bridge` 0.1.0 with the fixes of section 13.1 |
+| Date | 26 December 2026 |
+| Describes | `tak` adapter 1.2.0, which is on `main` after `synapse-cdm` 3.13.0 (`0821ac7`) and in no release yet, and `synapse-tak-bridge` 0.1.0 with the fixes of section 13.1 |
 | Reference | TAK Product Center `atak-civ` at `9f6893d` |
 | Status | Draft for the maintainer's review |
 
@@ -19,7 +19,7 @@ Every requirement has one status:
 | --- | --- |
 | BUILT | In the tree, and covered by the named test |
 | CODE | In the tree, confirmed by reading the code or by a probe; no dedicated test is named |
-| OPEN (G-n) | Not met today. Section 13 describes gap G-n and its fix |
+| OPEN (G-n) | Not met today. Section 13.2 describes gap G-n and its fix. No requirement has this status now |
 
 Test names are shortened: `TA` is `tests/test_cdm_tak_adapter.py`. `P`, `T`, `R`, `M` and `E` are
 `test_protocol.py`, `test_transport.py`, `test_recovery.py`, `test_mission.py` and
@@ -146,19 +146,23 @@ and `G` followed by `I` gives FACILITY. Everything else is UNKNOWN.
 
 Required mapping, as the maintainer ruled on 24 December 2026:
 
-| CoT `how` | `PositionSource` | Today |
-| --- | --- | --- |
-| `m-g`, `m-g-d`, `m-g-n` | GNSS | Same |
-| `m-n` (inertial) | INERTIAL | ESTIMATED |
-| `m-i` (mensurated) | SENSOR | INERTIAL |
-| `m-a` (tracker), `m-r` and its subtypes (radio) | SENSOR | ESTIMATED |
-| Any other `m-` | ESTIMATED | Same |
-| Any `h-` | MANUAL | Same |
-| Empty or unrecognised | ESTIMATED | Same |
+| CoT `how` | `PositionSource` |
+| --- | --- |
+| `m-g`, `m-g-d`, `m-g-n` | GNSS |
+| `m-n` (inertial) | INERTIAL |
+| `m-i` (mensurated) | SENSOR |
+| `m-a` (tracker), `m-r` and its subtypes (radio) | SENSOR |
+| Any other `m-` | ESTIMATED |
+| Any `h-` | MANUAL |
+| Empty or unrecognised | ESTIMATED |
+
+The two sources disagree on `m-r`. S2 defines it as radio, and its subtypes name radio systems. S1 defines
+it as relayed from another system. The table follows S2. A gateway that uses the S1 meaning sends a position
+of unknown origin that is read as SENSOR; its own word stays in `attributes.cot_how`.
 
 | ID | Requirement | Status |
 | --- | --- | --- |
-| ING-9 | The mapping MUST follow the table above. The most serious error today is `m-i`, which S2 defines as mensurated and the adapter reports as an inertial fix. | OPEN (G-4) |
+| ING-9 | The mapping MUST follow the table above. | BUILT: `TA::test_how_maps_to_position_source_and_understates_when_unsure`, `TA::test_a_mensurated_position_is_a_sensor_position_and_goes_out_unchanged` |
 
 ### 5.4 Drawings, routes and point markers
 
@@ -181,8 +185,8 @@ produces a message fit to transmit, and the bridge uses only `to_wire()`.
 | EGR-2 | `to_wire()` MUST refuse an object without a position. | BUILT: `TA::test_live_egress_requires_coordinates_and_explicit_expiry_policy` |
 | EGR-3 | `to_wire()` MUST write an expiry. It uses the object's own, else the caller's lifetime in seconds, else it refuses. | BUILT: same test |
 | EGR-4 | A held `cot_type` MUST be used unchanged. | BUILT: `TA::test_the_held_cot_type_wins_over_a_derived_one` |
-| EGR-5 | Without a held `cot_type`, the type MUST NOT state a domain nobody reported. UNIT gives `G`, FACILITY gives `G-I`, everything else gives `Z`. Today every PLATFORM is written as air (`A`), including a vessel, and a FACILITY as `Z`. | OPEN (G-6) |
-| EGR-6 | Without a held `cot_how`, `how` MUST follow `position_source`: GNSS gives `m-g`, INERTIAL `m-n`, MANUAL `h-e`, everything else `m`. Today it is always `m-g`, which claims a GPS fix. | OPEN (G-5) |
+| EGR-5 | Without a held `cot_type`, the type MUST NOT state a domain nobody reported. UNIT gives `G`, FACILITY gives `G-I`, everything else gives `Z`. | BUILT: `TA::test_outgoing_type_states_no_domain_nobody_reported` |
+| EGR-6 | Without a held `cot_how`, `how` MUST follow `position_source`: GNSS gives `m-g`, INERTIAL `m-n`, MANUAL `h-e`, everything else `m`. | BUILT: `TA::test_outgoing_how_follows_the_position_source`, `TA::test_the_held_how_wins_over_a_derived_one` |
 | EGR-7 | A new line or polygon is a `u-d-f` drawing; a new point is a `b-m-p-s-m` marker; a line sent with `native_route` is a `b-m-r` route. | BUILT: `TA::test_live_annotation_uses_a_spot_map_marker` and the route test of DRW-3 |
 | EGR-8 | A vertex without altitude MUST be written `lat,lon` in a live message. | CODE |
 | EGR-9 | A polygon with holes MUST be refused in a live message, because CoT drawings cannot show them. | CODE |
@@ -479,22 +483,32 @@ The other commands do one task each. They report an error as text and end with e
 
 ## 13. Gaps
 
-### 13.1 Closed on 25 December 2026
+### 13.1 Closed
 
-Each fix began with a test that failed on the old code. All bridge tests passed afterwards, including
-those that need external reference files. No ATAK device was used, and no TAK Server other than `taky`.
+G-4 to G-6 were closed on 26 December 2026, the others on 25 December. Each fix began with a test that
+failed on the old code. All bridge tests passed afterwards, including those that need external reference
+files. No ATAK device was used, and no TAK Server other than `taky`.
 
 | Gap | What was wrong | What changed |
 | --- | --- | --- |
 | G-1 | Outgoing chat lacked `chatgrp/@id`. | The header carries the room id (REC-5). |
 | G-2 | A newline between events, one malformed event or one unknown binary extension ended the stream connection, and the events behind it were lost. | The next event is read. A bad event is still refused (FRM-3, PB-5, STR-5). |
 | G-3 | The bridge waited 15 seconds for the version answer, not 60, and repeated an unanswered request on every connection. | It waits 60 seconds, then uses one connection in XML (STR-3, STR-4). |
+| G-4 | Mensurated positions (`m-i`) were read as inertial, and inertial, tracker and radio positions as estimates. | The table of section 5.3 applies (ING-9). |
+| G-5 | Outgoing `how` always claimed a GPS fix when none was held, also for an estimate. | It follows the position source (EGR-6). |
+| G-6 | An outgoing PLATFORM was always written as air, a vessel included, and a FACILITY as unknown. | A PLATFORM is written as unknown and a FACILITY as an installation (EGR-5). |
 | G-7 | 999999 in a version 1 payload was read as a measurement. | It is read as unknown (ING-8). |
 | G-8 | No field addressed a message to named recipients. | Every record accepts `to` (REC-6 to REC-8). |
 | G-9 | Failures were short text lines. Nobody could see how much was lost or why. An input line over 1 MiB ended the sender, and a deeply nested one ended the process. | One total per reason and one JSON line per failure. A bad line is skipped (section 12.1, REC-3). |
 | G-10 | Old positions replayed after an outage. | Only the newest waiting report of a marker is sent (DEL-6 to DEL-9). |
 | G-11 | The README called the default receive-only, but a mesh bridge transmits announcements. | The README says what is sent (MSH-6). |
 | G-12 | Reconnection had no random variation. | It has (STR-7). |
+
+Contract changes, for G-4 to G-6, in `tak` 1.2.0. A reader finds another `position_source` for four kinds
+of `how`, and one test assertion that held `m-i` to INERTIAL was replaced by the rows of the table. An
+aircraft that did not come from CoT is drawn with a neutral symbol, because the CDM's PLATFORM does not say
+whether it flies. To send a domain, set `attributes.cot_type`, which is written unchanged. The stored
+expected outputs change in the adapter version, and in the `how` of one fixture that was itself wrong.
 
 Contract changes, for G-8 to G-10. An event that already names recipients was multicast to everyone on a
 mesh and is now refused. The outgoing queue no longer sends every report of a marker, so a recipient does
@@ -509,15 +523,7 @@ cannot carry, and the original test still asserts that.
 
 ### 13.2 Open
 
-All three were reproduced on 25 December 2026 with local probes. No fix has been started.
-
-| Gap | Problem | Fix | Where | Closed when |
-| --- | --- | --- | --- | --- |
-| G-4 | `how` values are misread (section 5.3). | Apply the table. | `tak.py` | Table test, one row per value; regenerated goldens reviewed |
-| G-5 | Outgoing `how` always claims GPS when none is held. | Derive it from `position_source`. | `tak.py` | Test per `PositionSource` value |
-| G-6 | An outgoing PLATFORM is always written as air. | Use the neutral dimension unless a type is held. | `tak.py` | Test per entity type |
-
-They change adapter output and goldens, so they land together with one adapter version.
+No gap in the code is known. The recorded test with real devices (section 14.2) is still to be done.
 
 ## 14. Verification
 
@@ -568,7 +574,7 @@ A test that was not run is recorded as `NOT_RUN`. A test that needs equipment no
 | Step | Work | Done when |
 | --- | --- | --- |
 | 1 | G-1, G-2, G-3, G-7: interoperability of the bridge | Done on 25 December 2026 (section 13.1) |
-| 2 | G-4, G-5, G-6: adapter statements about position and type | Adapter tests and the conformance run pass, and the golden changes contain only what section 13 names |
+| 2 | G-4, G-5, G-6: adapter statements about position and type | Done on 26 December 2026 (section 13.1) |
 | 3 | G-8, G-9, G-10: addressing, counters, queue behaviour | Done on 25 December 2026 (section 13.1) |
 | 4 | G-11, G-12 | Done on 25 December 2026 (section 13.1) |
 | 5 | Live acceptance | LA-1 to LA-12 recorded |

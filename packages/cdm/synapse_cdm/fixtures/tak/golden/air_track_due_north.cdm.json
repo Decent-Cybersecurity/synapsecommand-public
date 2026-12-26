@@ -5,7 +5,7 @@
       "callsign": "TRACK 4471",
       "cot_affiliation_letter": "h",
       "cot_battle_dimension": "A",
-      "cot_how": "m-i",
+      "cot_how": "m-n",
       "cot_type": "a-h-A-M-F-Q",
       "entity_id_basis": "event/@uid",
       "remarks": "Non-cooperative. No IFF response.",
@@ -42,7 +42,7 @@
     "schema_version": "3.2.0",
     "source": {
       "adapter": "tak",
-      "adapter_version": "1.1.0",
+      "adapter_version": "1.2.0",
       "format_name": "Cursor-on-Target (TAK)",
       "format_version": "2.0",
       "observed_at": null,
@@ -73,7 +73,7 @@
     "observed_at": "2026-04-29T06:09:55.000Z",
     "oes": null,
     "payload": {
-      "cot_how": "m-i",
+      "cot_how": "m-n",
       "cot_type": "a-h-A-M-F-Q",
       "event_id_basis": "event/@uid + event/@time",
       "severity_basis": "CoT carries no urgency field; INFO is the format's silence"
@@ -88,7 +88,7 @@
     "severity": "INFO",
     "source": {
       "adapter": "tak",
-      "adapter_version": "1.1.0",
+      "adapter_version": "1.2.0",
       "format_name": "Cursor-on-Target (TAK)",
       "format_version": "2.0",
       "observed_at": null,

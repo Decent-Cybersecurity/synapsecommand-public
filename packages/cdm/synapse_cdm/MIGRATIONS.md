@@ -1109,11 +1109,21 @@ now true of it.
 release tag is `v3.13.0`, and `3.13.0` is what the index serves — `PUBLICATION.md` entry 36 is the
 measurement.
 
-**What moved inside the distribution: one shipped document** — `MIGRATIONS.md`, this section, the
-dated witness paragraphs in the release procedure and the pipeline section, the release's dated
-account in the pipeline section, and the index note in the 3.13.0 section being what moved in it.
-Everything else the round touched ships in nothing: the ledger, the witness record and its README,
-the release-pipeline and changelog pages, and two test modules.
+**What moved inside the distribution: 18 shipped files**: `MIGRATIONS.md`, this section, the dated
+witness paragraphs in the release procedure and the pipeline section, the release's dated account in
+the pipeline section, and the index note in the 3.13.0 section being what moved in it; and the files
+below, named with the landing. Everything else the witness round touched ships in nothing: the
+ledger, the witness record and its README, the release-pipeline and changelog pages, and two test
+modules.
+
+For the `tak` 1.2.0 landing of 2026-12-26: `adapters/tak.py`, `FORMAT_COVERAGE.md`, and under
+`fixtures/tak/` `air_track_due_north.xml`, `air_track_due_north.parsed.json`,
+`malformed/truncated_payload.xml` and, under `golden/`, `air_track_due_north.cdm.json`,
+`air_track_due_north.parsed.cdm.json`, `bridge_installation.cdm.json`,
+`bridge_installation.parsed.cdm.json`, `degraded_no_position.cdm.json`,
+`degraded_no_position.parsed.cdm.json`, `equator_zero_meridian.cdm.json`,
+`equator_zero_meridian.parsed.cdm.json`, `narva_patrol.cdm.json`, `narva_patrol.parsed.cdm.json`,
+`suspect_vessel_sentinels.cdm.json`, `suspect_vessel_sentinels.parsed.cdm.json`.
 
 **THE 3.13.0 WITNESS ROUND's RECORD, 2026-12-26 — the record is the pipeline's own, for the thirteenth
 time.** Run 51874212006's `witness` job built `witness-3.13.0.json`, its verify step read `VERIFIED`
@@ -1129,7 +1139,49 @@ dated witness paragraphs say what this run did; `tests/test_cdm_witness.py` hold
 among the pipeline's. This round resolves no `SELF` provenance: 3.13.0 froze no contract — the CDM
 schema stays 3.2.0 — so `tests/frozen/cdm/MANIFEST.json` does not move, and the 3.2.0 row still names
 `da2e197d9c0612322ed9763e29f3ea4e2fa70132`, the commit `v3.5.0` names.
-Nothing in the distribution moved except this file, and `PACKAGE_VERSION` still reads `3.13.0`.
+That round moved nothing in the distribution except this file.
+
+**THE `tak` ADAPTER STATES ONLY WHAT IT KNOWS, 2026-12-26: `tak` 1.2.0, and no wire contract
+moves.** It corrects three statements about a position and an object, gaps G-4 to G-6 of
+`docs/atak-integration-specification.md`. **If you read CoT with `tak`**, `Position.position_source`
+changes for four kinds of `how`. `m-i` is mensurated, a position measured in imagery, and becomes
+SENSOR; it was read as INERTIAL, which looks immune to GNSS jamming and is not what the source said.
+`m-n` is the inertial one and becomes INERTIAL. `m-a` (tracker) and `m-r` with its subtypes (radio)
+become SENSOR. Those three were ESTIMATED. Every other `how` reads as before, and the source's own
+word stays at `attributes.cot_how`, so a stored object can be read again.
+
+**If you write CoT with `tak`**, two attributes change for an Entity that did not come from CoT.
+`how` follows the position source: GNSS goes out as `m-g`, INERTIAL as `m-n`, MANUAL as `h-e`, and
+everything else, no position included, as `m`. It was always `m-g`, so an estimate was sent as a GPS
+fix. `type` states a dimension only where the CDM does: UNIT is `G`, FACILITY is now `G-I`, and
+everything else is `Z`. Every PLATFORM went out as air, a vessel included, and now goes out as
+unknown, so an aircraft from another feed loses its aircraft symbol on the map unless the Entity
+holds `attributes.cot_type`. A held `cot_type` or `cot_how` is written unchanged, as before.
+
+The mapping of `how` is the maintainer's ruling of 2026-12-24 on the public CoT type catalogue. The
+fixture `air_track_due_north` said in its comment that it is an inertial fix and carried `m-i`; it
+now carries `m-n`, so its golden still reads INERTIAL. The twelve goldens change in the adapter
+version, two of them also in `cot_how`, and in nothing else. One assertion of
+`tests/test_cdm_tak_adapter.py` held `m-i` to INERTIAL and is replaced by the table's rows. Outside
+the distribution: `manifests/tak.json`, that test module and the specification. `SCHEMA_VERSION`
+stays at 3.2.0 and `PACKAGE_VERSION` still reads `3.13.0`. **The version need is a MINOR**: two
+public names appear in the module, and what a consumer reads or sends changes, so the next release
+is at least 3.14.0. No number is typed here.
+
+Three units of `adapters/tak.py` are ruled here, by the session that landed them. The table's PATCH
+row names a translation fix; each is ruled one step above it because a consumer reads or sends a
+different value for the same input. None is a MAJOR: no name, signature or enum member is removed,
+the names keep their meaning, and each value that changes was one the source had not stated.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:HOW` — MINOR: `m-i` maps to SENSOR and not to
+INERTIAL, and `m-n`, `m-a` and `m-r` gain entries of their own.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:TakAdapter` — MINOR: `from_cdm` and `to_wire` derive a
+`how` that is not held from the position source, where 1.1.0 wrote `m-g`; its `version` reads
+`1.2.0`.
+
+**Bump ruling.** `synapse_cdm/adapters/tak.py:_cot_type_from_cdm` — MINOR: a type that is not held
+is `G-I` for a FACILITY and `Z` for a PLATFORM, where 1.1.0 wrote `Z` and `A`.
 
 ### 3.13.0 — 2026-12-25 — one adapter module lands, `gmdss_dsc` as #52, the roster moves fifty to fifty-one, the sibling distribution `synapse-tak-bridge` changes in the tag, and no wire contract moves
 

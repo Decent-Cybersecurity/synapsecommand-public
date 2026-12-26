@@ -156,9 +156,15 @@ BATTLE_DIMENSION: dict[str, EntityType] = {
 # That is the safe direction here: `position_source` is the field a commander uses to tell a
 # fix from a guess in a GNSS-denied environment, and a guess promoted to a fix is the error
 # that gets acted on. The source's own word is kept at `attributes.cot_how` either way.
+#
+# Meanings are from the public CoT type catalogue. `m-i` is mensurated, measured in imagery, and
+# `m-n` is the inertial one: until 1.2.0 `m-i` was read as INERTIAL.
 HOW: dict[str, PositionSource] = {
-    "m-g": PositionSource.GNSS,        # machine, GPS
-    "m-i": PositionSource.INERTIAL,    # machine, INS
+    "m-g": PositionSource.GNSS,        # machine, GPS; also m-g-d (differential), m-g-n (with INS)
+    "m-n": PositionSource.INERTIAL,    # machine, INS
+    "m-i": PositionSource.SENSOR,      # machine, mensurated
+    "m-a": PositionSource.SENSOR,      # machine, tracker
+    "m-r": PositionSource.SENSOR,      # machine, radio; also m-r-e, m-r-t-j and the others
     "m-e": PositionSource.ESTIMATED,   # machine, estimated
     "m-f": PositionSource.ESTIMATED,   # machine, fused
     "m-c": PositionSource.ESTIMATED,   # machine, configured
@@ -169,6 +175,21 @@ HOW: dict[str, PositionSource] = {
 HOW_BY_ORIGIN: dict[str, PositionSource] = {
     "h": PositionSource.MANUAL,
     "m": PositionSource.ESTIMATED,
+}
+
+# The way out, for an Entity that holds no `how` of its own. The other members have no CoT word
+# that claims neither more nor something else, so they go out as "m", machine generated.
+HOW_FROM_SOURCE: dict[PositionSource, str] = {
+    PositionSource.GNSS: "m-g",
+    PositionSource.INERTIAL: "m-n",
+    PositionSource.MANUAL: "h-e",
+}
+
+# CoT `type` from field 3 on, for an Entity that holds no type of its own. Only what the CDM
+# states: a UNIT is on the ground, but a PLATFORM is an aircraft, a vessel or a satellite.
+DIMENSION_FROM_ENTITY: dict[EntityType, str] = {
+    EntityType.UNIT: "G",
+    EntityType.FACILITY: "G-I",
 }
 
 # Style keys with a conventional CoT drawing element. Everything else in `style` is emitted
@@ -184,7 +205,7 @@ class TakAdapter(Adapter):
     """Map a contact, drawing or route between CDM and a single CoT event."""
 
     name = "tak"
-    version = "1.1.0"
+    version = "1.2.0"
     direction = "bidirectional"
     system = SYSTEM
 
@@ -193,7 +214,7 @@ class TakAdapter(Adapter):
     metadata = AdapterMetadata(
         id="tak",
         name="Cursor-on-Target",
-        adapter_version="1.1.0",
+        adapter_version="1.2.0",
         format=FormatRef(name="Cursor-on-Target (TAK)",
                          version="2.0"),
         binding=WireBinding.STANDARD,
@@ -717,7 +738,7 @@ class TakAdapter(Adapter):
             "version": _extras_attribute(extras, "@version", "2.0"),
             "uid": _external_id(entity, default=str(entity.entity_id)),
             "type": cot_type,
-            "how": attributes.get("cot_how") or "m-g",
+            "how": attributes.get("cot_how") or _how_from_cdm(entity.position),
             "time": times.render(observed),
             "start": times.render(entity.valid_from),
             # Omitted when the CDM holds no end. Computing one would invent an expiry the plan
@@ -1011,6 +1032,11 @@ def _position_source(how: str | None) -> PositionSource:
     return HOW_BY_ORIGIN.get(fields[0] if fields else "", PositionSource.ESTIMATED)
 
 
+def _how_from_cdm(position: Position | None) -> str:
+    """CoT requires a `how`, so an unknown one is "m". It must never be a fix nobody reported."""
+    return HOW_FROM_SOURCE.get(position.position_source, "m") if position else "m"
+
+
 def _kinematics(track: dict) -> Kinematics | None:
     """Motion, or None when CoT stated none. Absent is unknown, never zero."""
     speed = _number(track.get("@speed"))
@@ -1062,19 +1088,16 @@ def _observed_at_for(entity: Entity, objects: list[CDMBase]):
 def _cot_type_from_cdm(entity: Entity) -> str:
     """A minimal CoT type for an Entity that never came from CoT.
 
-    Three fields only — `a-<affiliation>-<dimension>`. The function fields are left off rather
-    than guessed: a type that LOOKS specific and was invented renders a wrong glyph on a
-    client, and a wrong symbol is worse than a generic one for exactly the reason
-    `Entity.symbol` is validated at all.
+    `a-<affiliation>-<dimension>`, and `I` for an installation. Other function fields are left
+    off rather than guessed: a type that LOOKS specific and was invented renders a wrong glyph
+    on a client, and a wrong symbol is worse than a generic one for exactly the reason
+    `Entity.symbol` is validated at all. The dimension is "Z", unknown, unless the entity type
+    states it: until 1.2.0 every PLATFORM went out as air, a vessel included.
     """
     from synapse_cdm.symbology import COT_FROM_AFFILIATION
 
     letter = COT_FROM_AFFILIATION.get(Affiliation(entity.affiliation), "u")
-    dimension = next(
-        (d for d, kind in BATTLE_DIMENSION.items() if kind == entity.entity_type and d in "GA"),
-        "Z",
-    )
-    return f"a-{letter}-{dimension}"
+    return f"a-{letter}-{DIMENSION_FROM_ENTITY.get(EntityType(entity.entity_type), 'Z')}"
 
 
 def _vertices(geometry: Any) -> list[list[float]]:
